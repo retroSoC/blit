@@ -1,19 +1,20 @@
 ## Why
 
-Explain the publishing or editorial problem this change solves.
+Describe the problem, scope and exclusions.
 
 ## What changes
 
-Identify the affected articles, pages, templates, or build behavior.
+Identify affected tools or pages, public interfaces and compatibility impact.
 
 ## Verification
 
-- Actual commands run:
-- Pages/spreads visually inspected:
-- Preview/PDF location:
-- Source, font, or credit changes:
-- Checks not run and why:
+- Base and head revisions, test or merge revision when applicable
+- Commands, results, warnings and checks not run
+- Public proof location, pages and spreads actually inspected
+- Input, font, license and privacy checks
+- Independent review reference when applicable
 
 ## Remaining issues
 
-State any material limitations, or write "None identified in the reviewed scope."
+Record limitations, manual decisions and recovery steps. A PR description
+does not authorize merging, removing branches or publishing an issue.

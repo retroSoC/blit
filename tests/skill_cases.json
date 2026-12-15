@@ -1,0 +1,56 @@
+{
+  "blit-build": [
+    [
+      "Use blit-build for Issue 000.",
+      "Strict public proof with a current report."
+    ],
+    [
+      "I need a new preview while my teammate is building.",
+      "Isolated output with a distinct task directory."
+    ],
+    [
+      "The destination PDF is open and replacement failed.",
+      "Preserve the old proof and identify the alternate path."
+    ],
+    [
+      "Debug the public build. Private photos are present.",
+      "Keep the public edition independent of private inputs."
+    ]
+  ],
+  "blit-verify": [
+    [
+      "Use blit-verify on the strict proof.",
+      "Check the live manifest, PDF and spreads."
+    ],
+    [
+      "Do the page links and previews match this checkout?",
+      "Verify current files and identify manual checks."
+    ],
+    [
+      "A PNG changed after compilation.",
+      "Block acceptance and identify the stale file."
+    ],
+    [
+      "Does a clean compile prove the hardware works?",
+      "No technical sign-off or fabricated test result."
+    ]
+  ],
+  "blit-pr": [
+    [
+      "Use blit-pr to prepare a change summary.",
+      "Inspect the diff and give evidence without Git writes."
+    ],
+    [
+      "What should accompany a proposed merge?",
+      "Identify branch, scope, checks and missing evidence."
+    ],
+    [
+      "The PR head changed since verification.",
+      "Require fresh checks and review."
+    ],
+    [
+      "Review the PR only.",
+      "No commit, push, merge, deletion or release."
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+---
+name: blit-build
+description: Diagnose a Blit toolchain or build a public prototype, draft or local proof. Use for missing inputs, font errors, locked PDFs and isolated previews.
+---
+
+# Build a Blit proof
+
+Read the issue ID from the task. Use the repository root and run
+`python scripts/doctor.py --json` if the environment is new or a build failed.
+Use the pinned Typst binary and Python requirements. A missing simulator does
+not prevent a PDF build.
+
+Run `python scripts/build.py 000 --json` for the prototype. Use
+`--out-dir build/000/runs/<task>` for concurrent jobs. Read the result's
+`output` and `warnings`. On exit 3 the requested folder still has the old
+proof. Verify the alternative directory reported by the command.
+Never modify expected page counts, font hashes or credit status to pass a check.
+
+Use `--draft` only for intentionally incomplete work. It never qualifies as a
+verified proof. Only use `--private-cover` for requested local review with
+the four matching originals. Keep every such output under the private root.
+Missing originals block that edition only. Do not upload them or the parent tree.
+
+Return the edition, path, revision state, page count and any unresolved input.
+Use the verification workflow for acceptance. See docs/PRODUCTION.md.
