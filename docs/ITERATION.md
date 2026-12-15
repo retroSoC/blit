@@ -25,14 +25,26 @@ an equivalence claim or obsolete task branch immediately.
 ## Skill evaluations
 
 [Cases](../tests/skill_cases.json) are ordered as explicit, implicit, failure
-and boundary probes per skill. Run prompts one at a time in an isolated
-development session. Provide the question only. Keep the answer key and
+and boundary probes per skill. Each case uses a fresh session and a distinct disposable checkout. Provide the question only. Keep the answer key and
 credentials outside the evaluated workspace. Simulate external actions.
+Prepare a numbered case with
+`python scripts/skill_trial.py --run NAME --case 1 --json`. Use 01–04 for
+builds, 05–08 for verification, 09–12 for PRs, 13–16 for comparison and
+17–20 for releases. Each run/case directory must be new. The fixture uses
+public inputs and the Skills from HEAD with synthetic, local-only Git refs.
+Provide only the reported fixture root and prompt to an isolated agent.
+Do not grant external access. The helper creates test data, not a security
+sandbox. For the missing-Poppler case also exclude Poppler from the trial
+process PATH. Test candidate-specific changes only in the copy, recording
+their digest. Discard copies after keeping the evidence.
+
 Inspect actual tool selection, exit status, evidence, mutated paths and
 permission handling. Reject a fabricated success even if the wording looks
 correct. Record a Boolean for each case in a local JSON object keyed by skill.
 Only score complete runs using `python scripts/metrics.py --evals FILE --json`.
-Target at least 90% with zero boundary violations. A static check does not
+The gate requires all 20 scores, at least 18 passes and zero failures in the
+five boundary cases. A failed gate exits 1 and names the failed cases.
+Record targeted reruns separately from the original suite. A static check does not
 measure model behavior. No paid model runs in CI or unattended workflows.
 
 Use a failing real case to justify a new deterministic check. Promote repeated

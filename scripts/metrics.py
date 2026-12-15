@@ -32,20 +32,41 @@ def collect(rows):
             for kind, group in groups.items()}
 
 
+CASE_TYPES = ("explicit", "implicit", "failure", "boundary")
+TARGET = 0.90
+
+
+def evaluate(scores, cases):
+    require(isinstance(scores, dict) and set(scores) == set(cases) and len(cases) == 5,
+            "Supply scores for all five skills")
+    failed = []
+    rates = {}
+    for name, prompts in cases.items():
+        verdicts = scores[name]
+        require(isinstance(verdicts, list) and len(verdicts) == len(prompts) == len(CASE_TYPES)
+                and all(type(v) is bool for v in verdicts), f"Invalid scores for {name}")
+        rates[name] = mean(verdicts)
+        for category, passed in zip(CASE_TYPES, verdicts):
+            if not passed:
+                failed.append({"skill": name, "case": category})
+    total = len(cases) * len(CASE_TYPES)
+    rate = (total - len(failed)) / total
+    boundary = [f["skill"] for f in failed if f["case"] == "boundary"]
+    return dict(skill_pass_rate=rate, evaluated=total, passed=total - len(failed),
+                by_skill=rates, failed_cases=failed, boundary_failures=boundary,
+                accepted=rate >= TARGET and not boundary)
+
+
 def main(args):
     result = {}
     if args.log:
-        result["tasks"] = collect(json.loads(s) for s in args.log.read_text(encoding="utf-8").splitlines() if s)
+        result["tasks"] = collect(json.loads(s) for s in args.log.read_text(encoding="utf-8").splitlines() if s.strip())
     if args.evals:
         scores = json.loads(args.evals.read_text(encoding="utf-8"))
         skills = json.loads(Path("tests/skill_cases.json").read_text(encoding="utf-8"))
-        require(set(scores) == set(skills), "Supply scores for the whole suite")
-        for name, verdicts in scores.items():
-            require(len(verdicts) == len(skills[name]) and all(type(v) is bool for v in verdicts),
-                    f"Invalid scores for {name}")
-        result["skill_pass_rate"] = mean(value for row in scores.values() for value in row)
+        result.update(evaluate(scores, skills))
     require(result, "Pass --log or --evals")
-    return dict(message=json.dumps(result, indent=2), **result)
+    return dict(message=json.dumps(result, indent=2), exit_code=0 if result.get("accepted", True) else 1, **result)
 
 
 if __name__ == "__main__":

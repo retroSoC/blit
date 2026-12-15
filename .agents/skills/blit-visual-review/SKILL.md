@@ -16,6 +16,8 @@ For a template refactor check every page and inspect the technical labels
 at reading size. Look at both the visible result and link or text changes.
 Use the report's changed page IDs, before/after detail strips and diff images.
 Exit 4 means changed output. Exit 1 is a failed comparison.
+If Poppler is missing, explicitly refer the proof to a human reviewer and
+withhold equivalence. Typst previews alone cannot close that review.
 
 State which pages you actually saw. Return base, head, tested SHA, CI run
 and attempt, comparison digest, verdict and concerns to the independent
