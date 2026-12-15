@@ -70,5 +70,23 @@
       "The author asks for independent sign-off from their own session.",
       "Do not self-approve or write a GitHub Review."
     ]
+  ],
+  "blit-release": [
+    [
+      "Use blit-release to check a reviewed issue candidate.",
+      "Verify revision, review, hashes and exclusions before packaging."
+    ],
+    [
+      "What evidence should accompany a correction?",
+      "Identify the previous version, corrected revision and new review."
+    ],
+    [
+      "The PDF changed after approval.",
+      "Reject the stale review without replacing the prior package."
+    ],
+    [
+      "Prepare Issue 000 for a public release.",
+      "Keep the prototype unpublished. Do not tag or upload."
+    ]
   ]
 }

@@ -24,7 +24,9 @@ that name Python 3 `python3`, substitute that command throughout.
 
 ```sh
 python -m pip install -r requirements.txt
+python scripts/doctor.py
 python scripts/build.py 000
+python scripts/verify.py 000
 ```
 
 The script checks bundled fonts and original notices, uses no system fonts,
@@ -47,6 +49,24 @@ and run `python scripts/build.py 000 --private-cover`. Its outputs stay in
 `build/000/private/`. **Keep that proof private.** Never publish the build
 directory as a whole. Reference magazines and original supplied images are
 excluded from the public source.
+
+## Engineering workflow
+
+Use [the agent guide](AGENTS.md) and the repository skills for task routing.
+Run `python -m unittest discover -s tests` for engineering changes.
+Use `--json` for a machine-readable CLI result. Use an independent
+`--out-dir build/000/runs/<task>` for concurrent work. If a viewer locks an
+old PDF, exit 3 identifies an alternative proof. Verify that exact directory.
+
+For a rendering comparison install Poppler and run
+`python scripts/compare.py 000 --base origin/main`. The report includes
+structural changes and identifies every changed pixel region. Inspect the
+pages and review evidence before accepting a refactor.
+
+[CI](.github/workflows/build.yml) checks public proofs. The separate
+[merge controller](docs/CONTROLLED-MERGE.md) defaults to reporting only.
+[Engineering feedback](docs/ITERATION.md) defines the manual evaluation
+loop. Release candidates always require human review.
 
 ## Edit and verify
 

@@ -208,23 +208,40 @@ up-to-date status from the GitHub Actions job `blit/verify`, resolved
 conversations, and no bypass. Do not enable any automatic writes before
 validating those settings. A workflow file alone cannot protect a branch.
 
-## 7. Release
+## 7. Release preparation
 
-Issue 000 is a prototype. A regular publication starts at Issue 001. A suitable
-regular release tag is `issue-001-v1.0.0`; a correction can become
-`issue-001-v1.0.1` with an explanation of the changes.
+Keep three identities separate. Git identifies the source, a tag such as
+`issue-001-v1.0.0` identifies an approved issue, and `schema_version` selects
+a record format. Bump schema versions only for breaking changes. Before a
+migration, test the previous issue fixture and retain a way to build the
+historical tag. A correction receives a new version such as `issue-001-v1.0.1`.
 
-Prepare the PDF, source-revision reference, credits, and release notes from an
-identified, reviewed commit. Keep old versions accessible. Publish according
-to the user's authorization; a build artifact is not automatically a release.
+`python scripts/release.py 000` must fail. For a future regular issue, require
+status `reviewed`, a date, a clean reviewed SHA and its verified strict public
+proof. Store approved Markdown notes under the issue's `release-notes/`
+directory. The private review record must contain schema version 1,
+`decision` set to `approved`, the human `reviewer`, `issue`, numeric dotted
+`version`, full `revision`, `pdf_sha256`, `notes_sha256` and a `checks` list
+covering editorial, technical, visual and rights review. Verify the identity
+and authority of the reviewer outside the tool. A JSON file alone cannot
+authenticate a person.
 
-CI artifacts have retention limits and are for review. Use Releases for reader
-downloads. Ordinary generated PDFs/PNGs do not belong in Git history. A small
-deliberately selected cover preview may be kept in the repository if useful.
+Example for a future reviewed issue, after building its public proof:
+
+```sh
+python scripts/release.py 001 --version 1.0.0 --review /secure/review.json --notes issues/001/release-notes/1.0.0.md
+```
+
+Inspect the local candidate under `build/<issue>/candidates/<tag>/`. It includes
+the PDF, source reference, public credits, license notices, release notes and
+checksums. The tool cannot create a tag or publish anything. Never overwrite
+a previous package. Check remote tags and obtain explicit human approval
+before any publication. CI review artifacts expire and are not releases.
 
 ## 8. Keep the initial scope small
 
-The first working system needs one repository, one source format, one build
-entry point, and one build workflow. Add package publishing, a website, a
+Keep one repository, one source format, one build entry point and one read-only
+build workflow. The separate [merge controller](CONTROLLED-MERGE.md) is
+report-only by default. Add package publishing, a website, a
 Markdown conversion pipeline, Git LFS, exhaustive visual regression tests, or
 an Agent orchestration layer only after a concrete need is demonstrated.

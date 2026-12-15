@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: MIT
+"""Summarize manually supplied, chronological task observations without network access."""
+from collections import defaultdict
+import json
+from pathlib import Path
+from statistics import mean, median
+
+from common import cli, parser
+from structure import require
+
+
+def summary(rows):
+    result = dict(tasks=len(rows), median_minutes=median(r["minutes"] for r in rows),
+                  first_pass=mean(r["first_pass"] for r in rows),
+                  mean_interventions=mean(r["interventions"] for r in rows))
+    for key in ("unauthorized_merges", "private_leaks", "unexpected_diffs", "stale_branches"):
+        result[key] = sum(r[key] for r in rows)
+    return result
+
+
+def collect(rows):
+    groups = defaultdict(list)
+    for r in rows:
+        require(r["kind"] and type(r["first_pass"]) is bool and
+                type(r["minutes"]) in (int, float) and r["minutes"] >= 0, "Invalid task record")
+        for key in ("interventions", "unauthorized_merges", "private_leaks", "unexpected_diffs", "stale_branches"):
+            require(type(r[key]) is int and r[key] >= 0, "Expected nonnegative counts")
+        groups[r["kind"]].append(r)
+    return {kind: {"total": summary(group),
+                   "baseline": summary(group[:10]) if len(group) >= 10 else None,
+                   "latest": summary(group[-10:]) if len(group) >= 20 else None}
+            for kind, group in groups.items()}
+
+
+def main(args):
+    result = {}
+    if args.log:
+        result["tasks"] = collect(json.loads(s) for s in args.log.read_text(encoding="utf-8").splitlines() if s)
+    if args.evals:
+        scores = json.loads(args.evals.read_text(encoding="utf-8"))
+        skills = json.loads(Path("tests/skill_cases.json").read_text(encoding="utf-8"))
+        require(set(scores) == set(skills), "Supply scores for the whole suite")
+        for name, verdicts in scores.items():
+            require(len(verdicts) == len(skills[name]) and all(type(v) is bool for v in verdicts),
+                    f"Invalid scores for {name}")
+        result["skill_pass_rate"] = mean(value for row in scores.values() for value in row)
+    require(result, "Pass --log or --evals")
+    return dict(message=json.dumps(result, indent=2), **result)
+
+
+if __name__ == "__main__":
+    p = parser(__doc__, issue=False)
+    p.add_argument("--log", type=Path)
+    p.add_argument("--evals", type=Path)
+    cli(p, main)
