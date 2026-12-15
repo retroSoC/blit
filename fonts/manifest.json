@@ -77,21 +77,6 @@
       "license_path": "fonts/ibmplexmono/OFL.txt",
       "license_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/ibmplexmono/OFL.txt",
       "license_sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
-    },
-    {
-      "path": "fonts/notosanssc/NotoSansSC[wght].ttf",
-      "family": "Noto Sans SC",
-      "style": "Normal (variable)",
-      "weight": "100-900",
-      "stretch": "100%",
-      "version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
-      "credit": "Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'",
-      "source_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
-      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
-      "license": "OFL-1.1",
-      "license_path": "fonts/notosanssc/OFL.txt",
-      "license_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssc/OFL.txt",
-      "license_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
     }
   ]
 }

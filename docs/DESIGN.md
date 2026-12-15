@@ -41,7 +41,7 @@ intentionally crop the original vector map.
   Use 10 pt on the dark feature page, 12–13 pt bold decks, 32–58 pt display
   titles and 8.3 pt captions. Select Barlow Semi Condensed with the Barlow
   family and 87.5% stretch in Typst. Use weights 700 and 900 for hierarchy.
-- Set unligated code in IBM Plex Mono at 8.6 pt. Use Noto Sans SC for Chinese.
+- Set unligated code in IBM Plex Mono at 8.6 pt.
   Place captions immediately below diagrams. Figure numbers identify feature
   diagrams, letters identify lab figures and numbered squares sequence steps.
 - A colored square starts the running section line. A fine rule separates

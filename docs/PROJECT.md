@@ -21,8 +21,7 @@
 
 These are reversible starting decisions, not facts about a finished magazine.
 
-- English body copy and a bilingual prototype identifier for Issue 000.
-- A short English masthead and optional bilingual publication subtitle.
+- Use English throughout Issue 000, including the masthead, captions and credits.
 - Portrait pages at 168 × 252 mm for the prototype. See [DESIGN.md](DESIGN.md).
 - PDF page 1 is the cover. Interior spreads use even/odd pairs, such as 4–5.
 - A small number of well-chosen, redistributable fonts.
@@ -67,7 +66,7 @@ real authoring need and one deterministic conversion path.
 
 ## First prototype
 
-Display **Blit Prototype 0 · 排版样刊**. Use Issue ID `000`, distinct from the
+Display **Blit Prototype 0**. Use Issue ID `000`, distinct from the
 first regular issue `001`.
 
 | PDF page | Content | Capability being tested |

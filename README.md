@@ -7,11 +7,9 @@ makers. Each story connects an idea to a file, circuit or experiment readers
 can inspect. We welcome open EDA, SoC, FPGA, embedded systems and robotics
 projects, including the algorithms and tools behind them.
 
-Blit 面向学生和个人爱好者，以开源芯片与电子制作为主线，提供可复用的英文教学文章、技术插图和示例代码。
-
 ## Issue 000
 
-**Blit Prototype 0 · 排版样刊** is an eight-page English layout prototype.
+**Blit Prototype 0** is an eight-page English layout prototype.
 The purple cover retains mock teasers and an “Issue 001” footer. The issue
 metadata and page 2 identify the actual edition. The prototype is unpublished
 and still needs human review before any release.

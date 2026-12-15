@@ -80,7 +80,7 @@
   #step(4)[Read the first ten edges]
   #chart
   #v(1.5mm)
-  #cap("B")[*Simulation, 10 ns clock.* Each column shows the settled state for one rising edge. Shaded columns mark toggles. Edge 0 samples reset. #text(font: "Noto Sans SC", weight: 450)[示例数据，不代表真实测量。]]
+  #cap("B")[*Simulation, 10 ns clock.* Each column shows the settled state after a rising edge. Edge 0 samples reset. Shaded columns mark LED toggles. No hardware measurements were taken.]
   #v(2mm)
   #grid(columns: (1fr,1fr), gutter: 4mm, [
     #label[Why does it look steady?]

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #let publication(lang, body) = {
   set page(width: 168mm, height: 252mm, margin: 0mm)
-  set text(font: ("Barlow", "Noto Sans SC"), size: 9.5pt, lang: lang, fill: rgb("#241c32"))
+  set text(font: "Barlow", size: 9.5pt, lang: lang, fill: rgb("#241c32"))
   set par(leading: 6pt, spacing: 6pt, justify: false)
   body
 }
