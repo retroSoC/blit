@@ -1,4 +1,4 @@
-# Blit Prototype 0 · 排版样刊
+# Blit Prototype 0
 
 An English teaching prototype for students and individual makers. No release
 date has been assigned. The mock “Issue 001” and ECOS team line on page 1 are

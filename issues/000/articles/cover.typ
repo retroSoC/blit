@@ -20,7 +20,7 @@
 #hit(491, 94, 122, 15, "A face in pixels", color: white)
 #at(0, 156, rect(width: 168mm, height: 27*u, fill: rgb("#20192b")))
 #hit(19, 163, 168, 12.5, "THE OPEN SILICON ISSUE", color: gold)
-#at(217, 162, text(fill: white, weight: 700, size: 10.6pt, issue.title))
+#at(0, 162, block(width: 168mm, align(center, text(fill: white, weight: 700, size: 10.6pt, issue.title))))
 #hit(455, 164, 170, 10.5, if proof {"LOCAL PROOF  /  MOCK COVER LINES"} else {"CONCEPT ART  /  MOCK COVER LINES"}, color: gold)
 #let title = title-parts(item("cover"), 1)
 #hit(18, 189, 318, 79, title.first(), weight: 900)

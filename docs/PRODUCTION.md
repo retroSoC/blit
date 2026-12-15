@@ -91,7 +91,7 @@ PDF or a print-production image requirement.
 
 `--font-path fonts` adds a font search path. Pair it with
 `--ignore-system-fonts --ignore-embedded-fonts` to restrict the inputs to the
-six verified TTF files.
+five verified TTF files.
 
 Typst supports `--creation-timestamp <UNIX_TIMESTAMP>` and `SOURCE_DATE_EPOCH`.
 Both compilations use an explicit `SOURCE_DATE_EPOCH` when supplied, followed
