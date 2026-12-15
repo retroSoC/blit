@@ -74,8 +74,8 @@ in a PDF may not permit redistribution of an original source file.
 
 Fonts retain their own licenses. If font files are committed, include the
 original copyright and license files, source, version or immutable source
-revision, and file checksums. The initial font manifest is empty: no font has
-been selected or bundled by this starter.
+revision, and file checksums. See [the font manifest](fonts/manifest.json) for
+the files used by Issue 000.
 
 Using or embedding an appropriately licensed font does not replace the
 editorial content license with the font license. Font redistribution and

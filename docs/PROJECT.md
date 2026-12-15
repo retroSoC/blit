@@ -5,9 +5,13 @@
 - Name: **Blit**; repository: `blit`.
 - Subject: open silicon and hands-on electronics, with room for open EDA,
   embedded software, FPGA, robotics, and related computing topics.
-- Readers: students and individual enthusiasts. Articles should connect an
+- Readers: students and individual enthusiasts, with occasional deeper articles
+  for research and industry readers. Articles should connect an
   approachable explanation to something a reader can understand or try.
-- Production route: Typst + Git + Agent. PDF is the initial publication format.
+- Production route: Typst + Git + Agent. Aim for a free, downloadable PDF monthly.
+- Editorial scope includes sourced international chip news, front-end and
+  back-end courses, embedded boards, open EDA and SoCs, contributed projects,
+  and applications of AI, algorithms and robotics to open silicon.
 - Design reference: the rich editorial design of Make, adapted into an original
   Blit identity and using Blit content and legally usable assets.
 - Initial scope: an eight-page prototype; then a maintainable regular-issue
@@ -17,11 +21,9 @@
 
 These are reversible starting decisions, not facts about a finished magazine.
 
-- Chinese body text with English technical terms where useful.
+- English body copy and a bilingual prototype identifier for Issue 000.
 - A short English masthead and optional bilingual publication subtitle.
-- Portrait pages; choose and record one trim size during the first design
-  iteration. Measure supplied references if available rather than claiming an
-  unverified original print size.
+- Portrait pages at 168 × 252 mm for the prototype. See [DESIGN.md](DESIGN.md).
 - PDF page 1 is the cover. Interior spreads use even/odd pairs, such as 4–5.
 - A small number of well-chosen, redistributable fonts.
 - Native Typst layout first; add a pinned package only for an observed need.
@@ -73,7 +75,7 @@ first regular issue `001`.
 | 1 | Cover | Masthead, hero image, main and secondary headlines |
 | 2 | Contents, editorial note, masthead | Navigation and compact publication information |
 | 3 | Sourced tool/project explainer | Dense modular layout without false news |
-| 4–5 | Open-silicon feature | Long-form Chinese, image treatment, caption and sidebar |
+| 4–5 | Open-silicon feature | Long-form English, image treatment, caption and sidebar |
 | 6–7 | Electronics tutorial | Steps, code, table, exact diagram and cross-page reading |
 | 8 | Community/back-cover treatment and credits | Issue closure, attributions and license notice |
 

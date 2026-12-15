@@ -2,82 +2,73 @@
 
 **Open silicon. Hands-on electronics.**
 
-Blit is an open-source magazine about open silicon and hands-on electronics
-for students and makers. It is developed with Typst, Git, and AI agents.
+Blit is a free, PDF-first open silicon monthly for students and individual
+makers. Each story connects an idea to a file, circuit or experiment readers
+can inspect. We welcome open EDA, SoC, FPGA, embedded systems and robotics
+projects, including the algorithms and tools behind them.
 
-Blit 面向学生与个人爱好者，围绕全开源芯片、电子制作、开源 EDA、
-嵌入式系统、机器人及相关技术，制作可阅读、可复用、可追溯的电子杂志。
+Blit 面向学生和个人爱好者，以开源芯片与电子制作为主线，提供可复用的英文教学文章、技术插图和示例代码。
 
-## Project status
+## Issue 000
 
-**Repository bootstrap — the magazine implementation has not been built yet.**
+**Blit Prototype 0 · 排版样刊** is an eight-page English layout prototype.
+The purple cover retains mock teasers and an “Issue 001” footer. The issue
+metadata and page 2 identify the actual edition. The prototype is unpublished
+and still needs human review before any release.
 
-This starter contains repository policies, licensing, development prompts,
-and an implementation plan. It does not yet contain a working Typst magazine,
-bundled font files, a build script, or an enabled CI workflow.
+### Local build
 
-The first milestone is **Blit Prototype 0 · 排版样刊**, an eight-page Issue 000.
-Issue 001 will be the first editorially reviewed regular issue.
+Install Python 3.11+ and the [Typst CLI](https://github.com/typst/typst/releases)
+matching [the version pin](.typst-version). Make the binary available on PATH,
+set `TYPST` to its executable path or place it under `.local/bin/`.
+Run in an activated Python environment at the repository root. On systems
+that name Python 3 `python3`, substitute that command throughout.
 
-## Start here
+```sh
+python -m pip install -r requirements.txt
+python scripts/build.py 000
+```
 
-1. Read [the project brief](docs/PROJECT.md) and [the active plan](PLAN.md).
-2. Open the repository in a GPT-powered coding Agent environment that can
-   edit files, run commands, and inspect rendered images.
-3. Execute [the prototype prompt](prompts/01-prototype.md).
-4. Use [the publishing specification](docs/PRODUCTION.md) to implement and
-   verify the build process. Update this README with commands only after they
-   actually work.
+The script checks bundled fonts and original notices, uses no system fonts,
+and builds offline once dependencies are present. It exports the following
+files under `build/000/`.
 
-Repository-level Agent instructions are in [AGENTS.md](AGENTS.md).
-The prompts are model-independent; this repository requires no OpenAI API key.
-
-## Publishing approach
-
-- Authoritative article source: Typst content files, separate from layout code.
-- Publication engine: a pinned Typst compiler; initial version **0.15.1**.
-- Small cross-platform utilities: Python 3.11+ where needed.
-- Per-issue metadata and credits: JSON.
-- Source, editable diagrams, input data, and licensed fonts are tracked in Git.
-- Generated PDFs and page previews are written to `build/`.
-- Development previews are CI artifacts; reviewed issues are Release assets.
-
-`.typst-version` is a project convention to be read by the build script and CI.
-Typst does not automatically select a compiler just because this file exists.
-
-## Planned layout
-
-| Path | Purpose |
+| Output | Purpose |
 | --- | --- |
-| `templates/` | Reusable Typst theme and components; created during implementation |
-| `issues/000/` | Prototype metadata, articles, issue-specific assets and credits |
-| `examples/` | Separately reusable executable code examples |
-| `assets/` | Assets genuinely shared across issues |
-| `fonts/` | Fixed, redistributable font files with original license notices |
-| `scripts/` | Small build and preview utilities; created during implementation |
-| `docs/` | Stable project and production decisions |
-| `prompts/` | Reusable task prompts |
-| `build/` | Generated output, ignored by Git |
+| `blit-000.pdf` | Eight-page default proof with original conceptual cover art |
+| `pages/page-*.png` | Physical pages at 120 PPI |
+| `overview.png` | Contact sheet in reading order |
+| `spreads/02-03.png`, `04-05.png`, `06-07.png` | Facing pages |
+| `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
-No paid reference magazine PDF or extracted reference photographs are included.
-References supplied for private analysis can be kept in `references/private/`,
-which is ignored by Git; this is a convenience, not an access-control boundary.
+For a partial layout run `python scripts/build.py 000 --draft`. Only the
+page-count mismatch becomes a warning. Finish with the strict command.
 
-## Contributing
+For local review with the supplied images, see [the issue notes](issues/000/README.md)
+and run `python scripts/build.py 000 --private-cover`. Its outputs stay in
+`build/000/private/`. **Keep that proof private.** Never publish the build
+directory as a whole. Reference magazines and original supplied images are
+excluded from the public source.
 
-Use a short-lived branch and a focused pull request. Include page previews for
-layout changes and sources for factual claims. See [CONTRIBUTING.md](CONTRIBUTING.md).
+## Edit and verify
 
-## License
+- [Issue metadata](issues/000/issue.json) controls the title, contents, order,
+  expected pages, example paths and technical references.
+- [Assembly](issues/000/main.typ) includes the articles in metadata order.
+  Edit prose in `issues/000/articles/` and vector sources in `issues/000/assets/`.
+- [Theme](templates/theme.typ) and [components](templates/components.typ)
+  hold shared styling. [Design notes](docs/DESIGN.md) give the dimensions.
+- [The LED example](examples/blink/README.md) includes a self-checking simulation.
+  Icarus Verilog is only needed to run the experiment or regenerate the trace.
+- [Production](docs/PRODUCTION.md) describes verification. Read the
+  [prototype review](issues/000/REVIEW.md), [project brief](docs/PROJECT.md),
+  [next milestones](PLAN.md) and [contribution guide](CONTRIBUTING.md).
 
-Blit uses separate licenses for its software and editorial content.
+## Licensing
 
-- Original reusable Typst templates, build scripts, automation, engineering
-  documentation, and executable code examples: [MIT](LICENSE).
-- Original articles, captions, photographs, illustrations, and other editorial
-  content: [CC BY 4.0](LICENSES/CC-BY-4.0.txt), unless explicitly stated otherwise.
-- Third-party materials and fonts retain their own licenses and notices.
-- Trademark rights are not granted by these licenses.
-
-These are scope-specific licenses, not an either/or license for every file.
-See [LICENSING.md](LICENSING.md) for scope, attribution, and exceptions.
+Original templates, engineering documentation, build scripts and executable
+examples use [MIT](LICENSE). Original editorial text, captions and artwork
+use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Fonts and third-party material
+retain their own terms. See [LICENSING.md](LICENSING.md),
+[asset credits](issues/000/credits.json) and [font records](fonts/manifest.json).
+No trademark rights are conveyed.

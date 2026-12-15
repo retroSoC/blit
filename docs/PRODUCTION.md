@@ -1,7 +1,7 @@
 # Production specification
 
-This is an implementation specification, not a record of a completed build.
-Update it when actual commands are implemented and verified.
+This describes the local Issue 000 build. For the actual verification record
+see [the review](../issues/000/REVIEW.md). CI and release automation are future work.
 
 ## 1. Repository conventions
 
@@ -9,7 +9,7 @@ Update it when actual commands are implemented and verified.
 | --- | --- |
 | `templates/theme.typ` | Shared dimensions, grid, type, colors, running elements |
 | `templates/components.typ` | Recurring blocks extracted from working pages |
-| `issues/000/main.typ` | Prototype assembly entry point, to be implemented |
+| `issues/000/main.typ` | Prototype assembly entry point |
 | `issues/000/articles/` | Authoritative article source |
 | `issues/000/assets/` | Assets used by this issue |
 | `issues/000/issue.json` | Issue ID, status, article order, intended page count |
@@ -17,16 +17,19 @@ Update it when actual commands are implemented and verified.
 | `examples/` | Executable teaching code, normally MIT |
 | `assets/` | Truly shared original assets and their credits |
 | `fonts/` | Fixed font files, original license notices, and manifest |
-| `scripts/build.py` | Small cross-platform build entry point, to be implemented |
+| `scripts/build.py` | Small cross-platform build entry point |
 | `build/000/` | Generated PDF, page PNGs, and build report; ignored |
 
 Do not create empty abstractions simply to fill this table. Create each file
 when its role is implemented. A local Typst project does not need a package
 `typst.toml` unless it actually becomes a distributed Typst package.
 
-## 2. Proposed public build interface
+## 2. Local build interface
 
-From the repository root:
+Use Python 3.11+ with the pinned dependencies in `requirements.txt`. Provide
+Typst via `TYPST` (executable path), PATH or `.local/bin/`, in that order.
+The build also accepts project-local Python packages in `.local/deps/`.
+Run from the repository root.
 
 ```bash
 python scripts/build.py 000
@@ -34,7 +37,7 @@ python scripts/build.py 000
 
 On a platform with only `python3`, use `python3 scripts/build.py 000`.
 
-For incomplete M0/M1 design specimens, implement the small `--draft` option:
+For an incomplete specimen, use the draft option.
 
 ```bash
 python scripts/build.py 000 --draft
@@ -42,11 +45,11 @@ python scripts/build.py 000 --draft
 
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
-failures. The default command, M2 final acceptance, and CI require the declared
+failures. The default command and final acceptance require the declared
 eight-page count. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
-The script should:
+The build performs the following checks and exports.
 
 1. Read `.typst-version`, verify the actual compiler, and fail on a mismatch.
 2. Read the issue metadata and font manifest; validate required input files.
@@ -57,20 +60,27 @@ The script should:
 7. Write `build-info.json` with the compiler, font inputs, source revision,
    dirty/unversioned state, timestamp policy, command results, and warnings.
 
-Keep this script small. It does not need a plugin system or a custom task graph.
-Prefer the standard library; add a pinned dependency only when a real feature
-such as a contact-sheet renderer requires it.
+pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
+spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
+The script compares PDF and PNG dependency hashes from Typst and rejects
+private inputs in a default build. Check the command exit code. A failed
+build can leave the last successful proof in place.
 
-## 3. Verified Typst CLI forms
+Use `python scripts/build.py 000 --private-cover` only for local review with
+the four registered PNGs. The isolated output folder is `build/000/private/`.
+The build never downloads images. Never upload the parent tree recursively.
 
-The following forms match Typst 0.15.1. They require real source/font inputs
-and existing output directories; the starter itself has not run them.
+## 3. Typst CLI reference
+
+The following commands are useful for layout debugging with existing output
+directories. Use the Python entry point for timestamp, revision, dependency
+and final page checks. Direct builds label the revision as a manual proof.
 
 ```bash
-typst compile --root . --font-path fonts --ignore-system-fonts issues/000/main.typ build/000/blit-000.pdf
-typst compile --root . --font-path fonts --ignore-system-fonts --ppi 120 issues/000/main.typ 'build/000/pages/page-{0p}.png'
-typst watch --root . --font-path fonts --ignore-system-fonts issues/000/main.typ build/000/blit-000.pdf
-typst fonts --font-path fonts --ignore-system-fonts
+typst compile --root . --font-path fonts --ignore-system-fonts --ignore-embedded-fonts issues/000/main.typ build/000/blit-000.pdf
+typst compile --root . --font-path fonts --ignore-system-fonts --ignore-embedded-fonts --ppi 120 issues/000/main.typ 'build/000/pages/page-{0p}.png'
+typst watch --root . --font-path fonts --ignore-system-fonts --ignore-embedded-fonts issues/000/main.typ build/000/blit-000.pdf
+typst fonts --font-path fonts --ignore-system-fonts --ignore-embedded-fonts
 ```
 
 The PNG output name includes `{0p}` so a multi-page document produces separate,
@@ -80,13 +90,13 @@ labels or dense diagrams. Preview PPI is not an instruction to downsample the
 PDF or a print-production image requirement.
 
 `--font-path fonts` adds a font search path. Pair it with
-`--ignore-system-fonts` to avoid depending on host fonts. Fonts embedded in the
-Typst binary may still be available; their inputs are tied to the fixed binary.
-Specify chosen families in the theme and record any embedded-font use.
+`--ignore-system-fonts --ignore-embedded-fonts` to restrict the inputs to the
+six verified TTF files.
 
 Typst supports `--creation-timestamp <UNIX_TIMESTAMP>` and `SOURCE_DATE_EPOCH`.
-The build script can use the source commit timestamp or an explicitly supplied
-release value for both outputs. The magazine's displayed publication date
+Both compilations use an explicit `SOURCE_DATE_EPOCH` when supplied, followed
+by the HEAD commit time or, without a commit, the issue's `prototype_epoch`
+(2026-12-15 00:00 UTC for Issue 000). The magazine's displayed publication date
 comes from issue metadata, not the system's current date. Report dirty or
 unversioned sources honestly. A pinned compiler alone does not prove byte-for-
 byte reproducibility; only claim the level actually verified.
@@ -110,9 +120,10 @@ Each asset record should contain:
 | `rights_status` | `cleared`, `pending`, or `excluded` |
 
 The simple initial credit file contains a `schema_version` and `assets` array.
-Empty manifests mean no assets have been registered, not that a future issue
-has passed rights review. Pending/excluded material must not be shipped in a
-public release. Private permission evidence is kept outside the public repo.
+Entries without an `edition` are shared. Entries with `public` or `private`
+apply only to that build. Unidentified creators and licenses are null for
+excluded local proof images. Their SHA-256 digests identify the supplied files.
+Keep pending and excluded assets out of public releases. Private permission evidence is kept outside the public repo.
 
 Keep figure data and code where practical. A diagram or plot made from real
 data should retain its input, units, transformations, source, and generation
@@ -142,13 +153,14 @@ An experiment may use draft mode; the accepted baseline must pass strict mode.
 
 Enable `.github/workflows/build.yml` at milestone M3 using
 [ci-build.example.yml](ci-build.example.yml) as a starting point. It is stored
-under `docs/` intentionally and does not run in this starter.
+under `docs/` and is inactive. Before activation, replace its recursive
+upload path with the explicit public file list and add dependency installation.
 
 - Run on PRs, pushes to main, and manual dispatch.
-- Use the same build entry point as local work.
+- Install the pinned Python dependencies and use the same build entry point as local work.
 - Read `.typst-version` rather than maintaining a second compiler version.
 - Use read-only repository permissions for build/review work.
-- Upload PDF, page previews, and build metadata as short-lived artifacts.
+- Allowlist only public outputs for upload as short-lived artifacts.
 - Do not call GPT from CI merely to compile a document.
 
 The sample action SHAs were checked on 2026-12-15. They are reproducibility

@@ -4,11 +4,135 @@
   "brand": "Blit",
   "title": "Blit Prototype 0 · 排版样刊",
   "status": "prototype",
-  "language": "zh-CN",
+  "language": "en",
+  "prototype_epoch": 1797292800,
+  "repository": "https://github.com/retroSoC/blit",
   "expected_pages": 8,
   "publication_date": null,
-  "authors": [],
-  "articles": [],
+  "authors": [
+    {
+      "id": "prototype",
+      "credit": "AI-assisted teaching draft for Blit",
+      "role": "Text, diagrams and code",
+      "review": "Pending human editorial and technical review"
+    }
+  ],
+  "articles": [
+    {
+      "id": "cover",
+      "file": "articles/cover.typ",
+      "page": 1,
+      "title": "Inside the Chip",
+      "section": "Cover",
+      "author": "prototype"
+    },
+    {
+      "id": "contents",
+      "file": "articles/contents.typ",
+      "page": 2,
+      "title": "Contents",
+      "section": "From the Editor",
+      "author": "prototype"
+    },
+    {
+      "id": "tools",
+      "file": "articles/tools.typ",
+      "page": 3,
+      "title": "Three Tools, One Chip",
+      "section": "Open EDA",
+      "deck": "Follow a design from Verilog to a layer view. Find the file to open at each stop.",
+      "author": "prototype"
+    },
+    {
+      "id": "layout",
+      "file": "articles/layout.typ",
+      "page": 4,
+      "title": "How to Read a Chip Layout",
+      "section": "Field Guide",
+      "deck": "Start at the edge, spot a repeated pattern and follow one wire across two layers.",
+      "author": "prototype"
+    },
+    {
+      "id": "blink",
+      "file": "articles/blink.typ",
+      "page": 6,
+      "title": "Make an LED Blink in Verilog",
+      "section": "On the Bench",
+      "deck": "Write a counter, run a self-checking test and read the first ten clock edges.",
+      "author": "prototype",
+      "example": {
+        "rtl": "examples/blink/blink.v",
+        "testbench": "examples/blink/tb.sv",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "community",
+      "file": "articles/community.typ",
+      "page": 8,
+      "title": "Join the Workbench",
+      "section": "Community",
+      "deck": "What to send with a project, plus credits and reuse terms for this prototype.",
+      "author": "prototype"
+    }
+  ],
+  "sources": [
+    {
+      "id": "yosys",
+      "title": "What is Yosys",
+      "org": "YosysHQ",
+      "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/introduction.html",
+      "used_in": [
+        "tools"
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "OpenROAD Flow Scripts Tutorial",
+      "org": "The OpenROAD Project",
+      "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
+      "used_in": [
+        "tools"
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "The Layer List (Layer Views)",
+      "org": "KLayout",
+      "url": "https://www.klayout.de/doc/manual/layer_views.html",
+      "used_in": [
+        "tools",
+        "layout"
+      ]
+    },
+    {
+      "id": "icarus",
+      "title": "Getting Started with Icarus Verilog",
+      "org": "Icarus Verilog",
+      "url": "https://steveicarus.github.io/iverilog/usage/getting_started.html",
+      "used_in": [
+        "blink"
+      ]
+    },
+    {
+      "id": "hier",
+      "title": "Hierarchy Levels",
+      "org": "KLayout",
+      "url": "https://www.klayout.de/doc/manual/hier.html",
+      "used_in": [
+        "layout"
+      ]
+    },
+    {
+      "id": "lvs",
+      "title": "LVS Connectivity",
+      "org": "KLayout",
+      "url": "https://www.klayout.de/doc/manual/lvs_connect.html",
+      "used_in": [
+        "layout"
+      ]
+    }
+  ],
   "editorial_license": "CC-BY-4.0",
   "original_code_license": "MIT"
 }

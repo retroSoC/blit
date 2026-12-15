@@ -1,4 +1,97 @@
 {
   "schema_version": 1,
-  "fonts": []
+  "fonts": [
+    {
+      "path": "fonts/barlow/Barlow-Bold.ttf",
+      "family": "Barlow",
+      "style": "Bold",
+      "weight": 700,
+      "stretch": "100%",
+      "version": "Version 1.408",
+      "credit": "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)",
+      "source_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/barlow/Barlow-Bold.ttf",
+      "sha256": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9",
+      "license": "OFL-1.1",
+      "license_path": "fonts/barlow/OFL.txt",
+      "license_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/barlow/OFL.txt",
+      "license_sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    },
+    {
+      "path": "fonts/barlow/Barlow-Regular.ttf",
+      "family": "Barlow",
+      "style": "Regular",
+      "weight": 400,
+      "stretch": "100%",
+      "version": "Version 1.408",
+      "credit": "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)",
+      "source_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/barlow/Barlow-Regular.ttf",
+      "sha256": "95aa02c7c43096e0dd44d787ba6216864a67157e402adab59b35572e0c1577ea",
+      "license": "OFL-1.1",
+      "license_path": "fonts/barlow/OFL.txt",
+      "license_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/barlow/OFL.txt",
+      "license_sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    },
+    {
+      "path": "fonts/barlowsemicondensed/BarlowSemiCondensed-Black.ttf",
+      "family": "Barlow Semi Condensed",
+      "style": "Black",
+      "weight": 900,
+      "stretch": "87.5%",
+      "version": "Version 1.408",
+      "credit": "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)",
+      "source_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/barlowsemicondensed/BarlowSemiCondensed-Black.ttf",
+      "sha256": "171502596b584862a651426010f14878d8f7a87e6a080a621c0b1cd447a5fefc",
+      "license": "OFL-1.1",
+      "license_path": "fonts/barlowsemicondensed/OFL.txt",
+      "license_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/barlowsemicondensed/OFL.txt",
+      "license_sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "typst_family": "Barlow"
+    },
+    {
+      "path": "fonts/barlowsemicondensed/BarlowSemiCondensed-Bold.ttf",
+      "family": "Barlow Semi Condensed",
+      "style": "Bold",
+      "weight": 700,
+      "stretch": "87.5%",
+      "version": "Version 1.408",
+      "credit": "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)",
+      "source_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/barlowsemicondensed/BarlowSemiCondensed-Bold.ttf",
+      "sha256": "5bd6757e459a110da81b44532f0f43058e2dab2401688abca84f2fdbde193cbb",
+      "license": "OFL-1.1",
+      "license_path": "fonts/barlowsemicondensed/OFL.txt",
+      "license_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/barlowsemicondensed/OFL.txt",
+      "license_sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "typst_family": "Barlow"
+    },
+    {
+      "path": "fonts/ibmplexmono/IBMPlexMono-Regular.ttf",
+      "family": "IBM Plex Mono",
+      "style": "Regular",
+      "weight": 400,
+      "stretch": "100%",
+      "version": "Version 2.3",
+      "credit": "Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\"",
+      "source_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+      "license": "OFL-1.1",
+      "license_path": "fonts/ibmplexmono/OFL.txt",
+      "license_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/ibmplexmono/OFL.txt",
+      "license_sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "path": "fonts/notosanssc/NotoSansSC[wght].ttf",
+      "family": "Noto Sans SC",
+      "style": "Normal (variable)",
+      "weight": "100-900",
+      "stretch": "100%",
+      "version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "credit": "Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'",
+      "source_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "license": "OFL-1.1",
+      "license_path": "fonts/notosanssc/OFL.txt",
+      "license_url": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssc/OFL.txt",
+      "license_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    }
+  ]
 }

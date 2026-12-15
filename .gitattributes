@@ -20,3 +20,6 @@
 *.woff binary
 *.woff2 binary
 *.zip binary
+
+# Preserve upstream font license bytes, including original CRLF notices.
+fonts/**/OFL.txt -text

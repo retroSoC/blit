@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000">
+  <title>Teaching floorplan with an outer pad ring, repeated tiles and a B-shaped mark</title>
+  <desc>Invented geometry, with no process or connectivity implied. A corner is cut on the upper left.</desc>
+  <defs>
+    <pattern id="row" width="50" height="20" patternUnits="userSpaceOnUse">
+      <rect width="50" height="20" fill="#f88e26"/>
+      <path d="M0 1h50M0 18h50M6 8h13v6h10V8h16" stroke="#ffed69" stroke-width="3.5" fill="none"/>
+      <path d="M1 0v20M10 2v11M33 0v20M38 6v12M46 0v16" stroke="#e73d4d" stroke-width="2"/>
+      <path d="M13 4h14v2M36 4h12M5 15h16" stroke="#63265f" stroke-width="2"/>
+    </pattern>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#ec5647" stroke-width="3" d="M2 0v48M0 3h48"/>
+      <path fill="none" stroke="#ffec66" stroke-width="4" d="M6 0v48M0 8h48"/>
+      <path fill="none" stroke="#421e5b" stroke-width="1.2" d="M10 0v48M0 12h48"/>
+    </pattern>
+    <pattern id="lines" width="9" height="12" patternUnits="userSpaceOnUse">
+      <rect width="9" height="12" fill="#232153"/>
+      <path stroke="#51ded3" stroke-width="4" d="M0 2h9"/>
+      <path stroke="#f7ae51" stroke-width="2" d="M0 7h9"/>
+      <path stroke="#ff75ac" stroke-width="2" d="M2 0v12"/>
+    </pattern>
+    <pattern id="pads" width="40" height="48" patternUnits="userSpaceOnUse">
+      <rect x="2" y="3" width="36" height="39" fill="#892f6f" stroke="#fbba50" stroke-width="2"/>
+      <rect x="6" y="6" width="28" height="32" fill="#fb5a40"/>
+      <path d="M8 12h24v21H8Z" fill="#e78433" stroke="#4b2c78" stroke-width="3"/>
+      <path d="M4 44h32M2 1h36" stroke="#42dfbe" stroke-width="2"/>
+    </pattern>
+    <g id="edge">
+      <rect x="80" width="840" height="48" fill="url(#pads)"/>
+      <path fill="none" stroke="#27b5b9" stroke-width="4" d="M49 49h902"/>
+      <path fill="none" stroke="#ff6950" stroke-width="3" d="M55 55h890"/>
+      <path d="M4 4h65L4 69Z" fill="#f8bf43"/><path d="M71 8v56H15Z" fill="url(#lines)"/>
+      <path d="M20 19h12v12H20Z" fill="#261851"/>
+    </g>
+    <g id="tile">
+      <rect x="1.5" y="1.5" width="102" height="132" fill="#e83b87" stroke="#412479" stroke-width="3"/>
+      <rect x="6" y="6" width="93" height="123" fill="#632c77" stroke="#ffe471" stroke-width="2"/>
+      <rect x="10" y="10" width="36" height="115" fill="url(#lines)"/>
+      <rect x="59" y="10" width="36" height="115" fill="url(#lines)"/>
+      <path d="M50 8v119M55 8v119" stroke="#ff7341" stroke-width="2"/>
+      <path d="M6 67h93" stroke="#fa538c" stroke-width="6"/>
+      <path d="M9 67h87" stroke="#ffd576" stroke-width="2"/>
+    </g>
+    <g id="four">
+      <use xlink:href="#tile"/><use xlink:href="#tile" x="110"/><use xlink:href="#tile" x="220"/><use xlink:href="#tile" x="330"/>
+    </g>
+    <g id="stack">
+      <use xlink:href="#tile"/><use xlink:href="#tile" y="140"/><use xlink:href="#tile" y="280"/>
+    </g>
+    <g id="wires" fill="none" stroke-linejoin="round">
+      <path id="route" stroke="#4a2a77" stroke-width="5" d="M0 0h130l48 48v132l42 42H412l38-38h121v104h124"/>
+      <use xlink:href="#route" y="9"/><use xlink:href="#route" y="18"/>
+      <path stroke="#42dcc5" stroke-width="3" d="M0 -5h133l51 51v130l40 40h184l38-38h131v104h118"/>
+    </g>
+  </defs>
+  <rect width="1000" height="1000" fill="#241c32"/>
+  <rect x="61" y="61" width="878" height="878" fill="url(#row)" stroke="#f7a939" stroke-width="5"/>
+  <use xlink:href="#edge"/><use xlink:href="#edge" transform="rotate(90 500 500)"/>
+  <use xlink:href="#edge" transform="rotate(180 500 500)"/><use xlink:href="#edge" transform="rotate(270 500 500)"/>
+  <use xlink:href="#four" x="372" y="77"/><use xlink:href="#four" x="372" y="217"/>
+  <use xlink:href="#stack" x="817" y="77"/>
+  <use xlink:href="#stack" x="77" y="374"/><use xlink:href="#stack" x="187" y="374"/>
+  <use xlink:href="#four" x="372" y="652"/><use xlink:href="#four" x="372" y="792"/>
+  <use xlink:href="#stack" x="817" y="512"/>
+  <rect x="79" y="79" width="272" height="273" fill="#fb5b47" stroke="#422168" stroke-width="7"/>
+  <rect x="92" y="92" width="246" height="247" fill="none" stroke="#ffc0cc" stroke-width="6"/>
+  <rect x="103" y="103" width="224" height="225" fill="#38235f" stroke="#ffe68c" stroke-width="4"/>
+  <rect x="116" y="116" width="198" height="199" fill="url(#lines)" stroke="#00a78e" stroke-width="6"/>
+  <rect x="132" y="132" width="166" height="167" fill="url(#row)" stroke="#ffc265" stroke-width="5"/>
+  <use xlink:href="#wires" x="115" y="285"/>
+  <use xlink:href="#wires" transform="translate(895 704) rotate(180)"/>
+  <rect x="63" y="63" width="874" height="874" fill="url(#grid)" opacity=".54"/>
+  <g transform="translate(449 382) scale(31)" fill-rule="evenodd">
+    <path id="stamp" d="M0 0H5V1H6V3H5V4H6V7H5V8H0ZM2 1.4V3H4V1.4ZM2 4.8V6.6H4V4.8Z" fill="#f33758" stroke="#702466" stroke-width=".35"/>
+    <path d="M0 0H5V1H6V3H5V4H6V7H5V8H0ZM2 1.4V3H4V1.4ZM2 4.8V6.6H4V4.8Z" fill="#ffe367" transform="translate(-.22 -.22)" stroke="#f59929" stroke-width=".08"/>
+  </g>
+  <path fill="none" stroke="#ffc847" stroke-width="5" d="M62 62h876v876H62Z"/>
+</svg>
