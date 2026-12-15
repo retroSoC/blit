@@ -32,18 +32,13 @@ decisions; they do not indicate that the magazine has been built or published.
 - Setup Typst:
   https://github.com/typst-community/setup-typst
 
-The following tag-to-SHA pairs were checked through GitHub's compare API,
-which reported identical revisions:
-
-| Action | Tag | SHA |
-| --- | --- | --- |
-| actions/checkout | v7.0.1 | 3d3c42e5aac5ba805825da76410c181273ba90b1 |
-| typst-community/setup-typst | v5.3.3 | fbac17edf51dfb2f55acc53e0519c58fc4c9f597 |
-| actions/upload-artifact | v7.0.2 | cf430e030ddbb5b0abf93d22962f4752f3646cd9 |
-
-The workflow is an example for later activation. It has not run in a Blit
-GitHub repository. No repository, PR, tag, or Release was created by preparing
-this starter.
+[Blit CI](../.github/workflows/build.yml) records the full revision for
+each action, including [setup-python](https://github.com/actions/setup-python).
+Recheck tag resolutions and action inputs before updates, then verify the
+hosted run. The [GitHub security guide](https://docs.github.com/en/actions/reference/security/secure-use)
+covers permission boundaries. For repository-local workflows see the
+[Agent Skills specification](https://agentskills.io/specification) and
+[skill evaluation guide](https://developers.openai.com/blog/eval-skills).
 
 ## Licensing
 

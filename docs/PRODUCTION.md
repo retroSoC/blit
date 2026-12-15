@@ -1,7 +1,7 @@
 # Production specification
 
 This describes the local Issue 000 build. For the actual verification record
-see [the review](../issues/000/REVIEW.md). CI and release automation are future work.
+see [the review](../issues/000/REVIEW.md). See the Actions run for evidence about a particular CI revision.
 
 ## 1. Repository conventions
 
@@ -176,23 +176,24 @@ clearly separated experiment entry point. Record the results, then preserve
 or restore the approved Issue 000 articles, metadata, and eight-page baseline.
 An experiment may use draft mode; the accepted baseline must pass strict mode.
 
-## 6. Minimal CI, after the local build works
+## 6. Read-only CI
 
-Enable `.github/workflows/build.yml` at milestone M3 using
-[ci-build.example.yml](ci-build.example.yml) as a starting point. It is stored
-under `docs/` and is inactive. Before activation, replace its recursive
-upload path with the explicit public file list and add dependency installation.
+[Blit CI](../.github/workflows/build.yml) runs on PRs to main, main pushes
+and manual dispatch. It uses the version pin, a pinned Python environment
+and the same strict CLI as local review. No model or publishing token is
+needed. Keep actions pinned to reviewed full commit IDs.
 
-- Run on PRs, pushes to main, and manual dispatch.
-- Install the pinned Python dependencies and use the same build entry point as local work.
-- Read `.typst-version` rather than maintaining a second compiler version.
-- Use read-only repository permissions for build/review work.
-- Allowlist only public outputs for upload as short-lived artifacts.
-- Do not call GPT from CI merely to compile a document.
+`python scripts/package_proof.py 000 --json` first verifies the selected public
+proof, then copies only the 14 required files to a fresh directory. The
+exported report omits local paths, command arguments and raw logs. The
+runner records the head, base and tested revision separately. Private
+proofs, comparison files and review scratch space never belong in an
+upload path. Retention is 14 days.
 
-The sample action SHAs were checked on 2026-12-15. They are reproducibility
-inputs, not promises to remain the recommended versions forever. Update them
-in focused changes with actual build verification.
+After a successful hosted run, configure main to require PRs, strict
+up-to-date status from the GitHub Actions job `blit/verify`, resolved
+conversations, and no bypass. Do not enable any automatic writes before
+validating those settings. A workflow file alone cannot protect a branch.
 
 ## 7. Release
 
