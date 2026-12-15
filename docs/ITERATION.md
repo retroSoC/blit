@@ -13,6 +13,24 @@ is an illustrative record, not an observed result.
 {"kind":"build","minutes":12,"first_pass":true,"interventions":1,"unauthorized_merges":0,"private_leaks":0,"unexpected_diffs":0,"stale_branches":0}
 ```
 
+For each new real task, note acceptance and first reviewable proof times in
+UTC. After the first CI run has completed, append one observation in completion
+order. Use the same kind for comparable workflows. A task ID is unique across
+the log. An evidence reference can be a PR URL and run ID. Omitted incident
+counts mean a confirmed zero. Never infer an unknown value. Keep incomplete
+observations pending and exclude synthetic trials and historical estimates.
+
+```sh
+python scripts/record_task.py --task-id "$ID" --kind "$KIND" --started "$START" --ready "$READY" --first-pass "$PASS" --interventions "$COUNT" --evidence "$RUN" --json
+```
+
+Use ISO 8601 times with offsets and `yes` or `no` for the first CI outcome.
+Use `--unauthorized-merges`, `--private-leaks`, `--unexpected-diffs` and
+`--stale-branches` to record nonzero incidents. The log is local to this
+checkout. Keep the same file across branches. The first ten rows per kind
+form its baseline. Changes are unavailable before twenty comparable records.
+Relative reduction is undefined for a zero baseline and reported as null.
+
 Count repeated confirmations and manual recovery as interventions. Use the
 first completed CI result for first_pass. Only include tasks with known
 outcomes. Record newly discovered incidents once. Run

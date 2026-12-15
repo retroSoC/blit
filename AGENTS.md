@@ -25,6 +25,9 @@ expand the project into a CMS, service or agent platform.
 - After a verified merge, sync main with pruning and clean up the corresponding
   local `dev/*` branch using `python scripts/git_policy.py cleanup`. GitHub
   deletes merged heads. Keep branches with new commits or active dependencies.
+- For new comparable engineering tasks, note actual start and review-ready
+  times. After the first CI result, record a complete observation using
+  [the local task log](docs/ITERATION.md). Keep unknown fields pending.
 
 ## Workflows
 
