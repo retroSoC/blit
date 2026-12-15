@@ -1,0 +1,20 @@
+---
+name: blit-verify
+description: Check an existing Blit PDF, its current source and asset records, links, previews, example output or pre-commit evidence. Use after changing the publishing pipeline.
+---
+
+# Verify a Blit build
+
+Run `python scripts/verify.py 000 --json` with the selected build's
+`--out-dir` and edition flags. If stale, rebuild from the intended source
+first. Never promote a draft, relabel a private proof or waive a failed check.
+
+Run `python -m unittest discover -s tests` for engineering changes.
+If lab inputs changed, run `python scripts/check_examples.py 000` with
+Icarus Verilog and vvp. Review any trace difference before replacing data.
+Report missing tools and unrun checks explicitly.
+
+For layout changes inspect the actual PDF, affected pages, neighboring
+even/odd spreads and small labels. Record evidence, failure locations and
+questions for the editor. Machine checks do not grant editorial or release
+approval. Keep public reports free of private images and local paths.
