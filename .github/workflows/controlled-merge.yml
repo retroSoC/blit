@@ -1,0 +1,95 @@
+name: Controlled merge
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+  checks: read
+
+concurrency:
+  group: blit-controlled-merge
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: github.repository == 'retroSoC/blit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      number: ${{ steps.policy.outputs.number }}
+      decision: ${{ steps.policy.outputs.decision }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLIT_GRANT: ${{ vars.BLIT_GRANT }}
+        run: python3 scripts/controlled_merge.py --json
+
+  merge:
+    needs: report
+    if: >-
+      github.repository == 'retroSoC/blit' && github.ref == 'refs/heads/main' &&
+      needs.report.outputs.number != '' && vars.BLIT_WRITE == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLIT_GRANT: ${{ vars.BLIT_GRANT }}
+          BLIT_WRITE: ${{ vars.BLIT_WRITE }}
+          NUMBER: ${{ needs.report.outputs.number }}
+          DECISION: ${{ needs.report.outputs.decision }}
+        run: python3 scripts/controlled_merge.py --apply "$NUMBER" --decision "$DECISION" --json
+    outputs:
+      merged: ${{ steps.guard.outputs.merged }}
+
+  post-merge:
+    needs: merge
+    if: needs.merge.outputs.merged != ''
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ needs.merge.outputs.merged }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Read the compiler pin
+        id: compiler
+        run: |
+          version="$(tr -d '\r\n' < .typst-version)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+        with:
+          typst-version: ${{ steps.compiler.outputs.version }}
+      - name: Install pinned dependencies
+        run: python -m pip install --only-binary=":all:" -r requirements.txt
+      - name: Verify the actual merged revision
+        env:
+          MERGED: ${{ needs.merge.outputs.merged }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$MERGED"
+          python scripts/doctor.py
+          python scripts/build.py 000
+          python scripts/verify.py 000
