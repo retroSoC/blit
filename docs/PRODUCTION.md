@@ -171,10 +171,21 @@ A compiler exit code cannot replace visual inspection. A model's visual
 inspection cannot replace human technical/editorial responsibility. Report
 the pages and checks actually reviewed, not a blanket unsupported "all passed".
 
-Run M3 long-copy/aspect-ratio experiments in a temporary working copy or a
-clearly separated experiment entry point. Record the results, then preserve
-or restore the approved Issue 000 articles, metadata, and eight-page baseline.
-An experiment may use draft mode; the accepted baseline must pass strict mode.
+### Isolated reflow testing
+
+Run `python scripts/layout_stress.py --json` for a strict Issue 000 control
+and ten disposable draft cases. Synthetic paragraph growth, longer headings,
+three graphic shapes, an unbroken code token, a longer caption and a page
+insertion exercise the existing layout. No issue source is edited in place.
+Exit 0 means the experiment completed. Inspect the flags and rendered pages
+under the returned directory. A marker surviving extraction cannot prove
+that the printed glyphs fit. The strict verifier also estimates the width
+of each RTL line using the 8.6 pt font and the 80.6 mm usable panel.
+Warnings prevent public staging. Reassess the measurement if that layout changes.
+
+Keep stress outputs local. Review the actual eight-page public proof with
+[readers and an editor](READER-REVIEW.md). See the
+[M3 acceptance notes](reviews/M3-acceptance.md) for the recorded findings.
 
 ### Normalized comparison
 

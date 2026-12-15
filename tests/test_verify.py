@@ -132,6 +132,18 @@ class Integration(unittest.TestCase):
         (out / "pages/page-1.png").write_bytes(b"damaged")
         self.assertIn("Output changed", self.run_tool(tool="verify", code=1)["message"])
 
+    def test_extracted_but_oversize_listing_blocks_packaging(self):
+        path = Path("examples/blink/blink.v")
+        try:
+            with (self.repo / path).open("a", encoding="utf-8") as f:
+                f.write("// " + "X" * 130 + "\n")
+            self.assertEqual(self.run_tool()["pages"], 8)
+            warnings = self.run_tool(tool="verify")["warnings"]
+            self.assertTrue(any("Check RTL line" in w for w in warnings))
+            self.assertIn("warnings", self.run_tool(tool="package_proof", code=1)["message"])
+        finally:
+            shutil.copyfile(ROOT / path, self.repo / path)
+
     def test_public_is_independent(self):
         self.run_tool("--out-dir", "build/000/isolated")
         info = self.run_tool("--out-dir", "build/000/isolated", tool="verify")

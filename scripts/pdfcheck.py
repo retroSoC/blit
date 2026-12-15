@@ -72,6 +72,17 @@ def compact(s):
     return "".join(s.lower().split())
 
 
+# Issue 000 uses 8.6 pt IBM Plex Mono in an 87 mm block with 3.2 mm insets.
+# A full extracted listing can still overflow the visible panel.
+LISTING_MM = 87 - 2 * 3.2
+
+
+def listing_widths(source, root=Path(".")):
+    from PIL import ImageFont
+    font = ImageFont.truetype(str(root / "fonts/ibmplexmono/IBMPlexMono-Regular.ttf"), 86)
+    return [font.getlength(line.expandtabs()) * 25.4 / 720 for line in source.splitlines()]
+
+
 def check_pdf(path, issue):
     doc = inspect_pdf(path)
     pages = doc["pages"]
@@ -97,6 +108,11 @@ def check_pdf(path, issue):
         if "example" in entry:
             rtl = Path(entry["example"]["rtl"]).read_text(encoding="utf-8")
             require(compact(rtl) in text, "Incomplete RTL listing")
+            if issue["id"] == "000":
+                for line, width in enumerate(listing_widths(rtl), start=1):
+                    if width > LISTING_MM:
+                        warnings.append(f"Check RTL line {line} on page {start}: "
+                                        f"estimated {width:.1f} mm for a {LISTING_MM:.1f} mm panel")
     urls = {link["url"] for p in pages for link in p["links"] if "url" in link}
     expected = {s["url"] for s in issue["sources"]} | {issue["repository"]}
     require(expected <= urls, f"Missing PDF links: {sorted(expected - urls)}")

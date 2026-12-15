@@ -1,17 +1,19 @@
 # Blit — pending work
 
-## M3 — deployment and review
+## M3 — live and human acceptance
 
-- [ ] Before enabling automated writes, exercise report-only decisions on
-      eligible, stale and denied PRs with a separately authorized, time-limited
-      grant. Keep writes off by default.
-- [ ] Confirm the independent review identity and isolation procedure for L2.
-      Verify token permissions and post-merge validation on GitHub.
-- [ ] Collect ten comparable task observations and complete the isolated Skill
-      evaluation suite before reporting performance improvements.
-- [ ] Review the prototype with readers and an editor. Test long-copy and
-      aspect-ratio reflow in a separate experiment when editorial changes are
-      in scope. Preserve the approved eight-page baseline.
+- [ ] With separate time-bounded authorization, exercise the hosted controller
+      in report-only mode on eligible, stale and denied PRs. Keep writes off
+      until a separately approved L1 trial can confirm the token, actual
+      squash merge, post-merge verification and branch cleanup.
+- [ ] Confirm the isolated non-author L2 review identity. Exercise a real
+      equivalence receipt, stale evidence rejection and protected handoff.
+      Use human review when independent evidence is unavailable.
+- [ ] Collect the first ten real tasks of one kind for a baseline. Wait for
+      another ten comparable observations before claiming improvements.
+- [ ] Obtain feedback from readers and an editor on the verified public proof.
+      Record severity and follow-up for navigation, continuation pages,
+      detail crops and code readability before reusing the layout at scale.
 
 ## M4 — Issue 001
 
