@@ -1,0 +1,38 @@
+# Generated publication output: keep source assets in Git.
+/build/
+/dist/
+
+# Local caches, private references, and unpublished working files.
+/.cache/
+/.tmp/
+/.local/
+/references/private/
+
+# Python environments and caches (for small build utilities).
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local credentials. Keep sanitized examples if used.
+.env
+.env.*
+!.env.example
+
+# Editor / operating-system temporary files.
+.DS_Store
+Thumbs.db
+Desktop.ini
+/.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+*.log
+
+# Do NOT ignore *.pdf, *.png, *.svg, *.ttf, *.otf, *.typ, or lockfiles globally.
+# They can be legitimate, licensed publication inputs.
+# Shared editor / Agent configuration can be committed after review.

@@ -1,0 +1,22 @@
+* text=auto eol=lf
+
+*.typ text
+*.md text
+*.json text
+*.yml text
+*.yaml text
+*.toml text
+*.py text
+*.svg text
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.zip binary

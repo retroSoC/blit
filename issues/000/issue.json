@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "000",
+  "brand": "Blit",
+  "title": "Blit Prototype 0 · 排版样刊",
+  "status": "prototype",
+  "language": "zh-CN",
+  "expected_pages": 8,
+  "publication_date": null,
+  "authors": [],
+  "articles": [],
+  "editorial_license": "CC-BY-4.0",
+  "original_code_license": "MIT"
+}
