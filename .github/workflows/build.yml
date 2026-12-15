@@ -2,6 +2,7 @@ name: Blit CI
 on:
   pull_request:
     branches: [main]
+    types: [opened, reopened, synchronize, edited]
   push:
     branches: [main]
   workflow_dispatch:
@@ -98,6 +99,9 @@ jobs:
           typst-version: ${{ steps.compiler.outputs.version }}
       - name: Install pinned dependencies
         run: python -m pip install --only-binary=":all:" -r requirements.txt
+      - name: Check PR title and commit subjects
+        if: github.event_name == 'pull_request'
+        run: python scripts/git_policy.py check-pr "$GITHUB_EVENT_PATH"
       - name: Validate environment and run fault tests
         run: |
           python scripts/doctor.py
