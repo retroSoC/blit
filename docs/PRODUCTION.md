@@ -142,7 +142,21 @@ Keep figure data and code where practical. A diagram or plot made from real
 data should retain its input, units, transformations, source, and generation
 method. Mark illustrative data near the figure.
 
-## 5. Necessary review
+## 5. Verification and review
+
+Run `python scripts/verify.py 000` after a strict build. Pass the same
+edition and output path used for the build. The verifier checks live inputs
+against the manifest, the PDF text and embedded fonts, page sizes, internal
+links, registered source URLs and exact spread halves. It does not make
+network requests. Treat repeated text as a review flag. The current English
+edition checks source and extracted text for unexpected Han characters.
+Original pixels in private proofs are excluded from that text check.
+
+Use `python -m unittest discover -s tests` for fault injection in temporary
+copies. Run `python scripts/check_examples.py 000` with Icarus Verilog and
+vvp on PATH to verify the lab and compare the simulated trace. Use
+`--base origin/main` for change-based testing with a known Git baseline.
+The build itself needs neither an HDL simulator nor a network connection.
 
 Machine checks should cover actual build failures, missing inputs, recorded
 font versions/hashes, expected outputs, and a declared prototype page count.

@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: MIT
+"""Read the actual PDF. The same observations feed verification and comparison."""
+from urllib.parse import urlsplit
+
+from pathlib import Path
+from structure import english, require
+
+
+def embedded(page):
+    names = []
+    resources = page["/Resources"]
+    if "/Font" not in resources:
+        return []
+    for ref in resources["/Font"].values():
+        font = ref.get_object()
+        name = str(font["/BaseFont"]).split("+")[-1].lstrip("/")
+        face = font["/DescendantFonts"][0].get_object() if "/DescendantFonts" in font else font
+        descriptor = face["/FontDescriptor"]
+        require(any(k in descriptor for k in ("/FontFile", "/FontFile2", "/FontFile3")),
+                f"Font is not embedded: {name}")
+        names.append(name)
+    return sorted(set(names))
+
+
+def inspect_pdf(path):
+    import pypdf
+    try:
+        reader = pypdf.PdfReader(path, strict=True)
+        pages = []
+        for i, page in enumerate(reader.pages, start=1):
+            w, h = float(page.mediabox.width), float(page.mediabox.height)
+            links = []
+            for annotation in page.get("/Annots", []):
+                a = annotation.get_object()
+                require(a["/Subtype"] == "/Link", f"Unexpected annotation on page {i}")
+                rect = list(map(float, a["/Rect"]))
+                require(len(rect) == 4 and 0 <= rect[0] < rect[2] <= w + 0.1
+                        and 0 <= rect[1] < rect[3] <= h + 0.1, f"Link outside page {i}")
+                if "/Dest" in a:
+                    dest = a["/Dest"]
+                    target = reader.get_page_number(dest[0].get_object())
+                    require(target is not None and 0 <= target < len(reader.pages),
+                            f"Invalid link on page {i}")
+                    link = dict(page=target + 1, position=list(map(str, dest[1:])))
+                else:
+                    action = a["/A"]
+                    require(action["/S"] == "/URI", f"Unexpected PDF action on page {i}")
+                    uri = str(action["/URI"])
+                    url = urlsplit(uri)
+                    require(url.scheme in ("http", "https") and url.hostname and not url.username,
+                            f"Invalid URI on page {i}")
+                    link = dict(url=uri)
+                links.append(dict(rect=rect, **link))
+            # Text origins are a useful warning. They cannot prove glyph bounds or clipping.
+            outside = []
+
+            def origin(text, cm, tm, font, size):
+                x = tm[4] * cm[0] + tm[5] * cm[2] + cm[4]
+                y = tm[4] * cm[1] + tm[5] * cm[3] + cm[5]
+                if text.strip() and not (-0.1 <= x <= w + .1 and -.1 <= y <= h + .1):
+                    outside.append((round(x, 2), round(y, 2)))
+
+            text = page.extract_text(visitor_text=origin)
+            pages.append(dict(size=[w, h], text=text, links=links, outside=outside,
+                              fonts=embedded(page), rotation=page.rotation))
+        return dict(title=reader.metadata.title, pages=pages)
+    except pypdf.errors.PyPdfError as error:
+        raise ValueError(f"Unreadable PDF: {error}") from error
+
+
+def compact(s):
+    return "".join(s.lower().split())
+
+
+def check_pdf(path, issue):
+    doc = inspect_pdf(path)
+    pages = doc["pages"]
+    require(len(pages) == issue["expected_pages"], "PDF page count mismatch")
+    require(doc["title"] == issue["title"], "Wrong PDF title")
+    warnings = []
+    for i, page in enumerate(pages, start=1):
+        require(page["fonts"] and page["text"].strip() and "\ufffd" not in page["text"],
+                f"Missing text or fonts on page {i}")
+        if issue["id"] == "000":
+            require(all(abs(x * 25.4 / 72 - y) < 0.05 for x, y in zip(page["size"], (168, 252)))
+                    and page["rotation"] == 0, f"Wrong page geometry on page {i}")
+        if issue["language"] == "en":
+            english(page["text"], f"PDF page {i}")
+        if page["outside"]:
+            warnings.append(f"Text origin outside page {i}. Inspect the PDF.")
+        if any(p["text"] == page["text"] for p in pages[:i - 1]):
+            warnings.append(f"Repeated text on page {i}")
+    for entry in issue["articles"]:
+        start = entry["page"]
+        text = compact(pages[start - 1]["text"])
+        require(compact(entry["title"]) in text, f"Missing title on page {start}")
+        if "example" in entry:
+            rtl = Path(entry["example"]["rtl"]).read_text(encoding="utf-8")
+            require(compact(rtl) in text, "Incomplete RTL listing")
+    urls = {link["url"] for p in pages for link in p["links"] if "url" in link}
+    expected = {s["url"] for s in issue["sources"]} | {issue["repository"]}
+    require(expected <= urls, f"Missing PDF links: {sorted(expected - urls)}")
+    if issue["id"] == "000":
+        toc = [link["page"] for link in pages[1]["links"] if "page" in link]
+        rows = [a["page"] for a in issue["articles"] if a["page"] > 2]
+        feature = next(a for a in issue["articles"] if a["id"] == "layout")
+        require(toc == [feature["page"], *rows], f"Wrong contents destinations: {toc}")
+        require("https://creativecommons.org/licenses/by/4.0/" in urls, "Missing license link")
+    return doc, warnings

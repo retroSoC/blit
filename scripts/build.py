@@ -10,21 +10,9 @@ import sys
 from tempfile import TemporaryDirectory
 
 from common import (ROOT, check_issue, cli, compiler, digest, fonts, git, output_path,
-                    packages, parser, read_json, write_json)
+                    packages, parser, write_json)
 from publish import install
-
-
-def validate(issue, assets):
-    for a in assets:
-        if a.get("edition") != "private" and a["rights_status"] != "cleared":
-            raise ValueError(f"Unresolved public asset: {a['id']}")
-        if not Path(a["path"]).is_file():
-            raise ValueError(f"Missing asset: {a['path']}")
-        if "sha256" in a and digest(a["path"]) != a["sha256"]:
-            raise ValueError(f"Asset checksum mismatch: {a['id']}")
-    for article in issue["articles"]:
-        if not (Path("issues") / issue["id"] / article["file"]).is_file():
-            raise ValueError(f"Missing article: {article['file']}")
+from structure import reconcile, records
 
 
 def previews(pages, dest):
@@ -58,17 +46,12 @@ def build(args):
     import pypdf
 
     src = check_issue(args.issue)
-    issue = read_json(src / "issue.json")
-    if issue["id"] != args.issue:
-        raise ValueError("Directory and issue ID disagree")
     edition = "private" if args.private_cover else "public"
     out = output_path(args.issue, args.private_cover, args.out_dir)
     binary, version = compiler()
     typst = str(binary)
     font_records = fonts()
-    assets = [a for a in read_json(src / "credits.json")["assets"]
-              if a.get("edition", edition) == edition]
-    validate(issue, assets)
+    issue, assets, required = records(args.issue, edition)
     revision = git("rev-parse", "--verify", "HEAD")
     status = git("status", "--porcelain")
     dirty = bool(status) if status is not None else None
@@ -111,6 +94,7 @@ def build(args):
                             for name in json.loads(result.stdout)["inputs"])
             if not args.private_cover and any(p.startswith("references/private/") for p in inputs):
                 raise ValueError("Public build used private reference material")
+            reconcile(args.issue, required, inputs, complete=False)
             current = {p: digest(p) for p in inputs}
             if "inputs" in report and current != report["inputs"]:
                 raise ValueError("Source changed during compilation")
@@ -127,6 +111,8 @@ def build(args):
             report["warnings"].append(msg)
             if not args.json:
                 print(f"DRAFT: {msg}", file=sys.stderr)
+        if count == expected:
+            reconcile(args.issue, required, report["inputs"])
         previews(pages, work)
         report.update(pages=count, expected_pages=expected, pdf_sha256=digest(pdf))
         report["outputs"] = {p.relative_to(work).as_posix(): digest(p)
