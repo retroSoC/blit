@@ -1,0 +1,165 @@
+# SPDX-License-Identifier: MIT
+"""Exercise Issue 000 in disposable public copies. Never alter or publish the inputs."""
+from pathlib import Path
+import os
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import uuid
+
+from common import ROOT, cli, compiler, confined, digest, git, packages, parser, read_json, write_json
+from pdfcheck import LISTING_MM, compact, inspect_pdf, listing_widths
+from structure import require
+from verify import check_images
+
+RATIOS = {"portrait": (2, 3), "square": (1, 1), "landscape": (16, 9)}
+CASES = ("baseline", "copy-25", "copy-50", "copy-100", "headline", *RATIOS,
+         "code", "caption", "extra-page")
+FILL = "synthetic sample for line fitting and pagination checks".split()
+
+
+def expand(text, percent):
+    # Only the plain body paragraphs, without inline Typst markup or headings.
+    markers = []
+
+    def longer(match):
+        marker = f"PROBE{len(markers)+1:02}"
+        markers.append(marker)
+        n = max(1, round(len(match[0].split()) * percent / 100))
+        return match[0] + " " + " ".join((FILL * n)[:n-1] + [marker])
+    result = re.sub(r"(?m)^    [A-Za-z][^#\[\]\n]{80,}$", longer, text)
+    require(markers, "No body paragraphs matched")
+    return result, markers
+
+
+def change_once(path, pattern, replacement):
+    data = path.read_text(encoding="utf-8")
+    updated, n = re.subn(pattern, replacement, data, flags=re.MULTILINE)
+    require(n == 1, f"Unexpected fixture anchor count: {path.name} ({n})")
+    path.write_text(updated, encoding="utf-8")
+
+
+def perturb(root, case):
+    src = root / "issues/000"
+    if case == "baseline":
+        return []
+    if case.startswith("copy-"):
+        article = src / "articles/layout.typ"
+        result, markers = expand(article.read_text(encoding="utf-8"), int(case.split("-")[1]))
+        article.write_text(result, encoding="utf-8")
+        return markers
+    if case == "headline":
+        issue = read_json(src / "issue.json")
+        feature = next(row for row in issue["articles"] if row["id"] == "layout")
+        feature["title"] += " " + " ".join(FILL * 2) + " ENDTITLE"
+        write_json(src / "issue.json", issue)
+        return ["ENDTITLE"]
+    if case in RATIOS:
+        w, h = [100 * s for s in RATIOS[case]]
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">'
+               f'<title>Synthetic {case} fixture</title>'
+               f'<rect x="5" y="5" width="{w-10}" height="{h-10}" fill="#c7dbe6" '
+               'stroke="#a03642" stroke-width="10"/>'
+               f'<path d="M0 0L{w} {h}M0 {h}L{w} 0" stroke="#493788" stroke-width="4"/>'
+               f'<circle cx="{w/2}" cy="{h/2}" r="{min(w,h)/4}" fill="#ffd94b"/></svg>')
+        (src / "assets/die.svg").write_text(svg, encoding="utf-8")
+        return []
+    if case == "code":
+        token = "CODESTART" + "0123456789" * 12 + "CODEEND"
+        with (root / "examples/blink/blink.v").open("a", encoding="utf-8") as f:
+            f.write("// " + token + "\n")
+        return [token]
+    if case == "caption":
+        change_once(src / "articles/blink.typ", r'^(  #cap\("A"\)\[.*)\]$',
+                    lambda m: m[1] + " " + " ".join(FILL * 12) + " ENDCAPTION]")
+        return ["ENDCAPTION"]
+    require(case == "extra-page", "Unknown stress case")
+    change_once(src / "main.typ", r"^  include entry.file$",
+                '  if entry.id == "layout" { [SYNTHETICPAGE]; pagebreak() }\n  include entry.file')
+    return ["SYNTHETICPAGE"]
+
+
+def analyze(issue, doc, markers):
+    pages = doc["pages"]
+    texts = [compact(page["text"]) for page in pages]
+    flags = []
+    if len(pages) != issue["expected_pages"]:
+        flags.append("page-count")
+    missing = [s for s in markers if compact(s) not in "".join(texts)]
+    if missing:
+        flags.append("missing-marker")
+    if any(page["outside"] for page in pages):
+        flags.append("text-origin")
+    starts = []
+    for article in issue["articles"][2:]:
+        actual = next((i for i, text in enumerate(texts, 1)
+                       if i > 2 and compact(article["title"]) in text), None)
+        starts.append(actual)
+    destinations = [l["page"] for l in pages[1]["links"] if "page" in l]
+    if destinations != [starts[1], *starts]:
+        flags.append("contents-targets")
+    if any(i and i % 2 for i in starts[1:3]):
+        flags.append("spread-parity")
+    if "ENDCAPTION" in markers and not any("endcaption" in text and "limitr" in text for text in texts):
+        flags.append("caption-detached")
+    if "ENDCAPTION" in markers and not any("moduleblink" in t and "endmodule" in t for t in texts):
+        flags.append("listing-split")
+    return dict(pages=len(pages), article_starts=starts, destinations=destinations,
+                missing_markers=missing, flags=flags)
+
+
+def run_case(case, dest, binary):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name in ("templates", "examples", "fonts", "issues/000"):
+            shutil.copytree(ROOT / name, root / name)
+        (root / "scripts").mkdir()
+        for name in ("common", "structure", "publish", "build"):
+            shutil.copyfile(ROOT / f"scripts/{name}.py", root / f"scripts/{name}.py")
+        for name in (".typst-version", "requirements.txt"):
+            shutil.copyfile(ROOT / name, root / name)
+        markers = perturb(root, case)
+        cmd = [sys.executable, "-B", "scripts/build.py", "000", "--json"]
+        if case != "baseline":
+            cmd.append("--draft")
+        env = dict(os.environ, TYPST=str(binary), PYTHONIOENCODING="utf-8",
+                   PYTHONPATH=os.pathsep.join(map(str, sys.path)))
+        proc = subprocess.run(cmd, cwd=root, env=env, text=True, encoding="utf-8",
+                              capture_output=True, timeout=120)
+        require(proc.returncode == 0, f"{case}: {proc.stdout or proc.stderr}")
+        out = root / "build/000"
+        doc = inspect_pdf(out / "blit-000.pdf")
+        check_images(out, doc["pages"])
+        info = analyze(read_json(root / "issues/000/issue.json"), doc, markers)
+        info["markers"] = len(markers)
+        info["warnings"] = read_json(out / "build-info.json")["warnings"]
+        info["pdf_sha256"] = digest(out / "blit-000.pdf")
+        if case == "code":
+            info["line_mm"] = round(listing_widths("// " + markers[0], root)[0], 2)
+            if info["line_mm"] > LISTING_MM:
+                info["flags"].append("line-width-risk")
+        if case == "baseline":
+            require(not info["flags"] and not info["warnings"], "Invalid stress baseline")
+        shutil.copytree(out, dest, ignore=shutil.ignore_patterns(".writer.lock"), copy_function=shutil.copyfile)
+        return info
+
+
+def stress(args):
+    packages()
+    binary, version = compiler()
+    output = confined(Path("build/000/stress") / uuid.uuid4().hex, "build/000/stress")
+    output.mkdir(parents=True)
+    report = dict(purpose="isolated-synthetic-reflow", revision=git("rev-parse", "HEAD"),
+                  compiler=version, cases={})
+    for case in CASES:
+        result = run_case(case, output / case, binary)
+        report["cases"][case] = result
+        write_json(output / "report.json", report)
+    return dict(message=f"Review {len(CASES)} renderings under {output}", report=str(output / "report.json"),
+                findings={k: v["flags"] for k, v in report["cases"].items()}, review_required=True)
+
+
+if __name__ == "__main__":
+    cli(parser(__doc__, issue=False), stress)
