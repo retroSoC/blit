@@ -1,16 +1,17 @@
 # Blit — pending work
 
-## M3 — reusable production workflow
+## M3 — deployment and review
 
-- [ ] Review the prototype with readers and an editor. Extend shared components
-      only where a second article or issue demonstrates a need.
-- [ ] Test longer copy and very different illustration proportions in a separate
-      experiment. Preserve the approved eight-page baseline and compare renders.
-- [ ] Enable a minimal read-only GitHub Actions build using the same strict CLI.
-      Install the pinned Python dependencies and retain only the default PDF,
-      public page previews, spreads and build report as review artifacts.
-- [ ] Define release packaging, attribution, correction notes and source revision
-      checks. Ensure private inputs and proofs remain excluded.
+- [ ] Before enabling automated writes, exercise report-only decisions on
+      eligible, stale and denied PRs with a separately authorized, time-limited
+      grant. Keep writes off by default.
+- [ ] Confirm the independent review identity and isolation procedure for L2.
+      Verify token permissions and post-merge validation on GitHub.
+- [ ] Collect ten comparable task observations and complete the isolated Skill
+      evaluation suite before reporting performance improvements.
+- [ ] Review the prototype with readers and an editor. Test long-copy and
+      aspect-ratio reflow in a separate experiment when editorial changes are
+      in scope. Preserve the approved eight-page baseline.
 
 ## M4 — Issue 001
 

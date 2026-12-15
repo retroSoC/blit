@@ -31,6 +31,7 @@ agents to the same commands used by contributors and CI.
 | Validate a proof | `blit-verify` | `python scripts/verify.py 000` |
 | Compare renderings | `blit-visual-review` | `python scripts/compare.py 000 --base origin/main` |
 | Prepare or deliver a change | `blit-pr` | Inspect Git and the PR template first |
+| Check a release candidate | `blit-release` | `python scripts/release.py --help` |
 
 Build at the root with Python 3.11+ and the exact CLI in `.typst-version`.
 Use `python3` when needed. Check actual exits, warnings and paths. Draft mode
