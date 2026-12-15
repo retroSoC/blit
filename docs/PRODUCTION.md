@@ -176,6 +176,19 @@ clearly separated experiment entry point. Record the results, then preserve
 or restore the approved Issue 000 articles, metadata, and eight-page baseline.
 An experiment may use draft mode; the accepted baseline must pass strict mode.
 
+### Normalized comparison
+
+Use `python scripts/compare.py 000 --base origin/main --json` with Poppler
+pdftoppm on PATH. The comparator exports the Git baseline, uses one compiler,
+the same fonts and a comparison-only label and clock for both sides. It never
+runs scripts from the baseline. Exit 4 records a real difference. Exit 1 is an
+incomplete comparison. See the returned report for page IDs, affected spreads,
+exact RGB changes, 2× before/after/difference crops, and PDF structure changes.
+Missing or resized pages are identified separately. Inspect the actual PDFs.
+A toolchain or font change always requires manual review. The CI summary
+includes the comparison digest and revision tuple. The sanitized manifest and
+artifact name carry the same receipt. Never ship normalized proof files.
+
 ## 6. Read-only CI
 
 [Blit CI](../.github/workflows/build.yml) runs on PRs to main, main pushes
