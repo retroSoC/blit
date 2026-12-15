@@ -37,6 +37,11 @@ python scripts/build.py 000
 
 On a platform with only `python3`, use `python3 scripts/build.py 000`.
 
+Run `python scripts/doctor.py` to check the environment. Git is optional
+for building an archive. Missing PDF tools or simulators are reported
+separately. Every engineering command supports `--json`. Exit 0 means
+success, 1 means a failed check, and 2 indicates invalid CLI usage.
+
 For an incomplete specimen, use the draft option.
 
 ```bash
@@ -63,8 +68,16 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 The script compares PDF and PNG dependency hashes from Typst and rejects
-private inputs in a default build. Check the command exit code. A failed
-build can leave the last successful proof in place.
+private inputs in a default build. A manifest records the hash of every
+managed output. Readers must check these hashes and the exit status.
+
+Pass `--out-dir build/000/runs/<task>` for isolated work, or use
+`build/000/private/<task>` with the private flag. Paths must stay inside
+their edition. Avoid links, parent traversal and reserved subdirectories.
+A writer lock serializes promotion. If a file is busy, the builder rolls
+back managed files and reports exit 3 with the requested directory and
+a complete alternative under `runs/`. Read the reported path or rerun
+after closing the viewer. Never use an old proof to validate a new run.
 
 Use `python scripts/build.py 000 --private-cover` only for local review with
 the four registered PNGs. The isolated output folder is `build/000/private/`.

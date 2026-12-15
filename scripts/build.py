@@ -1,53 +1,20 @@
 # SPDX-License-Identifier: MIT
-"""Build a Blit issue from the repository root using the pinned Typst CLI."""
-import argparse
-import hashlib
+"""Build a Blit issue using the pinned Typst CLI."""
 import json
 import os
 from pathlib import Path
 import platform
 import re
-import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parents[1]
-if (ROOT / ".local/deps").is_dir():
-    sys.path.insert(0, str(ROOT / ".local/deps"))
-try:
-    import pypdf
-    from PIL import Image
-except ImportError:
-    sys.exit("Install dependencies with python -m pip install -r requirements.txt")
+from common import (ROOT, check_issue, cli, compiler, digest, fonts, git, output_path,
+                    packages, parser, read_json, write_json)
+from publish import install
 
 
-def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
-
-
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
-def git(*args):
-    if not shutil.which("git"):
-        return None
-    p = subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8")
-    return p.stdout.strip() if p.returncode == 0 else None
-
-
-def validate(issue, assets, fonts):
-    if not fonts:
-        raise ValueError("Empty font manifest")
-    for font in fonts:
-        for path, checksum in [("path", "sha256"), ("license_path", "license_sha256")]:
-            if digest(font[path]) != font[checksum]:
-                raise ValueError(f"Checksum mismatch: {font[path]}")
-    on_disk = {p.as_posix() for p in Path("fonts").rglob("*")
-               if p.suffix.lower() in (".ttf", ".otf", ".ttc", ".otc")}
-    if on_disk != {f["path"] for f in fonts}:
-        raise ValueError("Font directory and manifest disagree")
+def validate(issue, assets):
     for a in assets:
         if a.get("edition") != "private" and a["rights_status"] != "cleared":
             raise ValueError(f"Unresolved public asset: {a['id']}")
@@ -61,6 +28,7 @@ def validate(issue, assets, fonts):
 
 
 def previews(pages, dest):
+    from PIL import Image
     # Pair physical pages, irrespective of any printed page counter.
     (dest / "spreads").mkdir()
     with Image.open(pages[0]) as first:
@@ -85,29 +53,22 @@ def previews(pages, dest):
 
 
 def build(args):
-    os.chdir(ROOT)
-    if not re.fullmatch(r"[0-9]{3}", args.issue):
-        raise ValueError("Use a three-digit issue ID")
-    src = Path("issues") / args.issue
+    packages()
+    from PIL import Image
+    import pypdf
+
+    src = check_issue(args.issue)
     issue = read_json(src / "issue.json")
     if issue["id"] != args.issue:
         raise ValueError("Directory and issue ID disagree")
     edition = "private" if args.private_cover else "public"
-    out = Path("build") / args.issue
-    if args.private_cover:
-        out /= "private"
-    required = Path(".typst-version").read_text().strip()
-    typst = (shutil.which(os.environ["TYPST"]) if "TYPST" in os.environ
-             else shutil.which("typst") or shutil.which("typst", path=".local/bin"))
-    if not typst:
-        raise ValueError(f"Install Typst {required} on PATH or set TYPST to its executable")
-    version = subprocess.check_output([typst, "--version"], text=True).strip()
-    if version.split()[:2] != ["typst", required]:
-        raise ValueError(f"Expected Typst {required}, found {version}")
-    fonts = read_json("fonts/manifest.json")["fonts"]
+    out = output_path(args.issue, args.private_cover, args.out_dir)
+    binary, version = compiler()
+    typst = str(binary)
+    font_records = fonts()
     assets = [a for a in read_json(src / "credits.json")["assets"]
               if a.get("edition", edition) == edition]
-    validate(issue, assets, fonts)
+    validate(issue, assets)
     revision = git("rev-parse", "--verify", "HEAD")
     status = git("status", "--porcelain")
     dirty = bool(status) if status is not None else None
@@ -124,7 +85,7 @@ def build(args):
                   dirty=dirty, branch=git("branch", "--show-current"), timestamp=epoch,
                   timestamp_source=policy, typst=version, typst_sha256=digest(typst),
                   python=platform.python_version(), pypdf=pypdf.__version__, pillow=Image.__version__,
-                  fonts=fonts, assets=[a["id"] for a in assets], commands=[], warnings=[])
+                  fonts=font_records, assets=[a["id"] for a in assets], commands=[], warnings=[])
     command = [typst, "compile", "--root", ".", "--font-path", "fonts",
                "--ignore-system-fonts", "--ignore-embedded-fonts", "--deps", "-",
                "--creation-timestamp", str(epoch), "--input", f"edition={edition}",
@@ -140,11 +101,12 @@ def build(args):
             result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
             report["commands"].append(dict(argv=cmd, exit_code=result.returncode))
             if result.stderr:
-                print(result.stderr, file=sys.stderr, end="")
+                if not args.json:
+                    print(result.stderr, file=sys.stderr, end="")
                 report["warnings"].extend(result.stderr.splitlines())
             if result.returncode or re.search(r"unknown font|missing glyph|no glyph|could not find.*font",
                                               result.stderr, re.I):
-                raise ValueError("Typst compilation or font resolution failed")
+                raise ValueError(f"Typst compilation or font resolution failed: {result.stderr.strip()}")
             inputs = sorted(Path(name.removeprefix("\\\\?\\")).resolve().relative_to(ROOT).as_posix()
                             for name in json.loads(result.stdout)["inputs"])
             if not args.private_cover and any(p.startswith("references/private/") for p in inputs):
@@ -163,32 +125,22 @@ def build(args):
             if not args.draft:
                 raise ValueError(msg)
             report["warnings"].append(msg)
-            print(f"DRAFT: {msg}", file=sys.stderr)
+            if not args.json:
+                print(f"DRAFT: {msg}", file=sys.stderr)
         previews(pages, work)
         report.update(pages=count, expected_pages=expected, pdf_sha256=digest(pdf))
-        (work / "build-info.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)
-                                               + "\n", encoding="utf-8", newline="\n")
-        for folder, pattern in (("pages", "page-*.png"), ("spreads", "[0-9]*-[0-9]*.png")):
-            (out / folder).mkdir(exist_ok=True)
-            for old in (out / folder).glob(pattern):
-                if not (work / folder / old.name).exists():
-                    old.unlink()
-        for f in work.rglob("*"):
-            if f.is_file():
-                # Copy first so Windows inherits the output folder's access rights.
-                dest = out / f.relative_to(work)
-                staged = dest.with_suffix("." + work.name + ".tmp")
-                shutil.copyfile(f, staged)
-                staged.replace(dest)
-        print(f"{version} | {edition} | {count} pages | {out / pdf.name}")
+        report["outputs"] = {p.relative_to(work).as_posix(): digest(p)
+                             for p in work.rglob("*") if p.is_file()}
+        write_json(work / "build-info.json", report)
+        actual = install(work, out)
+    message = f"{version} | {edition} | {count} pages | {actual / pdf.name}"
+    if actual != out:
+        message = f"Output busy at {out}. Previous proof retained. New proof: {actual}"
+    return dict(message=message, requested=str(out), output=str(actual), pages=count,
+                warnings=report["warnings"], exit_code=3 if actual != out else 0)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("issue")
-    parser.add_argument("--draft", action="store_true", help="Allow a page-count mismatch only")
-    parser.add_argument("--private-cover", action="store_true", help="Local proof with private artwork")
-    try:
-        build(parser.parse_args())
-    except (ValueError, OSError, KeyError, subprocess.CalledProcessError, pypdf.errors.PdfReadError) as error:
-        sys.exit(f"Build failed: {error}")
+    p = parser(__doc__, outputs=True)
+    p.add_argument("--draft", action="store_true", help="Allow a page-count mismatch only")
+    cli(p, build)
