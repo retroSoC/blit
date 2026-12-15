@@ -19,6 +19,12 @@ expand the project into a CMS, service or agent platform.
   agent. Delegate only when requested or appropriate for independent review.
   Isolate parallel writes by worktree, file scope and output directory.
   See [CONTRIBUTING](CONTRIBUTING.md) for handoff and branch ownership.
+- Use English `type: summary` subjects for commits, PR titles and squash merges.
+  Examples include `feat: add previews`, `fix: handle locked files` and
+  `chore: update dependencies`. Follow CONTRIBUTING.md for other types.
+- After a verified merge, sync main with pruning and clean up the corresponding
+  local `dev/*` branch using `python scripts/git_policy.py cleanup`. GitHub
+  deletes merged heads. Keep branches with new commits or active dependencies.
 
 ## Workflows
 

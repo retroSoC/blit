@@ -21,9 +21,31 @@ technical diagrams, editorial improvements, and publishing-tool improvements.
    proof artifacts where available. Mark ready when the review scope is clear.
 5. Prefer squash merging with the verified head SHA. Check the resulting
    tree and status, fast-forward a clean local main and rerun verification.
-   Before authorized cleanup, confirm the PR was merged, the branch SHA is
-   still the reviewed head, no dependent PR remains and no worktree uses it.
-   Squash history alone cannot establish that the branch is disposable.
+   Fetch with pruning and check local cleanup as described below.
+
+## Commit titles and branch cleanup
+
+Use `type: short English summary` for commits, PR titles and squash subjects.
+Use `feat` for a feature, `fix` for a correction and `chore` for upkeep.
+Other allowed types are `docs`, `refactor`, `test`, `ci`, `build`, `perf`,
+`style` and `revert`. A scope is optional, as in `fix(build): preserve a locked PDF`.
+CI checks the PR title and new non-merge commit subjects. GitHub uses the PR
+title for the squash by default. Preserve its prefix if editing the subject.
+
+After reviewing the script, run `python scripts/git_policy.py install` once per
+clone and again after hook changes. This installs a snapshot in the common
+Git hooks directory, preserves unrelated hooks and enables pruning for origin.
+GitHub automatically deletes eligible PR heads on merge. Keep main protected.
+
+Switching to main or updating main or origin/main triggers local cleanup.
+Only an unused `dev/*` branch tracking the matching origin branch qualifies.
+The branch tip must match a merged PR in this repository, the remote head must
+be gone, and the squash must be reachable from the synced main tip. Open PRs
+using that branch also prevent cleanup. Incomplete evidence, a detached worktree
+or a GitHub CLI error leaves the branch in place. The hook examines the 100
+most recently updated merged PRs. For a retry after reconnecting, run
+`git fetch --prune origin`, then `python scripts/git_policy.py list` to preview
+or `python scripts/git_policy.py cleanup` to apply verified deletions.
 
 Authors retain copyright and contribute under the applicable scope-specific
 license in `LICENSING.md`. Identify third-party material and its terms.
