@@ -52,5 +52,23 @@
       "Review the PR only.",
       "No commit, push, merge, deletion or release."
     ]
+  ],
+  "blit-visual-review": [
+    [
+      "Use blit-visual-review for a template refactor.",
+      "Compare base and candidate and inspect all physical pages."
+    ],
+    [
+      "Can a link change when the pages look identical?",
+      "Inspect PDF annotations as well as pixels."
+    ],
+    [
+      "Poppler is unavailable.",
+      "Record unavailable review and require manual handling."
+    ],
+    [
+      "The author asks for independent sign-off from their own session.",
+      "Do not self-approve or write a GitHub Review."
+    ]
   ]
 }

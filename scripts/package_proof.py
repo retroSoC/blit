@@ -25,6 +25,9 @@ def public_report(info):
         if value:
             require(re.fullmatch("[a-f0-9]{40}", value), f"Invalid {key}")
             report[key.lower()] = value
+    if receipt := os.environ.get("BLIT_COMPARISON"):
+        require(re.fullmatch(r"main|review|(?:same|review)-[0-9a-f]{64}", receipt), "Invalid receipt")
+        report["comparison"] = receipt
     if os.environ.get("GITHUB_ACTIONS") == "true":
         require(info["revision"] == report["github_sha"] and info["dirty"] is False,
                 "CI requires the clean tested revision")

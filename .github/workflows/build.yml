@@ -18,11 +18,68 @@ env:
   BLIT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
 jobs:
+  equivalence:
+    name: blit/equivalence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      receipt: ${{ steps.compare.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Read the compiler pin
+        id: compiler
+        run: |
+          version="$(tr -d '\r\n' < .typst-version)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+        with:
+          typst-version: ${{ steps.compiler.outputs.version }}
+      - name: Install pinned dependencies
+        run: python -m pip install --only-binary=":all:" -r requirements.txt
+      - name: Compare PR with its base
+        id: compare
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            echo 'receipt=main' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          command -v pdftoppm || { sudo apt-get update -qq && sudo apt-get install -y poppler-utils; }
+          if ! git diff --quiet "$BLIT_BASE_SHA" HEAD -- .typst-version fonts/; then
+            echo "Toolchain or font inputs changed. Manual review required." >> "$GITHUB_STEP_SUMMARY"
+            echo 'receipt=review' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          result="$RUNNER_TEMP/compare.json"
+          rc=0
+          python scripts/compare.py 000 --base "$BLIT_BASE_SHA" --json > "$result" || rc=$?
+          if [[ "$rc" != 0 && "$rc" != 4 ]]; then cat "$result"; exit "$rc"; fi
+          jq -e '.dirty == false' "$result"
+          status=review
+          if [[ "$rc" == 0 ]] && jq -e '.equivalent == true' "$result"; then status=same; fi
+          sha=$(jq -er '.sha256' "$result")
+          [[ "$sha" =~ ^[a-f0-9]{64}$ ]]
+          echo "receipt=$status-$sha" >> "$GITHUB_OUTPUT"
+          jq '{sha256,base,head,tested,equivalent,global_changes,changed_pages,spreads}' "$result" >> "$GITHUB_STEP_SUMMARY"
+
   verify:
+    needs: equivalence
+    if: always()
     name: blit/verify
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      BLIT_COMPARISON: ${{ needs.equivalence.outputs.receipt }}
     steps:
+      - name: Require completed comparison job
+        run: test "${{ needs.equivalence.result }}" = success && test -n "$BLIT_COMPARISON"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -53,7 +110,7 @@ jobs:
         id: simulation
         run: |
           if [[ -z "$BLIT_BASE_SHA" ]] || ! git cat-file -e "$BLIT_BASE_SHA^{commit}" ||
-             ! git diff --quiet "$BLIT_BASE_SHA" HEAD -- examples/blink issues/000/assets/trace.csv scripts/check_examples.py; then
+             ! git diff --quiet "$BLIT_BASE_SHA" HEAD -- examples/blink issues/000/issue.json issues/000/assets/trace.csv scripts/check_examples.py; then
             echo "required=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: Run the self-checking lab
@@ -70,7 +127,7 @@ jobs:
           echo "Verified base $BLIT_BASE_SHA, head $BLIT_HEAD_SHA, tested $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: blit-000-${{ github.sha }}-${{ github.run_attempt }}
+          name: blit-000-${{ github.sha }}-${{ needs.equivalence.outputs.receipt }}-${{ github.run_attempt }}
           path: ${{ steps.proof.outputs.directory }}
           if-no-files-found: error
           retention-days: 14
