@@ -105,3 +105,33 @@ verifies the resulting SHA, as [token-triggered pushes](https://docs.github.com/
 may not start another workflow. Check the Actions logs and GitHub merge
 history when auditing a grant. Confirm the final commit and local tree
 before any authorized branch cleanup.
+
+## Acceptance checklist
+
+Run `python -m unittest discover -s tests -p test_merge_policy.py` first.
+The fixtures exercise trusted and untrusted identities, report and write
+paths, stale references and reviewer evidence without contacting GitHub.
+These tests never authorize or attest a live merge.
+
+For live acceptance, record the authorization ID, UTC window, target
+repository, approved identities and scope outside the PR. Check both
+repository and inherited settings before each dispatch. Keep writes off
+for the entire first round and use one controlled candidate at a time.
+
+| Candidate or state | Evidence required |
+| --- | --- |
+| No grant, expired or revoked grant | No writer job and no remote mutation |
+| Ready L1 navigation change | Exact matching revision tuple, success jobs, allow decision only |
+| Changed head or main | Stale evidence rejected, fresh checks required |
+| Failed, missing or skipped verification | No eligible decision |
+| Unknown author, actor or out-of-scope file | Denial or manual handling |
+| L2 with no valid independent receipt | No eligible decision |
+| L2 with independent receipt | Non-author ID, exact head, base, tested SHA, attempt and digest |
+
+For a separately approved one-merge L1 pilot, first confirm there are no
+other eligible tasks. Bind the grant to the authorized identity, L1 and
+the agreed short window. Record the workflow URL, merge SHA and final
+read-only verification. Disable writes and revoke the grant immediately
+afterwards. Inspect main, both branch lists and the actual proof. A normal
+push CI success does not demonstrate that the controlled post-merge job ran.
+Do not expand the pilot to L2 without independent evidence and new approval.
