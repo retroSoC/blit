@@ -62,5 +62,13 @@ this starter.
 - SIL Open Font License FAQ:
   https://openfontlicense.org/ofl-faq/
 
-Specific fonts and assets have not yet been selected. Their own source and
-license records must be added when actual files are introduced.
+## Issue 000
+
+- [Font records](../fonts/manifest.json) include immutable upstream files,
+  license links and hashes for the exact fonts in the proof.
+- [Issue metadata](../issues/000/issue.json) links the tool guide, layout
+  article and simulation exercise to their upstream manuals.
+- [Credits](../issues/000/credits.json) distinguish original teaching graphics
+  from excluded local photographs and screenshots.
+- [Design notes](DESIGN.md) describe the privately inspected reference pages.
+  No reference magazine or extracted photograph is part of these sources.

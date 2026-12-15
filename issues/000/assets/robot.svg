@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 108" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>Concept sketch of a purple walking robot</title>
+<defs>
+  <g id="leg" stroke="#17192e" stroke-width="1.7">
+    <path fill="#7857e6" d="M0 0l21 4v19L0 20Z"/>
+    <path fill="#443d8b" d="M21 4l11-5v18l-11 6Z"/>
+    <path fill="#fff4e7" d="M12 10a5 5 0 1 0-7 6l-4 18 7 2 3-19z"/>
+  </g>
+</defs>
+<use xlink:href="#leg" x="116" y="49"/><use xlink:href="#leg" x="16" y="47"/>
+<path d="M15 45L82 28l70 13L87 66Z" fill="#b6a5ff" stroke="#251e4a" stroke-width="2"/>
+<path d="M15 45l72 21v15L15 61Z" fill="#815bdd"/>
+<path d="M87 66l65-25v14L87 81Z" fill="#4c3890"/>
+<use xlink:href="#leg" x="63" y="68"/>
+<g stroke="#17192e" stroke-width="2">
+  <path d="M42 23L96 8l41 7-52 16Z" fill="#67dac9"/>
+  <path d="M42 23l43 8v27L41 47Z" fill="#31334c"/>
+  <path d="M55 27v15q0 13 9 13t9-24" stroke="#ff7559" fill="none" stroke-width="4"/>
+  <path d="M49 28v11q0 7 6 10T74 39" stroke="#ffe367" fill="none" stroke-width="3"/>
+  <path d="M85 25l54-12v35L85 65Z" fill="#17192e" stroke="#f0ceff" stroke-width="2.4"/>
+  <path d="M95 42l7-7 6 4m12-4 6-7 6 4m-26 12q6 11 14-3" fill="none" stroke="#5bf6d2" stroke-width="3.6"/>
+</g><path d="M49 18l-6-10M62 14l1-10" stroke="#ffe365" stroke-width="3"/></svg>

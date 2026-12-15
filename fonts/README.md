@@ -1,28 +1,20 @@
 # Font inputs
 
-No font files are bundled by this starter. Choose the minimum actual families
-and weights needed for Chinese body text, display headings, and code after
-viewing the first pages.
+[The manifest](manifest.json) lists the six unmodified TTF files, upstream
+revision URLs, internal versions, face names, styles, weights and SHA-256
+digests. Each family directory contains its original copyright and SIL OFL 1.1
+notice. Preserve the notice bytes on checkout. The IBM notice uses CRLF.
 
-For every committed font, preserve the author's license and copyright files,
-record the original source and exact version/revision, and compute a real
-SHA-256 checksum. Confirm that source-file redistribution and PDF embedding
-are allowed. Do not infer permission from local installation.
+The fixed [Google Fonts source tree](https://github.com/google/fonts/tree/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl)
+provides the Barlow and Barlow Semi Condensed faces, IBM Plex Mono and
+variable Noto Sans SC. The build verifies the font and license bytes and
+rejects unlisted fonts. Supply new records from the actual files when updating.
 
-Suggested manifest record fields:
+```sh
+typst fonts --font-path fonts --ignore-system-fonts --ignore-embedded-fonts --variants
+```
 
-- `path`: repository-relative font path;
-- `family`: the actual family reported by Typst;
-- `style`: the included weight/style;
-- `version`: font version or immutable source revision;
-- `source_url`: original source;
-- `sha256`: checksum computed from the committed bytes;
-- `license`: applicable license identifier;
-- `license_path`: repository-relative path to the included original license.
-
-Keep an empty `fonts` array until real files are selected. The build should
-require the chosen inputs and reject missing/checksum-mismatched files.
-
-Use `typst fonts --font-path fonts --ignore-system-fonts` to inspect available
-families, then specify them explicitly in the theme. Typst-embedded fonts may
-still appear; record any use and keep the compiler version fixed.
+Typst groups the Barlow Semi Condensed faces under Barlow at 87.5% stretch.
+The theme sets the family, weight and stretch together. The Chinese fallback
+uses the variable file explicitly. See the [OFL FAQ](https://openfontlicense.org/ofl-faq/)
+for the distinction between distributing fonts and embedding them in documents.

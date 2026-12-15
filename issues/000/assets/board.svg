@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 212" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>Concept board with a square package and two rows of headers</title>
+<defs>
+  <pattern id="pins" width="12" height="14" patternUnits="userSpaceOnUse"><path d="M3 1h7v11H3Z" fill="#141824"/><path d="M4 3h5v6H4Z" fill="#fde582"/></pattern>
+  <g id="hole"><circle r="10" fill="#efb64b"/><circle r="5" fill="#473374"/></g>
+  <g id="key"><rect width="23" height="23" fill="#c3c5da"/><circle cx="11.5" cy="11.5" r="7.5" fill="#142036"/></g>
+  <path id="bus" d="M0 0h33l21 21h28l26 26v32" fill="none" stroke="#90e7c8" stroke-width="2"/>
+</defs>
+<rect x="4" y="4" width="242" height="204" rx="13" fill="#193b48" stroke="#101d2e" stroke-width="6"/>
+<use xlink:href="#hole" x="20" y="20"/><use xlink:href="#hole" x="230" y="20"/>
+<use xlink:href="#hole" x="20" y="192"/><use xlink:href="#hole" x="230" y="192"/>
+<path fill="url(#pins)" d="M36 12h178v16H36ZM36 182h178v16H36Z"/>
+<g transform="translate(14 78)"><use xlink:href="#bus"/><use xlink:href="#bus" y="7"/><use xlink:href="#bus" y="14"/><use xlink:href="#bus" y="21"/></g>
+<g transform="translate(230 123) rotate(180)"><use xlink:href="#bus"/><use xlink:href="#bus" y="7"/><use xlink:href="#bus" y="14"/><use xlink:href="#bus" y="21"/></g>
+<path d="M37 64h24l33 33m74-33 -42 42v69m10 0v-64l44-47" fill="none" stroke="#fd925e" stroke-width="3"/>
+<rect x="85" y="68" width="76" height="76" stroke="#dae4ed" stroke-width="13" stroke-dasharray="3 4" fill="#141324"/>
+<rect x="86" y="68" width="76" height="76" fill="#171923"/>
+<circle cx="95" cy="77" r="3" fill="white"/>
+<path d="M107 87h19q23 1 12 17q14 21-10 21h-21ZM118 95v6h9v-6Zm0 14v7h10v-7Z" fill="#ffe367" fill-rule="evenodd"/>
+<use xlink:href="#key" x="35" y="139"/><use xlink:href="#key" x="181" y="137"/>
+<rect x="1" y="45" width="37" height="22" rx="4" fill="#ccc8da"/>
+<path fill="#131927" d="M51 39h29v18H51ZM170 39h36v17h-36Zm31 28h45v55h-45Z"/>
+<path d="M211 72h39v43h-39Z" fill="#bcbfc1"/>
+<path stroke="#ffe472" stroke-width="6" d="M99 45h11m6 0h11m6 0h11M21 125h10"/>
+</svg>

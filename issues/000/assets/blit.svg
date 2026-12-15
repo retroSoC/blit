@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 114" fill="white">
+  <title>Blit</title>
+  <!-- Original geometric wordmark. The clipped i dot echoes a chip pin-one mark. -->
+  <path fill-rule="evenodd" d="M2 1H70C99 1 113 11 113 31Q113 46 97 52C112 55 120 65 120 80C120 102 103 113 74 113H2Q0 113 0 111V3Q0 1 2 1ZM40 26V44H58Q71 44 71 35Q71 26 58 26ZM40 68V87H61Q75 87 75 77.5Q75 68 61 68Z"/>
+  <rect x="125" y="1" width="46" height="112" rx="2"/>
+  <path d="M179 3Q179 1 181 1H215L225 11V29Q225 31 223 31H181Q179 31 179 29Z"/>
+  <rect x="179" y="37" width="46" height="76" rx="2"/>
+  <path d="M249 3Q249 1 251 1H293Q295 1 295 3V34H345Q347 34 347 36V62Q347 64 345 64H295V72Q295 84 312 84Q328 84 343 78L352 106Q333 114 307 114C267 114 249 103 249 75V64H234Q232 64 232 62V36Q232 34 234 34H249Z"/>
+</svg>

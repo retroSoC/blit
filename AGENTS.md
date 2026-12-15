@@ -79,16 +79,19 @@
   material limitations, and next pending work. Do not stop at a plan when
   implementation was requested.
 
-## Build command status
+## Build and review
 
-This is a bootstrap repository. The following interface is **planned, not yet
-implemented**:
+Use Python 3.11+ with `requirements.txt` and the exact CLI in `.typst-version`.
+Run from the repository root. See README and docs/PRODUCTION.md for setup.
 
-`python scripts/build.py 000`
+- `python scripts/build.py 000` checks the eight-page default edition.
+- `python scripts/build.py 000 --draft` permits a page-count mismatch only.
+- `python scripts/build.py 000 --private-cover` requires the four local inputs
+  and writes a separate restricted proof. Never distribute that proof or the
+  whole output tree. The default edition must work without private files.
 
-It will create PDF, page PNGs, and build metadata under `build/000/`.
-Implement `--draft` for incomplete M0/M1 specimens: report page-count mismatch
-without treating that alone as an error. All missing-input/compile checks remain.
-The default command and CI enforce the final Issue 000 eight-page baseline.
-On systems that expose only `python3`, use that executable. Update this section
-and README only after the script exists and the command has actually passed.
+Review the PDF, page PNGs, overview, real spreads and build report in
+`build/000/` or its `private/` subdirectory. Use `python3` where appropriate.
+Issue 000 uses English body copy. Its mock cover teasers and footer do not
+determine the actual issue ID. Re-run the LED testbench when changing the
+example and compare its CSV with the figure input.
