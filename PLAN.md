@@ -9,11 +9,14 @@
 - [ ] Confirm the isolated non-author L2 review identity. Exercise a real
       equivalence receipt, stale evidence rejection and protected handoff.
       Use human review when independent evidence is unavailable.
-- [ ] Collect the first ten real tasks of one kind for a baseline. Wait for
-      another ten comparable observations before claiming improvements.
-- [ ] Obtain feedback from readers and an editor on the verified public proof.
-      Record severity and follow-up for navigation, continuation pages,
-      detail crops and code readability before reusing the layout at scale.
+- [ ] Compare the first ten verified patch deliveries with a second,
+      non-overlapping group of ten [observations](docs/ITERATION.md).
+      Keep collecting until there are twenty comparable real tasks.
+- [ ] Obtain [reader and editor feedback](docs/READER-REVIEW.md) on the
+      verified public proof. Check navigation, code and small labels.
+- [ ] Have the editor review the ten-page rehearsal locally. Check the
+      continuation, both detail windows and the closing reference. Record
+      severity, owners and follow-up, then retest any blocking findings.
 
 ## M4 — Issue 001
 
