@@ -1,16 +1,15 @@
 # First-party asset workflow · 16 December 2026
 
-## Evidence boundary
+## M3.7 acceptance
 
 The base is [864d9b4](https://github.com/retroSoC/blit/commit/864d9b4b8d49a735d6a37fe527195a9bae03f7d5).
 No Issue 000 files, fonts, templates or published examples changed.
 See the [operating procedure](../ASSETS.md) for commands.
 
-The independent local blit-assets repository at `8c5c740` contains nine governance,
+The independent blit-assets repository at `8c5c740` contains nine governance,
 license and configuration files. Its text-only policy check ran locally
-against all reachable commits. No image or test export entered either Git
-history. The ruleset file describes the intended protection. It does not
-prove server enforcement.
+against all reachable commits. The M3.7 commits in both repositories contain
+no photographic files, exported test images or download caches.
 
 ## Local 998 rehearsal
 
@@ -67,9 +66,37 @@ cover also verified at 36 pages with zero warnings on Windows.
   cache reuse, stale hashes, wrong tags, sensitive image metadata,
   manifest changes and mocked draft creation and verification.
 
-## Pending remote evidence
+## Hosted verification
 
-An anonymous read of the first public manifest returned HTTP 404. No test
-asset release was published. Draft upload tests used a stub. Local recovery
-does not prove remote immutability, a hosted CI pass or off-machine disaster
-recovery. Record those results separately after authorization.
+The project owner authorized the repository setup, both draft uploads
+and publication of these two test batches on 16 December 2026. Neither
+batch is a magazine release.
+
+- [blit-assets](https://github.com/retroSoC/blit-assets) is public. Its
+  [initial check](https://github.com/retroSoC/blit-assets/actions/runs/49785572985)
+  passed at [8c5c740](https://github.com/retroSoC/blit-assets/commit/8c5c740fda2876b1f8191d15fbb3644498326d44).
+  The live main rules require an up-to-date PR and `blit-assets/verify`.
+  Force pushes and branch deletion are blocked. Actions default to read
+  access. Immutable releases were enabled before either draft.
+- Checked the draft tags, target SHA, filenames, file sizes and SHA-256
+  digests against the local manifests before publishing. Both
+  [1.0.0](https://github.com/retroSoC/blit-assets/releases/tag/issue-998-assets-v1.0.0)
+  and [1.0.1](https://github.com/retroSoC/blit-assets/releases/tag/issue-998-assets-v1.0.1)
+  report immutable status. `gh release verify` validated both attestations
+  against the same source commit. Each of the five attachments matched its
+  reviewed digest when downloaded without credentials.
+- A fresh source archive ran `python scripts/asset_trial.py --public --json`
+  with an independent archive root. Its two public manifests, credit records,
+  PDF and pixel digests matched the local rehearsal. The first batch restored
+  offline in a third checkout. In a separate warm-cache run, upgrading fetched
+  only rings. Repeating each fetch made zero network requests. A damaged file
+  was preserved and rejected.
+- On the test pages, both creator links in the first proof resolved to 1.0.0.
+  The revised page retained the steps link to 1.0.0 and linked the new rings
+  to 1.0.1. The restored page linked both credits to 1.0.0.
+- [Blit CI public trial](https://github.com/retroSoC/blit/actions/runs/49789103221)
+  exercised both published batches from a clean hosted checkout. The
+  verified 56-file Issue 000 package excluded the 998 trial files.
+
+The backup exercise used a separate directory on one machine. Off-machine
+recovery remains a prerequisite for regular publication.

@@ -193,13 +193,11 @@ the returned output directory. A normal run uses no network, no issue source
 checkout and no live release. Add `--backup <new-directory>` to retain the
 verified snapshots outside both repositories.
 
-After explicit approval, follow the draft and publication steps for
-`issue-998-assets-v1.0.0` and then `issue-998-assets-v1.0.1`. Confirm the
-first draft contains two PNGs and a manifest, the second one PNG and a
-manifest. Publish only the approved synthetic targets and license information.
-The proof PDFs are local tests. Do not upload them or tag the magazine.
+The [two test batches](reviews/First-party-assets.md) have already been
+published. Preserve their tags and manifest bytes for repeatable tests.
+The trial PDFs stay local. Do not upload them or tag the magazine.
 
-After both releases are public, run `python scripts/asset_trial.py --public --json`
+To verify both public releases, run `python scripts/asset_trial.py --public --json`
 and run Blit CI manually with `public_asset_trial` selected. The public trial
 requires the pinned public manifests and fetches each version in a fresh
 temporary checkout. It must fail if either release is unavailable. It restores

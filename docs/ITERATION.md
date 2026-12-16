@@ -50,6 +50,35 @@ post-merge duration separately if needed. The [initial baseline](reviews/M3-clos
 covers ten deliveries. Continue recording genuine work without splitting
 changes to reach the comparison threshold.
 
+## Delivery checkpoint · 16 December 2026
+
+At the end of PR #30, the local task log contained two non-overlapping
+groups of ten verified patch deliveries. The clock runs from delivery
+of a prepared patch through its first reviewable CI result. It excludes
+writing the patch and merging it. This is a fixed snapshot. Later log
+entries change the rolling comparison.
+
+| Median duration in seconds | PRs #11–20 | PRs #21–30 |
+| --- | ---: | ---: |
+| Prepared patch to review | 136 | 228 |
+| First CI job start to last job finish | 72 | 169 |
+| Environment and fault tests | 13 | 79.5 |
+| PR comparison step | 18.5 | 38.5 |
+
+Both groups recorded 10 first-pass successes and zero manual interventions,
+unauthorized merges, private leaks, unexpected equivalence failures or stale
+branches. Median delivery took about 68% longer. The CI step medians come
+from the runs linked in the task log and are not additive.
+
+The longest second-group delivery was [#22](https://github.com/retroSoC/blit/actions/runs/49734518242)
+at 271 seconds. It introduced the 32-page edition and included a 25-second
+lab run. [#21](https://github.com/retroSoC/blit/actions/runs/49692182776)
+still built the shorter edition. For comparison, [#27](https://github.com/retroSoC/blit/actions/runs/49785867702)
+spent 82 seconds on environment and fault tests and two seconds on the
+separately timed comparison input fetch. Page counts and test workloads
+changed between cohorts. The data do not isolate a cost for asset hosting.
+Retain the verification gates and profile repeated builds before changing them.
+
 ## Skill evaluations
 
 [Cases](../tests/skill_cases.json) are ordered as explicit, implicit, failure
