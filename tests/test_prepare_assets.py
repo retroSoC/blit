@@ -123,6 +123,25 @@ class PublicationBatch(TestCase):
         self.assertFalse(self.credits.exists())
         self.assertEqual(read_json(output), read_json(stage / "credits.json"))
 
+    def test_immutable_batch_name_and_changed_license(self):
+        one = self.stage("1.0.0")
+        write_json(self.credits, read_json(one / "credits.json"))
+        with self.assertRaisesRegex(ValueError, "PATCH"):
+            self.stage("1.0.2")
+        self.rows[0]["creator"] = "Changed author"
+        write_json(self.source, dict(schema_version=1, assets=self.rows))
+        with self.assertRaisesRegex(ValueError, "original asset"):
+            self.stage("1.0.1")
+
+    def test_reject_incomplete_remote_batch(self):
+        self.stage("1.0.0")
+        incomplete = dict(isDraft=True, tagName="issue-998-assets-v1.0.0", assets=[])
+        with patch.dict(os.environ, {}, clear=True), patch("prepare_assets.gh",
+                side_effect=['{"enabled":true}', "a"*40, "draft", json.dumps(incomplete)]) as gh:
+            with self.assertRaisesRegex(ValueError, "Draft verification"):
+                draft("998", "1.0.0")
+            self.assertEqual(gh.call_count, 4)
+
     def test_draft_only_and_check_remote_digests(self):
         stage = self.stage("1.0.0")
         response = dict(isDraft=True, tagName="issue-998-assets-v1.0.0",

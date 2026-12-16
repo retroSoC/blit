@@ -91,6 +91,9 @@ def check_download(number, asset):
             f"Invalid size for {name}, maximum 64 MiB")
     require(all(isinstance(asset.get(k), str) and asset[k].strip() for k in
                 ("creator", "credit_text", "license", "title", "modifications", "accessed"))
+            and isinstance(asset.get("license_url"), str)
+            and urlsplit(asset["license_url"]).scheme == "https"
+            and urlsplit(asset["license_url"]).hostname
             and asset.get("used_in") and isinstance(asset["used_in"], list)
             and all(isinstance(s, str) and s.strip() for s in asset["used_in"]),
             f"Incomplete release attribution: {name}")

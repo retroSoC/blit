@@ -81,6 +81,27 @@ class ReleaseDownload(TestCase):
             get.assert_not_called()
         self.assertEqual(check_download("998", self.record), len(self.data))
 
+    def test_large_streaming_input_and_offline_rejection(self):
+        # First-party exports may exceed the 16 MiB third-party cap.
+        payload = b"x" * (16 * 1024 * 1024 + 1)
+        record = release(payload)
+        write_json(self.manifest, dict(assets=[record]))
+
+        class Chunked(BytesIO):
+            def read(self, n=-1):
+                if not 0 < n <= 128 * 1024:
+                    raise AssertionError("Read the attachment in bounded chunks")
+                return super().read(n)
+
+        with patch("fetch_assets.download", return_value=Chunked(payload)):
+            self.assertEqual(fetch("998")["fetched"], ["chip"])
+        self.assertEqual(self.path.stat().st_size, len(payload))
+        self.path.unlink()
+        with patch("fetch_assets.download") as remote:
+            with self.assertRaisesRegex(ValueError, "Missing pinned cache"):
+                fetch("998", offline=True)
+            remote.assert_not_called()
+
     def test_one_anonymous_github_redirect_only(self):
         cdn = "https://release-assets.githubusercontent.com/path?signature=example"
         first = Request(self.record["download_url"], headers={"Authorization": "test"})

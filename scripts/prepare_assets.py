@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
 from asset_records import (FIRST_LIMIT, IMAGE, MIB, RELEASES, REPO, SLUG, check_download,
@@ -151,7 +152,8 @@ def prepare(number, version, folder, previous=None):
         write_json(upload / "manifest.json", dict(schema_version=1, issue=number, tag=tag, assets=delta))
         require((upload / "manifest.json").stat().st_size <= MIB, "Split this batch into smaller manifests")
         write_json(stage / "credits.json", dict(schema_version=1, assets=list(prior.values())))
-        stage.rename(dest)
+        # Copy so Windows inherits the destination ACL instead of the private temp ACL.
+        shutil.copytree(stage, dest, copy_function=shutil.copyfile)
     return dict(message=f"Review {dest}. No upload performed.", directory=dest.as_posix(),
                 changed=[row["id"] for row in delta], reused=reused,
                 manifest_sha256=digest(dest / "upload/manifest.json"))
@@ -214,8 +216,11 @@ def import_release(number, version):
     tag = tag_for(number, version)
     stage = confined(Path("build") / number / "asset-batches" / tag, Path("build") / number)
     validate_stage(number, tag, stage)
-    with download(f"{RELEASES}/download/{tag}/manifest.json") as response:
-        data = response.read(MIB + 1)
+    try:
+        with download(f"{RELEASES}/download/{tag}/manifest.json") as response:
+            data = response.read(MIB + 1)
+    except HTTPError as error:
+        raise ValueError(f"Public manifest unavailable for {REPO} {tag} (HTTP {error.code})") from error
     require(len(data) <= MIB and data == (stage / "upload/manifest.json").read_bytes(),
             "Published manifest differs from the staged batch")
     credits = read_json(stage / "credits.json")

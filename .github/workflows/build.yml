@@ -6,6 +6,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      public_asset_trial:
+        description: Verify both published Issue 998 asset batches anonymously
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -116,6 +122,11 @@ jobs:
           python scripts/fetch_assets.py 000
           python scripts/doctor.py
           python -m unittest discover -s tests -v
+      - name: Restore the earlier 998 asset batch offline
+        run: python scripts/asset_trial.py --json
+      - name: Verify published 998 release assets
+        if: github.event_name == 'workflow_dispatch' && inputs.public_asset_trial
+        run: python scripts/asset_trial.py --public --json
       - name: Build and check the default edition
         run: |
           python scripts/build.py 000

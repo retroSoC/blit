@@ -85,8 +85,12 @@ Use `python scripts/build.py 000 --private-cover` only for local review with
 the four registered PNGs. The isolated output folder is `build/000/private/`.
 The compiler never downloads images. Never upload the parent tree recursively.
 
-For original photography and large exports, follow the separate
-[first-party publication workflow](ASSETS.md).
+For original photos and large exports, follow the [first-party workflow](ASSETS.md).
+The same fetch command accepts pinned blit-assets records. Use
+`python scripts/fetch_assets.py 000 --check` for a read-only audit.
+Keep the ignored `first-party/` directories separate from upstream `web/`
+files. CI checks new blobs and runs a local [998 exercise](ASSETS.md#issue-998-trial).
+The optional public check needs two separately approved test releases.
 
 ### Public third-party assets
 

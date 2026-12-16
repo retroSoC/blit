@@ -2,26 +2,16 @@
 
 ## M3.7 — First-Party Asset Management
 
-- [ ] Define first-party asset ownership, attribution, storage,
-      size limits, publication approval and archival rules.
-- [ ] Establish the public retroSoC/blit-assets repository with
-      contribution guidance, licensing records, protected development
-      and immutable GitHub Releases.
-- [ ] Extend the issue credits and unified asset downloader to support
-      pinned first-party release assets, verified redirects, SHA-256
-      checks, ignored local caches and offline reconstruction.
-- [ ] Implement publication-asset preflight, incremental batch manifests
-      and explicitly authorized draft uploads. Keep final publication
-      under human control.
-- [ ] Add local and CI checks for prohibited asset commits, transient
-      large files, the 1 MiB default limit and reviewed exceptions.
-- [ ] Complete a public end-to-end trial with original test assets,
-      two incremental releases, anonymous downloads, clean-checkout
-      CI, offline builds and recovery of an earlier asset version.
-- [ ] Verify independent backups and restoration. Preserve the accepted
-      36-page Issue 000 rendering and existing third-party asset policy.
-- [ ] Update production guidance, contributor documentation, relevant
-      repository Skills and acceptance evidence.
+- [ ] Complete the protected remote rollout of the [asset workflow](docs/ASSETS.md).
+      Confirm the public retroSoC/blit-assets repository, required policy
+      check, branch rules and immutable releases. Verify both repositories
+      on their actual main branches.
+- [ ] With explicit approval for each release, upload the [two 998 batches](docs/reviews/First-party-assets.md) as drafts. Check
+      attachment digests and obtain maintainer publication of versions
+      1.0.0 and 1.0.1.
+- [ ] Verify both public manifests, anonymous downloads and offline
+      restoration from the published files. Run the clean hosted CI trial,
+      record its proof and close the remaining M3.7 items.
 
 ## M4 — Issue 001
 
@@ -29,6 +19,7 @@
 - [ ] Replace cover placeholders and prototype teaching copy with accepted work.
 - [ ] Verify technical claims, visual layout, contributor credits and redistribution
       terms for every source asset and for the resulting PDF.
+- [ ] Verify an off-machine backup and restoration before the first regular release.
 - [ ] Prepare a versioned package from a reviewed commit. Publish only with explicit
       authorization and preserve the revision history.
 

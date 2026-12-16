@@ -19,6 +19,12 @@ link on each page of use, including covers and thumbnails. Confirm that the
 download script retrieves the files and that no commit in the change adds
 the assets or copies to Git history.
 
+Check first-party releases against their fixed tag, exact filename, creator
+and digest. Run `python scripts/check_asset_policy.py --staged` before commit
+and `python scripts/check_asset_policy.py --base origin/main` before push.
+Verify recovery with `python scripts/asset_trial.py --json`. Claim a hosted
+trial only after a successful public run against both approved 998 releases.
+
 For layout changes inspect the actual PDF, affected pages, neighboring
 even/odd spreads and small labels. Record evidence, failure locations and
 questions for the editor. Machine checks do not grant editorial or release

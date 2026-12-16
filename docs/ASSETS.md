@@ -182,3 +182,28 @@ the review in Blit, and `approved` set to true. Check the evidence in that
 review. Only an entry already in the trusted base permits the file in a
 later PR. Modified bytes need a fresh decision. A size exception cannot
 authorize a prohibited type. The register never authorizes a release.
+
+## Issue 998 trial
+
+Run `python scripts/asset_trial.py --json`. It generates two deterministic
+original targets under the ignored test build tree. Version 1.0.0 contains
+both. Version 1.0.1 changes only the rings. Inspect both drafts under
+`build/998/asset-batches/` and the two proof pages and restored version under
+the returned output directory. A normal run uses no network, no issue source
+checkout and no live release. Add `--backup <new-directory>` to retain the
+verified snapshots outside both repositories.
+
+After explicit approval, follow the draft and publication steps for
+`issue-998-assets-v1.0.0` and then `issue-998-assets-v1.0.1`. Confirm the
+first draft contains two PNGs and a manifest, the second one PNG and a
+manifest. Publish only the approved synthetic targets and license information.
+The proof PDFs are local tests. Do not upload them or tag the magazine.
+
+After both releases are public, run `python scripts/asset_trial.py --public --json`
+and run Blit CI manually with `public_asset_trial` selected. The public trial
+requires the pinned public manifests and fetches each version in a fresh
+temporary checkout. It must fail if either release is unavailable. It restores
+the first version into a third checkout without networking and checks the
+page pixels. The ordinary PR workflow runs the local exercise, which cannot
+substitute for anonymous hosted verification. Neither mode changes Issue 000
+or adds files to its 56-file package.
