@@ -36,7 +36,9 @@ severity and suggested next check. Include a no-problem observation where
 appropriate. Ask the editor to distinguish release blockers from preferences.
 Review evidence should identify which pages were actually inspected.
 
-The project owner [accepted both proofs](reviews/M3-closeout.md) for the earlier M3 milestone. The [32-page edition](reviews/Sections-32.md) was approved separately.
+The [36-page approval](reviews/Profiles-36.md) identifies the current
+reference proof. Keep the earlier [32-page decision](reviews/Sections-32.md)
+and [M3 sign-off](reviews/M3-closeout.md) tied to their original revisions.
 Use further reader sessions for continuous improvement. Record only actual
 observations, preserve the identity of the tested proof and give each
 outstanding issue an owner. Automated checks and agent reviews cannot

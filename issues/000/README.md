@@ -1,6 +1,7 @@
 # Blit Prototype 0
 
-Issue 000 is an English, 36-page design proof. It has no publication date.
+The [approved 36-page English proof](../../docs/reviews/Profiles-36.md)
+is the design baseline for Issue 000. It has no publication date.
 The eight-page [accepted precursor](https://github.com/retroSoC/blit/tree/180f1f70b9a505c653d3572abc79a6ba4e44baa8)
 and its [review](REVIEW.md) remain historical evidence. The earlier 32-page edition
 has a separate [acceptance record](../../docs/reviews/Sections-32.md).

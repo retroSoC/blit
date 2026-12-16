@@ -1,8 +1,25 @@
 # Issue 000 independent profiles review
 
-16 December 2026. This is an engineering and editorial self-check of M3.6.
-The project owner's [32-page acceptance](Sections-32.md) still applies to
-that version only. This proof has no publication date or release authority.
+## Owner approval · 16 December 2026
+
+The project owner approved the 36-page Issue 000 proof and authorized
+the merge of [PR #24](https://github.com/retroSoC/blit/pull/24). This closes
+M3.6 and establishes the editorial and layout baseline. The prototype has
+no publication date or release authorization.
+
+| Evidence | Identifier |
+| --- | --- |
+| Reviewed source | [830bedfaa8e4f708e0199799ad7f1be7798e4729](https://github.com/retroSoC/blit/commit/830bedfaa8e4f708e0199799ad7f1be7798e4729) |
+| Reviewed public PDF SHA-256 | `3e06a968c2da5f9f10d72aa5ee1514f144a5113274311e969517fcecd3b97cfd` |
+| Squash merge | [56b1913](https://github.com/retroSoC/blit/commit/56b191383da34ba003d97bd134cfdde50d6efb55) |
+| Checks | [PR](https://github.com/retroSoC/blit/actions/runs/49755584893) and [main](https://github.com/retroSoC/blit/actions/runs/49759662322) |
+
+The reviewed source and merge have the same Git tree. After the merge,
+all 36 pages and the inspected PDF structure matched with the revision
+and clock normalized. Ordinary builds print their own revision on page 36.
+The hash above identifies the original proof, including its pre-review
+wording on pages 3 and 36. The [32-page acceptance](Sections-32.md) remains
+a separate historical record.
 
 ## Reading the changes
 
@@ -65,5 +82,5 @@ not benchmark the products, check inventory or establish an endorsement.
   feature detail, added 10–11 spread, shifted profiles at 34–37 and the
   closing reference on 38 pointing to 27. Keep these local.
 
-Use the PR for the tested revision, hosted job results and public artifact.
-The owner reviews the complete issue before it becomes the new visual baseline.
+The PR links the tested revision to the short-lived public artifact.
+Keep the reviewed source and PDF hash as the durable reference.
