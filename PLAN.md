@@ -1,23 +1,5 @@
 # Blit — pending work
 
-## M3 — live and human acceptance
-
-- [ ] With separate time-bounded authorization, exercise the hosted controller
-      in report-only mode on eligible, stale and denied PRs. Keep writes off
-      until a separately approved L1 trial can confirm the token, actual
-      squash merge, post-merge verification and branch cleanup.
-- [ ] Confirm the isolated non-author L2 review identity. Exercise a real
-      equivalence receipt, stale evidence rejection and protected handoff.
-      Use human review when independent evidence is unavailable.
-- [ ] Compare the first ten verified patch deliveries with a second,
-      non-overlapping group of ten [observations](docs/ITERATION.md).
-      Keep collecting until there are twenty comparable real tasks.
-- [ ] Obtain [reader and editor feedback](docs/READER-REVIEW.md) on the
-      verified public proof. Check navigation, code and small labels.
-- [ ] Have the editor review the ten-page rehearsal locally. Check the
-      continuation, both detail windows and the closing reference. Record
-      severity, owners and follow-up, then retest any blocking findings.
-
 ## M4 — Issue 001
 
 - [ ] Choose the editorial theme, contributors, human editor, sources and page budget.
@@ -26,3 +8,22 @@
       terms for every source asset and for the resulting PDF.
 - [ ] Prepare a versioned package from a reviewed commit. Publish only with explicit
       authorization and preserve the revision history.
+
+## Before enabling controlled merges
+
+- [ ] With a separate time-limited grant, run [hosted reports](docs/CONTROLLED-MERGE.md#acceptance-checklist)
+      on eligible, denied and stale PRs. Confirm that no write occurs.
+- [ ] After the reports pass, obtain separate approval for one L1 pilot.
+      Verify the token, exact squash, post-merge build and branch cleanup.
+      Disable writes and revoke the grant immediately after the trial.
+- [ ] Keep L2 manual. Before proposing a change to the writer, verify an
+      isolated non-author review host, a genuine equivalence receipt,
+      rejection of stale evidence and protected handoff. Require a separate
+      decision before enabling any automated L2 write.
+
+## Continuous improvement
+
+- [ ] Collect the second group of ten comparable [deliveries](docs/ITERATION.md)
+      and compare with the first group. Investigate outliers before changing policy.
+- [ ] Gather additional [reader feedback](docs/READER-REVIEW.md) on navigation,
+      code and small labels. Assign owners to issues and retest blockers.

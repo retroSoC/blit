@@ -98,12 +98,26 @@ class PolicyTests(unittest.TestCase):
     def test_authorized_docs(self):
         self.assert_merge()
 
-    def test_layout(self):
+    def test_layout_evidence_never_authorizes_a_write(self):
         self.layout()
-        with self.assertRaises(Denied):
+        with self.assertRaisesRegex(Denied, "independent review required"):
             self.snapshot()
         self.approve()
-        self.assert_merge()
+        expected = self.snapshot()
+        with self.assertRaisesRegex(Denied, "L2 requires manual delivery"):
+            control.merge(42, expected)
+        self.calls.assert_not_called()
+
+    def test_approved_layout_report_emits_no_writer_outputs(self):
+        from types import SimpleNamespace
+        self.layout()
+        self.approve()
+        self.api_data["pulls?base=main&state=open&per_page=100"] = [{"number": 42}]
+        with patch.object(control, "output") as emit:
+            report = control.main(SimpleNamespace(apply=None))
+            emit.assert_not_called()
+        self.assertEqual(report["decisions"], [{"pr": 42, "manual": "L2 requires manual delivery"}])
+        self.calls.assert_not_called()
 
     def test_classification(self):
         self.assertEqual(classify(["tests/fixtures/data/test.json"]), "L1")
@@ -155,11 +169,11 @@ class PolicyTests(unittest.TestCase):
     def test_review_binding(self):
         self.layout()
         self.approve()
-        expected = self.snapshot()
+        self.snapshot()
         for override in [dict(user={"id":10}), dict(state="DISMISSED"), dict(commit_id=FINAL),
                          dict(state="CHANGES_REQUESTED"), dict(body="{}"), dict(body="Looks good")]:
-            with patch.dict(self.reviews[0], override), self.assertRaises(Denied):
-                control.merge(42, expected)
+            with self.subTest(override=override), patch.dict(self.reviews[0], override), self.assertRaises(Denied):
+                self.snapshot()
         self.calls.assert_not_called()
 
     def test_queue_or_ambiguous_check(self):
@@ -256,10 +270,10 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual(json.loads(payload["body"]), record)
             self.reviews.append(dict(id=999, user={"id":20}, commit_id=HEAD,
                                      state="APPROVED", body=payload["body"]))
-            expected = self.snapshot()
+            self.snapshot()
             with patch.dict(self.artifact, name=f"blit-000-{TESTED}-same-{'9'*64}-1"):
-                with self.assertRaises(Denied):
-                    control.merge(42, expected)
+                with self.assertRaisesRegex(Denied, "conflicting review receipt"):
+                    self.snapshot()
             post.assert_called_once()
         self.calls.assert_not_called()
 

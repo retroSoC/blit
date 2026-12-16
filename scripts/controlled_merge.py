@@ -82,6 +82,13 @@ def evaluate(number, raw, *, reviewing=False):
                 grant_hash=hashlib.sha256(raw.encode()).hexdigest())
 
 
+def write_candidate(number, raw):
+    # Evidence collection stays available while L2 delivery remains manual.
+    result = evaluate(number, raw)
+    need(result["level"] == "L1", "L2 requires manual delivery")
+    return result
+
+
 def fingerprint(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
 
@@ -94,7 +101,7 @@ def merge(number, expected):
          and os.environ.get("GITHUB_EVENT_NAME") in {"schedule", "workflow_dispatch"}
          and os.environ.get("GITHUB_WORKFLOW_REF") == f"{REPO}/{CONTROL}@refs/heads/main",
          "not a trusted main run")
-    decision = evaluate(number, raw)
+    decision = write_candidate(number, raw)
     need(fingerprint(decision) == expected, "decision changed since read-only preflight")
     proof = decision["evidence"]
     need(api("actions/workflows/controlled-merge.yml")["state"] == "active", "kill switch active")
@@ -130,7 +137,7 @@ def main(args):
     for entry in items(f"pulls?base={BASE}&state=open&per_page=100"):
         number = int(entry["number"])
         try:
-            result = evaluate(number, raw)
+            result = write_candidate(number, raw)
         except Denied as error:
             decisions.append(dict(pr=number, manual=str(error)))
             continue
