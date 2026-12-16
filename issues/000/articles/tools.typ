@@ -16,9 +16,7 @@
   #set par(leading: 6.1pt, spacing: 6.3pt)
   #set text(size: 9.5pt)
   #let title = title-parts(article, 2)
-  #display(40pt, title.first())
-  #v(-.5mm)
-  #display(40pt, title.last(), color: plum)
+  #headline(title, 40pt, gap: -.5mm)
   #v(2mm)
   #text(size: 12pt, weight: 700)[You inherited a folder of design files. Which one can tell you where the logic ended up? Try these three stops.]
   #v(3mm)
@@ -34,9 +32,7 @@
     *Which shapes made it into the layout?* Open the GDS file and load the project’s layer properties. Hide one metal layer, then restore it. The shapes change on screen because you changed a view. The geometry in the file stays put. Save the layer settings with your notes so a classmate can reproduce the view.
   ]
   #v(3mm)
-  #block(fill: lilac, inset: 3.5mm, width: 100%)[
-    #label[Where to find these files]
-    #v(1mm)
+  #sidebar([Where to find these files], inset: 3.5mm)[
     These names come from the #source("flow")[*OpenROAD Flow Scripts tutorial*] for Ibex on #code[sky130hd]. Look under #code[results/sky130hd/ibex/base/]. Your flow version and design configuration can change the paths. This is a reading guide to the documented example.
   ]
 ]

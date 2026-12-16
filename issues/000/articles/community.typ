@@ -8,9 +8,7 @@
   #set par(leading: 6.6pt, spacing: 10pt)
   #place(top+right, dx: 3mm, dy: -1mm, image("../assets/blit.svg", width: 38mm, alt: "Blit"))
   #let title = title-parts(page, 2)
-  #display(48pt, title.first(), color: white)
-  #v(-.8mm)
-  #display(48pt, title.last(), color: gold)
+  #headline(title, 48pt, gap: -.8mm, dark: true)
   #v(3mm)
   #text(size: 13pt, weight: 700)[What did you expect your circuit to do? What did it actually do? The distance between those answers can make a great story.]
   #v(4mm)
@@ -28,7 +26,7 @@
     #label([CONTRIBUTOR GUIDE], size: 10pt)
     #h(1fr)#display(11pt, link(issue.repository, issue.repository.replace("https://","")), color: ink, weight: 700)
     #v(1.4mm)
-    See #code[CONTRIBUTING.md] in the source tree. For a first exercise, change the blink period on page 7 and explain how you verified it.
+    See #code[CONTRIBUTING.md] in the source tree. For a first exercise, change the blink period on page #page-of(item("blink"), offset: 1) and explain how you verified it.
   ])
   #v(5mm)
   #line(length: 100%, stroke: .8pt+lilac)

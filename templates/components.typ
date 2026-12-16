@@ -10,3 +10,29 @@
     display(14pt, upper(body)))
   v(1.4mm)
 }
+
+// Callers choose the editorial break, size and optical gap for each page.
+#let headline(parts, size, gap: -1mm, dark: false) = {
+  display(size, parts.first(), color: if dark { white } else { ink })
+  v(gap)
+  display(size, parts.last(), color: if dark { gold } else { plum })
+}
+
+#let sidebar(title, body, fill: lilac, inset: 3mm, gap: 1mm) = block(
+  width: 100%, fill: fill, inset: inset, breakable: false, {
+    label(title)
+    if gap == auto { parbreak() } else { v(gap) }
+    body
+  })
+
+#let code-panel(source, title: none) = block(
+  fill: ink, width: 100%, breakable: false,
+  inset: if title == none { 3mm } else { (x: 3.2mm, y: 3.6mm) }, {
+    if title != none {
+      label(title, color: gold)
+      v(1.3mm)
+    }
+    set par(leading: 5.75pt, spacing: 0pt)
+    set text(font: mono, size: code-size, ligatures: false, fill: white)
+    for row in source.split("\n") { box(row); linebreak() }
+  })
