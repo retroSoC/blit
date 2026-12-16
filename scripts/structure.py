@@ -123,7 +123,7 @@ def records(number, edition, *, historical=False):
                     ("creator", "license", "credit_text", "modifications")),
                     f"Unresolved public credit: {name}")
             directory_for_asset = directory / "assets"
-        mode = kind(asset)
+        mode = kind(asset, historical=historical)
         if mode in ("web", "release"):
             check_download(number, asset)
             require(confined(asset["path"], directory_for_asset).is_file(),

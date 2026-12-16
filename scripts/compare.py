@@ -131,7 +131,7 @@ def compare(args):
         root = Path(tmp).resolve()
         extract_base(base, root)
         with chdir(root):
-            fetch(args.issue, cache=ROOT)
+            fetch(args.issue, cache=ROOT, historical=True)
         prior = render(root, binary, version, args.issue, out / "base", raster, label, epoch, historical=True)
         current = render(ROOT, binary, version, args.issue, out / "candidate", raster, label, epoch)
         result = differences(prior, current, out)

@@ -14,6 +14,8 @@ Identify affected tools or pages, public interfaces and compatibility impact.
 - Input, font, license and privacy checks
 - For web photos and other public third-party assets, confirm visible credits
   on every page of use, scripted downloads and no asset copies in this PR's commits
+- For first-party exports, record the pinned batch, creator credit, download
+  checks and any separately reviewed size exception. Keep originals private.
 - Independent review reference when applicable
 
 ## Remaining issues
