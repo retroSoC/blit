@@ -62,14 +62,14 @@ def install(stream, path, asset, limit):
         Path(temp.name).unlink(missing_ok=True)
 
 
-def fetch(number, *, cache=None, offline=False, check=False):
+def fetch(number, *, cache=None, offline=False, check=False, historical=False):
     directory = check_issue(number)
     assets = read_json(confined(directory / "credits.json", directory))["assets"]
     index(assets, "asset")
     queue = {}
     fetched, reused = [], []
     for asset in assets:
-        mode = kind(asset)
+        mode = kind(asset, historical=historical)
         if mode not in ("release", "web"):
             continue
         limit = check_download(number, asset)

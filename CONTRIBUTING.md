@@ -100,6 +100,11 @@ third-party assets, follow the [asset rules](LICENSING.md#4-third-party-assets).
 Keep generated PDF and PNG proofs under `build/` and distribute them through
 review artifacts or approved releases.
 
+Run `python scripts/check_asset_policy.py --staged` before committing and
+`python scripts/check_asset_policy.py --base origin/main` before pushing. The
+[asset policy](docs/ASSETS.md#git-checks) covers intermediate commits and
+reviewed size exceptions.
+
 Never commit credentials, private authorization messages, or reference
 publication files without redistribution rights. Inspect `git diff --cached`
 before committing. Ignore rules cannot remove a tracked file from history.

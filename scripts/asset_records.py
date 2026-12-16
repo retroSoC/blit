@@ -32,7 +32,7 @@ def check_tag(number, tag):
     require(tag == tag_for(number, tag.rpartition("-v")[2]), "Release tag and issue disagree")
 
 
-def kind(asset):
+def kind(asset, *, historical=False):
     """Preserve v1 credits for bundled originals, private inputs and upstream files."""
     first = asset.get("ownership") == "first-party" or asset.get("storage") == "github-release"
     if first or "first-party" in Path(asset["path"]).parts or "release_tag" in asset:
@@ -43,7 +43,13 @@ def kind(asset):
         require("download_url" not in asset, "Private inputs cannot be downloaded")
         return "private"
     if "download_url" in asset or "web" in Path(asset["path"]).parts:
+        require(asset.get("ownership", "third-party") == "third-party"
+                and asset.get("storage", "web") == "web", "Invalid upstream ownership")
         return "web"
+    require(historical or not asset.get("source_url"),
+            "External material needs a pinned download")
+    require(asset.get("ownership", "first-party") == "first-party"
+            and asset.get("storage", "git") == "git", "Invalid original ownership")
     return "original"
 
 

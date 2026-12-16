@@ -102,6 +102,12 @@ jobs:
           typst-version: ${{ steps.compiler.outputs.version }}
       - name: Install pinned dependencies
         run: python -m pip install --only-binary=":all:" -r requirements.txt
+      - name: Check new commits and intermediate asset blobs
+        run: |
+          set -euo pipefail
+          base="$BLIT_BASE_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then base=HEAD^; fi
+          python scripts/check_asset_policy.py --base "$base"
       - name: Check PR title and commit subjects
         if: github.event_name == 'pull_request'
         run: python scripts/git_policy.py check-pr "$GITHUB_EVENT_PATH"

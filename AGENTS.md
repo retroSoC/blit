@@ -65,7 +65,9 @@ outputs. Re-run the example checks when lab inputs change.
 - Follow [first-party asset management](docs/ASSETS.md). Keep all photos
   and large binary exports outside both Git histories. Use approved
   versioned attachments, ignored caches and visible credits. Separate
-  permission to upload a draft from approval to publish it.
+  permission to upload a draft from approval to publish it. Run
+  `python scripts/check_asset_policy.py --staged` on the index and
+  `python scripts/check_asset_policy.py --base origin/main` on the proposed history.
 - Use MIT for original engineering tools, templates and executable examples.
   Original editorial prose and artwork use CC BY 4.0. Preserve third-party
   terms, attribution, modifications and provenance. Exclude unresolved assets

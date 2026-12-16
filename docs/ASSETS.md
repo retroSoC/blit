@@ -158,3 +158,27 @@ Restore the original issue source at its recorded revision, then run
 The original issue pins verify restored bytes. Run `--check`, rebuild offline
 and compare the proof. A same-machine recovery exercise proves the workflow
 only. Maintain a second copy in another failure domain before regular publication.
+
+## Git checks
+
+Before a commit run `python scripts/check_asset_policy.py --staged`. Before
+pushing run `python scripts/check_asset_policy.py --base origin/main`.
+The first reads the index, including bytes hidden by subsequent worktree
+edits. The second examines commits introduced since the base. CI checks
+the PR range or the previous push SHA. An addition followed by deletion in
+the same branch is still an introduction. Historical base files are untouched.
+
+The checks reject cache paths, photo and master formats, common disguised
+binaries, unregistered PNGs and incomplete public download records. PNGs
+must be lightweight original graphics with a matching issue or shared
+credit and SHA-256. File checks cannot determine ownership or tell every
+photograph from an illustration. Review the pixels and credit sources.
+
+For an exceptional original text source or pinned font over 1 MiB, obtain
+a separate human review of the path and SHA-256. In a dedicated PR add a
+v1 `.github/asset-size-exceptions.json` with an `exceptions` array. Each entry
+contains `path`, `sha256`, `reason`, `reviewer`, `review_url` pointing to
+the review in Blit, and `approved` set to true. Check the evidence in that
+review. Only an entry already in the trusted base permits the file in a
+later PR. Modified bytes need a fresh decision. A size exception cannot
+authorize a prohibited type. The register never authorizes a release.
