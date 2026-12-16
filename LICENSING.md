@@ -59,6 +59,20 @@ screenshots, chip layouts, logos, or other material. Record the creator,
 source, applicable license or permission, modifications, and required credit
 in `assets/credits.json` or the issue's `credits.json`.
 
+Two Blit rules apply to web photographs and all other publicly available
+third-party editorial assets, including illustrations, diagrams, screenshots,
+logos and datasets. They apply even when the license allows redistribution.
+
+1. Show a readable credit linked to the original source on every page
+   that uses the material. Include covers, contents thumbnails, repeated
+   uses and adaptations. The colophon and asset register supplement these
+   page credits.
+2. Keep the files out of Git history on every branch. This includes crops,
+   converted copies and copies embedded in source files. Commit the source
+   and rights records and the retrieval instructions. Use a separate
+   [download script](docs/PRODUCTION.md#public-third-party-assets) to fetch
+   the files into an ignored local cache before use.
+
 An exception notice records a rights situation; it does not grant permission.
 Public availability and a statement such as "copyright belongs to the author"
 are not, by themselves, redistribution permission. Unresolved assets stay

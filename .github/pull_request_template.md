@@ -12,6 +12,8 @@ Identify affected tools or pages, public interfaces and compatibility impact.
 - Commands, results, warnings and checks not run
 - Public proof location, pages and spreads actually inspected
 - Input, font, license and privacy checks
+- For web photos and other public third-party assets, confirm visible credits
+  on every page of use, scripted downloads and no asset copies in this PR's commits
 - Independent review reference when applicable
 
 ## Remaining issues

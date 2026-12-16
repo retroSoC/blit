@@ -83,14 +83,20 @@ required grant, independent identity or evidence is missing.
 
 ## Files and generated output
 
-Commit the manuscript, diagrams and attribution records. Keep photographs
-outside Git. For approved web inputs, add the origin, download URL, license,
-modifications, use sites and SHA-256 to the issue credits. Place a linked
-source on every page that uses the material, including the cover. Run
-`python scripts/fetch_assets.py 000` before the first build or test run. Keep generated PDF/PNG output under `build/` and distribute it through
-review artifacts or Releases. Keep previews containing photography outside Git as well.
+Commit your manuscript, original diagrams and attribution records. Keep
+photographs outside Git. For web photos and all other publicly available
+third-party assets, follow the [asset rules](LICENSING.md#4-third-party-assets).
+
+- Credit the original source with a visible link beside each use, including
+  cover images, contents thumbnails and repeated details.
+- Record the source, download URL, license, modifications, uses and SHA-256
+  in the issue credits. Fetch the files separately with the
+  [download script](docs/PRODUCTION.md#public-third-party-assets).
+  Never stage the files or their derivatives, even in a temporary commit.
+
+Keep generated PDF and PNG proofs under `build/` and distribute them through
+review artifacts or approved releases.
 
 Never commit credentials, private authorization messages, or reference
-publication files without redistribution rights. Git ignore rules do not
-remove a file that has already been tracked; inspect staged changes before
-committing.
+publication files without redistribution rights. Inspect `git diff --cached`
+before committing. Ignore rules cannot remove a tracked file from history.

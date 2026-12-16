@@ -85,21 +85,32 @@ Use `python scripts/build.py 000 --private-cover` only for local review with
 the four registered PNGs. The isolated output folder is `build/000/private/`.
 The compiler never downloads images. Never upload the parent tree recursively.
 
-### Downloaded photographs
+### Public third-party assets
 
-Run `python scripts/fetch_assets.py 000 --json` after checkout or archive
-extraction, before tests, compilation or comparison. This command alone
-needs network access for missing inputs. It reads each cleared public
-`download_url` in the issue's credits and checks the SHA-256 before
-installing the file under `issues/000/assets/<section>/web/`. The URLs
-point to original Wikimedia uploads and a specific SpacemiT documentation
-commit. Keep the photographic files and supplied notice out of Git.
-Give each image a visible credit linked to its source wherever it appears,
-including thumbnail uses. Record the original license and any cropping.
+Apply the [third-party asset rules](../LICENSING.md#4-third-party-assets)
+to web photos and other public third-party material regardless of file format.
+
+1. Check rights and record the asset in `issues/<issue>/credits.json`. Use
+   `source_url` for the page that identifies the work and its creator.
+   Use `download_url` for the actual file retrieved by the script.
+2. Run `python scripts/fetch_assets.py 000 --json` before the first build,
+   test or comparison. Substitute the relevant issue number. The script
+   verifies each download against its SHA-256 before installing it under
+   `issues/<issue>/assets/<section>/web/`. Keep these files and derived
+   copies out of Git history. Commit the records and reproducible scripts.
+3. Show a visible credit linked to `source_url` next to each use in the
+   PDF. Check every occurrence, including thumbnails, the cover and
+   captions for figures based on third-party data.
+
+The current downloader accepts JPEG and PNG files plus the registered
+SpacemiT license notice. It allows `upload.wikimedia.org` and
+`raw.githubusercontent.com`. For a new host or format, review the source
+and extend the downloader and its checks before using the asset. Never
+work around a rejected download by committing the file.
 
 Reuse a matching cache offline. If a file fails verification, move it aside
 and fetch again. If the upstream bytes changed, review the source, rights,
-crop and credits before updating a pin. Never substitute another photo
+modifications and credits before updating a pin. Never substitute another asset
 silently. The board detail has PNG bytes despite its upstream JPG suffix.
 The PDF attaches the upstream Apache license and copyright notice unchanged.
 The two site codes are local PNGs. Recheck their destinations after a site
@@ -152,7 +163,11 @@ Each asset record should contain:
 | `path` | Repository-relative asset path |
 | `title` | Human-readable title |
 | `creator` | Actual author/creator or rights holder |
-| `source_url` | Original source; null is allowed for unpublished original work |
+| `source_url` | Page linked in the credit, or null for unpublished original work |
+| `download_url` | Direct HTTPS URL for each separately downloaded file |
+| `accessed` | Date the external source was checked |
+| `sha256` | Expected digest of the downloaded bytes |
+| `repository_and_pdf` | Set to true only after checking both uses. The files still stay outside Git. |
 | `license` | SPDX identifier where applicable, or an explicit permission reference |
 | `license_url` | Applicable license or public permission link |
 | `modifications` | Cropping, redrawing, translation, etc. |
@@ -166,9 +181,10 @@ apply only to that build. Unidentified creators and licenses are null for
 excluded local proof images. Their SHA-256 digests identify the supplied files.
 Keep pending and excluded assets out of public releases. Private permission evidence is kept outside the public repo.
 
-Keep figure data and code where practical. A diagram or plot made from real
-data should retain its input, units, transformations, source, and generation
-method. Mark illustrative data near the figure.
+Keep original figure data and code where practical. For public third-party
+data, preserve the download record, units, transformations and generation
+method so the plot can be reproduced from the cache. Mark illustrative data
+near the figure.
 
 ## 5. Verification and review
 

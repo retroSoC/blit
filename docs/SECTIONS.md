@@ -46,9 +46,10 @@ Two-page departments close on their opening spread.
    Register the art in [credits.json](../issues/000/credits.json), including
    original names, permissions for both the repository and PDF, changes
    and attribution. Make the credited work easy to identify on the page.
-   For web photos, add a linked source next to every use and fetch the
-   registered files with `python scripts/fetch_assets.py 000`. Keep the web
-   cache out of Git. Update the colophon and retire unused records.
+   For web photos and other public third-party assets, link the source on
+   every page of use. Follow the [download workflow](PRODUCTION.md#public-third-party-assets)
+   and keep the files out of Git history. Update the colophon and retire
+   unused records.
 6. Run the [public checks](PRODUCTION.md#5-verification-and-review).
    Review every affected spread, including the next opening. Check the
    first and final sentences, figure sequence and all link destinations.
