@@ -6,11 +6,11 @@
   #let feature = item("layout")
   #jump(feature, block(width: 100%, height: 54mm, fill: plum, clip: true)[
     #place(left + top, dx: 58mm, dy: -6mm, rotate(-14deg,
-      image("../assets/die.svg", width: 90mm, alt: "Detail of the conceptual floorplan on page four")))
+      image("../assets/die.svg", width: 90mm, alt: "Detail of the conceptual floorplan on page " + str(page-of(feature)))))
     #place(left + top, dx: 4mm, dy: 4mm)[
       #label(feature.section, color: gold, size: 10pt)
       #v(2mm)
-      #display(48pt, "0"+str(feature.page), color: white)
+      #display(48pt, page-number(page-of(feature)), color: white)
       #v(2mm)
       #text(fill: white, size: 10pt, weight: 700)[What can you tell\ from a pattern?]
     ]
@@ -26,7 +26,7 @@
     line(length: 100%, stroke: .65pt+plum)
     v(1.5mm)
     jump(entry, grid(columns: (14mm, 52mm, 1fr), gutter: 3mm, align: horizon,
-      display(23pt, "0"+str(entry.page), color: plum),
+      display(23pt, page-number(page-of(entry)), color: plum),
       display(14.6pt, split-title(entry)),
       text(size: 9.3pt, entry.deck)))
     v(2.6mm)
