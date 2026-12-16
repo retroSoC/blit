@@ -80,3 +80,81 @@ Size and digest checks apply before installing any new file.
 
 Issue 000 needs no new metadata. Its upstream downloads retain their
 original two-host list, direct HTTPS requirement and 16 MiB cap.
+
+## Review and prepare a batch
+
+Use an isolated local folder with export images and a v1 `batch.json`.
+Supply only cleared files. Use the real creator and verified license for
+each record. The following illustrative record describes a synthetic target.
+
+```json
+{
+  "schema_version": 1,
+  "assets": [{
+    "id": "target", "title": "Calibration target",
+    "section": "demo", "file": "target.png", "used_in": ["demo"],
+    "creator": "Blit", "credit_text": "Blit", "modifications": "None",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "accessed": "2026-12-16", "rights_status": "cleared",
+    "repository_and_pdf": true
+  }]
+}
+```
+
+Review both disclosure and file distribution before setting the two
+rights fields. Use lowercase ASCII names, digits, hyphens or underscores,
+with a JPEG or PNG extension. Keep IDs stable. The checker rejects metadata
+containers including EXIF and text comments. It reads the actual image,
+checks dimensions and caps single-frame exports at 64 megapixels. Strip
+metadata in the editorial export process. Inspect the pixels for sensitive
+content and check attribution yourself.
+
+```sh
+python scripts/prepare_assets.py check --issue 998 --input <batch>
+python scripts/prepare_assets.py prepare --issue 998 --version 1.0.0 --input <batch>
+```
+
+The batch directory under `build/998/asset-batches/<tag>/` holds a proposed
+complete credits file. Its `upload/` subdirectory contains just the delta and
+a canonical public manifest. The tool appends a digest prefix to filenames.
+It rejects duplicate IDs or content. Reuse the same ID at multiple use sites.
+For an update, supply the changes and the next patch version. The previous
+complete issue credits are read by default. Use `--previous <credits.json>`
+for a separate working copy. Records omitted from a delta remain in place.
+An unchanged image keeps its original tag and credit. Review corrections
+to metadata in the issue records separately.
+
+## Draft and import
+
+The following commands describe separate operator actions. The first needs
+explicit authorization for a verified batch and a local authenticated GitHub
+CLI. It creates a draft against blit-assets main and checks the remote
+file list and digests. CI is prohibited from uploading. If the check fails,
+keep the draft private and inspect it. Never replace a published file.
+
+```sh
+python scripts/prepare_assets.py draft --issue 998 --version 1.0.0
+python scripts/prepare_assets.py import --issue 998 --version 1.0.0
+```
+
+Between these steps a maintainer reviews the files, license, hashes, tag
+and target commit and manually publishes the approved draft. The importer
+downloads the public manifest anonymously and verifies exact equality with
+the prepared copy. Review the resulting `import.json` against current
+issue credits before applying it. Do not commit a staging directory.
+Perform a fresh download, build and verification before accepting the edition.
+
+## Backup and recovery
+
+Run `python scripts/archive_assets.py 998 --output <new-directory>` against
+verified inputs. Select independent private storage outside Git. Save the
+reported credit digest separately with the issue source revision and the
+reviewed batch manifests. The snapshot includes public download records and
+files across batches. It excludes private inputs. Keep each version separate.
+
+Restore the original issue source at its recorded revision, then run
+`python scripts/fetch_assets.py 998 --offline --cache <new-directory>`.
+The original issue pins verify restored bytes. Run `--check`, rebuild offline
+and compare the proof. A same-machine recovery exercise proves the workflow
+only. Maintain a second copy in another failure domain before regular publication.
