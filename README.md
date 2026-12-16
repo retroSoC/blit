@@ -12,9 +12,10 @@ projects, including the algorithms and tools behind them.
 **Blit Prototype 0** is a 36-page English design proof with eight recurring
 departments. Its Cover Story is *Inside the Chip*. Two independent profiles
 of SpacemiT and XuanTie follow Community Builds on pages 32–35 and stay
-outside the contents. The [accepted 32-page proof](docs/reviews/Sections-32.md)
-remains the approved reference during review. The [earlier eight-page proof](docs/reviews/M3-closeout.md)
-remains available from its recorded Git revision.
+outside the contents. The [approved 36-page proof](docs/reviews/Profiles-36.md)
+is the editorial and layout baseline. The [32-page](docs/reviews/Sections-32.md)
+and [eight-page](docs/reviews/M3-closeout.md) proofs remain available from
+their recorded revisions.
 
 | I want to | Start here |
 | --- | --- |
