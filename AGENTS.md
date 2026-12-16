@@ -62,6 +62,10 @@ outputs. Re-run the example checks when lab inputs change.
   and thumbnails. Fetch the files separately by script into an ignored cache.
   Keep originals and derived copies out of Git history on every branch.
   Follow the [asset workflow](docs/PRODUCTION.md#public-third-party-assets).
+- Follow [first-party asset management](docs/ASSETS.md). Keep all photos
+  and large binary exports outside both Git histories. Use approved
+  versioned attachments, ignored caches and visible credits. Separate
+  permission to upload a draft from approval to publish it.
 - Use MIT for original engineering tools, templates and executable examples.
   Original editorial prose and artwork use CC BY 4.0. Preserve third-party
   terms, attribution, modifications and provenance. Exclude unresolved assets

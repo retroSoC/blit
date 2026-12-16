@@ -85,6 +85,9 @@ Use `python scripts/build.py 000 --private-cover` only for local review with
 the four registered PNGs. The isolated output folder is `build/000/private/`.
 The compiler never downloads images. Never upload the parent tree recursively.
 
+For original photography and large exports, follow the separate
+[first-party publication workflow](ASSETS.md).
+
 ### Public third-party assets
 
 Apply the [third-party asset rules](../LICENSING.md#4-third-party-assets)
