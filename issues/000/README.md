@@ -1,8 +1,8 @@
 # Blit Prototype 0
 
-Issue 000 is an English, 32-page design proof. It has no publication date.
+Issue 000 is an English, 36-page design proof. It has no publication date.
 The eight-page [accepted precursor](https://github.com/retroSoC/blit/tree/180f1f70b9a505c653d3572abc79a6ba4e44baa8)
-and its [review](REVIEW.md) remain historical evidence. The expanded edition
+and its [review](REVIEW.md) remain historical evidence. The earlier 32-page edition
 has a separate [acceptance record](../../docs/reviews/Sections-32.md).
 
 ## Editing map
@@ -25,7 +25,9 @@ Keep a single manuscript per entry.
 | 22–25 | [Workshop](articles/blink.typ) | Imported RTL, lab commands and simulated timing |
 | 26–29 | [Hardware Tour](articles/hardware.typ) | An annotated original Raspberry Pi Pico |
 | 30–31 | [Community Builds](articles/community.typ) | Three public robot projects |
-| 32 | [Back cover](articles/back-cover.typ) | Contact route, provenance and terms |
+| 32–33 | [SpacemiT](articles/spacemit.typ) | K3 at the edge and V100 in servers |
+| 34–35 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, decode width and vector registers |
+| 36 | [Back cover](articles/back-cover.typ) | Contact route, provenance and terms |
 
 The [lab notes](../../examples/blink/README.md) explain how to reproduce the
 simulation and mutation. The [production guide](../../docs/PRODUCTION.md)
@@ -34,7 +36,11 @@ sources, changes, rights and locations of artwork and data.
 
 ## Editions and reuse
 
-`python scripts/build.py 000` uses distributable assets. Original editorial
+First run `python scripts/fetch_assets.py 000` to populate the ignored
+`assets/<section>/web/` folders. Run `python scripts/build.py 000` offline
+after that. The insert profiles carry their own photo credits, sources
+and QR links. The two website codes are small local PNGs derived from
+the site URLs in the issue record. Original editorial
 text and artwork use [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt). The
 [MIT license](../../LICENSE) covers the templates, tools and executable
 examples. Photographs and fonts retain their individual terms.

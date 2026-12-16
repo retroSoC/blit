@@ -44,6 +44,9 @@ jobs:
           typst-version: ${{ steps.compiler.outputs.version }}
       - name: Install pinned dependencies
         run: python -m pip install --only-binary=":all:" -r requirements.txt
+      - name: Fetch pinned public photographs
+        if: github.event_name == 'pull_request'
+        run: python scripts/fetch_assets.py 000
       - name: Compare PR with its base
         id: compare
         run: |
@@ -104,6 +107,7 @@ jobs:
         run: python scripts/git_policy.py check-pr "$GITHUB_EVENT_PATH"
       - name: Validate environment and run fault tests
         run: |
+          python scripts/fetch_assets.py 000
           python scripts/doctor.py
           python -m unittest discover -s tests -v
       - name: Build and check the default edition

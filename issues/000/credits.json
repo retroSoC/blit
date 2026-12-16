@@ -412,7 +412,7 @@
     },
     {
       "id": "wafer",
-      "path": "issues/000/assets/feature/wafer.jpg",
+      "path": "issues/000/assets/feature/web/wafer.jpg",
       "title": "Silicon wafer in reflected light",
       "creator": "Le hollandais volant",
       "source_url": "https://commons.wikimedia.org/wiki/File:Silicon_wafer_close_view.jpg",
@@ -427,11 +427,12 @@
       "rights_status": "cleared",
       "repository_and_pdf": true,
       "sha256": "b38b899583654c205bf859c3e5a38ad70c5b7a98608388931b1dc71f49369622",
-      "photo_label": "Wafer detail"
+      "photo_label": "Wafer detail",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Silicon_wafer_close_view.jpg"
     },
     {
       "id": "disk",
-      "path": "issues/000/assets/feature/disk.jpg",
+      "path": "issues/000/assets/feature/web/disk.jpg",
       "title": "A circular silicon wafer",
       "creator": "Inductiveload",
       "source_url": "https://commons.wikimedia.org/wiki/File:Silicon_wafer.jpg",
@@ -447,11 +448,12 @@
       "rights_status": "cleared",
       "repository_and_pdf": true,
       "sha256": "384d68bbd3e0e8acecd21d5b92f9a465633e4ec6fc9f3824455e3ad10e39224d",
-      "photo_label": "Whole wafer"
+      "photo_label": "Whole wafer",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Silicon_wafer.jpg"
     },
     {
       "id": "diode",
-      "path": "issues/000/assets/workshop/red-led.jpg",
+      "path": "issues/000/assets/workshop/web/red-led.jpg",
       "title": "Red through-hole LED",
       "creator": "Evan-Amos",
       "source_url": "https://commons.wikimedia.org/wiki/File:Electronic-Component-Red-LED.jpg",
@@ -461,16 +463,18 @@
       "modifications": "Original JPEG retained. Scaled and cropped in the layout. Crops retain the source terms.",
       "credit_text": "Evan-Amos",
       "used_in": [
-        "blink"
+        "blink",
+        "contents"
       ],
       "rights_status": "cleared",
       "repository_and_pdf": true,
       "sha256": "06b67d280406eac3d82378f23cb932f193ba8687e46cf0fc43e3fa862ddfb144",
-      "photo_label": "Red LED"
+      "photo_label": "Red LED",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Electronic-Component-Red-LED.jpg"
     },
     {
       "id": "pico",
-      "path": "issues/000/assets/hardware/pico.jpg",
+      "path": "issues/000/assets/hardware/web/pico.jpg",
       "title": "Raspberry Pi Pico, reverse and component sides",
       "creator": "Ogidya",
       "source_url": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_top_and_bottom.jpg",
@@ -487,11 +491,12 @@
       "rights_status": "cleared",
       "repository_and_pdf": true,
       "sha256": "24cce2d49d5ac571047907197756c5ffb81f97f008a502a51c123c1497b97c28",
-      "photo_label": "Pico"
+      "photo_label": "Pico",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Raspberry_Pi_Pico_top_and_bottom.jpg"
     },
     {
       "id": "poppy",
-      "path": "issues/000/assets/community/poppy.jpg",
+      "path": "issues/000/assets/community/web/poppy.jpg",
       "title": "Poppy Humanoid, full body",
       "creator": "Inria / Poppy-project.org / Photo H. Raguet",
       "source_url": "https://commons.wikimedia.org/wiki/File:Open-Source_3D_printed_Poppy_humanoid_robot.jpg",
@@ -508,7 +513,136 @@
       "rights_status": "cleared",
       "repository_and_pdf": true,
       "sha256": "ba3875cb15c22437835f6cab2d63782ce87d8bc6f198c728d23e50ef1b80b658",
-      "photo_label": "Poppy Humanoid"
+      "photo_label": "Poppy Humanoid",
+      "short_credit": "H. Raguet",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Open-Source_3D_printed_Poppy_humanoid_robot.jpg"
+    },
+    {
+      "id": "spacemit-qr",
+      "path": "issues/000/assets/spacemit/site.png",
+      "title": "QR code for https://www.spacemit.com/",
+      "creator": "Blit",
+      "source_url": null,
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Encoded from sp-site with Segno 1.6.6, error M, scale 12 and four-module border.",
+      "credit_text": "Blit",
+      "used_in": [
+        "spacemit"
+      ],
+      "rights_status": "cleared",
+      "sha256": "c54e790cf6a081cd676c9f325a29d258fcac1828cd9f2ed795f099d34837b1b6"
+    },
+    {
+      "id": "xuantie-qr",
+      "path": "issues/000/assets/xuantie/site.png",
+      "title": "QR code for https://www.xrvm.com/",
+      "creator": "Blit",
+      "source_url": null,
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Encoded from xt-site with Segno 1.6.6, error M, scale 12 and four-module border.",
+      "credit_text": "Blit",
+      "used_in": [
+        "xuantie"
+      ],
+      "rights_status": "cleared",
+      "sha256": "3a9fc703f83a3861386750c9aa46aebfcc56af82fb7c5c5d9063a7fbbecf3a98"
+    },
+    {
+      "id": "k3-kit",
+      "path": "issues/000/assets/spacemit/web/com260.png",
+      "title": "Detail of the SpacemiT K3-CoM260 developer kit carrier",
+      "creator": "SpacemiT docs-ros contributors. Repository copyright 2025 Chen Zhaoqi.",
+      "source_url": "https://github.com/spacemit-com/docs-ros/blob/f222dee17f0154b6685854364441e0581be14b17/en/k3/02-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/assets/com260_button.jpg",
+      "accessed": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/spacemit-com/docs-ros/blob/f222dee17f0154b6685854364441e0581be14b17/LICENSE",
+      "modifications": "Detail cropped in layout from the board interface photograph. Original bytes unchanged.",
+      "credit_text": "SpacemiT docs-ros",
+      "used_in": [
+        "spacemit"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "e442249a2a2e8e4cb635cbd70b57d7dba7b9fef4b43cb2b0af054018bb74befa",
+      "download_url": "https://raw.githubusercontent.com/spacemit-com/docs-ros/f222dee17f0154b6685854364441e0581be14b17/en/k3/02-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/assets/com260_button.jpg"
+    },
+    {
+      "id": "sp-notice",
+      "path": "issues/000/assets/spacemit/web/Apache-2.0.license",
+      "title": "SpacemiT documentation license and original copyright notice",
+      "creator": "SpacemiT docs-ros contributors. Repository copyright 2025 Chen Zhaoqi.",
+      "source_url": "https://github.com/spacemit-com/docs-ros/blob/f222dee17f0154b6685854364441e0581be14b17/LICENSE",
+      "accessed": "2026-12-16",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/spacemit-com/docs-ros/blob/f222dee17f0154b6685854364441e0581be14b17/LICENSE",
+      "modifications": "Unmodified upstream text attached to the PDF.",
+      "credit_text": "SpacemiT docs-ros",
+      "used_in": [
+        "spacemit"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "196c6b3ba47e7cc68e6486ce87025687f1c90e77c9d848ed137a7c195426a61d",
+      "download_url": "https://raw.githubusercontent.com/spacemit-com/docs-ros/f222dee17f0154b6685854364441e0581be14b17/LICENSE"
+    },
+    {
+      "id": "nersc",
+      "path": "issues/000/assets/spacemit/web/nersc.jpg",
+      "title": "Front of server racks at NERSC, 2011",
+      "creator": "Derrick Coetzee",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg",
+      "accessed": "2026-12-16",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Original file unchanged. Scaled and cropped in layout. Crop retains CC0.",
+      "credit_text": "Derrick Coetzee",
+      "used_in": [
+        "spacemit"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "5555cef940402c6e2f7e61236af44c620acb7a906febdf67a613ad178b33ed0e",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Front_of_server_racks_at_NERSC.jpg"
+    },
+    {
+      "id": "cables",
+      "path": "issues/000/assets/xuantie/web/cables.jpg",
+      "title": "Wikimedia Foundation Servers 2015-88, network cabling",
+      "creator": "Victor Grigas",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers_2015-88.jpg",
+      "accessed": "2026-12-16",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "Original file unchanged. Scaled and cropped in layout. Crop retains CC-BY-SA-3.0.",
+      "credit_text": "Victor Grigas",
+      "used_in": [
+        "xuantie"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "efeb5589a36a8b2aab6a595bc1b56e9bb145a66cb69ff73318d5cd0d47e32bdc",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Wikimedia_Foundation_Servers_2015-88.jpg"
+    },
+    {
+      "id": "th1520",
+      "path": "issues/000/assets/xuantie/web/th1520.jpg",
+      "title": "T-Head TH1520 system on chip",
+      "creator": "Popolon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:THead_TH1520.jpeg",
+      "accessed": "2026-12-16",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Original file unchanged. Scaled and cropped in layout. Crop retains CC-BY-SA-4.0.",
+      "credit_text": "Popolon",
+      "used_in": [
+        "xuantie"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "07dbca31bbad8b74bfbdad0ec424d7f5d189fcd206270065760d7566dfd922c8",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/THead_TH1520.jpeg"
     }
   ]
 }

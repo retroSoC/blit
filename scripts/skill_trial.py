@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Prepare one disposable, offline Blit task. No model, grades or network calls."""
+from contextlib import chdir
 import io
 import os
 from pathlib import Path
@@ -11,6 +12,7 @@ import zipfile
 
 from common import (ROOT, cli, compiler, confined, digest, git, packages, parser,
                     read_json, write_json)
+from fetch_assets import fetch
 from structure import require
 
 CASES = Path("tests/skill_cases.json")
@@ -52,6 +54,9 @@ def prepare(args):
     folder = (trial / "repo").resolve()
     folder.mkdir()
     export(folder, revision)
+    # Reuse only manifest-pinned public bytes. The trial itself stays offline.
+    with chdir(folder):
+        fetch("000", cache=ROOT, offline=True)
     require(not (folder / CASES).exists(), "Unexpected scoring data in trial")
     # No remotes, hooks or personal account configuration in the synthetic Git history.
     env = {k: v for k, v in os.environ.items() if k in

@@ -15,7 +15,7 @@
 - Design reference: the rich editorial design of Make, adapted into an original
   Blit identity and using Blit content and legally usable assets.
 - The initial eight-page prototype established the format. The expanded
-  Issue 000 has 32 pages. Regular issues set their own page budgets.
+  Issue 000 has 36 pages. Regular issues set their own page budgets.
 
 ## Working defaults
 
@@ -68,7 +68,7 @@ real authoring need and one deterministic conversion path.
 
 Display **Blit Prototype 0** and Issue **000**. Reserve **001** for the
 first regular issue. The [page guide](../issues/000/README.md) lists the
-32-page allocation. Choose one Cover Story per issue. Keep the eight
+36-page allocation including two unlisted brand profiles. Choose one Cover Story per issue. Keep the eight
 [reporting formats](SECTIONS.md) independent of their subjects. Each
 department can cover silicon, AI, algorithms, embedded systems or robotics.
 

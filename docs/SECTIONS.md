@@ -32,8 +32,8 @@ Two-page departments close on their opening spread.
 2. Set `page` to the physical start and `pages` to the full allocation.
    Plan contiguous even/odd pairs between the two-page index and the
    closing credits. Insert a complete pair and advance all later starts
-   by two for a longer edit. The approved Issue 000 production target
-   remains fixed at 32 while experiments run in disposable copies.
+   by two for a longer edit. The Issue 000 production target
+   remains fixed at 36 while experiments run in disposable copies.
 3. Set `break_after` to the number of words in the first display line
    where a title is split. Look at both lines at final size. For the cover
    story also update the cover record and inspect its hand-fitted teasers.
@@ -46,7 +46,9 @@ Two-page departments close on their opening spread.
    Register the art in [credits.json](../issues/000/credits.json), including
    original names, permissions for both the repository and PDF, changes
    and attribution. Make the credited work easy to identify on the page.
-   Update the back cover for changed photographs. Retire unused records.
+   For web photos, add a linked source next to every use and fetch the
+   registered files with `python scripts/fetch_assets.py 000`. Keep the web
+   cache out of Git. Update the colophon and retire unused records.
 6. Run the [public checks](PRODUCTION.md#5-verification-and-review).
    Review every affected spread, including the next opening. Check the
    first and final sentences, figure sequence and all link destinations.
@@ -105,5 +107,5 @@ uses the same four pages for a different question and a landscape drawing.
 The [extension](../tests/fixtures/reflow/extension.typ) adds a paper exercise.
 Check the two independent views of X and Y on page 7 and the new spread
 on pages 10–11. Look for the lab on page 24, the full listing on 26,
-the trace on 27 and the closing reference on 34. Preserve these results
+the trace on 27, profiles on 34–37 and the closing reference on 38. Preserve these results
 locally and keep the regular issue inputs unchanged.

@@ -13,7 +13,7 @@
   #intro(size: 14pt)[Start with a picture of a chip. How much can you learn before you need the design files?]
   #v(3mm)
   #picture("wafer", width: 100%, height: 66mm, fit: "cover")
-  #caption("01", color: gold)[A real wafer catches the light. Each repeated outline encloses a possible die. Photo by #photo-credit("wafer", color: white).]
+  #caption("01", color: gold)[A real wafer catches the light. Each outline encloses a possible die. Detail by #photo-credit("wafer", color: white). Whole wafer above by #byline("disk").]
   #v(3.5mm)
   #pair([
     #subhead([A question of scale], color: gold)

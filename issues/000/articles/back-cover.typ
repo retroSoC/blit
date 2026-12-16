@@ -44,7 +44,7 @@
       strong(photo.photo_label); h(1mm); photo-credit(photo.id,color:white); parbreak()
     }
     #v(1mm)
-    Source links are on the names. Crops and numbered photo adaptations retain the respective licenses. See the issue’s #code[credits.json] for modifications.
+    Names link to sources. Profiles on pages #page-ref("spacemit")–#page-ref("xuantie",offset:1) credit photos in place. Crops retain the original terms. See #code[credits.json] and the attached K3 license.
     #v(2mm)
     #if proof [
       #text(fill:gold,weight:700)[Local cover proof only.] The supplied robot, chip, board and pixel images have unconfirmed creators and rights. Do not distribute.

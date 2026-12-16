@@ -85,7 +85,7 @@
     #block(width:66mm,height:44mm,clip:true)[
       #place(top+left,dx:-40mm,dy:-13mm,picture("pico",width:224mm,height:256mm))
     ]
-    #caption("04",color:green)[Reverse-side detail. Use the GP0 and GP1 labels to locate the default serial pins.]
+    #caption("04",color:green)[Reverse-side detail by #byline("pico"). Use the GP0 and GP1 labels to locate the default serial pins.]
   ])
   #v(3.5mm)
   #pins

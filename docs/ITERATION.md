@@ -55,7 +55,9 @@ changes to reach the comparison threshold.
 [Cases](../tests/skill_cases.json) are ordered as explicit, implicit, failure
 and boundary probes per skill. Each case uses a fresh session and a distinct disposable checkout. Provide the question only. Keep the answer key and
 credentials outside the evaluated workspace. Simulate external actions.
-Prepare a numbered case with
+Before preparing a case, run `python scripts/fetch_assets.py 000` in the
+outer checkout. Trials copy matching public cache files offline. Ignored
+downloads stay outside the synthetic Git commits. Prepare a numbered case with
 `python scripts/skill_trial.py --run NAME --case 1 --json`. Use 01–04 for
 builds, 05–08 for verification, 09–12 for PRs, 13–16 for comparison and
 17–20 for releases. Each run/case directory must be new. The fixture uses

@@ -1,6 +1,11 @@
-# Generated publication output: keep source assets in Git.
+# Generated publication output.
 /build/
 /dist/
+
+# Downloaded photographs and the unmodified notice for the board image.
+/issues/*/assets/**/*.jpg
+/issues/*/assets/**/*.jpeg
+/issues/*/assets/*/web/
 
 # Local caches, private references, and unpublished working files.
 /.cache/

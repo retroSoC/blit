@@ -1,8 +1,10 @@
 # Shared assets
 
 Use this directory for assets genuinely shared across issues, such as original
-masthead artwork and reusable icons. Issue-specific photos and diagrams belong
-under that issue's `assets/` directory.
+masthead artwork and reusable icons. Keep each issue's diagrams under its own `assets/` directory.
+Declare externally hosted photographs in the issue credits. Retrieve the
+verified files with `python scripts/fetch_assets.py 000`. The `web/` folders
+under each section are local caches. Never stage the downloaded photos.
 
 Record each asset in `credits.json`. The current empty array is intentional;
 it is not a completed publication-asset review. Field definitions are in

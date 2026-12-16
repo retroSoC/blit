@@ -1,8 +1,8 @@
 # Production specification
 
 Use the [original prototype review](../issues/000/REVIEW.md) for historical
-context and the [section review](reviews/Sections-32.md) for
-the current layout exercise. Check the actual Actions run for a revision.
+context, the [accepted 32-page section review](reviews/Sections-32.md)
+and the [36-page insert review](reviews/Profiles-36.md) for current work. Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
 
@@ -33,6 +33,7 @@ The build also accepts project-local Python packages in `.local/deps/`.
 Run from the repository root.
 
 ```bash
+python scripts/fetch_assets.py 000
 python scripts/build.py 000
 ```
 
@@ -52,7 +53,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-32-page count. Do not change `expected_pages` simply to pass an incomplete
+36-page count. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -68,7 +69,7 @@ The build performs the following checks and exports.
 
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
-Page images for this issue run from `page-01.png` to `page-32.png`. The script compares PDF and PNG dependency hashes from Typst and rejects
+Page images for this issue run from `page-01.png` to `page-36.png`. The script compares PDF and PNG dependency hashes from Typst and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
 
@@ -82,7 +83,33 @@ after closing the viewer. Never use an old proof to validate a new run.
 
 Use `python scripts/build.py 000 --private-cover` only for local review with
 the four registered PNGs. The isolated output folder is `build/000/private/`.
-The build never downloads images. Never upload the parent tree recursively.
+The compiler never downloads images. Never upload the parent tree recursively.
+
+### Downloaded photographs
+
+Run `python scripts/fetch_assets.py 000 --json` after checkout or archive
+extraction, before tests, compilation or comparison. This command alone
+needs network access for missing inputs. It reads each cleared public
+`download_url` in the issue's credits and checks the SHA-256 before
+installing the file under `issues/000/assets/<section>/web/`. The URLs
+point to original Wikimedia uploads and a specific SpacemiT documentation
+commit. Keep the photographic files and supplied notice out of Git.
+Give each image a visible credit linked to its source wherever it appears,
+including thumbnail uses. Record the original license and any cropping.
+
+Reuse a matching cache offline. If a file fails verification, move it aside
+and fetch again. If the upstream bytes changed, review the source, rights,
+crop and credits before updating a pin. Never substitute another photo
+silently. The board detail has PNG bytes despite its upstream JPG suffix.
+The PDF attaches the upstream Apache license and copyright notice unchanged.
+The two site codes are local PNGs. Recheck their destinations after a site
+change in both PDF and page previews.
+
+Both CI jobs fetch before rendering. Comparison can reuse matching bytes
+in a temporary base archive. Older revisions with tracked inputs, including
+[the 32-page reference](https://github.com/retroSoC/blit/tree/f2844c83b951e374a01deaff90743cbfd9dfd880),
+still build with their own tools. An archive of this revision needs the
+fetch step. Preserve the old commits.
 
 ## 3. Typst CLI reference
 
@@ -197,9 +224,9 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 32 | Regular public-input control |
-| `replacement/` | 32 | Alternative four-page feature, a landscape diagram and two crossing crops |
-| `rehearsal/` | 34 | Two extra pages, all later starts moved by two and closing lab reference on page 34 pointing to 27 |
+| `baseline/` | 36 | Regular public-input control |
+| `replacement/` | 36 | Alternative four-page feature, a landscape diagram and two crossing crops |
+| `rehearsal/` | 38 | Two extra pages, all later starts moved by two and closing lab reference on page 38 pointing to 27 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the feature in a disposable copy,
@@ -253,11 +280,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 50 required files to a fresh directory. The
+proof, then copies only the 56 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 32 pages, 15 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 36 pages, 17 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

@@ -28,8 +28,8 @@ class Records(unittest.TestCase):
             english(chr(0x4e2d), "caption")
 
     def test_spread_list(self):
-        files = names("000", 32)
-        self.assertEqual(len(files), 49)
+        files = names("000", 36)
+        self.assertEqual(len(files), 55)
         self.assertIn("spreads/06-07.png", files)
         self.assertNotIn("spreads/03-04.png", files)
 
@@ -64,6 +64,8 @@ class Integration(unittest.TestCase):
             ("fonts/barlow/Barlow-Regular.ttf", b"changed", "Checksum mismatch"),
             ("fonts/ibmplexmono/OFL.txt", b"changed", "Checksum mismatch"),
             ("issues/000/assets/led.svg", None, "Missing input"),
+            ("issues/000/assets/spacemit/web/com260.png", None, "fetch_assets.py 000"),
+            ("issues/000/assets/xuantie/web/th1520.jpg", b"wrong", "Asset checksum mismatch"),
             ("issues/000/articles/blink.typ", None, "Missing input"),
             ("issues/000/main.typ", b"#unclosed(", "compilation"),
             ("issues/000/main.typ", b'#text(font:"MissingFaceABC")[test]', "font resolution"),
@@ -119,16 +121,16 @@ class Integration(unittest.TestCase):
             # Extra page in an isolated test copy, all required inputs retained.
             with (self.repo / path).open("a", encoding="utf-8") as f:
                 f.write("\n#pagebreak()\nExtra test page\n")
-            self.assertIn("rendered 33", self.run_tool(code=1)["message"])
+            self.assertIn("rendered 37", self.run_tool(code=1)["message"])
             self.assertTrue(self.run_tool("--draft")["warnings"])
             self.assertIn("strict proof", self.run_tool(tool="verify", code=1)["message"])
         finally:
             shutil.copyfile(ROOT / path, self.repo / path)
         self.run_tool()
-        self.assertEqual(self.run_tool(tool="verify")["pages"], 32)
+        self.assertEqual(self.run_tool(tool="verify")["pages"], 36)
         out = self.repo / "build/000"
-        self.assertFalse((out / "pages/page-33.png").exists())
-        self.assertFalse((out / "spreads/32-33.png").exists())
+        self.assertFalse((out / "pages/page-37.png").exists())
+        self.assertFalse((out / "spreads/36-37.png").exists())
         (out / "pages/page-01.png").write_bytes(b"damaged")
         self.assertIn("Output changed", self.run_tool(tool="verify", code=1)["message"])
 
@@ -137,7 +139,7 @@ class Integration(unittest.TestCase):
         try:
             with (self.repo / path).open("a", encoding="utf-8") as f:
                 f.write("// " + "X" * 130 + "\n")
-            self.assertEqual(self.run_tool()["pages"], 32)
+            self.assertEqual(self.run_tool()["pages"], 36)
             warnings = self.run_tool(tool="verify")["warnings"]
             self.assertTrue(any("Check RTL line" in w for w in warnings))
             self.assertIn("warnings", self.run_tool(tool="package_proof", code=1)["message"])
@@ -150,13 +152,29 @@ class Integration(unittest.TestCase):
         self.assertEqual(info["warnings"], [])
         self.assertIn("Missing input", self.run_tool("--private-cover", code=1)["message"])
 
+        import pypdf
+        pdf = pypdf.PdfReader(self.repo / "build/000/isolated/blit-000.pdf")
+        root = self.repo / "issues/000"
+        assets = json.loads((root / "credits.json").read_text(encoding="utf-8"))["assets"]
+        records = {a["id"]: a for a in assets}
+        # Check repeated crops too. One mention in the colophon is insufficient.
+        for page, ids in {1: ["pico", "poppy"], 3: ["disk", "diode", "pico", "poppy"],
+                          6: ["wafer", "disk"], 22: ["diode"], 26: ["pico"], 27: ["pico"],
+                          29: ["pico"], 30: ["poppy"], 32: ["k3-kit"], 33: ["nersc"],
+                          34: ["cables"], 35: ["th1520"]}.items():
+            links = {a.get_object().get("/A", {}).get("/URI") for a in pdf.pages[page-1]["/Annots"]}
+            for name in ids:
+                self.assertIn(records[name]["source_url"], links, (page, name))
+        notice = (self.repo / records["sp-notice"]["path"]).read_bytes()
+        self.assertEqual([data for entry in pdf.attachments.values() for data in entry], [notice])
+
     def test_real_article_displaced_in_draft_and_strict_diagnostics(self):
         article = Path("issues/000/articles/briefs.typ")
         try:
             with (self.repo / article).open("a", encoding="utf-8") as source:
                 source.write("\n#pagebreak()\nExtra page before the feature.\n")
             message = self.run_tool(code=1)["message"]
-            self.assertIn("Expected 32 pages, rendered 33", message)
+            self.assertIn("Expected 36 pages, rendered 37", message)
             self.assertIn("layout: expected page 6, found page 7", message)
             draft = self.run_tool("--draft")
             self.assertIn("blink: expected page 22, found page 23", draft["warnings"][0])

@@ -43,6 +43,9 @@ agents to the same commands used by contributors and CI.
 | Check a release candidate | `blit-release` | `python scripts/release.py --help` |
 
 Build at the root with Python 3.11+ and the exact CLI in `.typst-version`.
+For a fresh checkout, run `python scripts/fetch_assets.py 000` before building
+or testing. Keep downloaded photographs out of Git. Put a linked source on
+every page that uses web material, including thumbnails.
 Use `python3` when needed. Check actual exits, warnings and paths. Draft mode
 only relaxes page count. Private proofs require local inputs. Never upload
 private files, the build tree, or arbitrary logs. Only share verified public

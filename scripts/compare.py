@@ -14,6 +14,7 @@ import zipfile
 
 from common import (ROOT, check_issue, cli, compiler, confined, digest, fonts, git,
                     packages, parser, write_json)
+from fetch_assets import fetch
 from pdfcheck import inspect_pdf
 from structure import reconcile, records, require
 
@@ -129,6 +130,8 @@ def compare(args):
     with TemporaryDirectory() as tmp:
         root = Path(tmp).resolve()
         extract_base(base, root)
+        with chdir(root):
+            fetch(args.issue, cache=ROOT)
         prior = render(root, binary, version, args.issue, out / "base", raster, label, epoch, historical=True)
         current = render(ROOT, binary, version, args.issue, out / "candidate", raster, label, epoch)
         result = differences(prior, current, out)

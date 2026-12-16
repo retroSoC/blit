@@ -1,5 +1,11 @@
 # Blit — pending work
 
+## M3.6 — Brand showcase review
+
+- [ ] Review the [36-page proof](docs/reviews/Profiles-36.md), especially the
+      source credits and brand spreads on pages 32–35. Record the owner's
+      decision and approved proof hash before changing the visual baseline.
+
 ## M4 — Issue 001
 
 - [ ] Choose the editorial theme, contributors, human editor, sources and page budget.
