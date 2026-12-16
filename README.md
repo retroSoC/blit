@@ -10,8 +10,8 @@ projects, including the algorithms and tools behind them.
 ## Issue 000
 
 **Blit Prototype 0** is a 32-page English design proof with eight recurring
-departments. Its first Cover Story is *Inside the Chip*. The expanded proof
-awaits editorial acceptance. The [earlier eight-page proof](docs/reviews/M3-closeout.md)
+departments. Its first Cover Story is *Inside the Chip*. The [accepted 32-page proof](docs/reviews/Sections-32.md)
+is the editorial and layout baseline. The [earlier eight-page proof](docs/reviews/M3-closeout.md)
 remains available from its recorded Git revision.
 
 | I want to | Start here |

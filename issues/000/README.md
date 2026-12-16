@@ -2,8 +2,8 @@
 
 Issue 000 is an English, 32-page design proof. It has no publication date.
 The eight-page [accepted precursor](https://github.com/retroSoC/blit/tree/180f1f70b9a505c653d3572abc79a6ba4e44baa8)
-and its [review](REVIEW.md) remain historical evidence. Approval of that proof
-does not confer approval on this edition.
+and its [review](REVIEW.md) remain historical evidence. The expanded edition
+has a separate [acceptance record](../../docs/reviews/Sections-32.md).
 
 ## Editing map
 
