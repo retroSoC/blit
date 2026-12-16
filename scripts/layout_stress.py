@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import uuid
 
 from common import ROOT, cli, compiler, confined, digest, git, packages, parser, read_json, write_json
-from pdfcheck import LISTING_MM, compact, inspect_pdf, listing_widths
+from pdfcheck import LISTING_MM, article_starts, compact, inspect_pdf, listing_widths
 from structure import require
 from verify import check_images
 
@@ -93,11 +93,7 @@ def analyze(issue, doc, markers):
         flags.append("missing-marker")
     if any(page["outside"] for page in pages):
         flags.append("text-origin")
-    starts = []
-    for article in issue["articles"][2:]:
-        actual = next((i for i, text in enumerate(texts, 1)
-                       if i > 2 and compact(article["title"]) in text), None)
-        starts.append(actual)
+    starts = article_starts(issue, texts)
     destinations = [l["page"] for l in pages[1]["links"] if "page" in l]
     if destinations != [starts[1], *starts]:
         flags.append("contents-targets")
@@ -107,6 +103,8 @@ def analyze(issue, doc, markers):
         flags.append("caption-detached")
     if "ENDCAPTION" in markers and not any("moduleblink" in t and "endmodule" in t for t in texts):
         flags.append("listing-split")
+    if "ENDCAPTION" in markers and not any("writethedivider" in t and "moduleblink" in t for t in texts):
+        flags.append("listing-detached")
     return dict(pages=len(pages), article_starts=starts, destinations=destinations,
                 missing_markers=missing, flags=flags)
 
@@ -139,6 +137,39 @@ def apply_edit(src):
             row["modifications"] = "Complete cover drawing and rotated detail on page 2."
     credits["assets"] = [*assets, edit["asset"]]
     write_json(src / "credits.json", credits)
+
+
+def check_details(image):
+    """Look for the M1 band and the two different centers in the paired crops."""
+    # The 66 mm panels start 16 and 86 mm from the left. Let the crops move
+    # vertically when the headline changes. Read only solid interiors.
+    scale = image.width / 168
+    for x, site, middle in ((49, "X", (187, 216, 148)), (119, "Y", (77, 54, 136))):
+        xs = [round((x + dx) * scale) for dx in (-10, 0, 10)]
+        gold = (255, 227, 103)
+        found = any([image.getpixel((px, y)) for px in xs] == [gold, middle, gold]
+                    for y in range(image.height // 2))
+        require(found, f"Check the {site} detail on page 5. Missing M1 or wrong crossing center.")
+
+
+def check_feature(doc, out):
+    from PIL import Image
+    with Image.open(out / "pages/page-05.png") as image:
+        check_details(image.convert("RGB"))
+    # The rehearsal uses one source line per prose paragraph. Check text from
+    # those lines in its assigned section, without adding visible test tokens.
+    sections = (FIXTURE / "feature.typ").read_text(encoding="utf-8").split("#pagebreak(weak: true)")
+    require(len(sections) == 4, "Expected four feature sections")
+    checked = 0
+    for page, source in enumerate(sections, 4):
+        text = compact(doc["pages"][page - 1]["text"])
+        paragraphs = re.findall(r"(?m)^ +([A-Z].{55,})$", source)
+        require(paragraphs, f"No prose paragraphs on rehearsal page {page}")
+        for paragraph in paragraphs:
+            plain = re.sub(r"#code\[(.*?)\]", r"\1", paragraph.replace("*", ""))
+            require(compact(plain) in text, f"Check page {page} near {plain[:40]!r}")
+            checked += 1
+    return checked
 
 
 def run_case(case, dest, binary):
@@ -179,6 +210,8 @@ def run_case(case, dest, binary):
         doc = inspect_pdf(pdf)
         check_images(out, doc["pages"])
         info = analyze(read_json(src / "issue.json"), doc, markers)
+        if rehearsal:
+            info["checked_paragraphs"] = check_feature(doc, out)
         info["markers"] = len(markers)
         info["warnings"] = read_json(out / "build-info.json")["warnings"]
         info["pdf_sha256"] = digest(pdf)

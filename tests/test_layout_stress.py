@@ -7,8 +7,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from layout_stress import analyze, expand, perturb, RATIOS
-from pdfcheck import LISTING_MM, listing_widths
+from common import compiler
+from layout_stress import analyze, check_details, expand, perturb, RATIOS, run_case
+from pdfcheck import LISTING_MM, check_navigation, inspect_pdf, listing_widths
 
 
 class ReflowTests(unittest.TestCase):
@@ -47,3 +48,39 @@ class ReflowTests(unittest.TestCase):
         pages[3]["text"], pages[4]["text"] = "", pages[3]["text"]
         flags = analyze(issue, dict(pages=pages), ["MISSING"])["flags"]
         self.assertEqual(set(flags), {"contents-targets", "spread-parity", "missing-marker"})
+
+    def test_local_rehearsal_and_displaced_details(self):
+        from PIL import Image
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "proof"
+            info = run_case("rehearsal", dest, compiler()[0])
+            self.assertEqual(info["pages"], 10)
+            self.assertEqual(info["article_starts"], [3, 4, 8, 10])
+            self.assertEqual(info["destinations"], [4, 3, 4, 8, 10])
+            self.assertGreater(info["checked_paragraphs"], 0)
+            with Image.open(dest / "pages/page-05.png") as png:
+                image = png.convert("RGB")
+                # A nonblank page can still lose one entire detail.
+                image.paste("white", (image.width // 2, 0, image.width, image.height // 2))
+                with self.assertRaisesRegex(ValueError, "Y detail"):
+                    check_details(image)
+
+    def test_bad_printed_numbers_with_correct_link_targets(self):
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "control"
+            run_case("baseline", dest, compiler()[0])
+            issue = json.loads((ROOT / "issues/000/issue.json").read_text(encoding="utf-8"))
+            pages = inspect_pdf(dest / "blit-000.pdf")["pages"]
+            check_navigation(issue, pages)
+            pages[1]["text"] = pages[1]["text"].replace("08 Join", "008 Join")
+            with self.assertRaisesRegex(ValueError, "Contents label for community"):
+                check_navigation(issue, pages)
+            pages[1]["text"] = pages[1]["text"].replace("008 Join", "08 Join")
+            pages[-1]["text"] = pages[-1]["text"].replace("page 7", "page 9")
+            with self.assertRaisesRegex(ValueError, "Closing lab reference"):
+                check_navigation(issue, pages)
+
+    def test_extended_caption_keeps_the_listing_and_step_together(self):
+        with TemporaryDirectory() as tmp:
+            info = run_case("caption", Path(tmp) / "long-caption", compiler()[0])
+            self.assertEqual(set(info["flags"]), {"page-count", "contents-targets"})

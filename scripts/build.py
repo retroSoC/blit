@@ -100,12 +100,18 @@ def build(args):
                 raise ValueError("Source changed during compilation")
             report["inputs"] = current
         pages = sorted((work / "pages").glob("page-*.png"), key=lambda p: int(p.stem[5:]))
-        count = len(pypdf.PdfReader(pdf).pages)
+        document = pypdf.PdfReader(pdf)
+        count = len(document.pages)
         if not count or [int(p.stem[5:]) for p in pages] != list(range(1, count + 1)):
             raise ValueError("PDF page count and numbered PNGs disagree")
         expected = issue["expected_pages"]
         if count != expected:
             msg = f"Expected {expected} pages, rendered {count}"
+            if args.issue == "000" or issue.get("status") == "rehearsal":
+                from pdfcheck import start_errors
+                errors = start_errors(issue, [page.extract_text() for page in document.pages])
+                if errors:
+                    msg += ". Article starts: " + ", ".join(errors)
             if not args.draft:
                 raise ValueError(msg)
             report["warnings"].append(msg)

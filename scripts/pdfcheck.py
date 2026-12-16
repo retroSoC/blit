@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Read the actual PDF. The same observations feed verification and comparison."""
-from urllib.parse import urlsplit
-
 from pathlib import Path
+import re
+from urllib.parse import urlsplit
 from structure import english, require
 
 
@@ -83,16 +83,52 @@ def listing_widths(source, root=Path(".")):
     return [font.getlength(line.expandtabs()) * 25.4 / 720 for line in source.splitlines()]
 
 
+def article_starts(issue, texts):
+    """Find story titles after the cover and linked index, including displaced starts."""
+    pages = [compact(text) for text in texts]
+    return [next((n for n, page in enumerate(pages[2:], 3)
+                  if compact(row["title"]) in page), None)
+            for row in issue["articles"][2:]]
+
+
+def start_errors(issue, texts):
+    starts = article_starts(issue, texts)
+    return [f"{row['id']}: expected page {row['page']}, "
+            + (f"found page {actual}" if actual else "title not found after contents")
+            for row, actual in zip(issue["articles"][2:], starts) if row["page"] != actual]
+
+
+def check_navigation(issue, pages):
+    errors = start_errors(issue, [p["text"] for p in pages])
+    require(not errors, "Article starts: " + ", ".join(errors))
+    stories = issue["articles"][2:]
+    plan = {a["id"]: a["page"] for a in stories}
+    require(plan["layout"] % 2 == plan["blink"] % 2 == 0, "Feature and lab must open on even pages")
+    toc = [link["page"] for link in pages[1]["links"] if "page" in link]
+    require(toc == [plan["layout"], *plan.values()], f"Wrong contents destinations: {toc}")
+    index = compact(pages[1]["text"])
+    for row in stories:
+        number = f"{row['page']:02}"
+        match = re.search(r"(\d+)" + re.escape(compact(row["title"])), index)
+        require(match and match[1] == number, f"Contents label for {row['id']} should be {number}")
+    target = plan["blink"] + 1
+    reference = re.search(r"\bpage\s+(\d+)\b", pages[plan["community"] - 1]["text"], re.I)
+    require(reference and reference[1] == str(target), f"Closing lab reference should point to page {target}")
+
+
 def check_pdf(path, issue):
     doc = inspect_pdf(path)
     pages = doc["pages"]
     require(len(pages) == issue["expected_pages"], "PDF page count mismatch")
     require(doc["title"] == issue["title"], "Wrong PDF title")
     warnings = []
+    prototype_layout = issue["id"] == "000" or issue.get("status") == "rehearsal"
+    if prototype_layout:
+        check_navigation(issue, pages)
     for i, page in enumerate(pages, start=1):
         require(page["fonts"] and page["text"].strip() and "\ufffd" not in page["text"],
                 f"Missing text or fonts on page {i}")
-        if issue["id"] == "000":
+        if prototype_layout:
             require(all(abs(x * 25.4 / 72 - y) < 0.05 for x, y in zip(page["size"], (168, 252)))
                     and page["rotation"] == 0, f"Wrong page geometry on page {i}")
         if issue["language"] == "en":
@@ -108,7 +144,7 @@ def check_pdf(path, issue):
         if "example" in entry:
             rtl = Path(entry["example"]["rtl"]).read_text(encoding="utf-8")
             require(compact(rtl) in text, "Incomplete RTL listing")
-            if issue["id"] == "000":
+            if prototype_layout:
                 for line, width in enumerate(listing_widths(rtl), start=1):
                     if width > LISTING_MM:
                         warnings.append(f"Check RTL line {line} on page {start}: "
@@ -116,10 +152,6 @@ def check_pdf(path, issue):
     urls = {link["url"] for p in pages for link in p["links"] if "url" in link}
     expected = {s["url"] for s in issue["sources"]} | {issue["repository"]}
     require(expected <= urls, f"Missing PDF links: {sorted(expected - urls)}")
-    if issue["id"] == "000":
-        toc = [link["page"] for link in pages[1]["links"] if "page" in link]
-        rows = [a["page"] for a in issue["articles"] if a["page"] > 2]
-        feature = next(a for a in issue["articles"] if a["id"] == "layout")
-        require(toc == [feature["page"], *rows], f"Wrong contents destinations: {toc}")
+    if prototype_layout:
         require("https://creativecommons.org/licenses/by/4.0/" in urls, "Missing license link")
     return doc, warnings

@@ -149,3 +149,16 @@ class Integration(unittest.TestCase):
         info = self.run_tool("--out-dir", "build/000/isolated", tool="verify")
         self.assertEqual(info["warnings"], [])
         self.assertIn("Missing input", self.run_tool("--private-cover", code=1)["message"])
+
+    def test_real_article_displaced_in_draft_and_strict_diagnostics(self):
+        article = Path("issues/000/articles/tools.typ")
+        try:
+            with (self.repo / article).open("a", encoding="utf-8") as source:
+                source.write("\n#pagebreak()\nExtra page before the feature.\n")
+            message = self.run_tool(code=1)["message"]
+            self.assertIn("Expected 8 pages, rendered 9", message)
+            self.assertIn("layout: expected page 4, found page 5", message)
+            draft = self.run_tool("--draft")
+            self.assertIn("blink: expected page 6, found page 7", draft["warnings"][0])
+        finally:
+            shutil.copyfile(ROOT / article, self.repo / article)
