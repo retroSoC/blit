@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900">
+  <title>Which pads share a wire?</title>
+  <desc>Conceptual plan. M1 runs from A to D. B crosses it at X without a via. C connects at Y through one V1 cut. Faint background cells are landmarks.</desc>
+  <!-- Original Blit teaching artwork, CC BY 4.0. Coordinates are drawing units. -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" fill="none" stroke="#352b4c" stroke-width="3"/>
+    </pattern>
+    <g id="cell" stroke="#69558f" stroke-width="3" fill="#382956">
+      <rect width="140" height="84" rx="4"/>
+      <path d="M10 14h120M10 70h120M44 14v56M96 14v56" fill="none"/>
+      <path d="M18 27v29h18V27Zm86 0v29h18V27Z" fill="#78659e" stroke="none"/>
+      <path d="M56 27h27v29H56z" fill="#261e3c"/>
+    </g>
+    <g id="bank">
+      <use xlink:href="#cell"/><use xlink:href="#cell" x="158"/>
+      <use xlink:href="#cell" y="104"/><use xlink:href="#cell" x="158" y="104"/>
+    </g>
+    <g id="pad">
+      <rect x="-83" y="-83" width="166" height="166" rx="10" fill="#20192b" stroke="currentColor" stroke-width="5"/>
+      <rect x="-68" y="-68" width="136" height="136" rx="4" fill="currentColor"/>
+    </g>
+    <g id="site" fill="none" stroke="white" stroke-width="4">
+      <path d="M-74 -39v-35h35M39 -74h35v35M74 39v35H39M-39 74h-35V39"/>
+      <path d="M74 -74l29 -29"/>
+      <circle cx="137" cy="-137" r="45" fill="#241c32"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#20192b"/>
+  <rect x="22" y="22" width="1556" height="856" fill="url(#grid)" stroke="#9d8dbe" stroke-width="3"/>
+  <use xlink:href="#bank" x="94" y="94"/><use xlink:href="#bank" x="94" y="618"/>
+  <use xlink:href="#bank" x="651" y="94"/><use xlink:href="#bank" x="651" y="618"/>
+  <use xlink:href="#bank" x="1208" y="94"/><use xlink:href="#bank" x="1208" y="618"/>
+  <!-- M1 and M2 keep the same footprints at both crossings. -->
+  <path d="M140 450H1460" stroke="#ffe367" stroke-width="80"/>
+  <path d="M540 140V690M1060 210V760" stroke="#48e0d0" stroke-width="80"/>
+  <path d="M500 450h80M1020 450h80" stroke="#bbd894" stroke-width="80"/>
+  <!-- Single V1 cut centered at Y. -->
+  <rect x="1035" y="425" width="50" height="50" fill="#4d3688" stroke="white" stroke-width="6"/>
+  <use xlink:href="#site" x="540" y="450"/><use xlink:href="#site" x="1060" y="450"/>
+  <path d="M662 292l30 42m0 -42l-30 42M1180 292l17 22 17 -22m-17 22v22" stroke="white" stroke-width="10" fill="none"/>
+  <g color="#ffe367"><use xlink:href="#pad" x="140" y="450"/><use xlink:href="#pad" x="1460" y="450"/></g>
+  <g color="#48e0d0"><use xlink:href="#pad" x="540" y="140"/><use xlink:href="#pad" x="1060" y="760"/></g>
+  <!-- Draw the four letters as paths so the figure never needs a system font. -->
+  <g stroke="#20192b" stroke-width="16" fill="none" stroke-linejoin="round">
+    <path d="M109 492l28 -83h6l28 83m-51 -26h40"/>
+    <path d="M516 140h29q39 0 18 -29q-4 -8 -18 -8h-29v74h31q28 0 20 -25q-5 -12 -22 -12"/>
+    <path d="M1086 741q-6 -20 -26 -20q-28 0 -28 39t28 39q21 0 27 -22"/>
+    <path d="M1436 412h20q31 0 31 38t-31 38h-20Z"/>
+  </g>
+</svg>

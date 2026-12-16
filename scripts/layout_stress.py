@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Exercise Issue 000 in disposable public copies. Never alter or publish the inputs."""
 from pathlib import Path
+import json
 import os
 import re
 import shutil
@@ -110,38 +111,83 @@ def analyze(issue, doc, markers):
                 missing_markers=missing, flags=flags)
 
 
+FIXTURE = ROOT / "tests/fixtures/reflow"
+
+
+def apply_edit(src):
+    """Apply a complete change of story in a temporary edition only."""
+    edit = read_json(FIXTURE / "edit.json")
+    require(src.name == edit["id"] == "999" and edit["status"] == "rehearsal",
+            "Expected an isolated Issue 999 rehearsal")
+    issue = read_json(src / "issue.json")
+    for field in ("id", "title", "status", "expected_pages"):
+        issue[field] = edit[field]
+    entries = {entry["id"]: entry for entry in issue["articles"]}
+    for name, start in edit["starts"].items():
+        entries[name]["page"] = start
+    entries["layout"].update(edit["feature"])
+    write_json(src / "issue.json", issue)
+    shutil.copyfile(FIXTURE / "feature.typ", src / "articles/layout.typ")
+    shutil.copyfile(FIXTURE / "route.svg", src / "assets/route.svg")
+
+    credits = read_json(src / "credits.json")
+    assets = [row for row in credits["assets"] if row.get("edition") != "private"]
+    for row in assets:
+        row["path"] = row["path"].replace("issues/000/", "issues/999/")
+        if row["id"] == "map":
+            row["used_in"] = ["cover", "contents"]
+            row["modifications"] = "Complete cover drawing and rotated detail on page 2."
+    credits["assets"] = [*assets, edit["asset"]]
+    write_json(src / "credits.json", credits)
+
+
 def run_case(case, dest, binary):
+    rehearsal = case == "rehearsal"
+    number = "999" if rehearsal else "000"
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for name in ("templates", "examples", "fonts", "issues/000"):
+        src = root / "issues" / number
+        for name in ("templates", "examples", "fonts"):
             shutil.copytree(ROOT / name, root / name)
+        shutil.copytree(ROOT / "issues/000", src)
         (root / "scripts").mkdir()
-        for name in ("common", "structure", "publish", "build"):
+        for name in ("common", "structure", "publish", "build", "verify", "pdfcheck"):
             shutil.copyfile(ROOT / f"scripts/{name}.py", root / f"scripts/{name}.py")
         for name in (".typst-version", "requirements.txt"):
             shutil.copyfile(ROOT / name, root / name)
-        markers = perturb(root, case)
-        cmd = [sys.executable, "-B", "scripts/build.py", "000", "--json"]
-        if case != "baseline":
+        if rehearsal:
+            apply_edit(src)
+            markers = []
+        else:
+            markers = perturb(root, case)
+        cmd = [sys.executable, "-B", "scripts/build.py", number, "--json"]
+        if case != "baseline" and not rehearsal:
             cmd.append("--draft")
         env = dict(os.environ, TYPST=str(binary), PYTHONIOENCODING="utf-8",
                    PYTHONPATH=os.pathsep.join(map(str, sys.path)))
         proc = subprocess.run(cmd, cwd=root, env=env, text=True, encoding="utf-8",
                               capture_output=True, timeout=120)
         require(proc.returncode == 0, f"{case}: {proc.stdout or proc.stderr}")
-        out = root / "build/000"
-        doc = inspect_pdf(out / "blit-000.pdf")
+        out = root / "build" / number
+        if rehearsal:
+            verified = subprocess.run([sys.executable, "-B", "scripts/verify.py", number, "--json"],
+                                      cwd=root, env=env, text=True, encoding="utf-8",
+                                      capture_output=True, timeout=120)
+            require(verified.returncode == 0 and not json.loads(verified.stdout)["warnings"],
+                    f"Rehearsal verification: {verified.stdout or verified.stderr}")
+        pdf = out / f"blit-{number}.pdf"
+        doc = inspect_pdf(pdf)
         check_images(out, doc["pages"])
-        info = analyze(read_json(root / "issues/000/issue.json"), doc, markers)
+        info = analyze(read_json(src / "issue.json"), doc, markers)
         info["markers"] = len(markers)
         info["warnings"] = read_json(out / "build-info.json")["warnings"]
-        info["pdf_sha256"] = digest(out / "blit-000.pdf")
+        info["pdf_sha256"] = digest(pdf)
         if case == "code":
             info["line_mm"] = round(listing_widths("// " + markers[0], root)[0], 2)
             if info["line_mm"] > LISTING_MM:
                 info["flags"].append("line-width-risk")
-        if case == "baseline":
-            require(not info["flags"] and not info["warnings"], "Invalid stress baseline")
+        if rehearsal or case == "baseline":
+            require(not info["flags"] and not info["warnings"], f"Invalid {case}: {info}")
         shutil.copytree(out, dest, ignore=shutil.ignore_patterns(".writer.lock"), copy_function=shutil.copyfile)
         return info
 
@@ -151,15 +197,21 @@ def stress(args):
     binary, version = compiler()
     output = confined(Path("build/000/stress") / uuid.uuid4().hex, "build/000/stress")
     output.mkdir(parents=True)
-    report = dict(purpose="isolated-synthetic-reflow", revision=git("rev-parse", "HEAD"),
-                  compiler=version, cases={})
-    for case in CASES:
+    purpose = "local-editorial-rehearsal" if args.rehearsal else "isolated-synthetic-reflow"
+    status = git("status", "--porcelain")
+    report = dict(purpose=purpose, revision=git("rev-parse", "HEAD"),
+                  dirty=bool(status) if status is not None else None, compiler=version, cases={})
+    cases = ("baseline", "rehearsal") if args.rehearsal else CASES
+    for case in cases:
         result = run_case(case, output / case, binary)
         report["cases"][case] = result
         write_json(output / "report.json", report)
-    return dict(message=f"Review {len(CASES)} renderings under {output}", report=str(output / "report.json"),
+    return dict(message=f"Review {len(cases)} renderings under {output}", report=str(output / "report.json"),
                 findings={k: v["flags"] for k, v in report["cases"].items()}, review_required=True)
 
 
 if __name__ == "__main__":
-    cli(parser(__doc__, issue=False), stress)
+    options = parser(__doc__, issue=False)
+    options.add_argument("--rehearsal", action="store_true",
+                         help="Build the strict eight-page control and ten-page editorial rehearsal")
+    cli(options, stress)
