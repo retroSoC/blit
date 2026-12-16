@@ -60,7 +60,7 @@ for repeated treatments and keep artwork-specific framing beside the art.
 Before proposing a replacement spread, try the [editing rehearsal](docs/PRODUCTION.md#editorial-rehearsal).
 Review the map, both enlargements, neighboring spreads, final lines, printed
 page references and link targets. If a longer article shifts the lab, allocate
-whole spreads and update the planned starts together. Keep Issue 000 at 32
+whole spreads and update the planned starts together. Keep Issue 000 at 36
 pages and leave trial material in the isolated exercise.
 
 In the PR, distinguish the strict public proof from local experiments. Record
@@ -83,10 +83,12 @@ required grant, independent identity or evidence is missing.
 
 ## Files and generated output
 
-Commit source, licensed input assets, attribution records, and reproducibility
-inputs. Keep generated PDF/PNG output under `build/` and distribute it through
-review artifacts or Releases. Small curated README previews can be committed
-deliberately outside `build/` when useful.
+Commit the manuscript, diagrams and attribution records. Keep photographs
+outside Git. For approved web inputs, add the origin, download URL, license,
+modifications, use sites and SHA-256 to the issue credits. Place a linked
+source on every page that uses the material, including the cover. Run
+`python scripts/fetch_assets.py 000` before the first build or test run. Keep generated PDF/PNG output under `build/` and distribute it through
+review artifacts or Releases. Keep previews containing photography outside Git as well.
 
 Never commit credentials, private authorization messages, or reference
 publication files without redistribution rights. Git ignore rules do not

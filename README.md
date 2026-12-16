@@ -9,16 +9,18 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Blit Prototype 0** is a 32-page English design proof with eight recurring
-departments. Its first Cover Story is *Inside the Chip*. The [accepted 32-page proof](docs/reviews/Sections-32.md)
-is the editorial and layout baseline. The [earlier eight-page proof](docs/reviews/M3-closeout.md)
+**Blit Prototype 0** is a 36-page English design proof with eight recurring
+departments. Its Cover Story is *Inside the Chip*. Two independent profiles
+of SpacemiT and XuanTie follow Community Builds on pages 32–35 and stay
+outside the contents. The [accepted 32-page proof](docs/reviews/Sections-32.md)
+remains the approved reference during review. The [earlier eight-page proof](docs/reviews/M3-closeout.md)
 remains available from its recorded Git revision.
 
 | I want to | Start here |
 | --- | --- |
 | Read or rebuild the prototype | [Local build](#local-build) and [page guide](issues/000/README.md) |
 | Replace an article or change a picture | [Editing rehearsal](#editing-rehearsal) and [section templates](docs/SECTIONS.md) |
-| Review a proof | [Reader and editor sessions](docs/READER-REVIEW.md) and [recorded inspection](docs/reviews/Sections-32.md) |
+| Review a proof | [Reader and editor sessions](docs/READER-REVIEW.md) and [insert review](docs/reviews/Profiles-36.md) |
 | Contribute a change | [Contribution guide](CONTRIBUTING.md) and [open tasks](PLAN.md) |
 
 ### Local build
@@ -32,20 +34,23 @@ that name Python 3 `python3`, substitute that command throughout.
 ```sh
 python -m pip install -r requirements.txt
 python scripts/doctor.py
+python scripts/fetch_assets.py 000
 python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The script checks bundled fonts and original notices, uses no system fonts,
-and builds offline once dependencies are present. It exports the following
+The first fetch needs internet access. It verifies nine photographs and one
+upstream license against [pinned credits](issues/000/credits.json). Only the
+ignored photo cache holds those files. Subsequent builds work offline with
+that cache, the pinned tools and the bundled fonts. It exports the following
 files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 32-page public proof with attributed photography and original diagrams |
+| `blit-000.pdf` | 36-page public proof with attributed photography and original diagrams |
 | `pages/page-*.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `30-31.png` | All 15 facing spreads |
+| `spreads/02-03.png` through `34-35.png` | All 17 facing spreads |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
 For a partial layout run `python scripts/build.py 000 --draft`. Only the
@@ -65,8 +70,8 @@ After setup, run this exercise to see how a four-page feature moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies the 32-page control, the replacement feature and
-the 34-page expansion. Inspect the two enlarged crossings on page 7,
+The report identifies the 36-page control, the replacement feature and
+the 38-page expansion. Inspect the two enlarged crossings on page 7,
 the extension on pages 10–11 and the shifted lab on pages 24–27.
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 

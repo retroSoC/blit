@@ -15,6 +15,10 @@ def check_sources():
         files = subprocess.check_output(
             ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"])
         files = [Path(p) for p in files.decode().split("\0") if p]
+        for path in files:
+            if path.parts[:1] == ("issues",) and "assets" in path.parts:
+                require("web" not in path.parts and path.suffix.lower() not in (".jpg", ".jpeg"),
+                        f"Keep downloaded photos and web inputs out of Git: {path}")
     else:
         files = [p for item in Path(".").iterdir()
                  if item.name not in {".git", ".local", ".cache", "build", "references", ".venv", ".tmp"}

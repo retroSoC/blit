@@ -25,7 +25,7 @@ def file(path, directory):
     return checked.as_posix()
 
 
-def check_plan(issue):
+def check_plan(issue, *, before_inserts=False):
     cursor = 1
     rows = issue["articles"]
     for row in rows:
@@ -34,7 +34,10 @@ def check_plan(issue):
         require(isinstance(row["topics"], list) and row["topics"] and
                 all(isinstance(t, str) and t.strip() for t in row["topics"]), "Missing topic")
         require(type(row["in_toc"]) is bool, "Invalid contents flag")
-        if row["in_toc"]:
+        if row["template"] == "brand-insert":
+            require(not row["in_toc"] and cursor % 2 == 0 and row["pages"] == 2,
+                    f"Expected an unlisted two-page brand spread: {row['id']}")
+        elif row["in_toc"]:
             require(cursor % 2 == 0 and row["pages"] % 2 == 0, f"Unpaired spread: {row['id']}")
         if "break_after" in row:
             require(type(row["break_after"]) is int and 0 < row["break_after"] < len(row["title"].split()),
@@ -45,9 +48,14 @@ def check_plan(issue):
                         f"Invalid {key} for {row['id']}")
         cursor += row["pages"]
     require(cursor - 1 == issue["expected_pages"], "Article budgets do not fill the issue")
-    require([r["template"] for r in rows if not r["in_toc"]] == ["cover", "contents", "back-cover"]
+    inserts = [] if before_inserts else ["brand-insert", "brand-insert"]
+    require([r["template"] for r in rows if not r["in_toc"]] == ["cover", "contents", *inserts, "back-cover"]
             and rows[1]["page"] == 2 and rows[1]["pages"] == 2 and rows[-1]["pages"] == 1,
-            "Check the cover, two-page contents and colophon")
+            "Check the cover, two-page contents, brand inserts and colophon")
+    if inserts:
+        require([r["id"] for r in rows[-4:]] == ["community", "spacemit", "xuantie", "back"]
+                and [r["template"] for r in rows[-3:]] == [*inserts, "back-cover"],
+                "Expected SpacemiT and XuanTie between Community Builds and the back cover")
     sections = [r for r in rows if r["in_toc"]]
     kinds = {"briefs", "feature", "classroom", "tools", "deep-dive", "workshop", "hardware", "community"}
     require(len(sections) == 8 and {r["template"] for r in sections} == kinds,
@@ -66,11 +74,12 @@ def records(number, edition, *, historical=False):
     count = issue["expected_pages"]
     require(type(count) is int and count > 0, "Invalid expected page count")
     legacy = historical and count == 8 and "cover_story" not in issue
+    before_inserts = historical and count == 32
     if number == "000" and not legacy:
-        require(count == 32 and issue["language"] == "en" and issue["status"] == "prototype",
-                "Issue 000 requires 32 English prototype pages")
+        require((count == 36 or before_inserts) and issue["language"] == "en" and issue["status"] == "prototype",
+                "Issue 000 requires 36 English prototype pages")
     if "cover_story" in issue or (number == "000" and not legacy):
-        check_plan(issue)
+        check_plan(issue, before_inserts=before_inserts)
     articles = issue["articles"]
     ids = index(articles, "article")
     authors = index(issue["authors"], "author")
@@ -118,6 +127,9 @@ def records(number, edition, *, historical=False):
                     ("creator", "license", "credit_text", "modifications")),
                     f"Unresolved public credit: {name}")
             directory_for_asset = directory / "assets"
+        if asset.get("download_url"):
+            require(confined(asset["path"], directory_for_asset).is_file(),
+                    f"Missing input: {asset['path']}. Run python scripts/fetch_assets.py {number}")
         path = file(asset["path"], directory_for_asset)
         require(path not in required, f"Duplicate asset path: {path}")
         if asset.get("source_url"):

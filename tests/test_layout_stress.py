@@ -40,7 +40,7 @@ class ReflowTests(unittest.TestCase):
 
     def test_stale_toc_even_when_count_is_unchanged(self):
         issue = json.loads((ROOT / "issues/000/issue.json").read_text(encoding="utf-8"))
-        pages = [dict(text="", links=[], outside=[]) for _ in range(32)]
+        pages = [dict(text="", links=[], outside=[]) for _ in range(36)]
         for article in issue["articles"]:
             pages[article["page"] - 1]["text"] = article["title"]
         pages[1]["links"] = [dict(page=i) for i in (6,4,6,10,14)]
@@ -55,8 +55,8 @@ class ReflowTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             dest = Path(tmp) / "proof"
             info = run_case("rehearsal", dest, compiler()[0])
-            self.assertEqual(info["pages"], 34)
-            self.assertEqual(info["article_starts"], [4, 6, 12, 16, 20, 24, 28, 32, 34])
+            self.assertEqual(info["pages"], 38)
+            self.assertEqual(info["article_starts"], [4, 6, 12, 16, 20, 24, 28, 32, 34, 36, 38])
             self.assertEqual(info["destinations"], [6, 4, 6, 12, 16, 20, 24, 28, 32])
             self.assertGreater(info["checked_paragraphs"], 0)
             with Image.open(dest / "pages/page-07.png") as png:

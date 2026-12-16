@@ -91,5 +91,6 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$MERGED"
           python scripts/doctor.py
+          python scripts/fetch_assets.py 000
           python scripts/build.py 000
           python scripts/verify.py 000

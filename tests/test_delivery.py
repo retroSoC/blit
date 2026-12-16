@@ -20,15 +20,15 @@ class Delivery(unittest.TestCase):
         os.chdir(temp.name)
         self.out = Path("build/000")
         self.target = self.out / "delivery/run"
-        self.info = dict(issue="000", edition="public", pages=32, expected_pages=32, revision="b"*40,
+        self.info = dict(issue="000", edition="public", pages=36, expected_pages=36, revision="b"*40,
                          dirty=False, typst="0.15.1", python="3.13", typst_sha256="hash",
                          pypdf="6", pillow="12", timestamp=0, timestamp_source="commit",
                          commands=["private path"], fonts=[], warnings=[], pdf_sha256="test", outputs={})
-        for name in names("000", 32) + ["review/report.pdf", "private/photo.png", "pages/extra.png"]:
+        for name in names("000", 36) + ["review/report.pdf", "private/photo.png", "pages/extra.png"]:
             file = self.out / name
             file.parent.mkdir(parents=True, exist_ok=True)
             file.write_bytes(name.encode())
-        self.info["outputs"] = {p: digest(self.out / p) for p in names("000", 32)}
+        self.info["outputs"] = {p: digest(self.out / p) for p in names("000", 36)}
         env = patch.dict(os.environ, {}, clear=True)
         env.start()
         self.addCleanup(env.stop)
@@ -38,8 +38,8 @@ class Delivery(unittest.TestCase):
             stage("000", self.out, self.target)
             with self.assertRaises(FileExistsError):
                 stage("000", self.out, self.target)
-        allowed = set(names("000", 32)) | {"build-info.json"}
-        self.assertEqual(len(allowed), 50)
+        allowed = set(names("000", 36)) | {"build-info.json"}
+        self.assertEqual(len(allowed), 56)
         self.assertEqual(allowed, {p.relative_to(self.target).as_posix()
                                    for p in self.target.rglob("*") if p.is_file()})
         self.assertNotIn("private", (self.target / "build-info.json").read_text())

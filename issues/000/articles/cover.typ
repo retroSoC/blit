@@ -64,7 +64,12 @@
 #note(54, 805, 152, 11, if proof {"Chip layout, full view"} else {"Conceptual chip layout"})
 #at(34, 826, rotate(-5deg, art("board", 105, 88)))
 #at(212, 826, art("pixels", 161, 90))
-#hit(13, 922, 130, 10, if proof {"ECOS development board"} else {"Raspberry Pi Pico"})
-#hit(208, 922, 100, 10, if proof {"A greeting in pixels"} else {"Poppy Humanoid"})
+#if proof {
+  hit(13, 922, 130, 10, "ECOS development board")
+  hit(208, 922, 100, 10, "A greeting in pixels")
+} else {
+  at(13, 922, small[*Raspberry Pi Pico*  /  #byline("pico")])
+  at(208, 922, small[*Poppy Humanoid*  /  #byline("poppy")])
+}
 #hit(19, 946, 174, 8, "BLIT   /   OPEN SILICON MONTHLY")
 #hit(582, 946, 45, 8, "ISSUE " + issue.id)

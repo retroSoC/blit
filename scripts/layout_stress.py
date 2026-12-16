@@ -99,7 +99,7 @@ def analyze(issue, doc, markers):
     actual = {row["id"]: pos for row, pos in zip(issue["articles"][2:], starts) if row["in_toc"]}
     if destinations != [actual[issue["cover_story"]], *actual.values()]:
         flags.append("contents-targets")
-    if any(i and i % 2 for i in actual.values()):
+    if any(i and i % 2 for i in starts):
         flags.append("spread-parity")
     if "ENDCAPTION" in markers and not any("endcaption" in text and "limitr" in text for text in texts):
         flags.append("caption-detached")
@@ -267,5 +267,5 @@ def stress(args):
 if __name__ == "__main__":
     options = parser(__doc__, issue=False)
     options.add_argument("--rehearsal", action="store_true",
-                         help="Check the 32-page control, replacement and 34-page expansion")
+                         help="Check the 36-page control, replacement and 38-page expansion")
     cli(options, stress)

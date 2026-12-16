@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 32,
+  "expected_pages": 36,
   "publication_date": null,
   "authors": [
     {
@@ -188,9 +188,41 @@
       "break_after": 2
     },
     {
+      "id": "spacemit",
+      "file": "articles/spacemit.typ",
+      "page": 32,
+      "pages": 2,
+      "title": "From the Edge to the Data Center",
+      "section": "SpacemiT",
+      "template": "brand-insert",
+      "topics": [
+        "RISC-V",
+        "edge AI",
+        "servers"
+      ],
+      "in_toc": false,
+      "author": "prototype"
+    },
+    {
+      "id": "xuantie",
+      "file": "articles/xuantie.typ",
+      "page": 34,
+      "pages": 2,
+      "title": "Inside High-Performance RISC-V",
+      "section": "XuanTie",
+      "template": "brand-insert",
+      "topics": [
+        "CPU IP",
+        "microarchitecture",
+        "open RTL"
+      ],
+      "in_toc": false,
+      "author": "prototype"
+    },
+    {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 32,
+      "page": 36,
       "pages": 1,
       "title": "Join the Workbench",
       "section": "Colophon",
@@ -445,6 +477,146 @@
       "accessed": "2026-12-16",
       "used_in": [
         "hardware"
+      ]
+    },
+    {
+      "id": "sp-site",
+      "title": "SpacemiT",
+      "org": "SpacemiT",
+      "url": "https://www.spacemit.com/",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "spacemit"
+      ]
+    },
+    {
+      "id": "sp-k3",
+      "title": "Key Stone K3",
+      "org": "SpacemiT",
+      "url": "https://www.spacemit.com/products/keystone/k3",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "spacemit"
+      ]
+    },
+    {
+      "id": "sp-brief",
+      "title": "K3 product brief",
+      "org": "SpacemiT",
+      "url": "https://cdn-resource.spacemit.com/file/chip/K3/K3_brief_en.pdf",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "spacemit"
+      ]
+    },
+    {
+      "id": "sp-kit",
+      "title": "K3-CoM260 kit",
+      "org": "SpacemiT",
+      "url": "https://www.spacemit.com/community/development-kit/k3-com260",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "spacemit"
+      ]
+    },
+    {
+      "id": "sp-v100",
+      "title": "Vital Stone V100",
+      "org": "SpacemiT",
+      "url": "https://www.spacemit.com/products/keystone/v100",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "spacemit"
+      ]
+    },
+    {
+      "id": "sp-rhel",
+      "title": "RHEL developer preview",
+      "org": "SpacemiT",
+      "url": "https://spacemit.com/news/2c9c8082a1770faf01a17ccdbbce0000",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "spacemit"
+      ]
+    },
+    {
+      "id": "xt-site",
+      "title": "XuanTie",
+      "org": "XuanTie",
+      "url": "https://www.xrvm.com/",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "xuantie"
+      ]
+    },
+    {
+      "id": "xt-about",
+      "title": "About XuanTie",
+      "org": "XuanTie",
+      "url": "https://www.xrvm.com/overview/about_us",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "xuantie"
+      ]
+    },
+    {
+      "id": "xt-925",
+      "title": "XuanTie C925",
+      "org": "XuanTie",
+      "url": "https://www.xrvm.com/product/xuantie/C925",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "xuantie"
+      ]
+    },
+    {
+      "id": "xt-930",
+      "title": "XuanTie C930",
+      "org": "XuanTie",
+      "url": "https://www.xrvm.com/product/xuantie/C930",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "xuantie"
+      ]
+    },
+    {
+      "id": "xt-950",
+      "title": "XuanTie C950",
+      "org": "XuanTie",
+      "url": "https://www.xrvm.com/product/xuantie/C950",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "xuantie"
+      ]
+    },
+    {
+      "id": "xt-soc",
+      "title": "LicheePi 4A module",
+      "org": "Sipeed",
+      "url": "https://en.wiki.sipeed.com/hardware/en/lichee/th1520/lm4a.html",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "xuantie"
+      ]
+    },
+    {
+      "id": "xt-c910",
+      "title": "OpenC910",
+      "org": "OpenXuanTie",
+      "url": "https://github.com/XUANTIE-RV/openc910",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "xuantie"
+      ]
+    },
+    {
+      "id": "xt-e906",
+      "title": "OpenE906",
+      "org": "OpenXuanTie",
+      "url": "https://github.com/XUANTIE-RV/opene906",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "xuantie"
       ]
     }
   ],

@@ -22,6 +22,11 @@
   image("/" + art.path, alt: art.title, ..options)
 }
 #let cite(id, body) = source(id, text(fill: sea, weight: 700, body))
+// Compact, linked attributions for the small crops. Full notices are on the back.
+#let byline(id) = {
+  let a = find-art(id)
+  link(a.source_url, a.at("short_credit", default: a.credit_text))
+}
 #let photo-credit(id, color: ink) = {
   let a = find-art(id)
   text(size: caption-size, fill: color)[#link(a.source_url, a.credit_text)  /  #if a.license_url != none {link(a.license_url, a.license)} else {a.license}]
@@ -34,3 +39,17 @@
   for id in ids.pos() {h(3mm); ref(id)}
 }
 #let page-ref(id, offset: 0) = str(page-of(item(id), offset: offset))
+
+// Inserts share only a disclosure and a resource line. The QR links to the same site.
+#let profile-foot(accent, color, links, site: none, qr: none) = {
+  rule(color: accent)
+  v(2mm)
+  grid(columns: (1fr, auto, auto), align: horizon, gutter: 3mm,
+    [
+      #label([Independent profile by Blit], color: accent)
+      #v(1.3mm)
+      #text(fill: color,size: caption-size)[No sponsorship or affiliation.]
+    ],
+    text(size: 9.4pt,links),
+    if qr != none {source(site, picture(qr,width: 16mm))} else {box(height: 16mm)})
+}

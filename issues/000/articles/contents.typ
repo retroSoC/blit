@@ -42,7 +42,10 @@
     picture("diode",width:100%,height:38mm),
     picture("pico",width:100%,height:38mm),
     block(width:100%,height:38mm,clip:true)[#place(top+left,picture("poppy",width:31mm,height:46.6mm))])
-  #v(3mm)
+  #v(1.2mm)
+  #grid(columns:(1fr,1fr,1fr,1fr),gutter:gutter,
+    ..("disk","diode","pico","poppy").map(id=>small[#byline(id)]))
+  #v(2.2mm)
   #for entry in stories.slice(4) {row(entry)}
   #v(1fr)
   #rule(color:plum,weight:1.2pt)
