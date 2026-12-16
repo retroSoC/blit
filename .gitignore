@@ -6,6 +6,7 @@
 /issues/*/assets/**/*.jpg
 /issues/*/assets/**/*.jpeg
 /issues/*/assets/*/web/
+/issues/*/assets/*/first-party/
 
 # Local caches, private references, and unpublished working files.
 /.cache/

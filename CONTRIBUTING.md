@@ -83,6 +83,9 @@ required grant, independent identity or evidence is missing.
 
 ## Files and generated output
 
+Read the [first-party asset guide](docs/ASSETS.md) before adding graphics.
+Use versioned blit-assets attachments for cleared first-party photographs
+and large binary exports. Keep unpublished masters in private storage.
 Commit your manuscript, original diagrams and attribution records. Keep
 photographs outside Git. For web photos and all other publicly available
 third-party assets, follow the [asset rules](LICENSING.md#4-third-party-assets).

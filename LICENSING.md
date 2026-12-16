@@ -44,6 +44,12 @@ extension. Do not declare all `.typ` files to be MIT solely because they are
 source files. Put reusable layout logic in `templates/` and editorial prose
 in article files to keep this boundary clear.
 
+For first-party publication files, follow the [asset guide](docs/ASSETS.md).
+Confirm creator attribution, the terms for separate file distribution and
+PDF reuse, and permission to disclose the material before uploading.
+Credit each use on its page. Keep unpublished masters and private evidence
+outside the public repositories. No license transfer follows from hosting.
+
 ## 3. Code examples in articles
 
 Original executable code examples use MIT, including when the same code is
