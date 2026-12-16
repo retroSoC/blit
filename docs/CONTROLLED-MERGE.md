@@ -7,6 +7,15 @@ It runs at minutes 13 and 43 UTC and accepts manual dispatch from the trusted
 builds PR code, downloads artifacts or accepts instructions in PR descriptions.
 No model runs in Actions.
 
+## Current delivery path
+
+Use the protected PR process for normal delivery. The [M3 decision](reviews/M3-closeout.md)
+keeps L2 under manual review. The controller can evaluate an independent
+receipt, but only L1 can produce a writer handoff or pass the final writer
+check. A valid L2 grant and receipt alone cannot activate automatic merging.
+Keep writes disabled until the hosted report trials pass and a maintainer
+separately authorizes the bounded L1 pilot.
+
 ## Bootstrap in this order
 
 1. Manually review the engineering PRs. Confirm that [Blit CI](../.github/workflows/build.yml)
@@ -29,7 +38,7 @@ No model runs in Actions.
    and timezone-qualified dates. An initial 14-day window is suggested.
    There is no renewal. Change the grant ID whenever scope changes.
 5. Test the grant with writes off. A separate maintainer action setting
-   `BLIT_WRITE` to the exact string `true` permits one eligible merge per run.
+   `BLIT_WRITE` to the exact string `true` permits at most one eligible L1 merge per run.
    Never bypass a GitHub denial, elevate credentials or use a PAT in CI.
    If repository permissions prevent this, merge manually.
 
@@ -126,7 +135,7 @@ for the entire first round and use one controlled candidate at a time.
 | Failed, missing or skipped verification | No eligible decision |
 | Unknown author, actor or out-of-scope file | Denial or manual handling |
 | L2 with no valid independent receipt | No eligible decision |
-| L2 with independent receipt | Non-author ID, exact head, base, tested SHA, attempt and digest |
+| L2 with independent receipt | Verify non-author ID, head, base, tested SHA, attempt and digest. Retain manual delivery with no writer output. |
 
 For a separately approved one-merge L1 pilot, first confirm there are no
 other eligible tasks. Bind the grant to the authorized identity, L1 and
@@ -134,4 +143,5 @@ the agreed short window. Record the workflow URL, merge SHA and final
 read-only verification. Disable writes and revoke the grant immediately
 afterwards. Inspect main, both branch lists and the actual proof. A normal
 push CI success does not demonstrate that the controlled post-merge job ran.
-Do not expand the pilot to L2 without independent evidence and new approval.
+Keep L2 manual. A future change to this restriction requires independent
+evidence, a reviewed policy change and separate authorization.

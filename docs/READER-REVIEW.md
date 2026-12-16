@@ -23,10 +23,11 @@ severity and suggested next check. Include a no-problem observation where
 appropriate. Ask the editor to distinguish release blockers from preferences.
 Review evidence should identify which pages were actually inspected.
 
-Close human review only after collecting real observations from both readers
-and an editor, recording outstanding issues with owners, and preserving the
-identity of the tested proof. Automated checks and agent reviews cannot
-supply those responses.
+The project owner [accepted both proofs](reviews/M3-closeout.md) for M3.
+Use further reader sessions for continuous improvement. Record only actual
+observations, preserve the identity of the tested proof and give each
+outstanding issue an owner. Automated checks and agent reviews cannot
+supply reader responses.
 
 ## Local editor session for the rehearsal
 

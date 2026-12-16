@@ -40,6 +40,16 @@ Suggested targets after establishing a baseline are 30% lower median time,
 Investigate any unauthorized merge, privacy leak, unexpected change under
 an equivalence claim or obsolete task branch immediately.
 
+### Verified patch deliveries
+
+Use the existing kind `verified-patch-delivery` for a prepared change.
+Start the clock when delivery of that patch begins and stop at the first
+observed reviewable CI result. Include time spent on recovery. Keep the
+first CI outcome even if later runs succeed. Record implementation or
+post-merge duration separately if needed. The [initial baseline](reviews/M3-closeout.md)
+covers ten deliveries. Continue recording genuine work without splitting
+changes to reach the comparison threshold.
+
 ## Skill evaluations
 
 [Cases](../tests/skill_cases.json) are ordered as explicit, implicit, failure
