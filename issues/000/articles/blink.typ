@@ -22,24 +22,26 @@
   #v(1mm)
   #cap("A")[*Active-high example.* Current flows from the output through the resistor and LED, anode (A) to cathode (K), to ground. Check the board schematic for an inverted LED or a built-in resistor.]
   #v(2mm)
-  #step(2)[Write the divider]
-  #grid(columns: (87mm,1fr), gutter: gutter, [
-    #code-panel(listing, title: [blink.v   /   Verilog])
-  ], [
-    #label[Start at zero]
+  #block(breakable: false)[
+    #step(2)[Write the divider]
+    #grid(columns: (87mm,1fr), gutter: gutter, [
+      #code-panel(listing, title: [blink.v   /   Verilog])
+    ], [
+      #label[Start at zero]
 
-    Hold #code[rst] high for a rising edge. This synchronous reset clears both registers. Release it before the next rising edge.
+      Hold #code[rst] high for a rising edge. This synchronous reset clears both registers. Release it before the next rising edge.
 
-    #v(2mm)
-    #label[Count to three]
+      #v(2mm)
+      #label[Count to three]
 
-    With #code[HALF = 4], the old count is 3 on the fourth edge. The two assignments schedule a clear and a toggle together. Testing against 4 would take an extra clock.
+      With #code[HALF = 4], the old count is 3 on the fourth edge. The two assignments schedule a clear and a toggle together. Testing against 4 would take an extra clock.
 
-    #v(2mm)
-    #label[Check the range]
+      #v(2mm)
+      #label[Check the range]
 
-    Use a positive integer for #code[HALF]. The signed 32-bit counter is large enough for the 12 MHz example.
-  ])
+      Use a positive integer for #code[HALF]. The signed 32-bit counter is large enough for the 12 MHz example.
+    ])
+  ]
 ]
 #pagebreak(weak: true)
 #lab[
