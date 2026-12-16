@@ -50,6 +50,29 @@ or `python scripts/git_policy.py cleanup` to apply verified deletions.
 Authors retain copyright and contribute under the applicable scope-specific
 license in `LICENSING.md`. Identify third-party material and its terms.
 
+## Editing an existing issue
+
+Use the metadata for the title, article start and source list. Keep the prose
+in one article and the executable example in its own source file. Choose the
+display break in the article. Use the [working components](docs/DESIGN.md#reuse-the-working-page-treatments)
+for repeated treatments and keep artwork-specific framing beside the art.
+
+Before proposing a replacement spread, try the [editing rehearsal](docs/PRODUCTION.md#editorial-rehearsal).
+Review the map, both enlargements, neighboring spreads, final lines, printed
+page references and link targets. If a longer article shifts the lab, allocate
+whole spreads and update the planned starts together. Keep Issue 000 at eight
+pages and leave trial material in the isolated exercise.
+
+In the PR, distinguish the strict public proof from local experiments. Record
+the comparison base, actual visual coverage, unresolved observations and
+whether the examples ran. Use [the review guide](docs/READER-REVIEW.md) for
+human feedback. Keep reviewer identities and local trials out of the PR.
+
+A template-only change and a navigation-only change can each be considered
+for a [controlled trial](docs/CONTROLLED-MERGE.md) when authorized. Do not
+split a change just to qualify it. Use ordinary reviewed delivery when the
+required grant, independent identity or evidence is missing.
+
 ## Editorial quality
 
 - Write for a curious student or individual maker; explain prerequisites.

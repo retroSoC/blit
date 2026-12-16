@@ -1,7 +1,8 @@
 # Production specification
 
-This describes the local Issue 000 build. For the actual verification record
-see [the review](../issues/000/REVIEW.md). See the Actions run for evidence about a particular CI revision.
+Use the [original prototype review](../issues/000/REVIEW.md) for historical
+context and the [editorial reflow review](reviews/Editorial-reflow.md) for
+the current layout exercise. Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
 
@@ -187,6 +188,43 @@ Keep stress outputs local. Review the actual eight-page public proof with
 [readers and an editor](READER-REVIEW.md). See the
 [M3 acceptance notes](reviews/M3-acceptance.md) for the recorded findings.
 
+### Editorial rehearsal
+
+Run `python scripts/layout_stress.py --rehearsal --json` from the root.
+The command builds two strict public-input documents in disposable copies.
+Open the returned report under `build/000/stress/<run>/`. The adjacent
+`baseline/` folder contains the eight-page control. Open
+`rehearsal/blit-999.pdf` and its previews locally with the editor.
+
+The [edit plan](../tests/fixtures/reflow/edit.json) applies a replacement
+[feature](../tests/fixtures/reflow/feature.typ) and an attributed
+[diagram](../tests/fixtures/reflow/route.svg) to a temporary edition.
+It inherits the other articles, examples and technical links from Issue 000.
+The temporary ID 999 and ten-page allocation belong only to this exercise.
+Keep the original eight-page contract and use the normal public build for
+delivery. The disposable copies display an unversioned source. Use the outer
+report for the checkout revision and dirty state, and the inner manifests
+for the complete rendered inputs and hashes.
+
+1. Plan the feature at 4, the lab at 8 and the back cover at 10. Keep a full
+   second spread for changing the view and checking the predicted nets.
+2. Inspect the printed contents, five link targets, the lab reference on
+   the back cover, the full map and the X and Y enlargements. Follow each
+   column and check the end of the story before reading the lab on 8–9.
+3. The rehearsal checks the two crossing centers on the rendered preview.
+   It also searches the assigned PDF pages for long prose paragraphs in the
+   fixture's one-paragraph-per-line style. Review headings, captions, inline
+   formatting and visible glyphs by eye. See [review sessions](READER-REVIEW.md).
+4. The build reports displaced article starts with a page-count mismatch.
+   Verification also checks starts when the count stays constant. It finds
+   titles in extracted text after the contents. Check for repeated titles
+   or unusual line breaks before changing a page plan. Recompose a crowded
+   spread, then adjust the intended starts and rebuild.
+
+The default stress command retains its eleven synthetic and control cases.
+A page-count flag there describes a deliberate perturbation. Neither stress
+folder belongs in CI artifacts, a reader package or a release.
+
 ### Normalized comparison
 
 Use `python scripts/compare.py 000 --base origin/main --json` with Poppler
@@ -214,10 +252,12 @@ runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
 upload path. Retention is 14 days.
 
-After a successful hosted run, configure main to require PRs, strict
-up-to-date status from the GitHub Actions job `blit/verify`, resolved
-conversations, and no bypass. Do not enable any automatic writes before
-validating those settings. A workflow file alone cannot protect a branch.
+The main ruleset requires a current PR, resolved conversations and the
+`blit/verify` check from GitHub Actions. Recheck the live rules, bypass
+settings and repository and inherited variables before any controlled trial.
+A passing comparison job can still carry a review result. Require the exact
+`same-` receipt for equivalence. A normal merge supplies no evidence of a
+controlled writer or its post-merge job.
 
 ## 7. Release preparation
 
@@ -237,17 +277,18 @@ covering editorial, technical, visual and rights review. Verify the identity
 and authority of the reviewer outside the tool. A JSON file alone cannot
 authenticate a person.
 
-Example for a future reviewed issue, after building its public proof:
+For the first regular issue, the packaging tool takes the issue, numeric
+version, private review record and tracked public notes. Verify the PDF,
+source revision, public credits, license notices, notes and checksums under
+`build/<issue>/candidates/<tag>/`. Keep the review record outside the package.
+No regular issue has been released in this review.
 
-```sh
-python scripts/release.py 001 --version 1.0.0 --review /secure/review.json --notes issues/001/release-notes/1.0.0.md
-```
-
-Inspect the local candidate under `build/<issue>/candidates/<tag>/`. It includes
-the PDF, source reference, public credits, license notices, release notes and
-checksums. The tool cannot create a tag or publish anything. Never overwrite
-a previous package. Check remote tags and obtain explicit human approval
-before any publication. CI review artifacts expire and are not releases.
+Check the remote tag namespace and obtain explicit human confirmation for
+the exact commit, tag and files. An authorized maintainer can then create
+the version tag at that commit, prepare a draft in [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository),
+attach the reviewed PDF and candidate bundle, and check the downloads
+against the manifest before publication. Preserve earlier corrections.
+Neither the packaging CLI nor either Actions workflow publishes an issue.
 
 ## 8. Keep the initial scope small
 

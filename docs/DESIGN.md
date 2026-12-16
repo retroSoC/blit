@@ -50,3 +50,24 @@ intentionally crop the original vector map.
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
+
+## Reuse the working page treatments
+
+Keep article text in its issue file and the actual program in the example.
+The assembly layer reads the editorial plan. The theme owns the trim, frame,
+gutter, palette, fonts, type sizes, section line and outside folios.
+
+| Recurring element | Shared behavior | Editorial control |
+| --- | --- | --- |
+| Headline | Two display lines with light and dark treatments | Choose the word break, size and optical gap on the page. |
+| Caption | A numbered or lettered marker and 8.3 pt text | Keep the caption adjacent to the drawing. Preserve the dark opener's inline credit. |
+| Sidebar | An unbroken tinted panel with a label | Choose the fill, inset and gap for the actual column. |
+| Step | Number tile and instruction | Keep the divider step and its listing together. |
+| Code | Unligated inline text and unbroken source or shell panels | Import the original code. Check line widths before changing the panel. |
+| Page reference | Minimum two digits in folios and contents, ordinary numbers in prose | Plan the article start and reference a page relative to it. |
+
+The cover's optical sizing, feature detail windows and diagram geometry stay
+local. A new picture needs a new crop decision. In the [editing rehearsal](PRODUCTION.md#editorial-rehearsal)
+the full 16:9 drawing spans the frame. Page 5 enlarges two windows from the
+same vector. Explicitly scale both dimensions in a clipped window so the
+frame cannot shrink the source image. Keep cropping away from body text.
