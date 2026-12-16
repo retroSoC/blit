@@ -1,86 +1,115 @@
 # SPDX-License-Identifier: MIT
-"""Fetch the public web inputs declared in an issue's credit records."""
+"""Verify registered public inputs and fetch missing files by their exact pins."""
+from contextlib import closing
 import hashlib
+from http.client import HTTPException
 import os
-import re
+from pathlib import Path
 from tempfile import NamedTemporaryFile
 import time
 import urllib.request
 from urllib.parse import urlsplit
 
+from asset_records import CDN, RELEASES, check_download, kind, origin, require
 from common import check_issue, cli, confined, digest, parser, read_json
-from structure import require
+from structure import index
+
+
+class AssetRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        dest = urlsplit(newurl)
+        if (req.full_url.startswith(RELEASES + "/download/") and code in (301, 302, 303, 307, 308)
+                and dest.scheme == "https" and dest.netloc == CDN and not dest.fragment):
+            # Never forward headers or credentials across hosts. No second redirect.
+            return urllib.request.Request(newurl)
+        raise ValueError("Unexpected asset redirect")
 
 
 def download(url):
-    parts = urlsplit(url)
-    require(parts.scheme == "https" and parts.netloc in {
-        "raw.githubusercontent.com", "upload.wikimedia.org"
-    }, f"Unsupported public asset origin: {url}")
+    if not url.startswith(RELEASES + "/download/"):
+        origin(url)
     request = urllib.request.Request(url, headers={
         "User-Agent": "BlitEdit/1.0 (https://github.com/retroSoC/blit)"
     })
-    # All current URLs address the originals directly. Do not follow moved files.
-    opener = urllib.request.build_opener(NoRedirect)
-    for attempt in range(3):
+    return urllib.request.build_opener(AssetRedirect).open(request, timeout=35)
+
+
+def valid(path, asset):
+    return (path.is_file() and not path.is_symlink()
+            and ("size_bytes" not in asset or path.stat().st_size == asset["size_bytes"])
+            and digest(path) == asset["sha256"])
+
+
+def install(stream, path, asset, limit):
+    size = 0
+    sha = hashlib.sha256()
+    temp = NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False)
+    try:
+        with temp:
+            while chunk := stream.read(128 * 1024):
+                size += len(chunk)
+                require(size <= limit, f"File exceeds limit for {asset['id']}")
+                sha.update(chunk)
+                temp.write(chunk)
+        require(size == asset.get("size_bytes", size) and sha.hexdigest() == asset["sha256"],
+                f"Unexpected web file for {asset['id']}. Check the size, source and rights.")
+        # Link a complete file without replacing a concurrent writer's edits.
         try:
-            with opener.open(request, timeout=35) as response:
-                return response.read(16 * 1024 * 1024 + 1)
-        except OSError:
-            if attempt == 2:
-                raise
-            time.sleep(2 ** attempt)
+            os.link(temp.name, path)
+        except FileExistsError:
+            require(valid(path, asset), f"Another process changed {path}")
+    finally:
+        Path(temp.name).unlink(missing_ok=True)
 
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-
-
-def fetch(number, *, cache=None, offline=False):
+def fetch(number, *, cache=None, offline=False, check=False):
     directory = check_issue(number)
     assets = read_json(confined(directory / "credits.json", directory))["assets"]
+    index(assets, "asset")
+    queue = {}
     fetched, reused = [], []
     for asset in assets:
-        if "download_url" not in asset:
+        mode = kind(asset)
+        if mode not in ("release", "web"):
             continue
-        name, sha = asset["id"], asset["sha256"]
+        limit = check_download(number, asset)
         path = confined(asset["path"], directory / "assets")
-        require(asset.get("edition", "public") == "public" and asset["rights_status"] == "cleared"
-                and asset.get("repository_and_pdf") is True and asset.get("source_url")
-                and re.fullmatch("[0-9a-f]{64}", sha)
-                and path.parent.name == "web"
-                and (path.suffix.lower() in (".jpg", ".jpeg", ".png")
-                     or path == directory / "assets/spacemit/web/Apache-2.0.license"),
-                f"Invalid public download record: {name}")
+        require(path not in queue, f"Duplicate asset path: {path}")
+        queue[path] = (asset, limit)
+
+    for path, (asset, limit) in queue.items():
+        name = asset["id"]
         if path.exists():
-            require(digest(path) == sha, f"Checksum mismatch: {path}. Move it aside and fetch again.")
+            require(valid(path, asset), f"Checksum mismatch: {path}. Move it aside and fetch again.")
             reused.append(name)
             continue
-        # A comparison archive can reuse the exact current bytes, never its scripts.
-        local = cache / path if cache else None
-        if local and local.is_file() and not local.is_symlink() and digest(local) == sha:
-            data = local.read_bytes()
+        require(not check, f"Missing cached file: {path}")
+        local = Path(cache) / path if cache else None
+        if local and local.resolve() == local.absolute() and valid(local, asset):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with local.open("rb") as stream:
+                install(stream, path, asset, limit)
         else:
             require(not offline, f"Missing pinned cache for {name}. Run python scripts/fetch_assets.py {number}")
-            try:
-                data = download(asset["download_url"])
-            except OSError as error:
-                raise ValueError(f"Cannot fetch {name} from {asset['download_url']}: {error}") from error
-        require(len(data) <= 16 * 1024 * 1024 and hashlib.sha256(data).hexdigest() == sha,
-                f"Unexpected web file for {name}. Verify the source and rights before changing the pin.")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False) as temp:
-            temp.write(data)
-        try:
-            os.replace(temp.name, path)
-        finally:
-            if os.path.exists(temp.name):
-                os.unlink(temp.name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            for attempt in range(3):
+                try:
+                    with closing(download(asset["download_url"])) as stream:
+                        install(stream, path, asset, limit)
+                    break
+                except (OSError, HTTPException) as error:
+                    if attempt == 2:
+                        raise ValueError(f"Cannot fetch {name} from {asset['download_url']}: "
+                                         f"{type(error).__name__}") from error
+                    time.sleep(2 ** attempt)
         fetched.append(name)
     return dict(fetched=fetched, cached=reused,
-                message=f"Verified {len(fetched) + len(reused)} public downloads, {len(reused)} cached.")
+                message=f"Verified {len(queue)} public downloads, {len(reused)} cached.")
 
 
 if __name__ == "__main__":
-    cli(parser(__doc__), lambda args: fetch(args.issue))
+    p = parser(__doc__)
+    p.add_argument("--offline", action="store_true", help="Never access the network")
+    p.add_argument("--check", action="store_true", help="Check local files without writes or network")
+    p.add_argument("--cache", type=Path, help="Restore pinned inputs from a local archive root")
+    cli(p, lambda a: fetch(a.issue, offline=a.offline, check=a.check, cache=a.cache))

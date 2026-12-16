@@ -5,11 +5,7 @@ import re
 from urllib.parse import urlsplit
 
 from common import check_issue, confined, digest, read_json
-
-
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
+from asset_records import check_download, kind, require
 
 
 def index(entries, kind):
@@ -127,7 +123,9 @@ def records(number, edition, *, historical=False):
                     ("creator", "license", "credit_text", "modifications")),
                     f"Unresolved public credit: {name}")
             directory_for_asset = directory / "assets"
-        if asset.get("download_url"):
+        mode = kind(asset)
+        if mode in ("web", "release"):
+            check_download(number, asset)
             require(confined(asset["path"], directory_for_asset).is_file(),
                     f"Missing input: {asset['path']}. Run python scripts/fetch_assets.py {number}")
         path = file(asset["path"], directory_for_asset)
@@ -135,6 +133,8 @@ def records(number, edition, *, historical=False):
         if asset.get("source_url"):
             require(asset.get("repository_and_pdf") is True and asset.get("accessed") and asset.get("sha256"),
                     f"Missing distribution evidence for {name}")
+        if "size_bytes" in asset:
+            require(Path(path).stat().st_size == asset["size_bytes"], f"Asset size mismatch: {name}")
         if "sha256" in asset:
             require(digest(path) == asset["sha256"], f"Asset checksum mismatch: {name}")
         required.add(path)
