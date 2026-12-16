@@ -37,7 +37,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def fetch(number, *, cache=None):
+def fetch(number, *, cache=None, offline=False):
     directory = check_issue(number)
     assets = read_json(confined(directory / "credits.json", directory))["assets"]
     fetched, reused = [], []
@@ -62,6 +62,7 @@ def fetch(number, *, cache=None):
         if local and local.is_file() and not local.is_symlink() and digest(local) == sha:
             data = local.read_bytes()
         else:
+            require(not offline, f"Missing pinned cache for {name}. Run python scripts/fetch_assets.py {number}")
             try:
                 data = download(asset["download_url"])
             except OSError as error:

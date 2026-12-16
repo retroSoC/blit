@@ -30,11 +30,19 @@ class WebInputs(unittest.TestCase):
 
     def test_verified_cache_and_bad_responses(self):
         with patch("fetch_assets.download", side_effect=[b"unexpected", b"pinned"]) as get:
+            with self.assertRaisesRegex(ValueError, "Missing pinned cache"):
+                fetch("000", offline=True)
+            get.assert_not_called()
             with self.assertRaisesRegex(ValueError, "Unexpected web file"):
                 fetch("000")
             self.assertFalse(self.path.exists())
             self.assertEqual(fetch("000")["fetched"], ["photo"])
             self.assertEqual(fetch("000")["cached"], ["photo"])
+            from_cache = Path("cache").resolve()
+            (from_cache / self.path.parent).mkdir(parents=True)
+            self.path.rename(from_cache / self.path)
+            fetch("000", cache=from_cache, offline=True)
+            self.assertEqual(self.path.read_bytes(), b"pinned")
             self.path.write_bytes(b"user edits")
             with self.assertRaisesRegex(ValueError, "Checksum mismatch"):
                 fetch("000")
