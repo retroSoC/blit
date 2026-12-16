@@ -16,6 +16,11 @@ assets in the ignored cache. Never stage originals or derived copies.
 Confirm the download hashes and exclude the cache from the proof package.
 If an input differs, preserve it and recheck the source and license.
 
+Use `python scripts/fetch_assets.py 000 --check --json` to audit the cache
+without writes. Use `--offline --cache <archive-root>` to restore pinned
+files from an independent backup. Follow docs/ASSETS.md for first-party
+releases. Keep first-party and upstream caches separate.
+
 Run `python scripts/build.py 000 --json` for the prototype. Use
 `--out-dir build/000/runs/<task>` for concurrent jobs. Read the result's
 `output` and `warnings`. On exit 3 the requested folder still has the old

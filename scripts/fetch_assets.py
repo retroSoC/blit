@@ -10,7 +10,7 @@ import time
 import urllib.request
 from urllib.parse import urlsplit
 
-from asset_records import CDN, RELEASES, check_download, kind, origin, require
+from asset_records import CDN, RELEASES, WEB_LIMIT, check_download, kind, origin, require
 from common import check_issue, cli, confined, digest, parser, read_json
 from structure import index
 
@@ -36,7 +36,8 @@ def download(url):
 
 def valid(path, asset):
     return (path.is_file() and not path.is_symlink()
-            and ("size_bytes" not in asset or path.stat().st_size == asset["size_bytes"])
+            and (path.stat().st_size == asset["size_bytes"] if kind(asset) == "release"
+                 else path.stat().st_size <= WEB_LIMIT)
             and digest(path) == asset["sha256"])
 
 

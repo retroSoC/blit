@@ -24,6 +24,10 @@ their recorded revisions.
 | Review a proof | [Reader and editor sessions](docs/READER-REVIEW.md) and [insert review](docs/reviews/Profiles-36.md) |
 | Contribute a change | [Contribution guide](CONTRIBUTING.md) and [open tasks](PLAN.md) |
 
+See [first-party assets](docs/ASSETS.md) for approved publication
+exports, incremental releases, local preflight and offline recovery.
+[Issue 998](docs/ASSETS.md#issue-998-trial) is a separate engineering trial.
+
 ### Local build
 
 Install Python 3.11+ and the [Typst CLI](https://github.com/typst/typst/releases)
