@@ -11,8 +11,15 @@ projects, including the algorithms and tools behind them.
 
 **Blit Prototype 0** is an eight-page English layout prototype.
 The purple cover retains mock teasers and an “Issue 001” footer. The issue
-metadata and page 2 identify the actual edition. The prototype is unpublished
-and still needs human review before any release.
+metadata and page 2 identify the actual edition. Issue 000 remains a prototype.
+Formal publication is reserved for a reviewed regular issue.
+
+| I want to | Start here |
+| --- | --- |
+| Read or rebuild the prototype | [Local build](#local-build) and [page guide](issues/000/README.md) |
+| Replace an article or change a picture | [Editing rehearsal](#editing-rehearsal) and [shared layout](docs/DESIGN.md#reuse-the-working-page-treatments) |
+| Review a proof | [Reader and editor sessions](docs/READER-REVIEW.md) and [recorded inspection](docs/reviews/Editorial-reflow.md) |
+| Contribute a change | [Contribution guide](CONTRIBUTING.md) and [open tasks](PLAN.md) |
 
 ### Local build
 
@@ -49,6 +56,21 @@ and run `python scripts/build.py 000 --private-cover`. Its outputs stay in
 `build/000/private/`. **Keep that proof private.** Never publish the build
 directory as a whole. Reference magazines and original supplied images are
 excluded from the public source.
+
+### Editing rehearsal
+
+After setup, run this exercise to see how a four-page feature moves the lab.
+
+```sh
+python scripts/layout_stress.py --rehearsal --json
+```
+
+Open the report path printed by the command. Beside it, compare
+`baseline/overview.png` with `rehearsal/overview.png`. Inspect the new
+crossings on 4–5, the continuation on 6–7 and the relocated lab on 8–9.
+The ten-page `rehearsal/blit-999.pdf` is for local editorial review.
+[The procedure](docs/PRODUCTION.md#editorial-rehearsal) explains the temporary
+edition, its sources and its checks. The normal build stays at eight pages.
 
 ## Engineering workflow
 
