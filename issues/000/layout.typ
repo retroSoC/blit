@@ -13,7 +13,24 @@
   let record = issue.sources.find(s => s.id == id)
   link(record.url, text(size: 8.5pt, weight: 700, fill: sea, underline(offset: 1.7pt, stroke: .4pt, record.title)))
 }
-#let title-parts(entry, n) = {
-  let words = upper(entry.title).split(" ")
-  (words.slice(0, n).join(" "), words.slice(n).join(" "))
+
+
+#let stories = issue.articles.filter(x => x.at("in_toc", default: false))
+#let find-art(id) = credit.find(a => a.id == id)
+#let picture(id, ..options) = {
+  let art = find-art(id)
+  image("/" + art.path, alt: art.title, ..options)
 }
+#let cite(id, body) = source(id, text(fill: sea, weight: 700, body))
+#let photo-credit(id, color: ink) = {
+  let a = find-art(id)
+  text(size: caption-size, fill: color)[#link(a.source_url, a.credit_text)  /  #if a.license_url != none {link(a.license_url, a.license)} else {a.license}]
+}
+#let links(..ids) = {
+  v(1fr)
+  line(length: 100%, stroke: .65pt + ink)
+  v(1.1mm)
+  label([Sources], color: ink)
+  for id in ids.pos() {h(3mm); ref(id)}
+}
+#let page-ref(id, offset: 0) = str(page-of(item(id), offset: offset))

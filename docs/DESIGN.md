@@ -3,8 +3,9 @@
 ## Reference and trim
 
 The private Make Volume 99 reference has 144 PDF pages measuring 477 × 675 pt.
-A 36-page thumbnail sample informed the pacing. Closer views covered physical
-pages 1, 4–5, 44–47, 100–101 and 108–109. Common text columns begin near 45
+The initial 36-page sample was followed by a complete thumbnail review.
+Enlarged spreads included 4–5, 10–13, 16–17, 26–29, 34–37, 44–47,
+70–77, 98–101, 106–109, 120–123, 126–129 and 138–139. Common text columns begin near 45
 and 244.5 pt. Body copy is often 9 pt on a 12 pt baseline. The opener pairs
 a large picture with a two-column continuation. Tutorials keep diagrams and
 short captions beside the relevant instruction.
@@ -17,39 +18,57 @@ the reference PDF and the chosen screen layout, with no claim about print trim.
 
 Use the lower-left purple concept. The top 16% carries a white geometric
 wordmark and robot roundel. Its chamfered i dot echoes the orientation mark
-on a package. A dark strip names the real prototype and flags the mock copy.
+on a package. A dark strip names the real prototype and gives the page and department counts.
 Two tight title lines lead into a nearly square full-layout picture occupying
 63% of the width. A narrow reading list, plus sign and two smaller images
 complete the cover. Keep the chip boundary visible. Fit supplied imagery
-without erasing watermarks. Only decorative and detail views on pages 2 and 4
+without erasing watermarks. Only decorative and detail views on pages 2 and 8
 intentionally crop the original vector map.
 
 | Color | Use |
 | --- | --- |
-| `#4D3688` | Masthead ground, feature page, step numbers |
+| `#4D3688` | Masthead, cover feature and back cover |
 | `#E0C9E7` | Cover ground, insets |
 | `#241C32` / `#20192B` | Text, code panels and issue strip |
 | `#FFE367` | Highlights on dark fields and practical advice |
-| `#FFFAF0` / `#48E0D0` | Tutorial paper and second signal trace |
+| `#E9F6FC` / `#48E0D0` | Tutorial paper and second signal trace |
 
 ## Interior
 
 - Use 16 mm side margins, an 18 mm top and bottom allowance and a 136 mm
-  content width. Two 66 mm columns share a 4 mm gutter. The tutorial listing
+  content width. Six divisions with 4 mm gutters combine into two 66 mm columns
+  or three columns of about 42.7 mm. The tutorial listing
   expands to 87 mm so every line remains intact.
 - Barlow Regular at 9.5 pt yields approximately 12.8 pt between baselines.
-  Use 10 pt on the dark feature page, 12–13 pt bold decks, 32–58 pt display
+  Use 10 pt on the dark feature page, 12–13 pt bold decks, 32–64 pt display
   titles and 8.3 pt captions. Select Barlow Semi Condensed with the Barlow
   family and 87.5% stretch in Typst. Use weights 700 and 900 for hierarchy.
 - Set unligated code in IBM Plex Mono at 8.6 pt.
   Place captions immediately below diagrams. Figure numbers identify feature
-  diagrams, letters identify lab figures and numbered squares sequence steps.
+  diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair 2–3, 4–5 and 6–7. Read each page from top to bottom, left to
+  alone. Pair from 2–3 through 30–31. Page 32 stands alone. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
+
+## Section identities
+
+Use [the section guide](SECTIONS.md) for editable examples and page budgets.
+The header and footer mark the publication. Give every department its own
+title, rhythm and hierarchy even when the section label is covered.
+
+| Department | Display and color | Structure |
+| --- | --- | --- |
+| In Brief | Compressed Barlow, red rules | One lead, two side stories and three news columns |
+| Cover Story | Anton, purple and yellow | Full object facing the lead, then paired detail windows |
+| Classroom | Kodchasan Bold, teal and orange | Chapter number, dots, map sequence and exercise |
+| Tool Bench | Bungee, charcoal and yellow | Dark tool index, bright station bars and file labels |
+| Deep Dive | Barlow Semi Condensed Black, navy and cyan | Circuit grid, numbered arguments and evidence panels |
+| Workshop | Kalam Bold, lake blue | Dark hand-lettered opening, materials and numbered instructions |
+| Hardware Tour | Bungee with green on navy and white | Product silhouettes, numbered landmarks and interface tables |
+| Community Builds | Heavy Barlow, near black and green | Full-height portrait opposite short project profiles |
 
 ## Reuse the working page treatments
 
@@ -68,6 +87,6 @@ gutter, palette, fonts, type sizes, section line and outside folios.
 
 The cover's optical sizing, feature detail windows and diagram geometry stay
 local. A new picture needs a new crop decision. In the [editing rehearsal](PRODUCTION.md#editorial-rehearsal)
-the full 16:9 drawing spans the frame. Page 5 enlarges two windows from the
+the full 16:9 drawing spans the frame. Page 7 enlarges two windows from the
 same vector. Explicitly scale both dimensions in a clipped window so the
 frame cannot shrink the source image. Keep cropping away from body text.

@@ -29,7 +29,7 @@ def extract_base(revision, folder):
         archive.extractall(folder)
 
 
-def render(root, binary, version, issue, dest, raster, label, epoch):
+def render(root, binary, version, issue, dest, raster, label, epoch, *, historical=False):
     dest.mkdir()
     proof = dest / "comparison.pdf"
     with TemporaryDirectory() as staging, chdir(root):
@@ -37,7 +37,7 @@ def render(root, binary, version, issue, dest, raster, label, epoch):
         require(Path(".typst-version").read_text().strip() == version.split()[1],
                 "Compiler pins differ. Review manually.")
         manifest = fonts()
-        _, _, required = records(issue, "public")
+        _, _, required = records(issue, "public", historical=historical)
         cmd = [str(binary), "compile", "--root", ".", "--font-path", "fonts",
                "--ignore-system-fonts", "--ignore-embedded-fonts", "--deps", "-",
                "--creation-timestamp", str(epoch), "--input", "edition=public",
@@ -129,7 +129,7 @@ def compare(args):
     with TemporaryDirectory() as tmp:
         root = Path(tmp).resolve()
         extract_base(base, root)
-        prior = render(root, binary, version, args.issue, out / "base", raster, label, epoch)
+        prior = render(root, binary, version, args.issue, out / "base", raster, label, epoch, historical=True)
         current = render(ROOT, binary, version, args.issue, out / "candidate", raster, label, epoch)
         result = differences(prior, current, out)
     result.update(schema_version=1, purpose="comparison-only", issue=args.issue, base=base,

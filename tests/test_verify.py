@@ -28,8 +28,8 @@ class Records(unittest.TestCase):
             english(chr(0x4e2d), "caption")
 
     def test_spread_list(self):
-        files = names("000", 8)
-        self.assertEqual(len(files), 13)
+        files = names("000", 32)
+        self.assertEqual(len(files), 49)
         self.assertIn("spreads/06-07.png", files)
         self.assertNotIn("spreads/03-04.png", files)
 
@@ -119,17 +119,17 @@ class Integration(unittest.TestCase):
             # Extra page in an isolated test copy, all required inputs retained.
             with (self.repo / path).open("a", encoding="utf-8") as f:
                 f.write("\n#pagebreak()\nExtra test page\n")
-            self.assertIn("rendered 9", self.run_tool(code=1)["message"])
+            self.assertIn("rendered 33", self.run_tool(code=1)["message"])
             self.assertTrue(self.run_tool("--draft")["warnings"])
             self.assertIn("strict proof", self.run_tool(tool="verify", code=1)["message"])
         finally:
             shutil.copyfile(ROOT / path, self.repo / path)
         self.run_tool()
-        self.assertEqual(self.run_tool(tool="verify")["pages"], 8)
+        self.assertEqual(self.run_tool(tool="verify")["pages"], 32)
         out = self.repo / "build/000"
-        self.assertFalse((out / "pages/page-9.png").exists())
-        self.assertFalse((out / "spreads/08-09.png").exists())
-        (out / "pages/page-1.png").write_bytes(b"damaged")
+        self.assertFalse((out / "pages/page-33.png").exists())
+        self.assertFalse((out / "spreads/32-33.png").exists())
+        (out / "pages/page-01.png").write_bytes(b"damaged")
         self.assertIn("Output changed", self.run_tool(tool="verify", code=1)["message"])
 
     def test_extracted_but_oversize_listing_blocks_packaging(self):
@@ -137,7 +137,7 @@ class Integration(unittest.TestCase):
         try:
             with (self.repo / path).open("a", encoding="utf-8") as f:
                 f.write("// " + "X" * 130 + "\n")
-            self.assertEqual(self.run_tool()["pages"], 8)
+            self.assertEqual(self.run_tool()["pages"], 32)
             warnings = self.run_tool(tool="verify")["warnings"]
             self.assertTrue(any("Check RTL line" in w for w in warnings))
             self.assertIn("warnings", self.run_tool(tool="package_proof", code=1)["message"])
@@ -151,14 +151,14 @@ class Integration(unittest.TestCase):
         self.assertIn("Missing input", self.run_tool("--private-cover", code=1)["message"])
 
     def test_real_article_displaced_in_draft_and_strict_diagnostics(self):
-        article = Path("issues/000/articles/tools.typ")
+        article = Path("issues/000/articles/briefs.typ")
         try:
             with (self.repo / article).open("a", encoding="utf-8") as source:
                 source.write("\n#pagebreak()\nExtra page before the feature.\n")
             message = self.run_tool(code=1)["message"]
-            self.assertIn("Expected 8 pages, rendered 9", message)
-            self.assertIn("layout: expected page 4, found page 5", message)
+            self.assertIn("Expected 32 pages, rendered 33", message)
+            self.assertIn("layout: expected page 6, found page 7", message)
             draft = self.run_tool("--draft")
-            self.assertIn("blink: expected page 6, found page 7", draft["warnings"][0])
+            self.assertIn("blink: expected page 22, found page 23", draft["warnings"][0])
         finally:
             shutil.copyfile(ROOT / article, self.repo / article)

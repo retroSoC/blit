@@ -48,7 +48,7 @@ def stage(number, source, destination):
     write_json(target / "build-info.json", report)
     expected = set(info["outputs"]) | {"build-info.json"}
     actual = {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()}
-    require(actual == expected and (number != "000" or len(actual) == 14), "Unsafe delivery set")
+    require(actual == expected and (number != "000" or len(actual) == 50), "Unsafe delivery set")
     return target
 
 

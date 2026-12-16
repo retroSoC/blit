@@ -1,0 +1,20 @@
+{
+  "yosys": "0.58",
+  "command": "read_verilog examples/blink/blink.v; hierarchy -top blink; proc; opt; stat",
+  "cells": {
+    "$add": 1,
+    "$eq": 1,
+    "$not": 1,
+    "$reduce_or": 1,
+    "$sdff": 1,
+    "$sdffe": 1
+  },
+  "original": "count == HALF - 1",
+  "mutation": "count == HALF",
+  "iverilog": "13.0",
+  "failures": [
+    "edge 1: count=1 led=0, expected 0 1",
+    "edge 4: count=4 led=0, expected 0 1",
+    "edge 7: count=7 led=0, expected 0 1"
+  ]
+}

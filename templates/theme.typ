@@ -29,12 +29,13 @@
 
 // Pad single digits only, including in the contents.
 #let page-number(n) = if n < 10 { "0" + str(n) } else { str(n) }
-#let folio(issue-id, section, name, dark: false) = context {
+#let folio(issue-id, section, name, dark: false, tint: none) = context {
   let page = counter(page).get().first()
   let even = calc.even(page)
   let color = if dark { white } else { ink }
-  let accent = if dark { gold } else { plum }
-  let mark = rect(fill: accent, width: 3.8mm, height: 3.8mm)
+  let accent = if tint != none { tint } else if dark { gold } else { plum }
+  let mark = rect(fill: accent, width: 3.2mm, height: 3.2mm)
+  place(left + top, polygon(fill: accent, (0pt,0pt),(12mm,0pt),(0pt,12mm)))
   place(top + left, dx: side, dy: 7mm, block(width: frame)[
     #box(mark)#h(1.8mm)#label(section, size: 10pt, color: accent)
     #h(1mm)#text(size: 9pt, fill: color)[#"/"  #name]
@@ -48,8 +49,8 @@
     #if even {number; h(1fr); foot} else {foot; h(1fr); number}
   ]))
 }
-#let sheet(issue-id, section, name, body, fill: white, dark: false) = {
+#let sheet(issue-id, section, name, body, fill: white, dark: false, tint: none) = {
   set page(margin: (x: side, top: 18mm, bottom: 18mm), fill: fill,
-           background: folio(issue-id, section, name, dark: dark))
+           background: folio(issue-id, section, name, dark: dark, tint: tint))
   body
 }

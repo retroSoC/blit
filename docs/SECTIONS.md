@@ -1,0 +1,109 @@
+# Editing a Blit section
+
+Pick a form of reporting first. The subject travels with the story. For example,
+a pathfinding algorithm can lead a lesson, a tool walkthrough or a long read.
+The template controls how a reader approaches it.
+
+## Working examples
+
+Page ranges are for the expanded Issue 000. The opening spread of each
+four-page article establishes the question. The second spread develops it.
+Two-page departments close on their opening spread.
+
+| Treatment | Pages | Manuscript | What to carry into another topic |
+| --- | --- | --- | --- |
+| [In Brief](../templates/sections/briefs.typ) | 04–05 | [Roundup](../issues/000/articles/briefs.typ) | One lead with a 4:3 picture, two short briefs and three narrow dispatches. Use `dated` and `bulletin` with a date and a primary link. |
+| [Cover Story](../templates/sections/feature.typ) | 06–09 | [Inside the Chip](../issues/000/articles/layout.typ) | Pair an Anton headline with a close photograph. Give the facing page to a complete object. Use `landmark` to guide the eye and `loupe` to revisit a detail in the continuation. |
+| [Classroom](../templates/sections/classroom.typ) | 10–13 | [A*](../issues/000/articles/classroom.typ) | Give the lesson a number, a goal and prerequisites. Follow the initial picture with a worked example, a series of frames and an exercise. Use `lesson` for continuation headings and `task` for prompts. |
+| [Tool Bench](../templates/sections/tools.typ) | 14–17 | [Three tools](../issues/000/articles/tools.typ) | A dark overview establishes the stages. On light pages use `tool` to pair a tool with a file, then `takeaway` for the result or caveat. Distinguish local output from upstream instructions. |
+| [Deep Dive](../templates/sections/deep-dive.typ) | 18–21 | [RTL agent](../issues/000/articles/deep-dive.typ) | Start with a question and a system diagram on navy. Use `chapter` for the argument, `band` for a definition or reproduction note. Show a failure and the limit of the evidence. |
+| [Workshop](../templates/sections/workshop.typ) | 22–25 | [LED lab](../issues/000/articles/blink.typ) | Put the object and `kit` on the first page. Use `instruction` for ordered steps and lettered captions for nearby images. Keep the listing with its step. End with observations and troubleshooting. |
+| [Hardware Tour](../templates/sections/hardware.typ) | 26–29 | [Pico](../issues/000/articles/hardware.typ) | Show the full product before a numbered `key`. Use `heading` above the internal map and interface guide. Keep all signals and claims tied to a named board revision. |
+| [Community Builds](../templates/sections/community.typ) | 30–31 | [Robots](../issues/000/articles/community.typ) | Reserve a tall photograph for the lead. Pair two `maker` entries with contrasting illustrations. Distinguish public profiles, contributed reports and interviews. |
+
+## Change a story
+
+1. Change its record in [issue.json](../issues/000/issue.json). Use a stable
+   `id` for references. Select a `template` from the eight filenames and
+   give the department a printed `section`. Supply one or more `topics`,
+   the `title`, a concise contents `deck`, a registered `author` and the
+   path to the only manuscript. An entry with `in_toc` set to true gets a
+   numbered, linked row. The cover story also receives a hero link.
+2. Set `page` to the physical start and `pages` to the full allocation.
+   Plan contiguous even/odd pairs between the two-page index and the
+   closing credits. Insert a complete pair and advance all later starts
+   by two for a longer edit. The approved Issue 000 production target
+   remains fixed at 32 while experiments run in disposable copies.
+3. Set `break_after` to the number of words in the first display line
+   where a title is split. Look at both lines at final size. For the cover
+   story also update the cover record and inspect its hand-fitted teasers.
+   Keep all cover promises accurate. The design assumes eight index rows.
+4. Replace the article text and its artwork. Keep figure-specific coordinates
+   in the issue. Use `page-ref` with a zero-based offset from the referenced
+   article for printed cross-references. The lab declares `listing_offset`
+   and `trace_offset` so moving the article also moves its PDF checks.
+5. Add primary links, the access date and article IDs to the sources.
+   Register the art in [credits.json](../issues/000/credits.json), including
+   original names, permissions for both the repository and PDF, changes
+   and attribution. Make the credited work easy to identify on the page.
+   Update the back cover for changed photographs. Retire unused records.
+6. Run the [public checks](PRODUCTION.md#5-verification-and-review).
+   Review every affected spread, including the next opening. Check the
+   first and final sentences, figure sequence and all link destinations.
+
+The current short departments take about 350–650 words and the longer
+ones roughly 700–1,300. These are planning ranges. Fit a different story
+by changing the composition or allocation. Preserve technical conditions.
+
+## A minimal opener
+
+The entry below illustrates the existing Classroom pattern. The surrounding
+article supplies the text, art and section-specific helpers. The same
+`department` function supplies the running elements on continuation pages.
+
+```typ
+#import "../layout.typ": *
+#let a = item("classroom")
+#import ("/templates/sections/" + a.template + ".typ"): *
+#let leaf = department.with(issue.id, a)
+
+#leaf[
+  #opener(a)
+  #intro[What is the cheapest route home?]
+]
+#pagebreak(weak: true)
+#leaf[
+  #lesson([A worked example])
+]
+```
+
+For a replacement within the same form, keep the entry point, change
+the metadata and manuscript, and supply the appropriate local art. To
+switch forms, adopt the target article's helper calls and opening treatment.
+The eight treatments share the theme and components. The workflows do
+not interpret a generic block schema.
+
+## Picture decisions
+
+- Use the full width for 16:9 diagrams, a column for 4:3 or 3:2 photographs
+  and the complete square for maps with meaningful edges.
+- For a 2:3 portrait check the subject's head, hands and feet. Use
+  transparent vector objects where the paper color is part of the image.
+- Limit clipping to deliberate image windows. Scale the source in both axes
+  using its real aspect ratio. Recalculate the window for every new image.
+  Inspect from the original as well as at reading size.
+- Keep identifiers off the component, its printed name and essential pins.
+  Check connector orientation on both sides of a board.
+- Mark concepts, simulated values and measured results at the figure.
+  A generated scene, if used in a future edit, needs an adjacent label and
+  its own provenance. Never infer electrical connections from invented art.
+
+## Repeat an edit
+
+Run `python scripts/layout_stress.py --rehearsal --json`. The [replacement](../tests/fixtures/reflow/feature.typ)
+uses the same four pages for a different question and a landscape drawing.
+The [extension](../tests/fixtures/reflow/extension.typ) adds a paper exercise.
+Check the two independent views of X and Y on page 7 and the new spread
+on pages 10–11. Look for the lab on page 24, the full listing on 26,
+the trace on 27 and the closing reference on 34. Preserve these results
+locally and keep the regular issue inputs unchanged.

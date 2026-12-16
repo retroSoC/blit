@@ -1,69 +1,58 @@
 #import "../layout.typ": *
-#let page = item("community")
-#let revision = sys.inputs.at("revision",default: "manual proof")
-#let fonts = json("/fonts/manifest.json").fonts
-#let credits(ids) = credit.filter(a => ids.contains(a.id)).map(a => a.credit_text).join(", ")
-#page-body(page.section, [Colophon], fill: ink, dark: true)[
-  #set text(fill: white)
-  #set par(leading: 6.6pt, spacing: 10pt)
-  #place(top+right, dx: 3mm, dy: -1mm, image("../assets/blit.svg", width: 38mm, alt: "Blit"))
-  #let title = title-parts(page, 2)
-  #headline(title, 48pt, gap: -.8mm, dark: true)
+#let a = item("community")
+#import ("/templates/sections/" + a.template + ".typ"): *
+#let leaf = department.with(issue.id, a)
+#import "../assets/community/motion.typ": profile
+#leaf[
+  #set par(leading:6.6pt,spacing:9pt)
+  #opener(a)
+  #intro[Three ways to give code a body, from a printed skeleton to a pair of eyes that seem to follow you.]
   #v(3mm)
-  #text(size: 13pt, weight: 700)[What did you expect your circuit to do? What did it actually do? The distance between those answers can make a great story.]
-  #v(4mm)
-  #grid(columns: (1fr,1fr), gutter: 5mm, [
-    #label([01   /   Bring a question], color: cyan, size: 11pt)
-    #v(1.3mm)
-    Pick a puzzle another maker could try. A counter that waits one clock too long or a board that wakes up with its LED on is plenty. Tell us what first caught your eye.
-  ], [
-    #label([02   /   Share the evidence], color: cyan, size: 11pt)
-    #v(1.3mm)
-    Include a small example, tool versions and a diagram. Separate simulated results from bench observations. Credit every borrowed asset and tell us how it can be reused.
-  ])
-  #v(4mm)
-  #block(width: 100%, fill: gold, inset: 4mm, text(fill: ink)[
-    #label([CONTRIBUTOR GUIDE], size: 10pt)
-    #h(1fr)#display(11pt, link(issue.repository, issue.repository.replace("https://","")), color: ink, weight: 700)
-    #v(1.4mm)
-    See #code[CONTRIBUTING.md] in the source tree. For a first exercise, change the blink period on page #page-of(item("blink"), offset: 1) and explain how you verified it.
-  ])
-  #v(5mm)
-  #line(length: 100%, stroke: .8pt+lilac)
-  #v(2mm)
-  #display(20pt, [PRODUCTION NOTES], color: white)
-  #v(3mm)
-  #grid(columns: (1fr,1fr), gutter: 5mm, [
-    #label([ISSUE #issue.id   /   #issue.status], color: gold)
+  #pair([
+    #label([01  /  Humanoid],color:clover,size:10pt)
     #v(1mm)
-    #issue.title#if issue.publication_date != none [ · #issue.publication_date]\
-    #issue.authors.first().credit. #issue.authors.first().review.
-
-    #text(fill: cyan)[Source]  #revision\
-    #text(fill: cyan)[Typeset]  Typst #read("/.typst-version").trim()\
-    #text(fill: cyan)[Format]  168 × 252 mm, digital proof
-
+    #display(20pt,[POPPY],color:white)
     #v(2mm)
-    #label([Type   /   SIL OFL 1.1], color: gold)
-    #v(1mm)
-    #fonts.map(f => f.family).dedup().join(", "). Original notices and file hashes are in #code[fonts/manifest.json].
-  ], [
-    #label([Art and data], color: gold)
-    #v(1mm)
-    #text(fill: cyan)[Blit originals]\
-    #credits(("wordmark","circuit","trace","atlas","stages","led") + (if proof { ("map",) } else { () })).
+    Look at the spaces in this robot’s legs. You can see the joints, the cables and the structure that ties them together. Try to trace the load from one foot up to the hip.
 
-    #text(fill: cyan)[Waveform source]\
-    #credit.find(a => a.id == "data").title (simulation).
-    #v(1.5mm)
-    #if proof [
-      #text(fill: gold, weight: 700)[Local proof only.] #credits(("private-robot","private-die","private-board","private-pixels")). User-supplied. Creators and redistribution rights unconfirmed.
-    ] else [
-      #text(fill: gold, weight: 700)[Concept cover.] #credits(("robot","map","board","pixels")). Original Blit illustrations. The cover lines are sample copy.
-    ]
-  ])
-  #v(4mm)
-  #line(length: 100%, stroke: .6pt + lilac)
+    Poppy Humanoid is a research and education project with printed parts and 25 actuators. Its public repository includes assembly resources and a bill of materials. Count the actuators in that list before estimating what it takes to reproduce the build.
+
+    Start small. Choose one joint, find the parts that surround it and sketch where the cable will bend. A good drawing includes the space a moving part will need.
+    #v(2mm)
+    #text(fill:clover,weight:700,source("poppy")[Project repository])
+  ],[
+    #picture("poppy",width:100%,height:145mm,fit:"cover")
+  ],widths:(span(2),1fr))
+  #v(2mm)
+  #small[Poppy Humanoid   /   #photo-credit("poppy",color:white)]
+]
+#pagebreak(weak:true)
+#leaf[
+  #maker("02","SO-101",source("arm")[LeRobot assembly guide])
+  #pair([
+    #profile(arm:true)
+    #caption("Concept",color:clover)[A follower reaches for a block.]
+  ],[
+    Imagine moving one arm by hand while a second arm copies it. The LeRobot SO-101 guide treats the two roles separately. The follower uses six motors with the same gearing. The leader uses a mix so that you can move it by hand while it supports its own weight.
+
+    That difference is easy to miss in a photograph. Check the parts list for each role before collecting motors. Record the joint names and IDs as you go.
+  ],widths:(58mm,1fr))
+  #v(3.5mm)
+  #maker("03","Reachy Mini",source("reachy")[Platform guides])
+  #pair([
+    What makes a movement look like a question? Try a small head tilt, a pause and a return to center. Change just the pause. Show the two sequences to a friend without telling them which one you prefer.
+
+    The Reachy Mini documentation offers a wireless model, a USB-connected Lite model and a simulation route using MuJoCo. The last option lets you explore a gesture before choosing hardware.
+  ],[
+    #profile()
+    #caption("Concept",color:clover)[A tabletop robot tilts its head.]
+  ],widths:(1fr,58mm))
+  #v(1fr)
+  #rule(color:clover)
+  #v(2mm)
+  #label([Field notes   /   What would you record?],size:12pt,color:clover)
   #v(1.5mm)
-  #text(size: 9pt)[Original Blit prose, captions and artwork use #text(weight: 700,fill: gold,link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0]). Credit the source and identify changes. Templates, scripts and executable examples use *MIT*. Third-party materials retain their own terms. See #code[LICENSING.md] and the issue credits for details.]
+  Keep a description of the starting pose, the motion you requested and what you observed. A short clip can show a hesitation that a final photograph hides. A simulator can reveal an awkward sequence, but a physical build adds cable tension, friction and weight. Tell other makers which version you tried.
+  #v(2.5mm)
+  #small[Public project profiles selected by Blit. The illustrations describe ideas and do not reproduce the machines. No interviews or submissions are implied.]
 ]

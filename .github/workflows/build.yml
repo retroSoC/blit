@@ -114,7 +114,7 @@ jobs:
         id: simulation
         run: |
           if [[ -z "$BLIT_BASE_SHA" ]] || ! git cat-file -e "$BLIT_BASE_SHA^{commit}" ||
-             ! git diff --quiet "$BLIT_BASE_SHA" HEAD -- examples/blink issues/000/issue.json issues/000/assets/trace.csv scripts/check_examples.py; then
+             ! git diff --quiet "$BLIT_BASE_SHA" HEAD -- examples/blink examples/pathfinding issues/000/issue.json issues/000/assets/trace.csv issues/000/assets/classroom/search.json scripts/check_examples.py; then
             echo "required=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: Run the self-checking lab

@@ -1,46 +1,45 @@
 # Blit Prototype 0
 
-An English teaching prototype for students and individual makers. No release
-date has been assigned. The mock “Issue 001” and ECOS team line on page 1 are
-cover copy only. This issue contains no news, named interview or benchmark.
+Issue 000 is an English, 32-page design proof. It has no publication date.
+The eight-page [accepted precursor](https://github.com/retroSoC/blit/tree/180f1f70b9a505c653d3572abc79a6ba4e44baa8)
+and its [review](REVIEW.md) remain historical evidence. Approval of that proof
+does not confer approval on this edition.
 
-## Editing
+## Editing map
 
-Build from the repository root using [the setup instructions](../../README.md).
-[issue.json](issue.json) supplies titles, order, start pages, article paths,
-example paths and technical links. [main.typ](main.typ) assembles the articles.
-[layout.typ](layout.typ) connects issue data to the shared styles.
+Build from the repository root following the [setup guide](../../README.md).
+[issue.json](issue.json) supplies titles, subjects, order, allocations, author
+and primary links. [main.typ](main.typ) assembles those files. [layout.typ](layout.typ)
+connects the metadata to the [section templates](../../docs/SECTIONS.md).
+Keep a single manuscript per entry.
 
-| PDF | Article | What to edit |
+| Pages | Manuscript | Editorial focus |
 | --- | --- | --- |
-| 1 | [Inside the Chip](articles/cover.typ) | Cover lines, picture slots, optical sizing |
-| 2 | [Contents](articles/contents.typ) | Editor's note and linked index |
-| 3 | [Three Tools, One Chip](articles/tools.typ) | Resource guide and evidence |
-| 4–5 | [How to Read a Chip Layout](articles/layout.typ) | Feature, map details, layer exercise |
-| 6–7 | [Make an LED Blink in Verilog](articles/blink.typ) | Lab instructions, diagram and trace |
-| 8 | [Join the Workbench](articles/community.typ) | Contributor invitation, colophon and credits |
+| 01 | [Cover](articles/cover.typ) | Current headline, optical fit and actual teasers |
+| 02–03 | [Contents](articles/contents.typ) | Eight rows, a hero link and the editor's note |
+| 04–05 | [In Brief](articles/briefs.typ) | Six dated records with original links |
+| 06–09 | [Cover Story](articles/layout.typ) | Wafer, illustrative die, enlarged details and connections |
+| 10–13 | [Classroom](articles/classroom.typ) | A* route, frontier and reproducible exercise |
+| 14–17 | [Tool Bench](articles/tools.typ) | Synthesis statistics, routing illustrations and viewer export |
+| 18–21 | [Deep Dive](articles/deep-dive.typ) | A conceptual agent loop and controlled failures |
+| 22–25 | [Workshop](articles/blink.typ) | Imported RTL, lab commands and simulated timing |
+| 26–29 | [Hardware Tour](articles/hardware.typ) | An annotated original Raspberry Pi Pico |
+| 30–31 | [Community Builds](articles/community.typ) | Three public robot projects |
+| 32 | [Back cover](articles/back-cover.typ) | Contact route, provenance and terms |
 
-The lab reads the [actual examples](../../examples/blink/README.md).
-The chart uses [a captured simulation](assets/trace.csv). The diagram
-and sample clock values describe a teaching circuit. They make no claim
-about a particular device. [REVIEW.md](REVIEW.md) records the checks.
+The [lab notes](../../examples/blink/README.md) explain how to reproduce the
+simulation and mutation. The [production guide](../../docs/PRODUCTION.md)
+describes the local rehearsal. The [credits](credits.json) identify the
+sources, changes, rights and locations of artwork and data.
 
-## Cover editions
+## Editions and reuse
 
-`python scripts/build.py 000` uses the original robot, chip, board and pixel
-illustrations in this directory. The page 4 map is deliberately conceptual
-in both editions. The repeated cell detail is a zoom of the same vector.
+`python scripts/build.py 000` uses distributable assets. Original editorial
+text and artwork use [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt). The
+[MIT license](../../LICENSE) covers the templates, tools and executable
+examples. Photographs and fonts retain their individual terms.
 
-`python scripts/build.py 000 --private-cover` expects the four original
-review PNGs as `robot.png`, `die.png`, `board.png` and `pixels.png` in
-`references/private/000/`. Checksums, attachment numbers and known provenance
-are in [credits.json](credits.json). Those images are excluded from publication.
-The source images retain their watermarks. A visible watermark alone does
-not establish authorship. Keep both inputs and the entire private output local.
-
-## Terms
-
-Use [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt) for original editorial text,
-captions and original art. [MIT](../../LICENSE) covers the issue assembly,
-shared layout functions, build tools and executable examples. Fonts and
-third-party assets retain their own terms. See [LICENSING.md](../../LICENSING.md).
+`python scripts/build.py 000 --private-cover` expects the four registered
+originals in `references/private/000/`. Keep the entire proof local.
+The private cover photos and screenshots have no confirmed redistribution
+rights. Retain the watermarks. Never upload the build tree.

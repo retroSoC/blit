@@ -121,7 +121,7 @@ def prepare(args):
         require(proc.returncode == 3, f"Expected relocation: {proc.stdout}")
         (output / "last-attempt.json").write_text(proc.stdout, encoding="utf-8")
     if n == 7:
-        (output / "pages/page-3.png").write_bytes(b"simulated stale preview")
+        (output / "pages/page-03.png").write_bytes(b"simulated stale preview")
     if n in (17, 19):
         release_fixture(folder, run, snapshot, n == 19)
     require(not run("git", "remote"), "Unexpected remote in trial")

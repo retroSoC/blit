@@ -40,12 +40,13 @@ class ReflowTests(unittest.TestCase):
 
     def test_stale_toc_even_when_count_is_unchanged(self):
         issue = json.loads((ROOT / "issues/000/issue.json").read_text(encoding="utf-8"))
-        pages = [dict(text="", links=[], outside=[]) for _ in range(8)]
+        pages = [dict(text="", links=[], outside=[]) for _ in range(32)]
         for article in issue["articles"]:
             pages[article["page"] - 1]["text"] = article["title"]
-        pages[1]["links"] = [dict(page=i) for i in (4,3,4,6,8)]
+        pages[1]["links"] = [dict(page=i) for i in (6,4,6,10,14)]
+        pages[2]["links"] = [dict(page=i) for i in (18,22,26,30)]
         self.assertFalse(analyze(issue, dict(pages=pages), [])["flags"])
-        pages[3]["text"], pages[4]["text"] = "", pages[3]["text"]
+        pages[5]["text"], pages[6]["text"] = "", pages[5]["text"]
         flags = analyze(issue, dict(pages=pages), ["MISSING"])["flags"]
         self.assertEqual(set(flags), {"contents-targets", "spread-parity", "missing-marker"})
 
@@ -54,11 +55,11 @@ class ReflowTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             dest = Path(tmp) / "proof"
             info = run_case("rehearsal", dest, compiler()[0])
-            self.assertEqual(info["pages"], 10)
-            self.assertEqual(info["article_starts"], [3, 4, 8, 10])
-            self.assertEqual(info["destinations"], [4, 3, 4, 8, 10])
+            self.assertEqual(info["pages"], 34)
+            self.assertEqual(info["article_starts"], [4, 6, 12, 16, 20, 24, 28, 32, 34])
+            self.assertEqual(info["destinations"], [6, 4, 6, 12, 16, 20, 24, 28, 32])
             self.assertGreater(info["checked_paragraphs"], 0)
-            with Image.open(dest / "pages/page-05.png") as png:
+            with Image.open(dest / "pages/page-07.png") as png:
                 image = png.convert("RGB")
                 # A nonblank page can still lose one entire detail.
                 image.paste("white", (image.width // 2, 0, image.width, image.height // 2))
@@ -72,15 +73,15 @@ class ReflowTests(unittest.TestCase):
             issue = json.loads((ROOT / "issues/000/issue.json").read_text(encoding="utf-8"))
             pages = inspect_pdf(dest / "blit-000.pdf")["pages"]
             check_navigation(issue, pages)
-            pages[1]["text"] = pages[1]["text"].replace("08 Join", "008 Join")
+            pages[2]["text"] = pages[2]["text"].replace("30 COMMUNITY", "030 COMMUNITY")
             with self.assertRaisesRegex(ValueError, "Contents label for community"):
                 check_navigation(issue, pages)
-            pages[1]["text"] = pages[1]["text"].replace("008 Join", "08 Join")
-            pages[-1]["text"] = pages[-1]["text"].replace("page 7", "page 9")
+            pages[2]["text"] = pages[2]["text"].replace("030 COMMUNITY", "30 COMMUNITY")
+            pages[-1]["text"] = pages[-1]["text"].replace("page 25", "page 27")
             with self.assertRaisesRegex(ValueError, "Closing lab reference"):
                 check_navigation(issue, pages)
 
     def test_extended_caption_keeps_the_listing_and_step_together(self):
         with TemporaryDirectory() as tmp:
             info = run_case("caption", Path(tmp) / "long-caption", compiler()[0])
-            self.assertEqual(set(info["flags"]), {"page-count", "contents-targets"})
+            self.assertEqual(set(info["flags"]), {"page-count", "contents-targets", "spread-parity"})

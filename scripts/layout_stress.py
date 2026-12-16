@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import uuid
 
 from common import ROOT, cli, compiler, confined, digest, git, packages, parser, read_json, write_json
-from pdfcheck import LISTING_MM, article_starts, compact, inspect_pdf, listing_widths
+from pdfcheck import LISTING_MM, article_starts, compact, inspect_pdf, listing_widths, toc_targets
 from structure import require
 from verify import check_images
 
@@ -55,6 +55,7 @@ def perturb(root, case):
         issue = read_json(src / "issue.json")
         feature = next(row for row in issue["articles"] if row["id"] == "layout")
         feature["title"] += " " + " ".join(FILL * 2) + " ENDTITLE"
+        issue["articles"][0]["title"] = feature["title"]
         write_json(src / "issue.json", issue)
         return ["ENDTITLE"]
     if case in RATIOS:
@@ -94,10 +95,11 @@ def analyze(issue, doc, markers):
     if any(page["outside"] for page in pages):
         flags.append("text-origin")
     starts = article_starts(issue, texts)
-    destinations = [l["page"] for l in pages[1]["links"] if "page" in l]
-    if destinations != [starts[1], *starts]:
+    destinations = toc_targets(pages)
+    actual = {row["id"]: pos for row, pos in zip(issue["articles"][2:], starts) if row["in_toc"]}
+    if destinations != [actual[issue["cover_story"]], *actual.values()]:
         flags.append("contents-targets")
-    if any(i and i % 2 for i in starts[1:3]):
+    if any(i and i % 2 for i in actual.values()):
         flags.append("spread-parity")
     if "ENDCAPTION" in markers and not any("endcaption" in text and "limitr" in text for text in texts):
         flags.append("caption-detached")
@@ -112,26 +114,38 @@ def analyze(issue, doc, markers):
 FIXTURE = ROOT / "tests/fixtures/reflow"
 
 
-def apply_edit(src):
+def apply_edit(src, extend):
     """Apply a complete change of story in a temporary edition only."""
     edit = read_json(FIXTURE / "edit.json")
     require(src.name == edit["id"] == "999" and edit["status"] == "rehearsal",
             "Expected an isolated Issue 999 rehearsal")
     issue = read_json(src / "issue.json")
-    for field in ("id", "title", "status", "expected_pages"):
+    for field in ("id", "title", "status"):
         issue[field] = edit[field]
     entries = {entry["id"]: entry for entry in issue["articles"]}
-    for name, start in edit["starts"].items():
-        entries[name]["page"] = start
-    entries["layout"].update(edit["feature"])
+    feature = entries[issue["cover_story"]]
+    feature.update(edit["feature"])
+    entries["cover"]["title"] = feature["title"]
+    story = (FIXTURE / "feature.typ").read_text(encoding="utf-8")
+    if extend:
+        story += (FIXTURE / "extension.typ").read_text(encoding="utf-8")
+        feature["pages"] += 2
+        issue["expected_pages"] += 2
+        for row in entries.values():
+            if row["page"] > feature["page"]:
+                row["page"] += 2
     write_json(src / "issue.json", issue)
-    shutil.copyfile(FIXTURE / "feature.typ", src / "articles/layout.typ")
+    (src / feature["file"]).write_text(story, encoding="utf-8")
     shutil.copyfile(FIXTURE / "route.svg", src / "assets/route.svg")
 
     credits = read_json(src / "credits.json")
-    assets = [row for row in credits["assets"] if row.get("edition") != "private"]
+    # A new feature takes its own art. Remove credits that belong only to the old one.
+    assets = [row for row in credits["assets"]
+              if row.get("edition") != "private" and row["used_in"] != [feature["id"]]]
     for row in assets:
         row["path"] = row["path"].replace("issues/000/", "issues/999/")
+        if row["id"] == "disk":
+            row["used_in"] = ["contents"]
         if row["id"] == "map":
             row["used_in"] = ["cover", "contents"]
             row["modifications"] = "Complete cover drawing and rotated detail on page 2."
@@ -139,7 +153,7 @@ def apply_edit(src):
     write_json(src / "credits.json", credits)
 
 
-def check_details(image):
+def check_details(image, page=7):
     """Look for the M1 band and the two different centers in the paired crops."""
     # The 66 mm panels start 16 and 86 mm from the left. Let the crops move
     # vertically when the headline changes. Read only solid interiors.
@@ -149,19 +163,23 @@ def check_details(image):
         gold = (255, 227, 103)
         found = any([image.getpixel((px, y)) for px in xs] == [gold, middle, gold]
                     for y in range(image.height // 2))
-        require(found, f"Check the {site} detail on page 5. Missing M1 or wrong crossing center.")
+        require(found, f"Check the {site} detail on page {page}. Missing M1 or wrong crossing center.")
 
 
-def check_feature(doc, out):
+def check_feature(doc, out, start, extend):
     from PIL import Image
-    with Image.open(out / "pages/page-05.png") as image:
-        check_details(image.convert("RGB"))
+    with Image.open(out / f"pages/page-{start+1:02}.png") as image:
+        check_details(image.convert("RGB"), start+1)
     # The rehearsal uses one source line per prose paragraph. Check text from
     # those lines in its assigned section, without adding visible test tokens.
-    sections = (FIXTURE / "feature.typ").read_text(encoding="utf-8").split("#pagebreak(weak: true)")
+    split = re.compile(r"#pagebreak\(weak:\s*true\)")
+    sections = split.split((FIXTURE / "feature.typ").read_text(encoding="utf-8"))
     require(len(sections) == 4, "Expected four feature sections")
+    if extend:
+        sections += split.split((FIXTURE / "extension.typ").read_text(encoding="utf-8"))[1:]
+        require(len(sections) == 6, "Expected two continuation pages")
     checked = 0
-    for page, source in enumerate(sections, 4):
+    for page, source in enumerate(sections, start):
         text = compact(doc["pages"][page - 1]["text"])
         paragraphs = re.findall(r"(?m)^ +([A-Z].{55,})$", source)
         require(paragraphs, f"No prose paragraphs on rehearsal page {page}")
@@ -173,7 +191,8 @@ def check_feature(doc, out):
 
 
 def run_case(case, dest, binary):
-    rehearsal = case == "rehearsal"
+    rehearsal = case in ("replacement", "rehearsal")
+    extend = case == "rehearsal"
     number = "999" if rehearsal else "000"
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -187,7 +206,7 @@ def run_case(case, dest, binary):
         for name in (".typst-version", "requirements.txt"):
             shutil.copyfile(ROOT / name, root / name)
         if rehearsal:
-            apply_edit(src)
+            apply_edit(src, extend)
             markers = []
         else:
             markers = perturb(root, case)
@@ -209,9 +228,11 @@ def run_case(case, dest, binary):
         pdf = out / f"blit-{number}.pdf"
         doc = inspect_pdf(pdf)
         check_images(out, doc["pages"])
-        info = analyze(read_json(src / "issue.json"), doc, markers)
+        issue = read_json(src / "issue.json")
+        info = analyze(issue, doc, markers)
         if rehearsal:
-            info["checked_paragraphs"] = check_feature(doc, out)
+            start = next(a["page"] for a in issue["articles"] if a["id"] == issue["cover_story"])
+            info["checked_paragraphs"] = check_feature(doc, out, start, extend)
         info["markers"] = len(markers)
         info["warnings"] = read_json(out / "build-info.json")["warnings"]
         info["pdf_sha256"] = digest(pdf)
@@ -234,7 +255,7 @@ def stress(args):
     status = git("status", "--porcelain")
     report = dict(purpose=purpose, revision=git("rev-parse", "HEAD"),
                   dirty=bool(status) if status is not None else None, compiler=version, cases={})
-    cases = ("baseline", "rehearsal") if args.rehearsal else CASES
+    cases = ("baseline", "replacement", "rehearsal") if args.rehearsal else CASES
     for case in cases:
         result = run_case(case, output / case, binary)
         report["cases"][case] = result
@@ -246,5 +267,5 @@ def stress(args):
 if __name__ == "__main__":
     options = parser(__doc__, issue=False)
     options.add_argument("--rehearsal", action="store_true",
-                         help="Build the strict eight-page control and ten-page editorial rehearsal")
+                         help="Check the 32-page control, replacement and 34-page expansion")
     cli(options, stress)
