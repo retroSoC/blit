@@ -1,0 +1,34 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 495">
+  <title>A chip design in a computer</title>
+  <desc>Blit editorial illustration of an open laptop and a simplified chip package.</desc>
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#e88470"/>
+    </pattern>
+    <g id="pins" fill="none" stroke="#ffdc66" stroke-width="9">
+      <path d="M-60 -85v-45m24 45v-45m24 45v-45m24 45v-45m24 45v-45m24 45v-45"/>
+    </g>
+    <path id="row" d="M0 0h344" stroke="#827fa0" stroke-width="9" stroke-dasharray="18 4"/>
+  </defs>
+  <rect width="660" height="495" fill="#f3c1af"/>
+  <path d="M0 0h660v90L0 455Z" fill="url(#dots)"/>
+  <circle cx="208" cy="211" r="184" fill="#d93636"/>
+  <ellipse cx="347" cy="454" rx="280" ry="21" fill="#c55d51"/>
+  <path fill="#171529" d="M121 62h418a15 15 0 0 1 15 15v280H106V77a15 15 0 0 1 15-15Z"/>
+  <rect x="126" y="83" width="408" height="252" fill="#363660"/>
+  <path d="M106 357h448l79 81v10H27v-10Z" fill="#171529"/>
+  <path d="M106 357h448l79 81H27Z" fill="#fff3d9"/>
+  <g transform="translate(159 373)"><use xlink:href="#row"/><use xlink:href="#row" y="14"/><use xlink:href="#row" y="28"/></g>
+  <path d="M288 411h84l6 17h-96Z" fill="#b4adc6"/>
+  <g stroke="#6ce1d8" stroke-width="4" fill="none">
+    <path d="M204 138h-24v52h83m-5 42h-52l-38 38v36m220-141h48l25-25h41m-107 100h84v43"/>
+    <circle cx="502" cy="140" r="7"/><circle cx="479" cy="283" r="7"/><circle cx="204" cy="138" r="7"/>
+  </g>
+  <g transform="translate(330 205) rotate(-16)">
+    <use xlink:href="#pins"/><use xlink:href="#pins" transform="rotate(90)"/><use xlink:href="#pins" transform="rotate(180)"/><use xlink:href="#pins" transform="rotate(270)"/>
+    <rect x="-90" y="-90" width="180" height="180" fill="#0e1726" stroke="white" stroke-width="5"/>
+    <rect x="-63" y="-63" width="126" height="126" fill="#223441" stroke="#605780" stroke-width="4"/>
+    <path d="M-43 -28L-16 0 -43 28M-4 31h48" stroke="#6ce1d8" stroke-width="12" fill="none"/>
+    <circle cx="-76" cy="-76" r="5" fill="#fff3d9"/>
+  </g>
+</svg>

@@ -2,15 +2,10 @@
   "title": "Blit Rehearsal",
   "id": "999",
   "status": "rehearsal",
-  "expected_pages": 10,
-  "starts": {
-    "layout": 4,
-    "blink": 8,
-    "community": 10
-  },
   "feature": {
     "title": "Which Pads Share a Metal Path?",
-    "deck": "Trace two crossings, hide a layer and test a prediction about four terminals."
+    "deck": "Trace two crossings, hide a layer and test a prediction about four terminals.",
+    "break_after": 3
   },
   "asset": {
     "id": "route",
@@ -20,7 +15,7 @@
     "source_url": null,
     "license": "CC-BY-4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original 1600 by 900 vector. Complete diagram on page 4 and two detail windows on page 5.",
+    "modifications": "Original 1600 by 900 vector. Two 500 by 420 windows on the second feature page.",
     "credit_text": "Blit original",
     "used_in": [
       "layout"

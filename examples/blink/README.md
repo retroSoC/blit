@@ -1,4 +1,4 @@
-# Blink lab · Issue 000, pages 6–7
+# Blink lab · Issue 000, pages 22–25
 
 The [divider](blink.v) is Verilog. Its [self-checking bench](tb.sv) uses
 SystemVerilog and is exercised with [Icarus Verilog](https://steveicarus.github.io/iverilog/usage/getting_started.html)
@@ -35,3 +35,13 @@ the first ten rows. Its stepped traces represent sampled states.
 
 The clock and active-high circuit are instructional examples. No board
 pinout, hardware measurement or timing closure is implied.
+
+## Reproduce the two related articles
+
+Run `python examples/blink/probe.py` from the root with Yosys and Icarus on
+PATH. The reviewed run used Yosys 0.58 and Icarus Verilog 13.0. It prints
+the generic cell counts from page 15 and the three intentional failures
+on page 20. Each failure uses a temporary copy with one predicate changed.
+The original lab stays untouched. Compare the JSON with the
+[stored result](../../issues/000/assets/tools/bench.json) before adopting
+a new tool version. Generic cell counts may change between releases.

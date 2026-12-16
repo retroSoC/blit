@@ -36,3 +36,36 @@
     set text(font: mono, size: code-size, ligatures: false, fill: white)
     for row in source.split("\n") { box(row); linebreak() }
   })
+
+// Six baseline columns. A two-column story uses two groups of three.
+#let span(n) = n * ((frame + gutter) / 6) - gutter
+#let pair(left, right, widths: (1fr, 1fr)) = grid(columns: widths, gutter: gutter, left, right)
+#let big(face, size, title, color: ink, weight: 400) = text(
+  font: face, size: size, fill: color, weight: weight,
+  top-edge: "cap-height", bottom-edge: "baseline", title)
+#let intro(body, size: 13pt) = text(size: size, weight: 700, body)
+#let subhead(title, color: plum, size: 12pt) = {
+  label(title, size: size, color: color)
+  v(1.35mm)
+}
+#let rule(color: ink, weight: .75pt) = line(length: 100%, stroke: weight + color)
+#let small(body) = text(size: caption-size, body)
+#let caption(id, body, color: plum) = {
+  v(1.2mm)
+  text(size: caption-size)[#label(id, color: color, size: caption-size) #h(1mm)#body]
+}
+#let point(x, y, body) = place(top + left, dx: x*1mm, dy: y*1mm, body)
+#let dot-number(n, color: plum) = circle(radius: 3mm, fill: color, inset: 0pt,
+  align(center + horizon, display(10pt, str(n), color: white)))
+#let strip(title, note, fill: ink, color: white) = block(width: 100%, inset: (x: 3mm,y: 2mm), fill: fill)[
+  #label(title, color: color, size: 10pt)#h(1fr)#text(size: 9pt, fill: color, note)
+]
+#let panel(title, body, fill: lilac, accent: ink) = block(width: 100%, fill: fill, inset: 3.5mm, breakable: false)[
+  #subhead(title, color: accent, size: 11pt)
+  #body
+]
+
+#let title-parts(entry, n) = {
+  let words = upper(entry.title).split(" ")
+  (words.slice(0, n).join(" "), words.slice(n).join(" "))
+}

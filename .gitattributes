@@ -22,4 +22,5 @@
 *.zip binary
 
 # Preserve upstream font license bytes, including original CRLF notices.
-fonts/**/OFL.txt -text
+# The upstream notices also contain trailing spaces. Their complete hashes are verified.
+fonts/**/OFL.txt -text -whitespace

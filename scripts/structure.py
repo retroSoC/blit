@@ -25,7 +25,39 @@ def file(path, directory):
     return checked.as_posix()
 
 
-def records(number, edition):
+def check_plan(issue):
+    cursor = 1
+    rows = issue["articles"]
+    for row in rows:
+        require(type(row["pages"]) is int and row["pages"] > 0 and row["page"] == cursor,
+                f"Invalid allocation for {row['id']}, expected start {cursor}")
+        require(isinstance(row["topics"], list) and row["topics"] and
+                all(isinstance(t, str) and t.strip() for t in row["topics"]), "Missing topic")
+        require(type(row["in_toc"]) is bool, "Invalid contents flag")
+        if row["in_toc"]:
+            require(cursor % 2 == 0 and row["pages"] % 2 == 0, f"Unpaired spread: {row['id']}")
+        if "break_after" in row:
+            require(type(row["break_after"]) is int and 0 < row["break_after"] < len(row["title"].split()),
+                    f"Invalid title split for {row['id']}")
+        if "example" in row:
+            for key in ("listing_offset", "trace_offset"):
+                require(type(row[key]) is int and 0 <= row[key] < row["pages"],
+                        f"Invalid {key} for {row['id']}")
+        cursor += row["pages"]
+    require(cursor - 1 == issue["expected_pages"], "Article budgets do not fill the issue")
+    require([r["template"] for r in rows if not r["in_toc"]] == ["cover", "contents", "back-cover"]
+            and rows[1]["page"] == 2 and rows[1]["pages"] == 2 and rows[-1]["pages"] == 1,
+            "Check the cover, two-page contents and colophon")
+    sections = [r for r in rows if r["in_toc"]]
+    kinds = {"briefs", "feature", "classroom", "tools", "deep-dive", "workshop", "hardware", "community"}
+    require(len(sections) == 8 and {r["template"] for r in sections} == kinds,
+            "Expected the eight distinct Issue 000 sections")
+    feature = next(r for r in sections if r["template"] == "feature")
+    require(feature["id"] == issue["cover_story"] and feature["title"] == rows[0]["title"],
+            "Cover story and cover headline disagree")
+
+
+def records(number, edition, *, historical=False):
     directory = check_issue(number)
     issue = read_json(file(directory / "issue.json", directory))
     credits = read_json(file(directory / "credits.json", directory))
@@ -33,8 +65,12 @@ def records(number, edition):
     require(issue["id"] == number, "Directory and issue ID disagree")
     count = issue["expected_pages"]
     require(type(count) is int and count > 0, "Invalid expected page count")
-    if number == "000":
-        require(count == 8 and issue["language"] == "en", "Issue 000 requires eight English pages")
+    legacy = historical and count == 8 and "cover_story" not in issue
+    if number == "000" and not legacy:
+        require(count == 32 and issue["language"] == "en" and issue["status"] == "prototype",
+                "Issue 000 requires 32 English prototype pages")
+    if "cover_story" in issue or (number == "000" and not legacy):
+        check_plan(issue)
     articles = issue["articles"]
     ids = index(articles, "article")
     authors = index(issue["authors"], "author")
@@ -53,6 +89,10 @@ def records(number, edition):
         article = file(directory / entry["file"], directory / "articles")
         require(article not in required, f"Duplicate article file: {article}")
         required.add(article)
+        if "program" in entry:
+            required.add(file(entry["program"], "examples"))
+        if entry.get("in_toc"):
+            required.add(file(f"templates/sections/{entry['template']}.typ", "templates/sections"))
         if "example" in entry:
             for key in ("rtl", "testbench"):
                 required.add(file(entry["example"][key], "examples"))
@@ -80,6 +120,9 @@ def records(number, edition):
             directory_for_asset = directory / "assets"
         path = file(asset["path"], directory_for_asset)
         require(path not in required, f"Duplicate asset path: {path}")
+        if asset.get("source_url"):
+            require(asset.get("repository_and_pdf") is True and asset.get("accessed") and asset.get("sha256"),
+                    f"Missing distribution evidence for {name}")
         if "sha256" in asset:
             require(digest(path) == asset["sha256"], f"Asset checksum mismatch: {name}")
         required.add(path)

@@ -14,8 +14,8 @@
   and applications of AI, algorithms and robotics to open silicon.
 - Design reference: the rich editorial design of Make, adapted into an original
   Blit identity and using Blit content and legally usable assets.
-- Initial scope: an eight-page prototype; then a maintainable regular-issue
-  workflow. A normal issue is not permanently limited to eight pages.
+- The initial eight-page prototype established the format. The expanded
+  Issue 000 has 32 pages. Regular issues set their own page budgets.
 
 ## Working defaults
 
@@ -64,19 +64,13 @@ framework. One source per article is enough. The first implementation uses
 Typst article files; Markdown conversion is a future option only if there is a
 real authoring need and one deterministic conversion path.
 
-## First prototype
+## Editorial design proof
 
-Display **Blit Prototype 0**. Use Issue ID `000`, distinct from the
-first regular issue `001`.
-
-| PDF page | Content | Capability being tested |
-| --- | --- | --- |
-| 1 | Cover | Masthead, hero image, main and secondary headlines |
-| 2 | Contents, editorial note, masthead | Navigation and compact publication information |
-| 3 | Sourced tool/project explainer | Dense modular layout without false news |
-| 4–5 | Open-silicon feature | Long-form English, image treatment, caption and sidebar |
-| 6–7 | Electronics tutorial | Steps, code, table, exact diagram and cross-page reading |
-| 8 | Community/back-cover treatment and credits | Issue closure, attributions and license notice |
+Display **Blit Prototype 0** and Issue **000**. Reserve **001** for the
+first regular issue. The [page guide](../issues/000/README.md) lists the
+32-page allocation. Choose one Cover Story per issue. Keep the eight
+[reporting formats](SECTIONS.md) independent of their subjects. Each
+department can cover silicon, AI, algorithms, embedded systems or robotics.
 
 Use user-supplied articles first. Otherwise write complete, sourced teaching
 material and identify it as prototype content. A conceptual circuit may be

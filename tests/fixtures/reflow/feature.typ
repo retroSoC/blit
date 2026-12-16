@@ -3,7 +3,8 @@
 #import "../assets/atlas.typ": cross
 #let story = item("layout")
 #let route = "../assets/route.svg"
-#let feature = page-body.with(story.section, [Layout lab   /   Reading a net])
+#import "/templates/sections/feature.typ": department
+#let feature = department.with(issue.id, story)
 #let sub(title) = {
   label(title, size: 11pt)
   v(1.2mm)

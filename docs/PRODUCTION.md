@@ -1,7 +1,7 @@
 # Production specification
 
 Use the [original prototype review](../issues/000/REVIEW.md) for historical
-context and the [editorial reflow review](reviews/Editorial-reflow.md) for
+context and the [section review](reviews/Sections-32.md) for
 the current layout exercise. Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -52,7 +52,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-eight-page count. Do not change `expected_pages` simply to pass an incomplete
+32-page count. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -68,7 +68,7 @@ The build performs the following checks and exports.
 
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
-The script compares PDF and PNG dependency hashes from Typst and rejects
+Page images for this issue run from `page-01.png` to `page-32.png`. The script compares PDF and PNG dependency hashes from Typst and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
 
@@ -105,7 +105,7 @@ PDF or a print-production image requirement.
 
 `--font-path fonts` adds a font search path. Pair it with
 `--ignore-system-fonts --ignore-embedded-fonts` to restrict the inputs to the
-five verified TTF files.
+nine verified TTF files.
 
 Typst supports `--creation-timestamp <UNIX_TIMESTAMP>` and `SOURCE_DATE_EPOCH`.
 Both compilations use an explicit `SOURCE_DATE_EPOCH` when supplied, followed
@@ -184,46 +184,53 @@ that the printed glyphs fit. The strict verifier also estimates the width
 of each RTL line using the 8.6 pt font and the 80.6 mm usable panel.
 Warnings prevent public staging. Reassess the measurement if that layout changes.
 
-Keep stress outputs local. Review the actual eight-page public proof with
+Keep stress outputs local. Review the expanded public proof with
 [readers and an editor](READER-REVIEW.md). See the
 [M3 acceptance notes](reviews/M3-acceptance.md) for the recorded findings.
 
 ### Editorial rehearsal
 
-Run `python scripts/layout_stress.py --rehearsal --json` from the root.
-The command builds two strict public-input documents in disposable copies.
-Open the returned report under `build/000/stress/<run>/`. The adjacent
-`baseline/` folder contains the eight-page control. Open
-`rehearsal/blit-999.pdf` and its previews locally with the editor.
+Run `python scripts/layout_stress.py --rehearsal --json`. Use the returned
+report in `build/000/stress/<run>/`. Its source revision and dirty flag
+identify the outer checkout. The strict builds inside the temporary copies
+display an unversioned source. Keep these runs local.
 
-The [edit plan](../tests/fixtures/reflow/edit.json) applies a replacement
-[feature](../tests/fixtures/reflow/feature.typ) and an attributed
-[diagram](../tests/fixtures/reflow/route.svg) to a temporary edition.
-It inherits the other articles, examples and technical links from Issue 000.
-The temporary ID 999 and ten-page allocation belong only to this exercise.
-Keep the original eight-page contract and use the normal public build for
-delivery. The disposable copies display an unversioned source. Use the outer
-report for the checkout revision and dirty state, and the inner manifests
-for the complete rendered inputs and hashes.
+| Folder | Pages | Inspection |
+| --- | ---: | --- |
+| `baseline/` | 32 | Regular public-input control |
+| `replacement/` | 32 | Alternative four-page feature, a landscape diagram and two crossing crops |
+| `rehearsal/` | 34 | Two extra pages, all later starts moved by two and closing lab reference on page 34 pointing to 27 |
 
-1. Plan the feature at 4, the lab at 8 and the back cover at 10. Keep a full
-   second spread for changing the view and checking the predicted nets.
-2. Inspect the printed contents, five link targets, the lab reference on
-   the back cover, the full map and the X and Y enlargements. Follow each
-   column and check the end of the story before reading the lab on 8–9.
-3. The rehearsal checks the two crossing centers on the rendered preview.
-   It also searches the assigned PDF pages for long prose paragraphs in the
-   fixture's one-paragraph-per-line style. Review headings, captions, inline
-   formatting and visible glyphs by eye. See [review sessions](READER-REVIEW.md).
-4. The build reports displaced article starts with a page-count mismatch.
-   Verification also checks starts when the count stays constant. It finds
-   titles in extracted text after the contents. Check for repeated titles
-   or unusual line breaks before changing a page plan. Recompose a crowded
-   spread, then adjust the intended starts and rebuild.
+The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
+heading, deck and credits. It replaces the feature in a disposable copy,
+retires that story's exclusive artwork and keeps the other departments.
+The second edit adds [a paper exercise](../tests/fixtures/reflow/extension.typ).
+The verifier checks the two crossing centers on page 7 and the long prose
+paragraphs on their assigned pages. Review clipped detail windows, titles,
+captions and endings visually. Follow the lab from the contents on page 3.
 
-The default stress command retains its eleven synthetic and control cases.
-A page-count flag there describes a deliberate perturbation. Neither stress
-folder belongs in CI artifacts, a reader package or a release.
+The normal `python scripts/layout_stress.py --json` run retains the control
+and ten deliberate perturbations. A successful run produces evidence.
+Inspect the flags. A moved start can leave a stale link even when the file
+compiles. For the original eight- and ten-page exercise use the
+[accepted revision](https://github.com/retroSoC/blit/tree/180f1f70b9a505c653d3572abc79a6ba4e44baa8)
+with its own tools and inputs. Preserve the earlier [acceptance report](reviews/M3-closeout.md).
+
+### Reproducible source material
+
+The classroom imports [Python source](../examples/pathfinding/astar.py) and
+the matching [expansion trace](../issues/000/assets/classroom/search.json).
+Run `python examples/pathfinding/astar.py` to print the trace. The simulation
+checker compares it with the recorded data. It also verifies HALF 1, 4 and 7
+with Icarus Verilog and vvp. The tests independently check the route length.
+
+For the original KLayout view, run `python examples/layout/crossings.py`
+with the optional klayout package 0.30.4.post1 in an isolated Python
+environment. The script emits a GDS and a PNG under `build/000/klayout/`.
+Review the layer order, colors, scale and small cut before replacing
+`issues/000/assets/tools/crossings.png`. For the probe see the
+[lab notes](../examples/blink/README.md). The ordinary build uses the
+reviewed export and evidence without installing either EDA application.
 
 ### Normalized comparison
 
@@ -246,11 +253,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 14 required files to a fresh directory. The
+proof, then copies only the 50 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days.
+upload path. Retention is 14 days. Expect one PDF, 32 pages, 15 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

@@ -7,14 +7,14 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 8,
+  "expected_pages": 32,
   "publication_date": null,
   "authors": [
     {
       "id": "prototype",
-      "credit": "AI-assisted teaching draft for Blit",
-      "role": "Text, diagrams and code",
-      "review": "Pending human editorial and technical review"
+      "credit": "Blit editorial prototype",
+      "role": "AI-assisted text, diagrams and examples",
+      "review": "Human review of this edition pending"
     }
   ],
   "articles": [
@@ -22,57 +22,183 @@
       "id": "cover",
       "file": "articles/cover.typ",
       "page": 1,
+      "pages": 1,
       "title": "Inside the Chip",
       "section": "Cover",
+      "template": "cover",
+      "topics": [
+        "silicon"
+      ],
+      "in_toc": false,
       "author": "prototype"
     },
     {
       "id": "contents",
       "file": "articles/contents.typ",
       "page": 2,
+      "pages": 2,
       "title": "Contents",
-      "section": "From the Editor",
+      "section": "Front Matter",
+      "template": "contents",
+      "topics": [
+        "index"
+      ],
+      "in_toc": false,
       "author": "prototype"
     },
     {
-      "id": "tools",
-      "file": "articles/tools.typ",
-      "page": 3,
-      "title": "Three Tools, One Chip",
-      "section": "Open EDA",
-      "deck": "Follow a design from Verilog to a layer view. Find the file to open at each stop.",
-      "author": "prototype"
+      "id": "briefs",
+      "file": "articles/briefs.typ",
+      "page": 4,
+      "pages": 2,
+      "title": "Open Silicon Roundup",
+      "section": "In Brief",
+      "template": "briefs",
+      "topics": [
+        "news",
+        "standards"
+      ],
+      "in_toc": true,
+      "author": "prototype",
+      "deck": "Six dated dispatches, from new standards to silicon in a Chromebook."
     },
     {
       "id": "layout",
       "file": "articles/layout.typ",
-      "page": 4,
-      "title": "How to Read a Chip Layout",
-      "section": "Field Guide",
-      "deck": "Start at the edge, spot a repeated pattern and follow one wire across two layers.",
-      "author": "prototype"
+      "page": 6,
+      "pages": 4,
+      "title": "Inside the Chip",
+      "section": "Cover Story",
+      "template": "feature",
+      "topics": [
+        "open silicon",
+        "layout"
+      ],
+      "in_toc": true,
+      "author": "prototype",
+      "deck": "Read a floorplan, find the repeated cells and follow a wire through two layers.",
+      "break_after": 1
+    },
+    {
+      "id": "classroom",
+      "file": "articles/classroom.typ",
+      "page": 10,
+      "pages": 4,
+      "title": "How A* Finds a Path",
+      "section": "Classroom",
+      "template": "classroom",
+      "topics": [
+        "algorithms",
+        "Python"
+      ],
+      "in_toc": true,
+      "author": "prototype",
+      "deck": "Guide a rover through a maze and see what its next move costs.",
+      "program": "examples/pathfinding/astar.py",
+      "break_after": 2
+    },
+    {
+      "id": "tools",
+      "file": "articles/tools.typ",
+      "page": 14,
+      "pages": 4,
+      "title": "Three Tools, One Chip",
+      "section": "Tool Bench",
+      "template": "tools",
+      "topics": [
+        "open EDA"
+      ],
+      "in_toc": true,
+      "author": "prototype",
+      "deck": "Follow one design through Yosys, OpenROAD and KLayout.",
+      "break_after": 2
+    },
+    {
+      "id": "agent-harness",
+      "file": "articles/deep-dive.typ",
+      "page": 18,
+      "pages": 4,
+      "title": "How an RTL Agent Checks Its Work",
+      "section": "Deep Dive",
+      "template": "deep-dive",
+      "topics": [
+        "AI",
+        "agents",
+        "harness"
+      ],
+      "in_toc": true,
+      "author": "prototype",
+      "deck": "A tiny counterexample reveals what a green check can miss.",
+      "break_after": 4
     },
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 6,
+      "page": 22,
+      "pages": 4,
       "title": "Make an LED Blink in Verilog",
-      "section": "On the Bench",
-      "deck": "Write a counter, run a self-checking test and read the first ten clock edges.",
+      "section": "Workshop",
+      "template": "workshop",
+      "topics": [
+        "FPGA",
+        "Verilog"
+      ],
+      "in_toc": true,
       "author": "prototype",
+      "deck": "Divide a clock, run a testbench and read your first timing trace.",
       "example": {
         "rtl": "examples/blink/blink.v",
         "testbench": "examples/blink/tb.sv",
         "license": "MIT"
-      }
+      },
+      "listing_offset": 2,
+      "trace_offset": 3,
+      "break_after": 3
+    },
+    {
+      "id": "hardware",
+      "file": "articles/hardware.typ",
+      "page": 26,
+      "pages": 4,
+      "title": "A Tour of Raspberry Pi Pico",
+      "section": "Hardware Tour",
+      "template": "hardware",
+      "topics": [
+        "embedded"
+      ],
+      "in_toc": true,
+      "author": "prototype",
+      "deck": "Follow a program from a USB cable to the pins of the RP2040.",
+      "break_after": 3
     },
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 8,
+      "page": 30,
+      "pages": 2,
+      "title": "Robots You Can Build",
+      "section": "Community Builds",
+      "template": "community",
+      "topics": [
+        "robotics"
+      ],
+      "in_toc": true,
+      "author": "prototype",
+      "deck": "Meet a printed humanoid, a teaching arm and an expressive desktop robot.",
+      "break_after": 2
+    },
+    {
+      "id": "back",
+      "file": "articles/back-cover.typ",
+      "page": 32,
+      "pages": 1,
       "title": "Join the Workbench",
-      "section": "Community",
-      "deck": "What to send with a project, plus credits and reuse terms for this prototype.",
+      "section": "Colophon",
+      "template": "back-cover",
+      "topics": [
+        "credits"
+      ],
+      "in_toc": false,
       "author": "prototype"
     }
   ],
@@ -84,7 +210,8 @@
       "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/introduction.html",
       "used_in": [
         "tools"
-      ]
+      ],
+      "accessed": "2026-12-16"
     },
     {
       "id": "flow",
@@ -93,7 +220,8 @@
       "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
       "used_in": [
         "tools"
-      ]
+      ],
+      "accessed": "2026-12-16"
     },
     {
       "id": "layers",
@@ -103,7 +231,8 @@
       "used_in": [
         "tools",
         "layout"
-      ]
+      ],
+      "accessed": "2026-12-16"
     },
     {
       "id": "icarus",
@@ -111,8 +240,10 @@
       "org": "Icarus Verilog",
       "url": "https://steveicarus.github.io/iverilog/usage/getting_started.html",
       "used_in": [
-        "blink"
-      ]
+        "blink",
+        "agent-harness"
+      ],
+      "accessed": "2026-12-16"
     },
     {
       "id": "hier",
@@ -121,7 +252,8 @@
       "url": "https://www.klayout.de/doc/manual/hier.html",
       "used_in": [
         "layout"
-      ]
+      ],
+      "accessed": "2026-12-16"
     },
     {
       "id": "lvs",
@@ -130,9 +262,193 @@
       "url": "https://www.klayout.de/doc/manual/lvs_connect.html",
       "used_in": [
         "layout"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "ship",
+      "title": "Production silicon",
+      "org": "Google Open Source",
+      "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html",
+      "used_in": [
+        "briefs"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "specs",
+      "title": "Spec library",
+      "org": "RISC-V International",
+      "url": "https://riscv.org/blog/ratified-specifications-library/",
+      "used_in": [
+        "briefs"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "roadmap",
+      "title": "Engineering roadmap",
+      "org": "lowRISC",
+      "url": "https://lowrisc.org/news/opentitan-earl-grey-2-to-support-cheri-and-pqc/",
+      "used_in": [
+        "briefs"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "iso",
+      "title": "ISA standards",
+      "org": "RISC-V International",
+      "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/",
+      "used_in": [
+        "briefs"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "iv13",
+      "title": "Icarus 13.0",
+      "org": "Icarus Verilog",
+      "url": "https://github.com/steveicarus/iverilog/releases/tag/v13_0",
+      "used_in": [
+        "briefs",
+        "agent-harness"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "yv",
+      "title": "Yosys 0.58",
+      "org": "YosysHQ",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.58",
+      "used_in": [
+        "tools",
+        "briefs"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "star",
+      "title": "A* illustrated",
+      "org": "Red Blob Games",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "used_in": [
+        "classroom"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "nx",
+      "title": "Heuristic bounds",
+      "org": "NetworkX",
+      "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html",
+      "used_in": [
+        "classroom"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "primer",
+      "title": "Synthesis primer",
+      "org": "YosysHQ",
+      "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/appendix/primer.html",
+      "used_in": [
+        "tools"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "harness",
+      "title": "Harness engineering",
+      "org": "OpenAI",
+      "url": "https://openai.com/index/harness-engineering/",
+      "used_in": [
+        "agent-harness"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "eval",
+      "title": "VerilogEval",
+      "org": "NVIDIA",
+      "url": "https://github.com/NVlabs/verilog-eval",
+      "used_in": [
+        "agent-harness"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "pico",
+      "title": "Pico hardware",
+      "org": "Raspberry Pi",
+      "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+      "used_in": [
+        "hardware"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "rp",
+      "title": "RP2040",
+      "org": "Raspberry Pi",
+      "url": "https://www.raspberrypi.com/documentation/microcontrollers/microcontroller-chips.html",
+      "used_in": [
+        "hardware"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "mp",
+      "title": "MicroPython",
+      "org": "Raspberry Pi",
+      "url": "https://www.raspberrypi.com/documentation/microcontrollers/micropython.html",
+      "used_in": [
+        "hardware"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "poppy",
+      "title": "Poppy Project",
+      "org": "Poppy Project",
+      "url": "https://github.com/poppy-project/poppy-humanoid",
+      "used_in": [
+        "community"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "arm",
+      "title": "SO-101 guide",
+      "org": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/so101",
+      "used_in": [
+        "community"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "reachy",
+      "title": "Reachy Mini",
+      "org": "Hugging Face",
+      "url": "https://huggingface.co/docs/reachy_mini/index",
+      "used_in": [
+        "community"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "id": "pins",
+      "title": "SDK board file",
+      "org": "Raspberry Pi",
+      "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico.h",
+      "accessed": "2026-12-16",
+      "used_in": [
+        "hardware"
       ]
     }
   ],
   "editorial_license": "CC-BY-4.0",
-  "original_code_license": "MIT"
+  "original_code_license": "MIT",
+  "cover_story": "layout"
 }

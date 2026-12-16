@@ -9,16 +9,16 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Blit Prototype 0** is an eight-page English layout prototype.
-The purple cover retains mock teasers and an “Issue 001” footer. The issue
-metadata and page 2 identify the actual edition. Issue 000 remains a prototype.
-Formal publication is reserved for a reviewed regular issue.
+**Blit Prototype 0** is a 32-page English design proof with eight recurring
+departments. Its first Cover Story is *Inside the Chip*. The expanded proof
+awaits editorial acceptance. The [earlier eight-page proof](docs/reviews/M3-closeout.md)
+remains available from its recorded Git revision.
 
 | I want to | Start here |
 | --- | --- |
 | Read or rebuild the prototype | [Local build](#local-build) and [page guide](issues/000/README.md) |
-| Replace an article or change a picture | [Editing rehearsal](#editing-rehearsal) and [shared layout](docs/DESIGN.md#reuse-the-working-page-treatments) |
-| Review a proof | [Reader and editor sessions](docs/READER-REVIEW.md) and [recorded inspection](docs/reviews/Editorial-reflow.md) |
+| Replace an article or change a picture | [Editing rehearsal](#editing-rehearsal) and [section templates](docs/SECTIONS.md) |
+| Review a proof | [Reader and editor sessions](docs/READER-REVIEW.md) and [recorded inspection](docs/reviews/Sections-32.md) |
 | Contribute a change | [Contribution guide](CONTRIBUTING.md) and [open tasks](PLAN.md) |
 
 ### Local build
@@ -42,10 +42,10 @@ files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | Eight-page default proof with original conceptual cover art |
+| `blit-000.pdf` | 32-page public proof with attributed photography and original diagrams |
 | `pages/page-*.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png`, `04-05.png`, `06-07.png` | Facing pages |
+| `spreads/02-03.png` through `30-31.png` | All 15 facing spreads |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
 For a partial layout run `python scripts/build.py 000 --draft`. Only the
@@ -65,12 +65,10 @@ After setup, run this exercise to see how a four-page feature moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-Open the report path printed by the command. Beside it, compare
-`baseline/overview.png` with `rehearsal/overview.png`. Inspect the new
-crossings on 4–5, the continuation on 6–7 and the relocated lab on 8–9.
-The ten-page `rehearsal/blit-999.pdf` is for local editorial review.
-[The procedure](docs/PRODUCTION.md#editorial-rehearsal) explains the temporary
-edition, its sources and its checks. The normal build stays at eight pages.
+The report identifies the 32-page control, the replacement feature and
+the 34-page expansion. Inspect the two enlarged crossings on page 7,
+the extension on pages 10–11 and the shifted lab on pages 24–27.
+Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 
 ## Engineering workflow
 
@@ -97,7 +95,7 @@ loop. Release candidates always require human review.
 - [Assembly](issues/000/main.typ) includes the articles in metadata order.
   Edit prose in `issues/000/articles/` and vector sources in `issues/000/assets/`.
 - [Theme](templates/theme.typ) and [components](templates/components.typ)
-  hold shared styling. [Design notes](docs/DESIGN.md) give the dimensions.
+  hold shared styling. See the [eight treatments](docs/SECTIONS.md). [Design notes](docs/DESIGN.md) give the dimensions.
 - [The LED example](examples/blink/README.md) includes a self-checking simulation.
   Icarus Verilog is only needed to run the experiment or regenerate the trace.
 - [Production](docs/PRODUCTION.md) describes verification. Read the
