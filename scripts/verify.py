@@ -17,7 +17,8 @@ def check_sources():
         files = [Path(p) for p in files.decode().split("\0") if p]
         for path in files:
             if path.parts[:1] == ("issues",) and "assets" in path.parts:
-                require("web" not in path.parts and path.suffix.lower() not in (".jpg", ".jpeg"),
+                require(not {"web", "first-party"}.intersection(path.parts)
+                        and path.suffix.lower() not in (".jpg", ".jpeg"),
                         f"Keep downloaded photos and web inputs out of Git: {path}")
     else:
         files = [p for item in Path(".").iterdir()

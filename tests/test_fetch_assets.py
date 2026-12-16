@@ -2,6 +2,7 @@
 """Exercise the separate photo cache without network calls."""
 from contextlib import chdir
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -29,7 +30,7 @@ class WebInputs(unittest.TestCase):
         write_json(self.credits, {"assets": [self.record]})
 
     def test_verified_cache_and_bad_responses(self):
-        with patch("fetch_assets.download", side_effect=[b"unexpected", b"pinned"]) as get:
+        with patch("fetch_assets.download", side_effect=[BytesIO(b"unexpected"), BytesIO(b"pinned")]) as get:
             with self.assertRaisesRegex(ValueError, "Missing pinned cache"):
                 fetch("000", offline=True)
             get.assert_not_called()

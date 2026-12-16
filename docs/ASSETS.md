@@ -51,3 +51,32 @@ The issue credits own the assignments and printed attribution. A release
 manifest is a snapshot of the uploaded batch. Retain its provenance with
 the archive. Never use a floating URL or replace bytes under an existing tag.
 An asset release is independent of the manual [issue release](PRODUCTION.md).
+
+## Fetching a pinned issue
+
+From a checkout or Git archive with the normal Blit tools, substitute your
+three-digit issue ID for 000. The build stays offline.
+
+```sh
+python scripts/fetch_assets.py 000 --json
+python scripts/fetch_assets.py 000 --check
+python scripts/fetch_assets.py 000 --offline
+```
+
+The first command verifies existing files and retrieves missing bytes.
+`--check` never writes or contacts a server. `--offline` allows a verified
+local copy from `--cache <archive-root>` but forbids network requests.
+If a destination contains unexpected bytes, preserve it for diagnosis and
+move it aside before retrying. A cache root mirrors repository paths.
+Keep it on storage supporting atomic file creation by hard link.
+
+Release records use the existing credit fields plus `ownership: first-party`,
+`storage: github-release`, `release_tag` and `size_bytes`. Use a path under
+`issues/<issue>/assets/<section>/first-party/`. The source is the tag page
+and the download is an individual attachment under that exact tag in
+`retroSoC/blit-assets`. The downloader makes anonymous HTTPS requests and
+accepts a single redirect to `release-assets.githubusercontent.com`.
+Size and digest checks apply before installing any new file.
+
+Issue 000 needs no new metadata. Its upstream downloads retain their
+original two-host list, direct HTTPS requirement and 16 MiB cap.
