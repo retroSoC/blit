@@ -2,8 +2,23 @@
 
 ## Status and approach
 
-The expanded Issue 000 is a design proof awaiting one human review of the
-complete issue. The [historical sign-off](M3-closeout.md) applies to the
+The project owner approved the complete 32-page Issue 000 proof on
+16 December 2026. [PR #22](https://github.com/retroSoC/blit/pull/22)
+merged as [febc593](https://github.com/retroSoC/blit/commit/febc5932f98b7f2cdb42a0b9b467c747fd529646) with the same source tree.
+This closes M3.5 and establishes the editorial and layout baseline.
+
+| Accepted input | Identifier |
+| --- | --- |
+| Reviewed revision | [ac919e998dafeaaa9110929d931031969b64dcdf](https://github.com/retroSoC/blit/commit/ac919e998dafeaaa9110929d931031969b64dcdf) |
+| Public PDF SHA-256 | `541c4842ccdb0c14f9fe13ee63f28b984b8e8c9ac73daa34c6f92680da4a2daa` |
+| Verification | [PR checks](https://github.com/retroSoC/blit/actions/runs/49734518242) |
+
+The proof retains its pre-review wording on pages 3 and 32. This record
+documents the subsequent decision. A fresh build prints its own source
+revision on page 32. The normalized comparison after the merge matched
+all pages and PDF structure.
+
+The [historical sign-off](M3-closeout.md) applies to the
 previous eight-page edition and its local experiment. The new edition
 preserves the purple cover, the Blit mark, the core reading grid and
 the source examples. It changes the contents, page plan and visual treatments.
@@ -60,7 +75,7 @@ font service, model service or installed EDA suite.
   measurement, board programming or agent benchmark was performed.
 - The historical Git archive rebuilt without private inputs. A comparison
   against that revision reports intentional page, font, text and image
-  changes. This proof needs editorial review before use as a new baseline.
+  changes. The project owner reviewed the changes together.
 
 See [production](../PRODUCTION.md) for commands and [the section guide](../SECTIONS.md)
 for handoff. Review the actual CI revision, run and artifact when accepting

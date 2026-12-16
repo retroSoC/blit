@@ -1,11 +1,5 @@
 # Blit — pending work
 
-## M3.5 — Editorial Design & Section Templates
-
-- [ ] Review the complete [32-page proof](docs/reviews/Sections-32.md)
-      as one issue. Resolve editorial or visual findings and record the
-      accepted PDF hash and source revision before adopting the new baseline.
-
 ## M4 — Issue 001
 
 - [ ] Choose the editorial theme, contributors, human editor, sources and page budget.
