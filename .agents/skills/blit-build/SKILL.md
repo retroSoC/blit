@@ -11,9 +11,10 @@ Use the pinned Typst binary and Python requirements. A missing simulator does
 not prevent a PDF build.
 
 Run `python scripts/fetch_assets.py 000 --json` on first use or missing
-web inputs. Confirm the pinned downloads before building. Keep the local
-photograph cache outside Git and the proof package. If an input differs,
-preserve the copy and recheck the upstream file and license.
+web inputs. Keep web photos and all other public third-party editorial
+assets in the ignored cache. Never stage originals or derived copies.
+Confirm the download hashes and exclude the cache from the proof package.
+If an input differs, preserve it and recheck the source and license.
 
 Run `python scripts/build.py 000 --json` for the prototype. Use
 `--out-dir build/000/runs/<task>` for concurrent jobs. Read the result's

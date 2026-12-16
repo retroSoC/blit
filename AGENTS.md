@@ -44,8 +44,7 @@ agents to the same commands used by contributors and CI.
 
 Build at the root with Python 3.11+ and the exact CLI in `.typst-version`.
 For a fresh checkout, run `python scripts/fetch_assets.py 000` before building
-or testing. Keep downloaded photographs out of Git. Put a linked source on
-every page that uses web material, including thumbnails.
+or testing Issue 000.
 Use `python3` when needed. Check actual exits, warnings and paths. Draft mode
 only relaxes page count. Private proofs require local inputs. Never upload
 private files, the build tree, or arbitrary logs. Only share verified public
@@ -58,6 +57,11 @@ outputs. Re-run the example checks when lab inputs change.
   executable examples from their source. Extract components from real pages.
 - Pin package imports and use bundled fonts only, with original notices and
   checksums. Store generated files under the issue's ignored build directory.
+- For web photos and all other publicly available third-party editorial
+  assets, show a visible source link on every page of use, including covers
+  and thumbnails. Fetch the files separately by script into an ignored cache.
+  Keep originals and derived copies out of Git history on every branch.
+  Follow the [asset workflow](docs/PRODUCTION.md#public-third-party-assets).
 - Use MIT for original engineering tools, templates and executable examples.
   Original editorial prose and artwork use CC BY 4.0. Preserve third-party
   terms, attribution, modifications and provenance. Exclude unresolved assets

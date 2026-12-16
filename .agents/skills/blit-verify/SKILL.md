@@ -14,6 +14,11 @@ If lab inputs changed, run `python scripts/check_examples.py 000` with
 Icarus Verilog and vvp. Review any trace difference before replacing data.
 Report missing tools and unrun checks explicitly.
 
+For web photos and other public third-party assets, check the visible source
+link on each page of use, including covers and thumbnails. Confirm that the
+download script retrieves the files and that no commit in the change adds
+the assets or copies to Git history.
+
 For layout changes inspect the actual PDF, affected pages, neighboring
 even/odd spreads and small labels. Record evidence, failure locations and
 questions for the editor. Machine checks do not grant editorial or release
