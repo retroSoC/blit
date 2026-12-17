@@ -158,7 +158,16 @@ class Integration(unittest.TestCase):
         assets = json.loads((root / "credits.json").read_text(encoding="utf-8"))["assets"]
         records = {a["id"]: a for a in assets}
         # Check repeated crops too. One mention in the colophon is insufficient.
-        for page, ids in {1: ["pico", "poppy"], 3: ["disk", "diode", "pico", "poppy"],
+        cover = ["ecos-robot", "ecos-chip-layout", "ecos-board", "ecos-pixel-art"]
+        inputs = json.loads((self.repo / "build/000/isolated/build-info.json").read_text(
+            encoding="utf-8"))["inputs"]
+        for name in cover:
+            self.assertEqual(inputs[records[name]["path"]], records[name]["sha256"])
+        self.assertNotIn("Prototype 0", pdf.pages[0].extract_text())
+        self.assertIn("Cover images © ECOS", pdf.pages[0].extract_text())
+        self.assertIn("All rights reserved", pdf.pages[-1].extract_text())
+        for page, ids in {1: cover, 2: ["ecos-chip-layout"], 36: cover,
+                          3: ["disk", "diode", "pico", "poppy"],
                           6: ["wafer", "disk"], 22: ["diode"], 26: ["pico"], 27: ["pico"],
                           29: ["pico"], 30: ["poppy"], 32: ["k3-kit"], 33: ["nersc"],
                           34: ["cables"], 35: ["th1520"]}.items():
@@ -167,6 +176,26 @@ class Integration(unittest.TestCase):
                 self.assertIn(records[name]["source_url"], links, (page, name))
         notice = (self.repo / records["sp-notice"]["path"]).read_bytes()
         self.assertEqual([data for entry in pdf.attachments.values() for data in entry], [notice])
+
+    def test_rehearsal_cannot_relabel_a_pinned_cover(self):
+        from contextlib import chdir
+        from layout_stress import apply_edit
+        from structure import records
+        # Use the real rehearsal editor in a throwaway copy of the test checkout.
+        with chdir(self.repo):
+            src = Path("issues/999")
+            shutil.copytree("issues/000", src)
+            apply_edit(src, extend=False)
+            _, assets, _ = records("999", "public")
+            cover = next(a for a in assets if a["id"] == "ecos-chip-layout")
+            self.assertTrue(cover["release_tag"].startswith("issue-000-assets-"))
+            path = src / "credits.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            changed = next(a for a in data["assets"] if a["id"] == cover["id"])
+            changed["source_url"] = changed["source_url"].replace("issue-000-", "issue-999-")
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Modified fixture release pin"):
+                records("999", "public")
 
     def test_real_article_displaced_in_draft_and_strict_diagnostics(self):
         article = Path("issues/000/articles/briefs.typ")

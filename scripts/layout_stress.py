@@ -122,6 +122,7 @@ def apply_edit(src, extend):
     issue = read_json(src / "issue.json")
     for field in ("id", "title", "status"):
         issue[field] = edit[field]
+    issue["fixture_origin"] = "000"
     entries = {entry["id"]: entry for entry in issue["articles"]}
     feature = entries[issue["cover_story"]]
     feature.update(edit["feature"])
@@ -146,9 +147,6 @@ def apply_edit(src, extend):
         row["path"] = row["path"].replace("issues/000/", "issues/999/")
         if row["id"] == "disk":
             row["used_in"] = ["contents"]
-        if row["id"] == "map":
-            row["used_in"] = ["cover", "contents"]
-            row["modifications"] = "Complete cover drawing and rotated detail on page 2."
     credits["assets"] = [*assets, edit["asset"]]
     write_json(src / "credits.json", credits)
 
@@ -206,6 +204,9 @@ def run_case(case, dest, binary):
         for name in (".typst-version", "requirements.txt"):
             shutil.copyfile(ROOT / name, root / name)
         if rehearsal:
+            origin = root / "issues/000"
+            origin.mkdir()
+            shutil.copyfile(src / "credits.json", origin / "credits.json")
             apply_edit(src, extend)
             markers = []
         else:

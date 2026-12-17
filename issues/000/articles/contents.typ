@@ -22,7 +22,7 @@
   #display(52pt,upper(index.title))#h(1fr)#display(30pt,issue.id,color:plum)
   #v(3mm)
   #jump(feature,block(width:100%,height:78mm,fill:plum,clip:true)[
-    #point(52,-6,rotate(-13deg,picture("map",width:96mm,height:96mm)))
+    #point(52,-6,rotate(-13deg,picture(cover-art.die, width: 96mm, height: 96mm, fit: "contain")))
     #point(4,4,label(feature.section,color:gold,size:11pt))
     #point(4,13,display(57pt,page-number(feature.page),color:white))
     #point(4,35,block(width:39mm,text(size:13pt,weight:700,fill:white,feature.title)))
@@ -33,7 +33,8 @@
   #v(1fr)
   #rule(color:plum)
   #v(1mm)
-  #label([On the cover]) #small[An imagined die, with the Blit mark in the center. See the full credits on page #page-ref("back").]
+  #label([On the cover])
+  #small[#cover-credit[Chip layout © #cover-owner.] The feature uses a teaching diagram. Credits on page #page-ref("back").]
 ]
 #pagebreak(weak:true)
 #page-body([Front Matter], [From the editor],fill:rgb("#f7eff9"))[

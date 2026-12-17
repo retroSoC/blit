@@ -36,8 +36,8 @@ severity and suggested next check. Include a no-problem observation where
 appropriate. Ask the editor to distinguish release blockers from preferences.
 Review evidence should identify which pages were actually inspected.
 
-The [36-page approval](reviews/Profiles-36.md) identifies the current
-reference proof. Keep the earlier [32-page decision](reviews/Sections-32.md)
+The [ECOS cover approval](reviews/ECOS-cover.md) updates the
+[36-page reference](reviews/Profiles-36.md). Keep the earlier [32-page decision](reviews/Sections-32.md)
 and [M3 sign-off](reviews/M3-closeout.md) tied to their original revisions.
 Use further reader sessions for continuous improvement. Record only actual
 observations, preserve the identity of the tested proof and give each

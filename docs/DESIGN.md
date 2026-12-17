@@ -18,12 +18,21 @@ the reference PDF and the chosen screen layout, with no claim about print trim.
 
 Use the lower-left purple concept. The top 16% carries a white geometric
 wordmark and robot roundel. Its chamfered i dot echoes the orientation mark
-on a package. A dark strip names the real prototype and gives the page and department counts.
+on a package. The dark strip links the Cover Story to its actual opening
+page and gives the page and department counts. Keep the issue number at
+the foot. The prototype designation stays inside the magazine.
 Two tight title lines lead into a nearly square full-layout picture occupying
 63% of the width. A narrow reading list, plus sign and two smaller images
 complete the cover. Keep the chip boundary visible. Fit supplied imagery
-without erasing watermarks. Only decorative and detail views on pages 2 and 8
-intentionally crop the original vector map.
+without erasing watermarks. The contents use a rotated detail of the
+cover image. The teaching map on pages 7 and 8 has its own geometry.
+
+Use a single flowing right column with a hanging indent. Set the lead
+heading at 14.5 pt, section labels and bold entries at 12.5 pt in Barlow
+Semi Condensed Bold. Set the deck at 10.5 pt and regular entries at
+11.5 pt in Barlow. Use natural glyph widths and keep phrases such as
+`A* search` intact. Adjust breaks and spacing before touching the type size.
+The cover list must clear the footer.
 
 | Color | Use |
 | --- | --- |

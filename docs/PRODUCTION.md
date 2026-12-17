@@ -81,8 +81,12 @@ back managed files and reports exit 3 with the requested directory and
 a complete alternative under `runs/`. Read the reported path or rerun
 after closing the viewer. Never use an old proof to validate a new run.
 
-Use `python scripts/build.py 000 --private-cover` only for local review with
-the four registered PNGs. The isolated output folder is `build/000/private/`.
+The default Issue 000 build reads four ECOS files from its first-party
+cache. Its optional `--private-cover` proof uses the editor’s separate inputs
+under `references/private/000/ecos/` and stays in `build/000/private/`.
+The disposable 999 rehearsal and 123 release exercise retain the published
+000 tag and source links. Their copied records must match the original
+release pins exactly apart from the local cache path.
 The compiler never downloads images. Never upload the parent tree recursively.
 
 For original photos and large exports, follow the [first-party workflow](ASSETS.md).

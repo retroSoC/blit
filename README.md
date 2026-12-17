@@ -12,8 +12,8 @@ projects, including the algorithms and tools behind them.
 **Blit Prototype 0** is a 36-page English design proof with eight recurring
 departments. Its Cover Story is *Inside the Chip*. Two independent profiles
 of SpacemiT and XuanTie follow Community Builds on pages 32–35 and stay
-outside the contents. The [approved 36-page proof](docs/reviews/Profiles-36.md)
-is the editorial and layout baseline. The [32-page](docs/reviews/Sections-32.md)
+outside the contents. The [ECOS cover review](docs/reviews/ECOS-cover.md)
+updates the [36-page baseline](docs/reviews/Profiles-36.md). The [32-page](docs/reviews/Sections-32.md)
 and [eight-page](docs/reviews/M3-closeout.md) proofs remain available from
 their recorded revisions.
 
@@ -44,11 +44,11 @@ python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The first fetch needs internet access. It verifies nine photographs and one
-upstream license against [pinned credits](issues/000/credits.json). Only the
-ignored photo cache holds those files. Subsequent builds work offline with
-that cache, the pinned tools and the bundled fonts. It exports the following
-files under `build/000/`.
+The first fetch verifies 14 downloads against the [issue credits](issues/000/credits.json).
+These include the [four ECOS images](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0), nine
+upstream photographs and the board image license. The files stay in ignored
+caches. Subsequent builds work offline with these caches, the pinned tools
+and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
@@ -61,11 +61,10 @@ files under `build/000/`.
 For a partial layout run `python scripts/build.py 000 --draft`. Only the
 page-count mismatch becomes a warning. Finish with the strict command.
 
-For local review with the supplied images, see [the issue notes](issues/000/README.md)
-and run `python scripts/build.py 000 --private-cover`. Its outputs stay in
-`build/000/private/`. **Keep that proof private.** Never publish the build
-directory as a whole. Reference magazines and original supplied images are
-excluded from the public source.
+The default build includes the ECOS cover. ECOS retains all rights to the
+four images. Blit uses them with permission. The optional
+[local source proof](issues/000/README.md#editions-and-reuse) stays under
+`build/000/private/`. Never publish the build directory as a whole.
 
 ### Editing rehearsal
 
