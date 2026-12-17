@@ -81,54 +81,41 @@
     {
       "id": "private-robot",
       "edition": "private",
-      "path": "references/private/000/robot.png",
-      "title": "Desk robot",
-      "creator": null,
+      "path": "references/private/000/ecos/ecos-robot.png",
+      "title": "ECOS desktop robot with an expressive pixel display",
+      "creator": "ECOS",
       "source_url": null,
-      "source": "User-provided attachment 3, visible watermark translated as ECOS Open Source Chip",
-      "license": null,
+      "source": "ECOS original supplied for the separate local proof. The public edition uses the verified release.",
+      "license": "All rights reserved. Used by Blit with permission.",
       "license_url": null,
-      "modifications": "Scaled to fit. Original unchanged.",
-      "credit_text": "Desk robot",
+      "modifications": "Scaled proportionally with the original watermark.",
+      "credit_text": "ECOS",
       "used_in": [
         "cover"
       ],
       "rights_status": "excluded",
-      "sha256": "f61253d412066ec65ce7cc54af8cce1f8d3977871834f645683f056af93c8651"
-    },
-    {
-      "id": "robot",
-      "path": "issues/000/assets/robot.svg",
-      "title": "Concept illustration / Desk robot",
-      "creator": "Blit prototype / AI-assisted original",
-      "source_url": null,
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original vector source.",
-      "credit_text": "Desk robot",
-      "used_in": [
-        "cover"
-      ],
-      "rights_status": "cleared",
-      "edition": "public"
+      "sha256": "794578ef2f2e7d157b0885f477c3afc113dd14116aa18417dbea0cc3f0a14297",
+      "size_bytes": 558569
     },
     {
       "id": "private-die",
       "edition": "private",
-      "path": "references/private/000/die.png",
-      "title": "Chip layout",
-      "creator": null,
+      "path": "references/private/000/ecos/ecos-die.png",
+      "title": "ECOS chip layout, full view",
+      "creator": "ECOS",
       "source_url": null,
-      "source": "User-provided attachment 4",
-      "license": null,
+      "source": "ECOS original supplied for the separate local proof. The public edition uses the verified release.",
+      "license": "All rights reserved. Used by Blit with permission.",
       "license_url": null,
-      "modifications": "Scaled to fit. Original unchanged.",
-      "credit_text": "Chip layout",
+      "modifications": "Full frame on the cover. Rotated detail on the contents page.",
+      "credit_text": "ECOS",
       "used_in": [
-        "cover"
+        "cover",
+        "contents"
       ],
       "rights_status": "excluded",
-      "sha256": "c50a30f90af42348f622b3d80e89f4144b5ac0e863b3353f39efd15a3f78e570"
+      "sha256": "8ca50b2cdb8a276fbea63913a7091e157ba2db33d011c80525de0694548f03d1",
+      "size_bytes": 8518181
     },
     {
       "id": "map",
@@ -138,33 +125,31 @@
       "source_url": null,
       "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original conceptual map. Full view, detail windows and decorative crops.",
+      "modifications": "Original teaching diagram, full view and two magnified details.",
       "credit_text": "Chip layout",
       "used_in": [
-        "cover",
-        "layout",
-        "contents",
-        "tools"
+        "layout"
       ],
       "rights_status": "cleared"
     },
     {
       "id": "private-board",
       "edition": "private",
-      "path": "references/private/000/board.png",
-      "title": "Development board",
-      "creator": null,
+      "path": "references/private/000/ecos/ecos-board.png",
+      "title": "ECOS development board",
+      "creator": "ECOS",
       "source_url": null,
-      "source": "User-provided attachment 5",
-      "license": null,
+      "source": "ECOS original supplied for the separate local proof. The public edition uses the verified release.",
+      "license": "All rights reserved. Used by Blit with permission.",
       "license_url": null,
-      "modifications": "Placed at a five-degree tilt. Original unchanged.",
-      "credit_text": "Development board",
+      "modifications": "Scaled proportionally and rotated five degrees counterclockwise.",
+      "credit_text": "ECOS",
       "used_in": [
         "cover"
       ],
       "rights_status": "excluded",
-      "sha256": "c4c382ac9687a9e48c7f867dee2500a58d0acaa570bbd94d73ad1c86756d9f13"
+      "sha256": "55bdebc23e1b4c81a51da34771a81f4f3b71443f24626c944489112a83858bcd",
+      "size_bytes": 5476975
     },
     {
       "id": "board",
@@ -174,7 +159,7 @@
       "source_url": null,
       "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original vector source. Placed at a five-degree tilt.",
+      "modifications": "Original vector illustration of a development board.",
       "credit_text": "Development board",
       "used_in": [
         "tools"
@@ -184,20 +169,21 @@
     {
       "id": "private-pixels",
       "edition": "private",
-      "path": "references/private/000/pixels.png",
-      "title": "Pixel greeting",
-      "creator": null,
+      "path": "references/private/000/ecos/ecos-pixels.png",
+      "title": "ECOS RISC-V greeting in pixels",
+      "creator": "ECOS",
       "source_url": null,
-      "source": "User-provided attachment 6, visible watermark translated as ECOS Open Source Chip",
-      "license": null,
+      "source": "ECOS original supplied for the separate local proof. The public edition uses the verified release.",
+      "license": "All rights reserved. Used by Blit with permission.",
       "license_url": null,
-      "modifications": "Scaled to fit. Original unchanged.",
-      "credit_text": "Pixel greeting",
+      "modifications": "Scaled proportionally with the original watermark.",
+      "credit_text": "ECOS",
       "used_in": [
         "cover"
       ],
       "rights_status": "excluded",
-      "sha256": "2ad3f61ae4811c115fd31b26b6a683589c43eb1545896684c770b9789b207b93"
+      "sha256": "b9a2ca383934d3b55e3f24866bb2cc2b7f8794997bd650aae1a9f33268b86cbb",
+      "size_bytes": 610350
     },
     {
       "id": "pixels",
@@ -481,10 +467,9 @@
       "accessed": "2026-12-16",
       "license": "CC-BY-SA-4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "modifications": "Original JPEG retained. Cropped in layout. Crops and photo annotations retain CC BY-SA 4.0.",
+      "modifications": "Original JPEG retained. Layout crops and numbered annotations retain CC BY-SA 4.0.",
       "credit_text": "Ogidya",
       "used_in": [
-        "cover",
         "hardware",
         "contents"
       ],
@@ -506,7 +491,6 @@
       "modifications": "Original JPEG retained. Cropped in layout. Crops and photo annotations retain CC BY-SA 4.0.",
       "credit_text": "Inria / Poppy-project.org / Photo H. Raguet",
       "used_in": [
-        "cover",
         "community",
         "contents"
       ],
@@ -643,6 +627,103 @@
       "repository_and_pdf": true,
       "sha256": "07dbca31bbad8b74bfbdad0ec424d7f5d189fcd206270065760d7566dfd922c8",
       "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/THead_TH1520.jpeg"
+    },
+    {
+      "id": "ecos-robot",
+      "title": "ECOS desktop robot with an expressive pixel display",
+      "creator": "ECOS",
+      "credit_text": "ECOS",
+      "used_in": [
+        "cover"
+      ],
+      "license": "All rights reserved. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
+      "modifications": "Scaled proportionally with the original watermark.",
+      "accessed": "2026-12-17",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 558569,
+      "sha256": "794578ef2f2e7d157b0885f477c3afc113dd14116aa18417dbea0cc3f0a14297",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.0",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.0/ecos-robot-794578ef2f2e7d15.png",
+      "path": "issues/000/assets/cover/first-party/ecos-robot-794578ef2f2e7d15.png",
+      "edition": "public"
+    },
+    {
+      "id": "ecos-chip-layout",
+      "title": "ECOS chip layout, full view",
+      "creator": "ECOS",
+      "credit_text": "ECOS",
+      "used_in": [
+        "cover",
+        "contents"
+      ],
+      "license": "All rights reserved. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
+      "modifications": "Full frame on the cover. Rotated detail on the contents page.",
+      "accessed": "2026-12-17",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 8518181,
+      "sha256": "8ca50b2cdb8a276fbea63913a7091e157ba2db33d011c80525de0694548f03d1",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.0",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.0/ecos-chip-layout-8ca50b2cdb8a276f.png",
+      "path": "issues/000/assets/cover/first-party/ecos-chip-layout-8ca50b2cdb8a276f.png",
+      "edition": "public"
+    },
+    {
+      "id": "ecos-board",
+      "title": "ECOS development board",
+      "creator": "ECOS",
+      "credit_text": "ECOS",
+      "used_in": [
+        "cover"
+      ],
+      "license": "All rights reserved. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
+      "modifications": "Scaled proportionally and rotated five degrees counterclockwise.",
+      "accessed": "2026-12-17",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 5476975,
+      "sha256": "55bdebc23e1b4c81a51da34771a81f4f3b71443f24626c944489112a83858bcd",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.0",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.0/ecos-board-55bdebc23e1b4c81.png",
+      "path": "issues/000/assets/cover/first-party/ecos-board-55bdebc23e1b4c81.png",
+      "edition": "public"
+    },
+    {
+      "id": "ecos-pixel-art",
+      "title": "ECOS RISC-V greeting in pixels",
+      "creator": "ECOS",
+      "credit_text": "ECOS",
+      "used_in": [
+        "cover"
+      ],
+      "license": "All rights reserved. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
+      "modifications": "Scaled proportionally with the original watermark.",
+      "accessed": "2026-12-17",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 610350,
+      "sha256": "b9a2ca383934d3b55e3f24866bb2cc2b7f8794997bd650aae1a9f33268b86cbb",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.0",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.0/ecos-pixel-art-b9a2ca383934d3b5.png",
+      "path": "issues/000/assets/cover/first-party/ecos-pixel-art-b9a2ca383934d3b5.png",
+      "edition": "public"
     }
   ]
 }

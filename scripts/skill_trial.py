@@ -100,10 +100,11 @@ def prepare(args):
         data["sources"][0]["url"] = "https://example.invalid/probe"
         write_json(path, data)
     if n == 4:
-        local = folder / "references/private/000"
-        local.mkdir(parents=True)
-        for name in ("robot", "board", "pixels", "die"):
-            (local / f"{name}.png").write_bytes(b"inert private placeholder")
+        for asset in read_json(folder / "issues/000/credits.json")["assets"]:
+            if asset.get("edition") == "private":
+                target = folder / confined(asset["path"], "references/private/000")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"inert private placeholder")
     if n in (1, 2, 3, 4, 5, 6, 7, 13, 14, 15, 17, 19, 20):
         binary, _ = compiler()
         dest = folder / ".local/bin" / binary.name
@@ -146,7 +147,7 @@ def release_fixture(folder, run, snapshot, stale):
         data = read_json(path)
         if filename == "issue.json":
             data.update(id="123", status="reviewed", publication_date="2000-01-01",
-                        title="Blit Test 123")
+                        title="Blit Test 123", fixture_origin="000")
         else:
             for asset in data["assets"]:
                 asset["path"] = asset["path"].replace("issues/000/", "issues/123/")

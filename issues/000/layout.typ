@@ -17,6 +17,14 @@
 
 #let stories = issue.articles.filter(x => x.at("in_toc", default: false))
 #let find-art(id) = credit.find(a => a.id == id)
+// Local source proofs and publicly pinned exports share the reviewed artwork.
+#let cover-art = if proof {
+  (robot: "private-robot", die: "private-die", board: "private-board", pixels: "private-pixels")
+} else {
+  (robot: "ecos-robot", die: "ecos-chip-layout", board: "ecos-board", pixels: "ecos-pixel-art")
+}
+#let cover-owner = find-art(cover-art.die).credit_text
+#let cover-credit(body) = if proof { body } else { link(find-art(cover-art.die).source_url, body) }
 #let picture(id, ..options) = {
   let art = find-art(id)
   image("/" + art.path, alt: art.title, ..options)

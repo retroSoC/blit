@@ -107,6 +107,13 @@ def records(number, edition, *, historical=False):
     for source in issue["sources"]:
         url = urlsplit(source["url"])
         require(url.scheme in ("https", "http") and url.hostname, f"Invalid URL: {source['id']}")
+    # Disposable copies change the local path, never the publisher's tag.
+    borrowed = {}
+    if issue.get("fixture_origin") is not None:
+        require(issue["fixture_origin"] == "000" and number in {"123", "999"},
+                "Only the local test editions may borrow the Issue 000 cache")
+        original = read_json(file("issues/000/credits.json", "issues/000"))
+        borrowed = {r["id"]: r for r in original["assets"] if r.get("storage") == "github-release"}
     active = []
     for asset in credits["assets"]:
         scope = asset.get("edition")
@@ -125,7 +132,14 @@ def records(number, edition, *, historical=False):
             directory_for_asset = directory / "assets"
         mode = kind(asset, historical=historical)
         if mode in ("web", "release"):
-            check_download(number, asset)
+            if mode == "release" and issue.get("fixture_origin"):
+                require(name in borrowed, f"Unknown fixture release pin: {name}")
+                origin = borrowed[name]
+                check_download("000", origin)
+                expected = origin["path"].replace("issues/000/", f"issues/{number}/", 1)
+                require(asset == {**origin, "path": expected}, f"Modified fixture release pin: {name}")
+            else:
+                check_download(number, asset)
             require(confined(asset["path"], directory_for_asset).is_file(),
                     f"Missing input: {asset['path']}. Run python scripts/fetch_assets.py {number}")
         path = file(asset["path"], directory_for_asset)

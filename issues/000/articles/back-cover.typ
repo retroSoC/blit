@@ -46,10 +46,13 @@
     #v(1mm)
     Names link to sources. Profiles on pages #page-ref("spacemit")–#page-ref("xuantie",offset:1) credit photos in place. Crops retain the original terms. See #code[credits.json] and the attached K3 license.
     #v(2mm)
+    #cover-credit(text(fill:gold,weight:700)[Cover images © #cover-owner.])
+    All rights reserved. Used with permission. The chip layout also appears in the contents.
+    #v(1.2mm)
     #if proof [
-      #text(fill:gold,weight:700)[Local cover proof only.] The supplied robot, chip, board and pixel images have unconfirmed creators and rights. Do not distribute.
+      *Local proof only. Do not distribute.*
     ] else [
-      #text(fill:gold,weight:700)[Public proof.] The cover combines a conceptual chip map and robot illustration with two photographs. No private reference images are included.
+      Blit’s CC BY 4.0 license excludes these images.
     ]
   ])
   #v(1fr)
