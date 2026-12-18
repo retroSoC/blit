@@ -1,8 +1,8 @@
 #import "style.typ": *
-#sheet-r(34,[04   /   MINI Gen2],dark:true,reading:("docs/lp-hp-architecture.md",[LP and HP roles]))[
+#sheet-r(25,[04   /   MINI Gen2],dark:true,reading:("docs/lp-hp-architecture.md",[LP and HP roles]))[
   #signpost([In development   /   Heterogeneous Linux SoC],color:orchid)
   #v(4mm)
-  #landmark("R1 MINI — Two cores, two roles")[#deck([Two cores, \ two roles],size:54pt,color:white)]
+  #chapter-mark(24)[#deck([Two cores, \ two roles],size:54pt,color:white)]
   #v(5mm)
   #grid(columns:(62mm,1fr),gutter:6mm,portrait(1,62mm),[
     #signpost([LP   /   Hart 0],color:orchid)
@@ -27,13 +27,13 @@
     ])
   ])
 ]
-#sheet-r(35,[MINI   /   Functional architecture],reading:("publications/datasheets/soc-architecture.json",[Connection data]))[
+#sheet-r(26,[MINI   /   Functional architecture],reading:("publications/datasheets/soc-architecture.json",[Connection data]))[
   #deck([Meet in the middle],size:25pt)
   #v(1.6mm)
   #align(center,pic("mini-functional",w:132mm))
-  #note[Read down the central AXI64 path. LP control enters from the left. HP traffic comes from the right. The legend marks clock crossings and the gateways that connect peripheral engines to memory.]
+  #note[1   Find LP at upper left.   2   Trace the HP bridge on the right.   3   Follow the central AXI64 path into MEM. Use the legend for crossings and gateways. See plate 28 at full scale.]
 ]
-#sheet-r(36,[MINI   /   Startup],reading:("docs/ip/hp-platform.md",[HP platform]))[
+#sheet-r(27,[MINI   /   Startup],reading:("docs/ip/hp-platform.md",[HP platform]))[
   #deck([Who boots Linux?],size:40pt)
   #v(3mm)
   #intro[The first processor to run is the one that never enters Linux.]
@@ -60,7 +60,7 @@
   #v(3mm)
   #small[*Interrupt check*   /   The RT-Thread run exercises the C906 internal timer and the PLIC path for the mailbox interrupt. Match the interrupt controller and hart to the active profile before reusing an older test. See the #doc("docs/hp-rv64-validation.md",[10 October OpenC906 record]).]
 ]
-#sheet-r(37,[MINI   /   Evidence],fill:mist,reading:("docs/hp-rv64-validation.md",[HP test records]))[
+#sheet-r(28,[MINI   /   Evidence],fill:mist,reading:("docs/hp-rv64-validation.md",[HP test records]))[
   #deck[The last line of the log]
   #v(3mm)
   #pic("sdram-detail-axi-channels")
@@ -82,7 +82,7 @@
     The same validation file includes older VexiiRiscv runs. Keep them separate. The Linux result cited above is upstream simulation evidence for a specific configuration. Blit did not repeat the run or measure hardware.
   ])
 ]
-#chart(38,"r1-spec-graphics",[Graphics, media and edge AI])[
+#chart(29,"r1-spec-graphics",[Graphics, media and edge AI])[
   #signpost([A still image])
   A camera on MINI writes a buffer through its capture path. JPEG reads from memory. The two engines have no private wire between them. The application has to agree with each about where one row ends and the next starts.
 
@@ -103,7 +103,7 @@
   #v(3mm)
   #doc("docs/ip/ga2d.md",strong[Try one rectangle.]) Give it a border and a nonzero origin. A solid fill on an empty surface can hide an incorrect stride. A patterned border makes a write into the next row much easier to spot.
 ]
-#chart(39,"r1-spec-graphics",[What does the engine accelerate?],pro:true)[
+#chart(30,"r1-spec-graphics",[What does the engine accelerate?],pro:true)[
   #signpost([Listen to a sample],color:brass)
   Two details from MINI show why engine counts need context. The audio unit can stage samples for I²S. Check the selected codec and firmware before promising playback.
 
@@ -124,7 +124,7 @@
   #v(3mm)
   #doc("docs/ip/apu.md",strong[Codec check.]) The audio contract describes WAV/PCM and native FLAC decoding and defers MP3. The #doc("docs/ip/npu.md",strong[NPU contract]) covers a different data path. A model still needs a supported operator set and suitable buffer placement.
 ]
-#chart(40,"r1-spec-connectivity",[Connecting the system])[
+#chart(31,"r1-spec-connectivity",[Connecting the system])[
   #signpost([From port to plug])
   A USB connector on the front of a case looks like a single component. Trace the path backwards. The board must route the signals, provide protection and connect the physical interface to the controller.
 
@@ -140,7 +140,7 @@
   #signpost([One cable test])
   Take a photo of both ends of your test cable. Record the device role, power source and enumeration log. That small record can distinguish a missing connection from a controller that detected a device but could not identify it.
 ]
-#chart(41,"r1-spec-connectivity",[Start with a working peripheral],pro:true)[
+#chart(32,"r1-spec-connectivity",[Start with a working peripheral],pro:true)[
   #signpost([Design backwards],color:brass)
   Choose a device a reader can name. A removable audio recorder needs somewhere to put samples, a way to move recordings off the machine and a way to know when a file is safely closed.
 

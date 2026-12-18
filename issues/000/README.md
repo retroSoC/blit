@@ -1,10 +1,13 @@
-# Blit Prototype 0
+# Blit 000 · Inside the Chip
 
-The default [72-page proof](../../docs/reviews/2026-12-18-retrosoc.md)
-retains the eight departments and adds one indexed Product Spotlight.
+This [96-page editorial proof](../../docs/reviews/Inaugural-96.md) develops
+the planned inaugural special. Publication still requires verification and
+approval. The [previous 72-page edition](https://github.com/retroSoC/blit/tree/401bdba819562812e3890bc006541b95e86115f5)
+preserves the first [R1 article](../../docs/reviews/2026-12-18-retrosoc.md).
+
 The initial [ECOS cover](../../docs/reviews/ECOS-cover.md) first appeared in the
 [36-page edition](../../docs/reviews/Profiles-36.md).
-Issue 000 is a prototype with no publication date.
+The publication date is open.
 The eight-page [accepted precursor](https://github.com/retroSoC/blit/tree/180f1f70b9a505c653d3572abc79a6ba4e44baa8)
 and its [review](REVIEW.md) remain historical evidence. The earlier 32-page edition
 has a separate [acceptance record](../../docs/reviews/Sections-32.md).
@@ -20,19 +23,25 @@ Keep a single manuscript per entry.
 | Pages | Manuscript | Editorial focus |
 | --- | --- | --- |
 | 01 | [Cover](articles/cover.typ) | Annotated ECOS layout, robot line art and three linked stories |
-| 02–03 | [Contents](articles/contents.typ) | Nine rows, a hero link and the editor's note |
-| 04–05 | [In Brief](articles/briefs.typ) | Six dated records with original links |
-| 06–09 | [Cover Story](articles/layout.typ) | Wafer, illustrative die, enlarged details and connections |
-| 10–45 | [Product Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a first build |
-| 46–49 | [Classroom](articles/classroom.typ) | A* route, frontier and reproducible exercise |
-| 50–53 | [Tool Bench](articles/tools.typ) | Synthesis statistics, routing illustrations and viewer export |
-| 54–57 | [Deep Dive](articles/deep-dive.typ) | A conceptual agent loop and controlled failures |
-| 58–61 | [Workshop](articles/blink.typ) | Imported RTL, lab commands and simulated timing |
-| 62–65 | [Hardware Tour](articles/hardware.typ) | An annotated original Raspberry Pi Pico |
-| 66–67 | [Community Builds](articles/community.typ) | Three public robot projects |
-| 68–69 | [SpacemiT](articles/spacemit.typ) | K3 at the edge and V100 in servers |
-| 70–71 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, decode width and vector registers |
-| 72 | [Back cover](articles/back-cover.typ) | Contact route, provenance and terms |
+| 02–03 | [Contents](articles/contents.typ) | Eleven linked entries, cover story and R1 chapter guide |
+| 04–05 | [Why Blit?](articles/founding.typ) | A letter from the editors and three reading paths |
+| 06–07 | [In Brief](articles/briefs.typ) | Six dated reports with source links |
+| 08–15 | [Cover Story](articles/layout.typ) | ECOS image, four landmarks and a separate metal-layer lesson |
+| 16–51 | [Product Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
+| 52–57 | [Classroom](articles/classroom.typ) | A* path search and a weighted two-layer exercise |
+| 58–63 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
+| 64–69 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
+| 70–75 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
+| 76–83 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
+| 84–89 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
+| 90–91 | [SpacemiT](articles/spacemit.typ) | K3 development kit and V100 core mix |
+| 92–93 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, decode width and the C910 example |
+| 94–95 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
+| 96 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
+
+The [physical design record](../../examples/rtl-to-gds/README.md) distinguishes
+the sky130hd run from the ECOS image. Run `python examples/face/face.py --play`
+to see the local screen exercise. It does not drive the photographed robot.
 
 The [lab notes](../../examples/blink/README.md) explain how to reproduce the
 simulation and mutation. The [production guide](../../docs/PRODUCTION.md)
@@ -42,7 +51,7 @@ sources, changes, rights and locations of artwork and data.
 ## R1 figure sources
 
 The [figure index](articles/retrosoc/spotlight.json) records the upstream
-document versions, drawing functions, inputs and page uses. Each figure
+document versions, drawing functions, inputs and one-based positions within the article. Each figure
 maps to a `retrosoc-` asset in [credits.json](credits.json). The
 [approved SVG release](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1)
 contains 38 unmodified exports by retroSoC / ECOS Team. They retain the
@@ -62,12 +71,11 @@ text and artwork use [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt). The
 examples. Photographs and fonts retain their individual terms.
 
 The [ECOS release](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0) supplies the
-layout on pages 1 and 2. The [robot drawing](assets/cover/robot-outline.svg)
-is a study after the original ECOS photo in the same release. The cover
-credits and colophon preserve ECOS rights. The layout, photograph and
-adapted drawing are excluded from Blit's CC BY 4.0 grant. The unmodified
-photo, board and pixel greeting stay at their original release URLs.
-Pages 7–8 still use the original teaching illustration.
+die image, board, robot photograph and pixel artwork. Each occurrence links
+to the source. The [robot drawing](assets/cover/robot-outline.svg) is a study
+after the ECOS photograph. ECOS retains its rights. All four assets and the
+adaptation are excluded from the general Blit CC BY grant. The cover labels
+await engineering confirmation. Keep that distinction in any revised copy.
 
 For the optional local source proof, use the supplied layout PNG registered
 in [credits.json](credits.json) at `references/private/000/ecos/ecos-die.png`.

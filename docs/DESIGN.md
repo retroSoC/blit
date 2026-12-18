@@ -38,12 +38,13 @@ from the upper left of the unmodified image.
 
 These labels follow editorial identification. The supplied PNG alone
 cannot establish physical connectivity or confirm macro functions.
-Keep the contents crop and the teaching diagrams on pages 7–8 distinct.
+Crop the same ECOS plate on pages 8–13. Keep the independent metal
+lesson on page 14 and the sky130hd evidence on pages 58–63 distinct.
 
 Set the one-line headline in 64 pt Barlow Semi Condensed Black. Reduce
 the point size proportionally for longer rehearsal headlines. Link the
 headline and deck to the Cover Story. Tint the original 352 × 114
-wordmark on this page only, keeping its 91.83 × 29.74 mm canvas. Place
+wordmark on the front cover only, keeping its 91.83 × 29.74 mm canvas. Place
 the 42.5 mm white ECOS robot drawing on the right. Link both robot and
 caption to Community Builds. Use the issue record for the bottom R1
 reference and page count. Keep the full layout credit visible and
@@ -55,7 +56,7 @@ link the robot photograph from the colophon.
 | `#D9FC21` | Special edition line, lens rim and front wordmark |
 | `#00E5E5` | Hand-drawn annotation arrows |
 | `#FAF9F4` | Cover headline |
-| `#4D3688` / `#E0C9E7` | Cover Story, back cover and interior insets |
+| `#4D3688` / `#E0C9E7` | Interior insets and selected R1 headings |
 | `#241C32` / `#20192B` | Interior text and dark panels |
 | `#FFE367` | Highlights on dark fields and practical advice |
 | `#E9F6FC` / `#48E0D0` | Tutorial paper and second signal trace |
@@ -75,7 +76,7 @@ link the robot photograph from the colophon.
   diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair from 2–3 through 70–71. Page 72 stands alone. Read each page from top to bottom, left to
+  alone. Pair from 2–3 through 94–95. Page 96 stands alone. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
@@ -89,13 +90,13 @@ title, rhythm and hierarchy even when the section label is covered.
 | Department | Display and color | Structure |
 | --- | --- | --- |
 | In Brief | Compressed Barlow, red rules | One lead, two side stories and three news columns |
-| Cover Story | Anton, purple and yellow | Full object facing the lead, then paired detail windows |
+| Cover Story | Anton, black, lime and cyan | Full layout facing a crop, then a landmark per page |
 | Classroom | Kodchasan Bold, teal and orange | Chapter number, dots, map sequence and exercise |
-| Tool Bench | Bungee, charcoal and yellow | Dark tool index, bright station bars and file labels |
+| Tool Bench | Bungee, charcoal and yellow | Routed geometry, bright station bars and file labels |
 | Deep Dive | Barlow Semi Condensed Black, navy and cyan | Circuit grid, numbered arguments and evidence panels |
 | Workshop | Kalam Bold, lake blue | Dark hand-lettered opening, materials and numbered instructions |
 | Hardware Tour | Bungee with green on navy and white | Product silhouettes, numbered landmarks and interface tables |
-| Community Builds | Heavy Barlow, near black and green | Full-height portrait opposite short project profiles |
+| Community Builds | Heavy Barlow, near black and green | Robot photograph and annotated crops, frame sequence, then project profiles |
 
 ## Reuse the working page treatments
 
@@ -114,15 +115,15 @@ gutter, palette, fonts, type sizes, section line and outside folios.
 
 The cover's optical sizing, feature detail windows and diagram geometry stay
 local. A new picture needs a new crop decision. In the [editing rehearsal](PRODUCTION.md#editorial-rehearsal)
-the full 16:9 drawing spans the frame. Page 7 enlarges two windows from the
+the full 16:9 drawing spans the frame. Page 9 enlarges two windows from the
 same vector. Explicitly scale both dimensions in a clipped window so the
 frame cannot shrink the source image. Keep cropping away from body text.
 
 ## Product Spotlight
 
 Keep the Cover Story hero in the contents and the R1 teaser at the foot
-of the cover. List the spotlight once, directly after the Cover Story. Give
-the nine index rows a 3 mm closing gap. Follow the first R1 spread with
+of the cover. List the spotlight once, directly after the Cover Story. Keep the eleven contents rows
+separate from the six R1 chapter links. Follow the first R1 spread with
 alternating architecture, application and selection spreads. On the
 four specification spreads, keep the original three-model panels at equal
 scale. Set their explanatory columns toward the gutter. Use purple for
@@ -137,14 +138,21 @@ even start, two pages and `in_toc: false`. Keep the shared disclosure,
 source links and website code in `profile-foot` in the issue layout.
 Keep the model typography and image windows in their respective articles.
 
-- On 68–69, pair black (`#080B09`) and lime (`#B5E600`) with Anton model
-  numbers. Align the 86 mm photographic bands. The socket in the K3 kit
-  faces the receding server aisle. Give the historical scene its own caption.
-- On 70–71, put deep purple (`#6126B9`) on silver paper (`#F6F5FA`). Pair
-  the large C950 name with a narrow server detail. Compare decode widths
-  using type and label the vector widths separately. Keep the TH1520
-  photograph next to the paragraph about C910-based silicon.
+- On 90–91, pair black (`#080B09`) and lime (`#B5E600`) with Anton model
+  numbers. Show the credited kit and set the V100 core mix in two groups.
+- On 92–93, put deep purple (`#6126B9`) on silver paper (`#F6F5FA`). Pair
+  the large C950 name with an eight-lane decode illustration. Compare decode
+  and vector widths separately. Keep the TH1520 photo with its C910 caption.
 
 Use linked source names directly under the photographs. Preserve the
 external folios and quiet zones around the two codes. Verify scans from
 the final PDF as well as the exported page images.
+
+## Front and back matter
+
+Use the same black and lime on the contents opener, the founding spread,
+the masthead and the closing page. Keep a short reading path alongside the
+complete index. Link the R1 chapter names to their actual starts. The
+editorial spread and the credits carry the collective byline. Credits
+identify pending reviews, rights and reproduction material. Leave the final
+page for a short invitation, ECOS pixel art and contribution links.

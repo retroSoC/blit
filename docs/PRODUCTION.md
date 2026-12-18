@@ -3,7 +3,9 @@
 Use the [original prototype review](../issues/000/REVIEW.md) for historical
 context, the [accepted 32-page section review](reviews/Sections-32.md)
 and the [36-page insert review](reviews/Profiles-36.md) for prior editions.
-The [R1 review](reviews/2026-12-18-retrosoc.md) covers the current edition. Check the actual Actions run for a revision.
+The [R1 review](reviews/2026-12-18-retrosoc.md) covers the earlier 72-page proof.
+Use the [96-page review](reviews/Inaugural-96.md) for the inaugural draft.
+Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
 
@@ -11,7 +13,7 @@ The [R1 review](reviews/2026-12-18-retrosoc.md) covers the current edition. Chec
 | --- | --- |
 | `templates/theme.typ` | Shared dimensions, grid, type, colors, running elements |
 | `templates/components.typ` | Recurring blocks extracted from working pages |
-| `issues/000/main.typ` | Prototype assembly entry point |
+| `issues/000/main.typ` | Issue assembly entry point |
 | `issues/000/articles/` | Authoritative article source |
 | `issues/000/assets/` | Assets used by this issue |
 | `issues/000/issue.json` | Issue ID, status, article order, intended page count |
@@ -54,7 +56,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-72-page count. Do not change `expected_pages` simply to pass an incomplete
+96-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -70,7 +72,7 @@ The build performs the following checks and exports.
 
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
-Page images for this issue run from `page-01.png` to `page-72.png`. The script compares PDF and PNG dependency hashes from Typst and rejects
+Page images for this issue run from `page-01.png` to `page-96.png`. The script compares PDF and PNG dependency hashes from Typst and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
 
@@ -82,12 +84,14 @@ back managed files and reports exit 3 with the requested directory and
 a complete alternative under `runs/`. Read the reported path or rerun
 after closing the viewer. Never use an old proof to validate a new run.
 
-The default Issue 000 build reads the ECOS layout and 38 R1 vectors from
-the first-party caches. The robot is an editable line drawing. The original
-photograph remains a credited reference. The board and pixel image belong
-to the earlier cover. The optional `--private-cover` proof reads only
-`references/private/000/ecos/ecos-die.png` in place of the public layout
-and stays in `build/000/private/`.
+The default Issue 000 build reads all four ECOS images and the 38 R1
+vectors from the first-party caches. Keep the editable robot drawing on
+the cover and the original photograph in the Community Builds feature.
+The board and pixel greeting also appear in the editorial material. The
+optional `--private-cover` proof substitutes the local source at
+`references/private/000/ecos/ecos-die.png` for the public die. Keep the
+result in `build/000/private/`.
+
 The disposable 999 rehearsal and 123 release exercise retain the published
 000 tags and source links. Their copied records must match the original
 release pins exactly apart from the local cache path.
@@ -271,15 +275,15 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 72 | Regular public-input control |
-| `replacement/` | 72 | Alternative four-page feature, a landscape diagram and two crossing crops |
-| `rehearsal/` | 74 | Two extra pages. R1 starts on 12 and the closing lab reference on page 74 points to 63 |
+| `baseline/` | 96 | Public control |
+| `replacement/` | 96 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 98 | R1 begins on 18. The masthead on 96 points to the waveform on 75 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
-heading, deck and credits. It replaces the feature in a disposable copy,
-retires that story's exclusive artwork and keeps the other departments.
+heading, deck and credits. It replaces the first four pages in a disposable copy
+and preserves the last four and their art.
 The second edit adds [a paper exercise](../tests/fixtures/reflow/extension.typ).
-The verifier checks the two crossing centers on page 7 and the long prose
+The verifier checks the two crossing centers on page 9 and the long prose
 paragraphs on their assigned pages. Review clipped detail windows, titles,
 captions and endings visually. Follow the lab from the contents on page 3.
 
@@ -298,13 +302,41 @@ Run `python examples/pathfinding/astar.py` to print the trace. The simulation
 checker compares it with the recorded data. It also verifies HALF 1, 4 and 7
 with Icarus Verilog and vvp. The tests independently check the route length.
 
-For the original KLayout view, run `python examples/layout/crossings.py`
-with the optional klayout package 0.30.4.post1 in an isolated Python
-environment. The script emits a GDS and a PNG under `build/000/klayout/`.
-Review the layer order, colors, scale and small cut before replacing
-`issues/000/assets/tools/crossings.png`. For the probe see the
-[lab notes](../examples/blink/README.md). The ordinary build uses the
-reviewed export and evidence without installing either EDA application.
+Run `python examples/pathfinding/layers.py` to reproduce the routing
+exercise. Run `python examples/face/face.py --play` in a terminal for the
+local expressions. Use `--json` for the timeline and three frames or
+`--pbm build/000/faces` for monochrome files. The [example checker](../scripts/check_examples.py)
+compares both data sets to the inputs in the issue.
+
+The [RTL-to-GDS lab](../examples/rtl-to-gds/README.md) has a separate
+physical design environment. Ordinary builds read the checked snapshot.
+Do not substitute the old crossing exercise, the ECOS die or the Ibex
+example for the divider. The [failure probe](../examples/blink/README.md)
+uses a temporary copy and a fixed bench.
+
+### Editorial records
+
+[Issue metadata](../issues/000/issue.json) records the publication state,
+news cutoff, collective credit, corrections channel and article starts.
+The desk and each article progress through `draft`, `edited`,
+`technically-reviewed`, `layout-reviewed`, `approved` and `frozen`. Record
+an actual review reference in `technical_review` before promoting a
+manuscript to technical review complete. Automated pass records alone
+cannot establish independent review or approval to publish.
+
+Adjust the affected `pages` allocations and every subsequent `page` in one
+edit. Match the sum to `expected_pages`. Figure uses are one-based leaves
+within R1. Chapter destinations and lab offsets are zero-based relative
+to their articles. Always verify the printed numbers, link targets, PDF
+outline and physical starts. The two brand profiles stay out of the contents.
+The public review set has one PDF, one PNG per physical page, one preview
+per inner spread, the overview and a sanitized build record.
+
+Keep 000 in prototype status during editing. A reviewed issue needs a
+publication date, a frozen desk and manuscripts, review references and
+all four ECOS design confirmations. The current release tool also blocks
+000 explicitly. Revisit that guard only at the authorized freeze. Keep
+the editorial and release decisions separate.
 
 ### Normalized comparison
 
@@ -327,11 +359,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 110 required files to a fresh directory. The
+proof, then copies only the 146 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 72 pages, 35 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 96 pages, 47 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass
@@ -343,12 +375,12 @@ controlled writer or its post-merge job.
 ## 7. Release preparation
 
 Keep three identities separate. Git identifies the source, a tag such as
-`issue-001-v1.0.0` identifies an approved issue, and `schema_version` selects
+`issue-000-v1.0.0` identifies an approved issue, and `schema_version` selects
 a record format. Bump schema versions only for breaking changes. Before a
 migration, test the previous issue fixture and retain a way to build the
-historical tag. A correction receives a new version such as `issue-001-v1.0.1`.
+historical tag. A correction receives a new version such as `issue-000-v1.0.1`.
 
-`python scripts/release.py 000` must fail. For a future regular issue, require
+`python scripts/release.py 000` must fail during editing. For publication require
 status `reviewed`, a date, a clean reviewed SHA and its verified strict public
 proof. Store approved Markdown notes under the issue's `release-notes/`
 directory. The private review record must contain schema version 1,
@@ -358,11 +390,11 @@ covering editorial, technical, visual and rights review. Verify the identity
 and authority of the reviewer outside the tool. A JSON file alone cannot
 authenticate a person.
 
-For the first regular issue, the packaging tool takes the issue, numeric
+For eligible issues, the packaging tool takes the issue, numeric
 version, private review record and tracked public notes. Verify the PDF,
 source revision, public credits, license notices, notes and checksums under
 `build/<issue>/candidates/<tag>/`. Keep the review record outside the package.
-No regular issue has been released in this review.
+No magazine issue has been released in this review.
 
 Check the remote tag namespace and obtain explicit human confirmation for
 the exact commit, tag and files. An authorized maintainer can then create

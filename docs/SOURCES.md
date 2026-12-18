@@ -1,6 +1,6 @@
 # Sources and verification scope
 
-Prepared 2026-12-15. These references support implementation and licensing
+First prepared 2026-12-15. Updated for the 2026-12-18 proof. These references support implementation and licensing
 decisions; they do not indicate that the magazine has been built or published.
 
 ## Typst
@@ -64,6 +64,11 @@ covers permission boundaries. For repository-local workflows see the
 - [Issue metadata](../issues/000/issue.json) links the tool guide, layout
   article and simulation exercise to their upstream manuals.
 - [Credits](../issues/000/credits.json) distinguish original teaching graphics
-  from excluded local photographs and screenshots.
+  from authorized ECOS plates, downloaded photography, R1 vectors and
+  excluded local proof inputs. Look up each license before reusing a figure.
 - [Design notes](DESIGN.md) describe the privately inspected reference pages.
   No reference magazine or extracted photograph is part of these sources.
+- [EDA reproduction](../examples/rtl-to-gds/README.md) documents the exact
+  flow, sources and constraints behind the measured divider geometry.
+- [Editorial proof record](reviews/Inaugural-96.md) distinguishes local
+  verification from outstanding technical approval.

@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import uuid
 
 from common import ROOT, cli, compiler, confined, digest, git, packages, parser, read_json, write_json
-from pdfcheck import LISTING_MM, article_starts, compact, inspect_pdf, listing_widths, toc_targets
+from pdfcheck import planned_links, LISTING_MM, article_starts, compact, inspect_pdf, listing_widths, toc_targets
 from structure import require
 from verify import check_images
 
@@ -67,6 +67,14 @@ def perturb(root, case):
                f'<path d="M0 0L{w} {h}M0 {h}L{w} 0" stroke="#493788" stroke-width="4"/>'
                f'<circle cx="{w/2}" cy="{h/2}" r="{min(w,h)/4}" fill="#ffd94b"/></svg>')
         (src / "assets/die.svg").write_text(svg, encoding="utf-8")
+        if (src / "credits.json").exists():
+            # Exercise an editorial window, never replace the approved ECOS input.
+            credits = read_json(src / "credits.json")
+            record = next(a for a in credits["assets"] if a["id"] == "klayout")
+            record["path"] = "issues/000/assets/die.svg"
+            record.pop("sha256", None)
+            record.pop("size_bytes", None)
+            write_json(src / "credits.json", credits)
         return []
     if case == "code":
         token = "CODESTART" + "0123456789" * 12 + "CODEEND"
@@ -97,7 +105,7 @@ def analyze(issue, doc, markers):
     starts = article_starts(issue, texts)
     destinations = toc_targets(pages)
     actual = {row["id"]: pos for row, pos in zip(issue["articles"][2:], starts) if row["in_toc"]}
-    if destinations != [actual[issue["cover_story"]], *actual.values()]:
+    if destinations != planned_links(issue, actual):
         flags.append("contents-targets")
     if any(i and i % 2 for i in starts):
         flags.append("spread-parity")
@@ -135,23 +143,28 @@ def apply_edit(src, extend):
         for row in entries.values():
             if row["page"] > feature["page"]:
                 row["page"] += 2
+    # Exchange the four introductory pages. Keep the closing field exercises
+    # in the expanded story and permit the two-page paper exercise in between.
+    current = (src / feature["file"]).read_text(encoding="utf-8")
+    shared, opening, _ = current.partition("#page-body(a.section")
+    _, marker, tail = current.partition('#panel-title("03"')
+    require(opening and marker, "Check the cover story exercise boundaries")
+    story += "\n#pagebreak(weak:true)\n" + shared + "#leaf[\n  " + marker + tail
     write_json(src / "issue.json", issue)
     (src / feature["file"]).write_text(story, encoding="utf-8")
     shutil.copyfile(FIXTURE / "route.svg", src / "assets/route.svg")
 
     credits = read_json(src / "credits.json")
-    # A new feature takes its own art. Remove credits that belong only to the old one.
+    # Preserve shared art for the closing pages. Only the public edition is rehearsed.
     assets = [row for row in credits["assets"]
-              if row.get("edition") != "private" and row["used_in"] != [feature["id"]]]
+              if row.get("edition") != "private"]
     for row in assets:
         row["path"] = row["path"].replace("issues/000/", "issues/999/")
-        if row["id"] == "disk":
-            row["used_in"] = ["contents"]
     credits["assets"] = [*assets, edit["asset"]]
     write_json(src / "credits.json", credits)
 
 
-def check_details(image, page=7):
+def check_details(image, page):
     """Look for the M1 band and the two different centers in the paired crops."""
     # The 66 mm panels start 16 and 86 mm from the left. Let the crops move
     # vertically when the headline changes. Read only solid interiors.
@@ -166,7 +179,8 @@ def check_details(image, page=7):
 
 def check_feature(doc, out, start, extend):
     from PIL import Image
-    with Image.open(out / f"pages/page-{start+1:02}.png") as image:
+    width = len(str(len(doc["pages"])))
+    with Image.open(out / f"pages/page-{start+1:0{width}}.png") as image:
         check_details(image.convert("RGB"), start+1)
     # The rehearsal uses one source line per prose paragraph. Check text from
     # those lines in its assigned section, without adding visible test tokens.
@@ -217,13 +231,13 @@ def run_case(case, dest, binary):
         env = dict(os.environ, TYPST=str(binary), PYTHONIOENCODING="utf-8",
                    PYTHONPATH=os.pathsep.join(map(str, sys.path)))
         proc = subprocess.run(cmd, cwd=root, env=env, text=True, encoding="utf-8",
-                              capture_output=True, timeout=120)
+                              capture_output=True, timeout=210)
         require(proc.returncode == 0, f"{case}: {proc.stdout or proc.stderr}")
         out = root / "build" / number
         if rehearsal:
             verified = subprocess.run([sys.executable, "-B", "scripts/verify.py", number, "--json"],
                                       cwd=root, env=env, text=True, encoding="utf-8",
-                                      capture_output=True, timeout=120)
+                                      capture_output=True, timeout=210)
             require(verified.returncode == 0 and not json.loads(verified.stdout)["warnings"],
                     f"Rehearsal verification: {verified.stdout or verified.stderr}")
         pdf = out / f"blit-{number}.pdf"

@@ -1,13 +1,15 @@
 #import "style.typ": *
 #let pack = "publications/datasheets/tiny/sections/packaging.typ"
-#sheet-r(28,[03   /   Packaging],metal:true,fill:wheat,reading:(pack,[Package sources]))[
+#sheet-r(19,[03   /   Packaging],metal:true,fill:wheat,reading:(pack,[Package sources]))[
   #signpost([TINY   /   QFN64],color:brass)
-  #landmark("From silicon to package")[#deck([From silicon to package],size:36pt)]
+  #chapter-mark(18)[#deck([From silicon to package],size:36pt)]
   #v(2mm)
-  #pic("qfn-marking")
+  #align(center,pic("qfn-marking",w:122mm))
   #note[The marking study pairs the underside with the visible face. This is a reference illustration. Artwork, package dimensions and bonding still need supplier approval.]
   #v(3mm)
-  #pair(pic("qfn-top"),pic("qfn-bottom"))
+  #move(dx:-10mm,block(width:156mm)[
+    #pair(pic("qfn-top",w:76mm),pic("qfn-bottom",w:76mm))
+  ])
   #v(2mm)
   #pair([
     #signpost([Top view],color:brass)
@@ -19,7 +21,7 @@
   #v(3mm)
   #small[*A bench check*   /   Write the corner numbers on a slip of translucent paper and turn it over. This little exercise catches an easy library error. A bottom view needs a reflection to match the board viewed from above.]
 ]
-#sheet-r(29,[Packaging   /   Pin assignment],reading:("docs/ip/tiny-soc.md",[Signal definitions]))[
+#sheet-r(20,[Packaging   /   Pin assignment],reading:("docs/ip/tiny-soc.md",[Signal definitions]))[
   #deck[Find pin 35]
   #v(2mm)
   #pic("qfn-pinout")
@@ -27,7 +29,7 @@
   #v(3mm)
   #pair([
     #signpost([Read in from the edge])
-    Locate 35 along the right side and read outwards. GPIO12 carries an audio clock or the camera’s least significant data bit. Those two names on one line explain the assembly choice on #local(25)[page #str(head.page+15)].
+    Locate 35 along the right side and read outwards. GPIO12 carries an audio clock or the camera’s least significant data bit. Those two names on one line explain the assembly choice on #local(16)[page #str(head.page+15)].
   ],[
     #signpost([Account for all 64])
     Count 48 signal positions and 16 supply and ground positions. Several rails return at more than one terminal. Keep their names intact in a schematic review. The unnumbered EP still needs an electrical decision.
@@ -35,7 +37,7 @@
   #v(3mm)
   #small[*Reset state*   /   The target starts GPIO pins as inputs with alternate selection and output drive off. Check any external bias required before the firmware takes control.]
 ]
-#sheet-r(30,[Packaging   /   Mechanical drawing],metal:true,reading:(pack,[ADI UP64   /   Rev C]))[
+#sheet-r(21,[Packaging   /   Mechanical drawing],metal:true,reading:(pack,[ADI UP64   /   Rev C]))[
   #deck[Designing the PCB footprint]
   #v(2mm)
   #pic("qfn-mechanical")
@@ -51,7 +53,7 @@
   #v(3mm)
   #small[*Review in pairs*   /   Ask a second person to identify pin 1 and the pad pitch directly from the supplier drawing before looking at the library symbol. Two copies of the same footprint can share the same mistake.]
 ]
-#sheet-r(31,[Packaging   /   Board artwork],metal:true,fill:wheat,reading:(pack,[Assembly references]))[
+#sheet-r(22,[Packaging   /   Board artwork],metal:true,fill:wheat,reading:(pack,[Assembly references]))[
   #deck[Four layers, one footprint]
   #v(3mm)
   #grid(columns:(85mm,1fr),gutter:4mm,pic("qfn-copper"),[
@@ -61,25 +63,27 @@
     Match the center of the exposed pad to the same origin. Now compare the three drawings below with this one.
   ])
   #v(3mm)
-  #grid(columns:(1fr,1fr,1fr),gutter:2mm,..("mask","paste","vias").map(k=>pic("qfn-"+k)))
+  #move(dx:-10mm,block(width:156mm)[
+    #grid(columns:(50mm,50mm,50mm),gutter:3mm,..("mask","paste","vias").map(k=>pic("qfn-"+k,w:50mm)))
+  ])
   #v(2.5mm)
   #grid(columns:(1fr,1fr,1fr),gutter:3mm,
     [
       #signpost([02   /   Mask],color:brass)
-      An opening reveals copper. Check the narrow strip of mask that remains between neighboring pads after allowing for registration error.
+      The illustrated opening expands by 0.05 mm per edge. Check the web between neighboring pads after allowing for registration error.
     ],[
       #signpost([03   /   Paste],color:brass)
-      The stencil splits the center into sixteen windows. Total open area and stencil thickness both affect the volume of paste deposited.
+      A 4 × 4 array of 1.4 mm windows covers 61.34% of the nominal center pad in this reference. Stencil thickness also affects volume.
     ],[
       #signpost([04   /   Vias],color:brass)
-      The reference array has five rows of five holes. Ask how the board shop will finish them and how the assembler will limit solder loss.
+      The reference uses a 5 × 5 array on 1 mm pitch. Ask how the board shop will finish them and how the assembler will limit solder loss.
     ])
   #v(1fr)
   #rule(color:brass)
   #v(1.6mm)
   #small[*Reference only.* These example layers illustrate separate manufacturing decisions. Obtain the supplier land pattern and the fabricator’s tolerances before routing a board.]
 ]
-#sheet-r(32,[Assembly   /   Handling],reading:(pack,[TI packing data]))[
+#sheet-r(23,[Assembly   /   Handling],reading:(pack,[TI packing data]))[
   #deck[Beyond the chip]
   #v(3mm)
   #intro[Before a robot can place a part on a board, someone has to tell the machine how that part will arrive.]
@@ -94,7 +98,7 @@
   #v(1fr)
   #small[*Reference only.* Tape, reel and carton examples use TI’s TUSB8041IRGCR packing data. The drawings make no claim about TINY shipments.]
 ]
-#sheet-r(33,[Assembly   /   Process limits],metal:true,reading:(pack,[ADI and TI references]))[
+#sheet-r(24,[Assembly   /   Process limits],metal:true,reading:(pack,[ADI and TI references]))[
   #deck[The journey through the oven]
   #v(3mm)
   #grid(columns:(74mm,1fr),gutter:4mm,

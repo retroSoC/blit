@@ -2,76 +2,97 @@
 #let a = item("briefs")
 #import ("/templates/sections/" + a.template + ".typ"): *
 #let leaf = department.with(issue.id, a)
-#import "../assets/briefs/symbols.typ": stamp
+#let dateline(id) = {
+  let t = issue.sources.find(x=>x.id==id).date.split("-")
+  upper(datetime(year:int(t.first()),month:int(t.at(1)),day:int(t.last())).display("[day] [month repr:short] [year]"))
+}
 #leaf[
-  #set par(leading:6.65pt,spacing:9pt)
+  #bookmark(a)
   #opener(a)
   #v(3mm)
-  #dated([04 MAR 2026],[OpenTitan   /   From source to silicon])
-  #pair([
-    #display(23pt,[AN OPEN CHIP IN A CHROMEBOOK])
-    #v(2mm)
-    Google announced that OpenTitan had entered production and was shipping in Chromebooks. The project brings a hardware root of trust into a machine you might use at school.
-
-    A root of trust gives the rest of the system a starting point for decisions such as which software may run. What makes this story unusual is the public trail from an architectural specification to hardware descriptions and verification material.
-  ],[
-    #picture("laptop",width:100%,height:49.5mm)
-    #caption("CONCEPT",color:red)[An open design reaches a laptop. This illustration shows no particular board or chip layout.]
-    #v(1.5mm)
-    #ref("ship")
-  ])
-  #v(2mm)
-  #text(weight:700)[Read the announcement with a notebook open.] Separate what was shipping from what the team planned to deploy next. A date and a product name make a much stronger entry than a promise about a future platform.
-  #v(3.5mm)
-  #pair(
-    bulletin("07 MAY 2026","One door into RISC-V",ref("specs"))[
-      RISC-V International announced a central library for ratified specifications. This is useful when two documents with similar names turn up in a search and you have to decide which one belongs on your desk.
-
-      Start with the library, find the extension your code needs and write down the document version. A compiler flag names a feature. The specification tells you what a conforming implementation must do.
-    ],
-    bulletin("14 JUL 2026","A look at the next design",ref("roadmap"))[
-      LowRISC published a roadmap for Earl Grey 2. The proposed changes include CHERI capabilities and more support for post-quantum cryptography.
-
-      Put the roadmap beside the production announcement. Mark one feature that is planned for the next generation. When you read the project’s development branch later, check which generation the page describes before attributing that feature to a board.
-    ])
-]
-#pagebreak(weak: true)
-#leaf[
-  #set par(leading:6.5pt,spacing:8pt)
-  #display(43pt,[KEEP THE VERSION])
-  #v(2mm)
-  #intro[Three stops in the archives. Save the exact document, release or tool build that gave you an answer.]
-  #v(4mm)
-  #grid(columns: (1fr,1fr,1fr),gutter:gutter,row-gutter:2mm,
-    ..range(1,4).map(i=>stamp(i,red)),
-    bulletin("11 DEC 2026","Two ISA volumes",ref("iso"))[
-      RISC-V International reported the ratification of two architecture manuals as international standards.
-
-      Volume I covers the unprivileged architecture. Start there for the behavior of an ordinary arithmetic instruction. Volume II is the companion for privileged operations.
-
-      The announcement identifies them as ISO/IEC 26791-1 and 26791-2. Keep the volume number in your notes. It can save someone else a long detour.
-    ],
-    bulletin("08 OCT 2025","A synthesis snapshot",ref("yv"))[
-      The Yosys project published version 0.58. That release also supplies a useful reference point for the tiny circuit we examine later in this issue.
-
-      We asked the tool to translate a clocked process and simplify it. A single addition in the source survives as an identifiable operation.
-
-      Try looking for that same operation after technology mapping. Its name and the number of cells may both change.
-    ],
-    bulletin("02 MAR 2026","Time for a rerun",ref("iv13"))[
-      Icarus Verilog published stable version 13.0. A simulator update is a good excuse to recover an older test, read its checks and see whether it still runs.
-
-      Our lab uses a small counter. A useful test distinguishes a late transition from a missing one, even when both look steady to your eye.
-
-      Save the compiler and runtime versions with the command and the expected outcome.
-    ])
-  #v(1fr)
-  #block(width:100%, fill:rgb("#fce9e4"), inset:4mm)[
-    #subhead([A reader’s filing system], color:red)
+  #dated(dateline("iso"),[RISC-V International   /   Standards])
+  #display(28pt,[TWO MANUALS, ONE MILESTONE])
+  #v(3mm)
+  #block(fill:rgb("#181619"),width:100%,inset:5mm)[
+    #label([RISC-V   /   ISO and IEC],color:white,size:11pt)
+    #v(4mm)
     #pair([
-      *For news*, keep the announcement date and the organization’s own link. Separate a product that shipped from a target on a roadmap.
+      #big("Anton",38pt,[26791-1],color:rgb("#ff6666"))
+      #v(2mm)
+      #label([Volume I   /   Unprivileged],color:white)
     ],[
-      *For an experiment*, keep the source and the environment together. Compare the tool notes on page #page-ref("tools",offset:1) with the lab trace on page #page-ref("blink",offset:3).
+      #big("Anton",38pt,[26791-2],color:white)
+      #v(2mm)
+      #label([Volume II   /   Privileged],color:white)
     ])
   ]
+  #v(4mm)
+  #pair([
+    RISC-V International reported that ISO/IEC JTC 1 had ratified the two architecture manuals as international standards. At announcement time the organization described publication of the numbered documents as the next step.
+
+    What does that mean at a workbench? If an instruction in your program surprises you, you now have two very different places to look.
+  ],[
+    Start with Volume I for an integer operation. Turn to Volume II when the question is about a trap or a change in privilege. The exact extensions implemented by a particular chip still matter.
+
+    Save the manual revision and a line of disassembly with your question. Another reader can then compare the same instruction against the same rules.
+    #v(2mm)
+    #ref("iso")
+  ])
+  #v(4mm)
+  #pair(
+    bulletin(dateline("news-ihp-open-pdk"),"A new PDK snapshot",ref("news-ihp-open-pdk"))[
+      IHP published version 0.4.0 of its open process design kit. Its changelog separates changes to models, verification and integration.
+
+      If a layout check changes its verdict, keep a copy of both rule versions. Replaying an unchanged layout against each one can isolate the effect of the update.
+    ],
+    bulletin(dateline("ship"),"Year in review",ref("ship"))[
+      Google reported that production OpenTitan silicon was shipping in Chromebooks. A root of trust helps a device decide which software it can run.
+
+      Follow the trail from a shipping announcement to a hardware description. When the project discusses a future generation, check the name before carrying its features back to that laptop.
+    ])
+  #v(1fr)
+  #rule(color:red)
+  #v(2mm)
+  #small[*At the news desk*   /   Check a standard against its issuing body, a toolkit against its tag and a shipping claim against the product announcement. Those three records answer different questions.]
+]
+#pagebreak(weak:true)
+#leaf[
+  #display(42pt,[WHAT CHANGED?])
+  #v(3mm)
+  #intro[Three new version numbers. Three different reasons to keep the old command line with your lab notes.]
+  #v(5mm)
+  #grid(columns:(1fr,1fr,1fr),gutter:4mm,
+    ..("0.72","3.1.0rc1","0.7.1").map(n=>big("Anton",29pt,n,color:red)),
+    bulletin(dateline("news-yosys"),"Yosys",ref("news-yosys"))[
+      The new release adds a formal option to the preparation pass. It also introduces a pass for translating a particular kind of decoded multiplexer into a binary multiplexer.
+
+      Try reading the cell list before and after an optimization. If a familiar name vanishes, look at its inputs and outputs before declaring that the function disappeared.
+
+      A version in a release note can differ from the tool inside a complete design flow. Our layout story records the actual build.
+    ],
+    bulletin(dateline("news-librelane"),"LibreLane",ref("news-librelane"))[
+      The first release candidate for 3.1.0 includes changes to the static timing reports, including a maximum clock frequency report.
+
+      A release candidate gives you an opportunity to test a change before adopting it. Take one design, keep its clock and libraries fixed and compare the underlying path reports.
+
+      If the summaries disagree, start with the endpoints and the analysis conditions. A different report format can hide an unchanged circuit.
+    ],
+    bulletin(dateline("news-lerobot"),"LeRobot",ref("news-lerobot"))[
+      Version 0.7.1 changes tracking defaults for signed-in users. Its notes explain how to keep runs local and how to turn tracking off. Certain model integrations also require explicit consent for custom code.
+
+      Before recording a demonstration, check where logs go and what the camera can see. A dataset can include more than the arm and the part it was trying to pick up.
+
+      For our pixel project a terminal and a few bytes of memory are enough.
+    ])
+  #v(1fr)
+  #block(width:100%,fill:rgb("#fce9e4"),inset:4mm)[
+    #subhead([Take one claim apart],color:red)
+    #pair([
+      #strong[For a release]   /   Follow its date to the actual tag. Save the relevant change and a small input that should exercise it.
+    ],[
+      #strong[For a result]   /   Compare the mapped logic on page #page-ref("tools",offset:1) with the simulation on page #page-ref("blink",offset:3). Look for the same output.
+    ])
+  ]
+  #v(3mm)
+  #small[Reporting cutoff   /   #issue.editorial.news_as_of. These items describe the named releases and announcements.]
 ]

@@ -19,6 +19,7 @@
 }
 
 #feature(fill: plum, dark: true)[
+  #bookmark(story)
   #set text(fill: white, size: 10pt)
   #set par(leading: 6.5pt, spacing: 8.5pt)
   #headline(title-parts(story, 3), 45pt, dark: true)

@@ -13,7 +13,7 @@
   v(3mm)
   heading(level:1, text(size:19pt, f.title))
   v(1mm)
-  text(size:10pt)[#spec.documents.at(f.document).document_id   /   #f.selector   ·   In this proof   #f.pages.map(str).join(", ")]
+  text(size:10pt)[#spec.documents.at(f.document).document_id   /   #f.selector   ·   In this proof   #f.leaves.map(n=>str(n - 1 + item("retrosoc").page)).join(", ")]
   v(1fr)
   image("/"+f.path,alt:f.title,width:100%,height:236mm,fit:"contain")
   v(1fr)

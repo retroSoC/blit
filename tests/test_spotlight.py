@@ -22,10 +22,10 @@ class FeatureInputs(TestCase):
         vectors = [a for a in assets if a.get("release_tag") == "issue-000-assets-v1.0.1"]
         self.assertEqual(len(vectors), 38)
         self.assertEqual(len({a["sha256"] for a in vectors}), 38)
-        self.assertTrue(all(a["path"].endswith(".svg") and a["used_in"] == ["retrosoc"]
+        self.assertTrue(all(a["path"].endswith(".svg") and "retrosoc" in a["used_in"]
                             for a in vectors))
-        self.assertEqual(planned_links(issue), [6, 4, 6, 10, 46, 50, 54, 58, 62, 66])
-        self.assertEqual(issue["articles"][-1]["page"], 72)
+        self.assertEqual(planned_links(issue), [8, 4, 6, 8, 16, 16, 22, 34, 40, 48, 50, 52, 58, 64, 70, 76, 84, 94])
+        self.assertEqual(issue["articles"][-1]["page"], issue["expected_pages"])
 
 
 class VectorInput(TestCase):

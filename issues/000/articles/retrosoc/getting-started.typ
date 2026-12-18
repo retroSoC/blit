@@ -1,6 +1,6 @@
 #import "style.typ": *
-#sheet-r(44,[06   /   First build],reading:("docs/development-environment.md",[Linux host setup]))[
-  #landmark("Start building with retroSoC")[#deck([Start building with retroSoC],size:30pt)]
+#sheet-r(35,[06   /   First build],reading:("docs/development-environment.md",[Linux host setup]))[
+  #chapter-mark(34)[#deck([Start building with retroSoC],size:30pt)]
   #v(2.5mm)
   #intro[You can learn a lot about a board before you own one. Make your first experiment small enough to explain in a bug report.]
   #v(2mm)
@@ -19,7 +19,7 @@
   #v(2mm)
   #small[*Read before running*   /   #doc("README.md")[Quick start]   ·   #doc("configs/README.md")[Profiles]   ·   #doc("publications/README.md")[Datasheets]   ·   #doc("docs/hp-rv64-validation.md")[HP validation]]
 ]
-#sheet-r(45,[First build   /   Source notebook],fill:mist,reading:("CONTRIBUTING.md",[Contribute upstream]))[
+#sheet-r(36,[First build   /   Source notebook],fill:mist,reading:("CONTRIBUTING.md",[Contribute upstream]))[
   #deck[Keep the first log]
   #v(3mm)
   #intro(size:12.5pt)[Use the project’s Linux x86-64 environment. These are reader instructions, checked against the pinned sources. We did not run the simulations for this article.]

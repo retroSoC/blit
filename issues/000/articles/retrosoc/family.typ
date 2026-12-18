@@ -1,15 +1,15 @@
 #import "style.typ": *
-#sheet-r(10,[01   /   The family],dark:true,reading:("docs/soc-family-positioning.md",[Family positioning]))[
+#sheet-r(1,[01   /   The family],dark:true,reading:("docs/soc-family-positioning.md",[Family positioning]))[
   #signpost([Six designs   /   two build profiles], color:orchid)
   #v(4mm)
-  #landmark(head.title)[#deck([The retroSoC \ R1 Family],size:56pt,color:white)]
+  #chapter-mark(0)[#deck([The retroSoC \ R1 Family],size:56pt,color:white)]
   #v(4mm)
   #display(16.7pt,[From Embedded Control to Professional Computing],color:orchid)
   #v(1fr)
   #grid(columns:(1fr,1fr),gutter:4mm,portrait(0,66mm),portrait(1,66mm))
   #note[Two design portraits from the R1 chart. Both products are in development.]
   #v(1fr)
-  #text(size:9pt,fill:orchid,weight:700)[#tag(16)[TINY]  #h(3mm) #tag(28)[QFN64] #h(3mm) #tag(34)[MINI] #h(3mm) #tag(42)[FUTURE DESIGNS] #h(3mm) #tag(44)[BUILD]]
+  #text(size:9pt,fill:orchid,weight:700)[#tag(7)[TINY]  #h(3mm) #tag(19)[QFN64] #h(3mm) #tag(25)[MINI] #h(3mm) #tag(33)[FUTURE DESIGNS] #h(3mm) #tag(35)[BUILD]]
   #v(3.4mm)
   #set text(size:10pt)
   #pair([
@@ -20,7 +20,7 @@
     Start with TINY, where one processor runs the firmware. Follow the job through a pixel engine, a memory controller and a handful of pins. Then move to MINI. A second processor can boot Linux, and suddenly the first question is who gets to start it.
   ])
 ]
-#sheet-r(11,[Field guide   /   Six members],reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 product data]))[
+#sheet-r(2,[Field guide   /   Six members],reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 product data]))[
   #deck[Meet the family]
   #v(3mm)
   #intro[Look for the small words below each design. They tell you what you can try today and what you can still help shape.]
@@ -35,7 +35,7 @@
     Gold marks three concept designs. PRO balances general computation and graphics. MAX asks what happens when parallel work dominates. ULTRA adds a harder question about memory. A drawing of a processor can start a design conversation long before anyone can run its software.
   ])
 ]
-#sheet-r(12,[Development history],reading:("publications/datasheets/tiny/r1-roadmap.json",[Roadmap   /   26 Nov 2026]))[
+#sheet-r(3,[Development history],reading:("publications/datasheets/tiny/r1-roadmap.json",[Roadmap   /   26 Nov 2026]))[
   #deck[The road to R1]
   #v(3mm)
   #pic("r1-roadmap")
@@ -49,7 +49,7 @@
   #v(3mm)
   #small[*A date to keep*   /   The chart was frozen on 26 November 2026. An open end marks ongoing development as of that date. It carries no promise about when the design will be available.]
 ]
-#sheet-r(13,[Development history],fill:wheat,metal:true,reading:("docs/soc-family-positioning.md",[Design intent]))[
+#sheet-r(4,[Development history],fill:wheat,metal:true,reading:("docs/soc-family-positioning.md",[Design intent]))[
   #deck[Read the dates twice]
   #v(4mm)
   #detail("r1-roadmap",4,3.5,120,68.5,136mm)

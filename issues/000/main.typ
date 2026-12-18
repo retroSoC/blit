@@ -1,5 +1,6 @@
-#import "layout.typ": issue, edition, publication
-#set document(title: issue.title, description: "Open silicon and hands-on electronics / " + edition + " prototype")
+#import "layout.typ": issue, editorial, publication
+#set document(title: issue.title, author: editorial, description: "Open Silicon Monthly / Inaugural special" +
+  if issue.status == "reviewed" {""} else {" / Editorial proof"})
 #show: publication.with(issue.language)
 #for (i, entry) in issue.articles.enumerate() {
   if i > 0 { pagebreak(weak: true) }

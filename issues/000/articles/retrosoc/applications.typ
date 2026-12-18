@@ -1,6 +1,6 @@
 #import "style.typ": *
 
-#sheet-r(22,[Applications   /   Imaging],fill:mist,reading:("docs/ip/ppalite.md",[Pixel contract]))[
+#sheet-r(13,[Applications   /   Imaging],fill:mist,reading:("docs/ip/ppalite.md",[Pixel contract]))[
   #deck([From camera to display],size:37pt)
   #v(3mm)
   #intro[The camera sets the pace. If software has to fetch each pixel as it arrives, a long interrupt can ruin a line.]
@@ -20,7 +20,7 @@
     If a frame is damaged, check synchronization and drop status first. A larger destination buffer cannot restore a byte lost at capture.
   ])
 ]
-#sheet-r(23,[Applications   /   Pixel processing],reading:("docs/ip/ppalite-verification.md",[PPALite evidence]))[
+#sheet-r(14,[Applications   /   Pixel processing],reading:("docs/ip/ppalite-verification.md",[PPALite evidence]))[
   #deck[The row that grew by a byte]
   #v(3mm)
   #pic("ppalite")
@@ -42,7 +42,7 @@
     At functional revision #code[a46543a2], the P4 record reports seven frames and one recovery on both TINY profiles under Verilator and Icarus. This result covers the recorded digital tests. Physical qualification remains open.
   ])
 ]
-#sheet-r(24,[Applications   /   Wearables],reading:("publications/datasheets/tiny/sections/product-use.typ",[Application notes]))[
+#sheet-r(15,[Applications   /   Wearables],reading:("publications/datasheets/tiny/sections/product-use.typ",[Application notes]))[
   #deck([A smartwatch on a single MCU],size:30pt)
   #v(2mm)
   #pic("smartwatch")
@@ -54,7 +54,7 @@
     Now trace the connections to the edge of the drawing. A radio, a storage card and a display each make a different claim on the same small collection of pins. Which options can coexist?
   ])
 ]
-#sheet-r(25,[Applications   /   Pin budgeting],fill:mist,reading:("docs/ip/tiny-soc.md",[Pin assignment table]))[
+#sheet-r(16,[Applications   /   Pin budgeting],fill:mist,reading:("docs/ip/tiny-soc.md",[Pin assignment table]))[
   #deck[The price of a camera]
   #v(3mm)
   #intro[The drawing offers an audio watch and a camera option. A shopping list that includes everything on the page will get you into trouble.]
@@ -86,7 +86,7 @@
   #v(2mm)
   #intro(size:12pt)[Try it on paper   /   Keep the camera. Where will you put a service console, and which optional radio connection will you sacrifice?]
 ]
-#sheet-r(26,[Applications   /   PIOLITE],reading:("docs/ip/piolite.md",[PIOLITE contract]))[
+#sheet-r(17,[Applications   /   PIOLITE],reading:("docs/ip/piolite.md",[PIOLITE contract]))[
   #deck([Programmable I/O in action],size:33pt)
   #v(2mm)
   #pic("piolite")
@@ -100,27 +100,29 @@
     Both programs must fit in the shared 32-word instruction memory. Count the instructions in a transmitter and its matching receiver together. Then check how long each can run before its queue needs service.
   ])
 ]
-#sheet-r(27,[Applications   /   PIOLITE],reading:("docs/ip/piolite-verification.md",[Verification ledger]))[
+#sheet-r(18,[Applications   /   PIOLITE],reading:("docs/ip/piolite-verification.md",[Verification ledger]))[
   #deck[Who owns the wire?]
   #v(4mm)
-  #pair([
-    #pic("piolite-detail-gpio-ownership")
-    #note[*Drive.* A claim depends on the pin remaining available to the state machine.]
-  ],[
-    #pic("piolite-detail-dma-transport")
-    #note[*Drain.* A channel lease outlives the last instruction that requested a word.]
+  #move(dx:-10mm,block(width:156mm)[
+    #grid(columns:(76mm,76mm),gutter:4mm,
+      pic("piolite-detail-gpio-ownership",w:76mm),
+      pic("piolite-detail-dma-transport",w:76mm))
   ])
+  #note[*Drive and drain.* Full diagrams 13 and 14 in the plate companion. Read the enlarged guard and admission details below.]
+  #v(2mm)
+  #pair(detail("piolite-detail-gpio-ownership",101,69,66.5,25,64mm),
+        detail("piolite-detail-dma-transport",101,25,66.5,25,64mm))
   #v(4mm)
   #pair([
     #signpost([Pass the pad])
     A protocol engine may know exactly when it wants to drive a pin. That still leaves the problem of who was driving it a cycle ago. The handover passes through a high-impedance state. Check that user control is stable and the GPIO bank is ready before claiming the output.
 
-    Try a capture program before a transmitter. Watching a pin and actively driving it are different privileges. A lost drive claim can fault an otherwise correct program. A good test takes that claim away deliberately and observes both the state machine and the output enable.
+    Try a capture program before a transmitter. Watching a pin and actively driving it are different privileges. A lost drive claim can fault an otherwise correct program.
   ],[
     #signpost([Return the channel])
     TX14 and RX15 identify streams. They are request numbers, not extra DMA channels. Bind a disabled machine to an available channel. When closing it down, let held data and outstanding responses drain before you give the channel to someone else.
 
-    To diagnose a stalled transfer, record the queue level, the request direction and the channel binding. A busy CPU tells you little about any of the three. Compare a short capture that fits in the queue with a longer one that needs continuous service.
+    To diagnose a stalled transfer, record the queue level, the request direction and the channel binding. A busy CPU tells you little about any of the three.
   ])
   #v(1fr)
   #lift([Three different levels of evidence],[

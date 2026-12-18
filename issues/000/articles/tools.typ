@@ -1,127 +1,178 @@
 #import "../layout.typ": *
 #let a = item("tools")
 #import ("/templates/sections/" + a.template + ".typ"): *
+#import "../assets/tools/geometry.typ": chip,run
 #let leaf = department.with(issue.id, a)
-#import "../assets/stages.typ": stage
-#import "../assets/tools/routes.typ": route
-#import "../assets/atlas.typ": cross
-#let data = json("../assets/tools/bench.json")
+#let sdc = read("/"+a.evidence.last())
+#let flow-script = read("/"+a.program)
+#let capture = read("/"+a.evidence.first())
+#let config = read("/"+a.evidence.at(1))
+#let stat(n,u) = block[
+  #display(22pt,n,color:yellow)
+  #v(1.8mm)
+  #label(u,color:white)
+]
 #leaf(dark:true)[
-  #opener(a)
-  #intro[You inherited a folder of design files. Which one can tell you where the logic ended up? Try these three stops.]
+  #bookmark(a)
+  #label([Lab notebook   /   01     SKY130 HD],color:yellow,size:11pt)
+  #v(2mm)
+  #big("Bungee",42pt,upper(a.title),color:white)
+  #v(3mm)
+  #intro[One output and two inputs. We followed a small counter from its first line of Verilog to a physical design you can inspect.]
   #v(4mm)
-  #for (i,(name,path,words)) in (
-    ("Yosys","1_synth.v",[Find the output in a synthesized netlist. Follow its driver and mark each register that separates a value from the next clock edge.]),
-    ("OpenROAD","5_route.odb",[Locate the placed cells and the metal between them. Compare a long detour with a short connection in the next row.]),
-    ("KLayout","6_final.gds",[Open the final geometry. Check the layer list and the hierarchy before trying to explain a patch of color.])
-  ).enumerate() {
-    rule(color:yellow)
-    v(1.5mm)
-    grid(columns:(32mm,1fr),gutter:5mm,stage(i+1),[
-      #display(18pt,name,color:white)#h(1fr)#text(fill:yellow,code(path))
-      #v(2mm)
-      #words
+  #grid(columns:(94mm,1fr),gutter:4mm,chip(width:94mm),[
+    #stat(str(run.mapped),[Mapped cells])
+    #v(6mm)
+    #stat(str(run.rows),[Placement rows])
+    #v(6mm)
+    #stat([#run.wire µm],[Routed wire])
+    #v(6mm)
+    #stat(str(run.vias),[Router vias])
+  ])
+  #v(2mm)
+  #small[01   /   Blit’s blink block. KLayout read the final GDS. Blue, amber and green show the first three metal drawings. Pink and violet show upper metals. White marks first-level vias.]
+  #v(4mm)
+  #pair([
+    #label([Start at the output],color:yellow)
+    #v(2mm)
+    One bit remembers whether the LED is on. Another 32 bits count clocks. Each transition that looks instantaneous in simulation becomes a trip through cells and wires.
+  ],[
+    #label([Follow the files],color:yellow)
+    #v(2mm)
+    We used the #source("orfs",strong[OpenROAD flow]) with the #source("orfs-platform",strong[sky130hd platform]). All images in this story come from one run. The square is our digital block, separate from the ECOS chip.
+  ])
+]
+#pagebreak(weak:true)
+#leaf[
+  #tool("01","Yosys","1_2_yosys.v")
+  #intro[What does it cost to remember the state of a blinking light? Read the declaration before counting the cells.]
+  #v(4mm)
+  #code-panel(read("/"+item("blink").example.rtl).trim(),title:[Shared input   /   blink.v])
+  #v(4mm)
+  #pair([
+    #subhead([Find the width],color:carbon)
+    The source declares an integer counter. In this run the mapped netlist contains #run.flops flip-flops of type #code[dfxtp_1]. Thirty-two hold the count and one holds the output. The counter uses far more storage than a designer would need for this particular half-period.
+
+    Search for #code[.Q(led)] in the netlist. The flip-flop drives a wire with the same name as the output port. Follow its input back to the logic that decides when to toggle it.
+  ],[
+    #subhead([Count at the right stage],color:carbon)
+    We ran Yosys 0.68+post, revision #code[a5af9d690], inside a pinned flow. The statistics list #run.mapped mapped cells. They implement arithmetic, comparison and reset behavior.
+
+    #takeaway([An earlier snapshot],[
+      The separate failure probe uses #source("yv",strong[Yosys 0.58]) and stops after process conversion and optimization. Its six intermediate operators are a different count. A single operator can map to many cells.
     ])
-    v(1.5mm)
-  }
-  #v(3mm)
+  ])
+  #links("yosys","primer")
+]
+#pagebreak(weak:true)
+#leaf[
+  #tool("02","Floorplan","2_1_floorplan.odb")
+  #intro[Before a cell has an address, the placer needs a supply of legal addresses. It gets them from rows of sites.]
+  #v(4mm)
   #pair([
-    #picture("board",width:26mm,height:23mm,fit:"contain")
+    #chip(view:"floor",width:66mm)
+    #caption([02   /   Rows],color:carbon)[Site rows from the floorplan DEF. Stroke thickness is illustrative.]
   ],[
-    #subhead([A different destination],color:yellow)
-    A design targeting an FPGA can start from the same Verilog. It takes a different route from here. Look for a bitstream for the chosen board instead of a file for a chip factory.
-  ], widths:(27mm,1fr))
+    #chip(view:"cells",width:66mm)
+    #caption([03   /   Placement],color:carbon)[Final instance bounds. Gold marks registers, rose clock cells and green other logic. Fillers and decaps are omitted.]
+  ])
+  #v(4mm)
+  #pair([
+    #subhead([Read the coordinate system],color:carbon)
+    We requested a 140 µm square with a 10 µm core margin on each side. The floorplan describes distances in thousandths of a micrometer. Its first row starts at (#(run.origins.first()/1000), #(run.origins.last()/1000)) µm. The grid shifted the origin slightly.
+
+    Each row has #run.sites sites on a #run.pitch nm pitch. Multiply those numbers to find how far one row extends. The next row is flipped to let neighboring cells line up their supply rails.
+  ],[
+    #subhead([Compare the two drawings],color:carbon)
+    The right view uses bounds read from the finished stream. You can now see where the counter bits clustered. The gaps between cells leave room for routing. It also reflects our choice of a generous starting square.
+
+    The finish report gives an instance area of #run.area µm² and utilization of #calc.round(run.util*100,digits:2)%. A different core area would change that percentage even if synthesis chose the same cells.
+  ])
   #v(1fr)
-  #text(fill:ink,panel([Where to find these files],fill:yellow)[
-    These names come from the #source("flow")[*OpenROAD Flow Scripts tutorial*] for Ibex on #code[sky130hd]. Look under #code[results/sky130hd/ibex/base/]. Paths depend on your configuration. The stage icons are conceptual. We will use separate, smaller examples to practice two of the operations.
-  ])
+  #code-panel(config.split("\n").filter(l=>l.contains("_AREA =")).join("\n"),title:[Requested boundaries   /   micrometers])
 ]
 #pagebreak(weak:true)
 #leaf[
-  #tool("01","Yosys","1_synth.v")
-  #intro[Find the logic that drives a pin. Leave questions about distance until the cells have addresses on the die.]
-  #v(3mm)
+  #tool("03","Routing","5_route.odb")
+  #intro[Begin with the lower metal levels. Then add the upper layers without moving the viewport.]
+  #v(4mm)
+  #let region = "5000 11900 13000 9800"
+  #pair(chip(view:(0,1,5),area:region),chip(area:region))
+  #caption([04   /   Same window],color:carbon)[Left, metals 1 and 2 plus the cuts between them. Right, the same area with metals 3–5 visible. The geometry comes from the final stream. Colors are editorial.]
+  #v(4mm)
+  #table(columns:(auto,1fr,1fr,1fr,1fr),inset:2.2mm,stroke:none,
+    fill:(x,y)=>if y==0 {carbon} else {yellow},
+    text(fill:white)[Router iteration],..run.passes.enumerate().map(((n,v))=>text(fill:white,str(n))),
+    [*Reported violations*],..run.passes.map(n=>strong(str(n))))
+  #v(4mm)
   #pair([
-    #subhead([Start at the output],color:carbon)
-    Synthesis translates a hardware description into a network of cells and wires. In the synthesized Verilog, find an output port. Follow the connected net back to the instance that drives it. If a name has vanished, an optimization may have merged the logic into another cell.
+    #subhead([A path with constraints],color:carbon)
+    Moving between layers costs a via. Passing close to another line can break a spacing rule. The global router chooses regions. The detailed router then needs particular tracks, widths and legal cuts.
 
-    For a smaller experiment, use the counter on page #page-ref("blink", offset:2). It has a single output called #code[led]. What does it take to keep that one bit unchanged for several clock cycles and then flip it?
-  ], [
-    #subhead([Read the passes],color:carbon)
-    Our command reads the source and selects the top module. The #code[proc] pass converts procedural behavior into structural logic. The optimizer simplifies the result. Finally #code[stat] counts the objects still present in this intermediate design.
+    Look for a wire that seems to stop. Turn on the adjacent layer. Is there a cut where the line ends? A neighboring wire of the same color might be a completely different signal.
+  ],[
+    #subhead([Watch the count fall],color:carbon)
+    The first detailed routing iteration reported #run.passes.first() violations. Later passes repaired conflicts until the router reported #run.drc. The run log gives #run.wire µm of wire and #run.vias vias.
 
-    Notice where we stopped. We have yet to choose a target cell library. A single addition at this level could turn into many gates. A register cell can hold multiple bits.
+    #takeaway([Scope],[
+      Zero here is the detailed router’s final count. Foundry verification and checks against an independently extracted circuit would require separate evidence.
+    ])
   ])
-  #v(3mm)
-  #code-panel(data.command.split("; ").join("\n"),title:[Yosys #data.yosys   /   Interactive commands from the repo root])
-  #v(3mm)
-  #pair([
-    #subhead([Local result],color:carbon)
-    #table(columns:(1fr,12mm),stroke:none,fill:(i,j)=>if calc.even(j) {rgb("#fff2bd")},
-      ..data.cells.pairs().map(((kind,n))=>(code(kind),str(n))).flatten())
-    #small[Generic cell counts from the Blit divider.]
-  ], [
-    #takeaway([One operator, many gates])[
-      Find the adder and the equality test. Look at the increment and comparison in the source. Now try to identify the inverter. The line that complements the LED is only one character longer than an assignment that copies it.
-    ]
-  ])
-  #links("yosys","primer","yv")
+  #v(1fr)
+  #strip([Compare scales],[The classroom routing exercise starts on page #page-ref("classroom",offset:4).],fill:carbon)
 ]
 #pagebreak(weak:true)
 #leaf[
-  #tool("02","OpenROAD","5_route.odb")
-  #pair([
-    #subhead([Where did the cells go?],color:carbon)
-    Placement assigns locations. Routing finds physical paths between pins. In a routed database you can inspect both, which makes it a good place to test a hunch about distance.
-
-    Take a net with two endpoints and sketch a line between them. Check the neighborhood before looking at its route. What lies between the two pins? Are there large blocks, dense rows of cells or areas where a particular metal layer is unavailable?
-  ],[
-    #subhead([A useful wrong guess],color:carbon)
-    The sketch below assumes that the pink rectangle blocks the selected routing layer. A direct horizontal line would run through it. Add two vertical jogs to clear the block and you get a longer path with the same endpoints.
-
-    Another layer might let the router cross above the obstacle. That choice can require vias. The cheapest route depends on the available layers and rules.
-  ])
-  #v(3mm)
-  #pair(route(),route(routed:true))
-  #caption("Plan view")[Conceptual comparison. Gray cells stay put. The dashed yellow line shows separation. The solid line shows one possible route on a restricted layer.]
-  #v(3mm)
-  #pair([
-    #subhead([Read the database],color:carbon)
-    In the documented Ibex flow, locate the routed database and its matching reports. Open the design in the OpenROAD GUI. Choose one net and trace its segments. Record the endpoints and which routing layers appear.
-
-    To explain a bend, check the blockages and neighboring routes. An empty-looking space can contain a restriction.
-  ],[
-    #takeaway([Matching revisions])[
-      A placement picture from one run and a congestion report from another can make a persuasive but misleading pair. Record the design, platform, configuration and run directory together.
-
-      This page follows the upstream example. No full Ibex placement or routing run was performed for this issue.
-    ]
-  ])
-  #links("flow")
-]
-#pagebreak(weak:true)
-#leaf[
-  #tool("03","KLayout","6_final.gds")
-  #picture("klayout",width:100%)
-  #caption("Actual viewer export")[KLayout 0.30.4, original teaching geometry. Look for a smaller outlined square inside the crossing on the right. The scale bar is 2 micrometers. This teaching layout uses no foundry rules.]
-  #v(3mm)
-  #pair([
-    #subhead([From shapes to a question],color:carbon)
-    The final GDS contains geometry. To find your bearings, choose the top cell and load the project’s layer properties. Read each layer and datatype pair. A familiar display color alone tells you very little about the meaning of a shape.
-
-    In our export, two rectangles cross at each location. The drawing uses 1/0 and 2/0 for the strips. Only the second crossing contains a small box on 3/0. Imagine the box marks a via. Which way could you turn there?
-
-    Hide the third layer. Both crossings should now look alike. Turn the layer back on and check that the small box returns.
-  ],[
-    #cross(via:true)
-    #caption("Compare")[Our conceptual key from the cover story. In a real design you need the process map and extraction rules.]
+  #tool("04","Timing","6_finish.rpt")
+  #intro[An answer in nanoseconds is only useful alongside the clock, library and input assumptions that produced it.]
+  #v(4mm)
+  #code-panel(sdc.trim(),title:[Input   /   clock.sdc])
+  #v(4mm)
+  #block(width:100%,fill:carbon,inset:5mm)[
+    #pair(stat([+#run.setup ns],[Worst setup slack]),stat([+#run.hold ns],[Worst hold slack]))
     #v(3mm)
-    #subhead([Replay the drawing],color:carbon)
-    The optional Python script draws rectangles, writes a GDS file and opens it in a KLayout view. It saves the exported image beside that file. Inspect the geometry yourself or change the size of the small box in a working copy.
+    #text(fill:white,size:9pt)[OpenROAD finish report   /   typical library   /   25 °C   /   1.80 V]
+  ]
+  #v(4mm)
+  #pair([
+    #subhead([Follow the LED output],color:carbon)
+    In our maximum-delay report the path starts at the LED register and ends at the output port. The timing engine accounts for the launch clock, the register and the path to the port. It also has to leave the external system its output allowance.
+
+    For setup, compare required time with arrival time. A positive margin means the path arrives early enough under the specified conditions. We gave the block a relaxed 83.333 ns clock period, roughly 12 MHz.
+  ],[
+    #subhead([Now check the short path],color:carbon)
+    A hold check asks how soon the value may change after an edge. The short-path margin can be much smaller. Inspect that report separately, even when the setup number looks comfortable.
+
+    #takeaway([Repeat with care],[
+      Change the period in a separate run and keep both reports. The tool may choose different cells or place them differently. Recheck the endpoints before subtracting two slack numbers.
+    ])
   ])
+  #v(1fr)
+  #small[*Evidence boundary*   /   These are calculations on a routed digital design at the indicated corner. No board frequency, chip speed or manufactured device was measured.]
+]
+#pagebreak(weak:true)
+#leaf[
+  #tool("05","KLayout","6_final.gds")
+  #grid(columns:(82mm,1fr),gutter:4mm,chip(area:"7000 12000 7800 7800",width:82mm),[
+    #subhead([05   /   Count the layers],color:carbon)
+    We opened #code[6_final.gds] with KLayout #run.klayout. The top cell is #code(run.top). The database unit is one nanometer.
+
+    Find the blue first metal (68/20), the amber second metal (69/20) and the small white cuts (68/44). The drawing layers here follow the technology file in the pinned platform.
+  ])
+  #v(4mm)
+  #subhead([Repeat the run],color:carbon)
+  Use a Linux x86-64 Docker host and run this command from the checkout. The wrapper pins the tool image, creates a fresh directory and prints its location.
   #v(2mm)
-  #code-panel("python examples/layout/crossings.py")
-  #v(2mm)
-  #small[Requires the optional klayout Python package. The magazine builds from the saved export. The examples on these pages have no shared physical implementation.]
-  #links("layers","hier","lvs")
+  #code-panel("sh "+a.program)
+  #v(1mm)
+  #small[Image digest   /   #code(flow-script.split("sha256:").last().slice(0,16))   ·   Capture   /   #code(capture.split("\n").find(s=>s.starts-with("import klayout")))]
+  #v(3mm)
+  #pair([
+    We ran the inner script in an isolated Linux root built from the same image. A repeat reproduced the extracted paths and report values. The GDS bytes differed only in library and structure timestamp records.
+  ],[
+    Open the stream under #code[blit/results/sky130hd/blink/base/]. Load the platform’s layer information. Hide the cut layer. Now repeat the separate teaching experiment on page #page-ref("layout",offset:6).
+  ])
+  #v(1fr)
+  #small[*First GDS digest, prefix*   /   #code(run.sha256.at("6_final.gds").slice(0,20))   ·   ORFS #code[1ee90fe7a]   ·   OpenROAD #code[e545fa7c8a]]
+  #links("flow","layers")
 ]

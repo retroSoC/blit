@@ -12,15 +12,21 @@
 ]
 
 #leaf[
+  #bookmark(a)
   #big("Anton", 134pt, [C950], color: violet)
   #v(2mm)
   #display(26pt, [The Architecture of Performance])
   #v(4mm)
-  #block(width: 100%, height: 54mm)[
-    #place(top+left, dx: -side, picture("cables", width: trim.width, height: 54mm, fit: "cover"))
+  #block(width:100%,fill:violet,inset:5mm)[
+    #label([Instruction decode   /   One cycle],color:white,size:11pt)
+    #v(4mm)
+    #grid(columns:(1fr,)*8,gutter:1.5mm,..range(8).map(n=>
+      block(width:100%,inset:(y:4mm),fill:paper,align(center,display(21pt,page-number(n+1),color:violet)))))
+    #v(3.5mm)
+    #text(fill:white,size:11pt)[Up to eight instructions can enter decode. The program decides how much work can proceed in parallel.]
   ]
-  #v(1.3mm)
-  #small[Wikimedia server cabling, 2015. Detail by #photo-credit("cables").]
+  #v(1.5mm)
+  #small[Blit illustration from the #cite-xt("xt-950")[C950 description]. Each position denotes decode capacity. It does not represent an execution unit.]
   #v(4mm)
   #grid(columns: (1fr,1fr,1fr), gutter: gutter,
     spec([64-bit],[RISC-V CPU IP]), spec([8-wide],[Instruction decode]), spec([RVA23],[Application profile]))

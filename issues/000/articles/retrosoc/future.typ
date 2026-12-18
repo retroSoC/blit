@@ -15,8 +15,8 @@
     #body
   ])
 }
-#sheet-r(42,[05   /   Future directions],fill:wheat,reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 plan]))[
-  #landmark("Beyond the embedded edge")[#deck([Beyond the embedded edge],size:32pt)]
+#sheet-r(33,[05   /   Future directions],fill:wheat,reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 plan]))[
+  #chapter-mark(32)[#deck([Beyond the embedded edge],size:32pt)]
   #v(3mm)
   #intro[The four portraits on these pages come from the family chart. Use them to compare design briefs. None has a runnable profile in this snapshot.]
   #v(1fr)
@@ -34,7 +34,7 @@
   #v(1fr)
   #note[The family positioning document groups PRO among future targets. The dated R1 chart uses the more specific Concept label, which we follow here.]
 ]
-#sheet-r(43,[Future directions   /   Professional Compute],metal:true,reading:("publications/datasheets/tiny/r1-specifications.json",[R1 concept targets]))[
+#sheet-r(34,[Future directions   /   Professional Compute],metal:true,reading:("publications/datasheets/tiny/r1-specifications.json",[R1 concept targets]))[
   #deck([How big is the working set?],size:31pt)
   #v(3mm)
   #intro[One way to choose a machine is to watch what it has to throw away and fetch again. That can matter more than the number of cores.]
@@ -51,5 +51,5 @@
     ULTRA pushes the memory target to 512 GB. A large model or a simulation could put that capacity to work. First account for temporary buffers and software overhead. The proposed limit says nothing about how fast a particular solver will converge.
   ])
   #v(1fr)
-  #note[Compare #tag(15)[compute], #tag(21)[memory], #tag(39)[media] and #tag(41)[interfaces]. These are maximum design targets where specified, with no measured performance claim.]
+  #note[Compare #tag(6)[compute], #tag(12)[memory], #tag(30)[media] and #tag(32)[interfaces]. These are maximum design targets where specified, with no measured performance claim.]
 ]

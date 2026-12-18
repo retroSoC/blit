@@ -2,19 +2,19 @@
   "schema_version": 1,
   "id": "000",
   "brand": "Blit",
-  "title": "Blit Prototype 0",
+  "title": "Blit 000 — Inside the Chip",
   "status": "prototype",
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 72,
+  "expected_pages": 96,
   "publication_date": null,
   "authors": [
     {
-      "id": "prototype",
-      "credit": "Blit editorial prototype",
-      "role": "AI-assisted text, diagrams and examples",
-      "review": "Editorial proof reviewed 18 December 2026"
+      "id": "editors",
+      "credit": "Blit Editorial Team",
+      "role": "Editorial collective",
+      "review": "Technical review pending"
     }
   ],
   "articles": [
@@ -30,7 +30,9 @@
         "silicon"
       ],
       "in_toc": false,
-      "author": "prototype"
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null
     },
     {
       "id": "contents",
@@ -44,12 +46,31 @@
         "index"
       ],
       "in_toc": false,
-      "author": "prototype"
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
+      "id": "founding",
+      "file": "articles/founding.typ",
+      "section": "Founding Editorial",
+      "template": "founding",
+      "title": "Why Blit?",
+      "topics": [
+        "Editorial"
+      ],
+      "in_toc": true,
+      "deck": "What can a reader actually build from a published design?",
+      "page": 4,
+      "pages": 2,
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null
     },
     {
       "id": "briefs",
       "file": "articles/briefs.typ",
-      "page": 4,
+      "page": 6,
       "pages": 2,
       "title": "Open Silicon Roundup",
       "section": "In Brief",
@@ -59,14 +80,16 @@
         "standards"
       ],
       "in_toc": true,
-      "author": "prototype",
-      "deck": "Six dated dispatches, from new standards to silicon in a Chromebook."
+      "author": "editors",
+      "deck": "Six dated dispatches from silicon to robot software.",
+      "stage": "draft",
+      "technical_review": null
     },
     {
       "id": "layout",
       "file": "articles/layout.typ",
-      "page": 6,
-      "pages": 4,
+      "page": 8,
+      "pages": 8,
       "title": "Inside the Chip",
       "section": "Cover Story",
       "template": "feature",
@@ -75,9 +98,12 @@
         "layout"
       ],
       "in_toc": true,
-      "author": "prototype",
-      "deck": "Read a floorplan, find the repeated cells and follow a wire through two layers.",
-      "break_after": 1
+      "author": "editors",
+      "deck": "Find the four regions on the ECOS cover and test a crossing.",
+      "break_after": 1,
+      "stage": "draft",
+      "technical_review": null,
+      "hero": "Inside the Chip"
     },
     {
       "id": "retrosoc",
@@ -86,7 +112,7 @@
       "template": "spotlight",
       "title": "The retroSoC R1 Family",
       "deck": "Six designs, two working profiles and a watch with a pin shortage.",
-      "author": "prototype",
+      "author": "editors",
       "in_toc": true,
       "pages": 36,
       "topics": [
@@ -95,13 +121,47 @@
         "Linux",
         "Packaging"
       ],
-      "page": 10
+      "page": 16,
+      "stage": "draft",
+      "technical_review": null,
+      "chapters": [
+        {
+          "offset": 0,
+          "title": "The retroSoC R1 Family",
+          "label": "Family"
+        },
+        {
+          "offset": 6,
+          "title": "R1 TINY — Small by design",
+          "label": "TINY"
+        },
+        {
+          "offset": 18,
+          "title": "From silicon to package",
+          "label": "QFN64"
+        },
+        {
+          "offset": 24,
+          "title": "R1 MINI — Two cores, two roles",
+          "label": "MINI"
+        },
+        {
+          "offset": 32,
+          "title": "Beyond the embedded edge",
+          "label": "Futures"
+        },
+        {
+          "offset": 34,
+          "title": "Start building with retroSoC",
+          "label": "Start"
+        }
+      ]
     },
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 46,
-      "pages": 4,
+      "page": 52,
+      "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
       "template": "classroom",
@@ -110,33 +170,46 @@
         "Python"
       ],
       "in_toc": true,
-      "author": "prototype",
-      "deck": "Guide a rover through a maze and see what its next move costs.",
+      "author": "editors",
+      "deck": "Start with a rover and finish with a two-layer routing puzzle.",
       "program": "examples/pathfinding/astar.py",
-      "break_after": 2
+      "break_after": 2,
+      "stage": "draft",
+      "technical_review": null,
+      "evidence": [
+        "examples/pathfinding/layers.py"
+      ]
     },
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 50,
-      "pages": 4,
-      "title": "Three Tools, One Chip",
+      "page": 58,
+      "pages": 6,
+      "title": "From RTL to GDS",
       "section": "Tool Bench",
       "template": "tools",
       "topics": [
         "open EDA"
       ],
       "in_toc": true,
-      "author": "prototype",
-      "deck": "Follow one design through Yosys, OpenROAD and KLayout.",
-      "break_after": 2
+      "author": "editors",
+      "deck": "Take a single counter from logic to layout.",
+      "break_after": 2,
+      "stage": "draft",
+      "technical_review": null,
+      "program": "examples/rtl-to-gds/run.sh",
+      "evidence": [
+        "examples/rtl-to-gds/capture.py",
+        "examples/rtl-to-gds/config.mk",
+        "examples/rtl-to-gds/clock.sdc"
+      ]
     },
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 54,
-      "pages": 4,
-      "title": "How an RTL Agent Checks Its Work",
+      "page": 64,
+      "pages": 6,
+      "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
       "template": "deep-dive",
       "topics": [
@@ -145,15 +218,18 @@
         "harness"
       ],
       "in_toc": true,
-      "author": "prototype",
-      "deck": "A tiny counterexample reveals what a green check can miss.",
-      "break_after": 4
+      "author": "editors",
+      "deck": "Make one wrong edit and find the first bad edge.",
+      "break_after": 4,
+      "stage": "draft",
+      "technical_review": null,
+      "program": "examples/blink/probe.py"
     },
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 58,
-      "pages": 4,
+      "page": 70,
+      "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
       "template": "workshop",
@@ -162,7 +238,7 @@
         "Verilog"
       ],
       "in_toc": true,
-      "author": "prototype",
+      "author": "editors",
       "deck": "Divide a clock, run a testbench and read your first timing trace.",
       "example": {
         "rtl": "examples/blink/blink.v",
@@ -171,44 +247,51 @@
       },
       "listing_offset": 2,
       "trace_offset": 3,
-      "break_after": 3
+      "break_after": 3,
+      "stage": "draft",
+      "technical_review": null
     },
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 62,
-      "pages": 4,
-      "title": "A Tour of Raspberry Pi Pico",
+      "page": 76,
+      "pages": 8,
+      "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
       "template": "hardware",
       "topics": [
         "embedded"
       ],
       "in_toc": true,
-      "author": "prototype",
-      "deck": "Follow a program from a USB cable to the pins of the RP2040.",
-      "break_after": 3
+      "author": "editors",
+      "deck": "Read board markings, then compare an original Pico.",
+      "break_after": 3,
+      "stage": "draft",
+      "technical_review": null
     },
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 66,
-      "pages": 2,
-      "title": "Robots You Can Build",
+      "page": 84,
+      "pages": 6,
+      "title": "A Face in Pixels",
       "section": "Community Builds",
       "template": "community",
       "topics": [
         "robotics"
       ],
       "in_toc": true,
-      "author": "prototype",
-      "deck": "Meet a printed humanoid, a teaching arm and an expressive desktop robot.",
-      "break_after": 2
+      "author": "editors",
+      "deck": "Program a smile and explore three other robot projects.",
+      "break_after": 2,
+      "stage": "draft",
+      "technical_review": null,
+      "program": "examples/face/face.py"
     },
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 68,
+      "page": 90,
       "pages": 2,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -219,12 +302,14 @@
         "servers"
       ],
       "in_toc": false,
-      "author": "prototype"
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null
     },
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 70,
+      "page": 92,
       "pages": 2,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -235,21 +320,43 @@
         "open RTL"
       ],
       "in_toc": false,
-      "author": "prototype"
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
+      "id": "credits",
+      "file": "articles/credits.typ",
+      "section": "Masthead",
+      "template": "credits",
+      "title": "Credits and Reuse",
+      "topics": [
+        "Publication"
+      ],
+      "in_toc": true,
+      "deck": "Contributors, sources, experiments and corrections.",
+      "page": 94,
+      "pages": 2,
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null
     },
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 72,
+      "page": 96,
       "pages": 1,
-      "title": "Join the Workbench",
+      "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
       "template": "back-cover",
       "topics": [
         "credits"
       ],
       "in_toc": false,
-      "author": "prototype"
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null,
+      "break_after": 2
     }
   ],
   "sources": [
@@ -269,7 +376,8 @@
       "org": "The OpenROAD Project",
       "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
       "used_in": [
-        "tools"
+        "tools",
+        "classroom"
       ],
       "accessed": "2026-12-16"
     },
@@ -323,27 +431,8 @@
       "used_in": [
         "briefs"
       ],
-      "accessed": "2026-12-16"
-    },
-    {
-      "id": "specs",
-      "title": "Spec library",
-      "org": "RISC-V International",
-      "url": "https://riscv.org/blog/ratified-specifications-library/",
-      "used_in": [
-        "briefs"
-      ],
-      "accessed": "2026-12-16"
-    },
-    {
-      "id": "roadmap",
-      "title": "Engineering roadmap",
-      "org": "lowRISC",
-      "url": "https://lowrisc.org/news/opentitan-earl-grey-2-to-support-cheri-and-pqc/",
-      "used_in": [
-        "briefs"
-      ],
-      "accessed": "2026-12-16"
+      "accessed": "2026-12-16",
+      "date": "2026-03-04"
     },
     {
       "id": "iso",
@@ -353,7 +442,8 @@
       "used_in": [
         "briefs"
       ],
-      "accessed": "2026-12-16"
+      "accessed": "2026-12-16",
+      "date": "2026-12-11"
     },
     {
       "id": "iv13",
@@ -361,7 +451,6 @@
       "org": "Icarus Verilog",
       "url": "https://github.com/steveicarus/iverilog/releases/tag/v13_0",
       "used_in": [
-        "briefs",
         "agent-harness"
       ],
       "accessed": "2026-12-16"
@@ -372,8 +461,7 @@
       "org": "YosysHQ",
       "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.58",
       "used_in": [
-        "tools",
-        "briefs"
+        "tools"
       ],
       "accessed": "2026-12-16"
     },
@@ -636,9 +724,86 @@
       "used_in": [
         "xuantie"
       ]
+    },
+    {
+      "id": "news-yosys",
+      "title": "yosys v0.72",
+      "org": "YosysHQ",
+      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.72",
+      "used_in": [
+        "briefs"
+      ],
+      "accessed": "2026-12-18",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "news-lerobot",
+      "title": "lerobot v0.7.1",
+      "org": "huggingface",
+      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+      "used_in": [
+        "briefs"
+      ],
+      "accessed": "2026-12-18",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "news-ihp-open-pdk",
+      "title": "IHP-Open-PDK v.0.4.0",
+      "org": "IHP-GmbH",
+      "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/releases/tag/v.0.4.0",
+      "used_in": [
+        "briefs"
+      ],
+      "accessed": "2026-12-18",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "news-librelane",
+      "title": "librelane 3.1.0rc1",
+      "org": "librelane",
+      "url": "https://github.com/librelane/librelane/releases/tag/3.1.0rc1",
+      "used_in": [
+        "briefs"
+      ],
+      "accessed": "2026-12-18",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "orfs",
+      "title": "ORFS source",
+      "org": "The OpenROAD Project",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/commit/1ee90fe7a1193170f59c69f67efd7c32da777b1f",
+      "used_in": [
+        "tools"
+      ],
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "orfs-platform",
+      "title": "sky130hd",
+      "org": "The OpenROAD Project",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/1ee90fe7a1193170f59c69f67efd7c32da777b1f/flow/platforms/sky130hd",
+      "used_in": [
+        "tools"
+      ],
+      "accessed": "2026-12-18"
     }
   ],
   "editorial_license": "CC-BY-4.0",
   "original_code_license": "MIT",
-  "cover_story": "layout"
+  "cover_story": "layout",
+  "editorial": {
+    "stage": "draft",
+    "planning_window": "2027-Q1",
+    "news_as_of": "2026-12-18",
+    "corrections": "https://github.com/retroSoC/blit/issues",
+    "contribute": "https://github.com/retroSoC/blit/blob/main/CONTRIBUTING.md",
+    "cover_verification": {
+      "PLL": null,
+      "RAM MACROS": null,
+      "STANDARD CELLS": null,
+      "PAD RING": null
+    }
+  }
 }
