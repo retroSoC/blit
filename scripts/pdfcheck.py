@@ -63,7 +63,13 @@ def inspect_pdf(path):
             text = page.extract_text(visitor_text=origin)
             pages.append(dict(size=[w, h], text=text, links=links, outside=outside,
                               fonts=embedded(page), rotation=page.rotation))
-        return dict(title=reader.metadata.title, pages=pages)
+        def destinations(nodes):
+            for node in nodes:
+                if isinstance(node, list):
+                    yield from destinations(node)
+                else:
+                    yield (node.title, reader.get_destination_page_number(node) + 1)
+        return dict(title=reader.metadata.title, pages=pages, bookmarks=list(destinations(reader.outline)))
     except pypdf.errors.PyPdfError as error:
         raise ValueError(f"Unreadable PDF: {error}") from error
 
@@ -86,9 +92,8 @@ def listing_widths(source, root=Path(".")):
 def article_starts(issue, texts):
     """Find story titles after the cover and linked index, including displaced starts."""
     pages = [compact(text) for text in texts]
-    return [next((n for n, page in enumerate(pages[3:], 4)
-                  if compact(row["title"]) in page), None)
-            for row in issue["articles"][2:]]
+    return [min((n for n, page in enumerate(pages[3:], 4) if compact(row["title"]) in page),
+                key=lambda n: abs(n-row["page"]), default=None) for row in issue["articles"][2:]]
 
 
 def start_errors(issue, texts):
@@ -102,10 +107,25 @@ def toc_targets(pages):
     return [link["page"] for p in pages[1:3] for link in p["links"] if "page" in link]
 
 
-def planned_links(issue):
+def planned_links(issue, actual=None):
     rows = [row for row in issue["articles"] if row["in_toc"]]
-    plan = {row["id"]: row["page"] for row in rows}
-    return [plan[issue["cover_story"]], *plan.values()]
+    plan = actual if actual is not None else {row["id"]: row["page"] for row in rows}
+    result = [plan[issue["cover_story"]]]
+    for item in rows:
+        start = plan[item["id"]]
+        result.append(start)
+        if item["id"] == "retrosoc" and start is not None:
+            result.extend(start + c["offset"] for c in item.get("chapters", []))
+    return result
+
+
+def expected_marks(issue):
+    for row in issue["articles"][1:]:
+        if "chapters" in row:
+            for chapter in row["chapters"]:
+                yield chapter["title"], row["page"] + chapter["offset"]
+        else:
+            yield row["section"] + " / " + row["title"], row["page"]
 
 
 def check_navigation(issue, pages):
@@ -124,7 +144,9 @@ def check_navigation(issue, pages):
                 f"Contents label for {row['id']} should be {number}")
     lab = next(r for r in rows if "example" in r)
     target = lab["page"] + lab["trace_offset"]
-    reference = re.search(r"\bpage\s+(\d+)\b", pages[-1]["text"], re.I)
+    directory = next((r for r in rows if r["id"] == "credits"), None)
+    pos = directory["page"] - 1 if directory else -1
+    reference = re.search(r"\bpage\s+(\d+)\b", pages[pos]["text"], re.I)
     require(reference and reference[1] == str(target), f"Closing lab reference should point to page {target}")
     chart = compact(pages[target - 1]["text"])
     require("edgerstcountled" in re.sub(r"[0-9]", "", chart),
@@ -140,6 +162,13 @@ def check_pdf(path, issue):
     prototype_layout = issue["id"] == "000" or issue.get("status") == "rehearsal"
     if prototype_layout:
         check_navigation(issue, pages)
+        if "editorial" in issue:
+            expected = list(expected_marks(issue))
+            require(doc["bookmarks"] == expected, f"Check PDF outline: {doc['bookmarks']}")
+            targets = {a["page"] for a in pages[0]["links"] if "page" in a}
+            cover = {a["page"] for a in issue["articles"]
+                     if a["id"] in (issue["cover_story"], "retrosoc", "community")}
+            require(targets == cover, f"Check cover destinations {targets}")
     for i, page in enumerate(pages, start=1):
         require(page["fonts"] and page["text"].strip() and "\ufffd" not in page["text"],
                 f"Missing text or fonts on page {i}")

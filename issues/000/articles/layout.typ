@@ -1,116 +1,204 @@
 #import "../layout.typ": *
-#let a = item("layout")
-#import ("/templates/sections/" + a.template + ".typ"): *
-#let leaf = department.with(issue.id, a)
+#import ("/templates/sections/" + item("layout").template + ".typ"): *
 #import "../assets/atlas.typ": cross
-#leaf(dark: true)[
-  #set text(fill: white, size: 10pt)
-  #place(top+right, dy: 1mm)[
-    #box(width:40mm,height:40mm,radius:50%,clip:true, picture("disk", width:40mm,height:40mm))
+#let a = item("layout")
+#let leaf = page-body.with(a.section,[Reading the ECOS layout],tint:plum)
+#let panel-title(n, words) = {
+  label([Cover detail   /   #n],color:sea,size:10pt)
+  v(2mm)
+  big("Anton",34pt,upper(words),color:black)
+  v(3mm)
+}
+#let crop(x,y,w,h,scale) = detail-window(cover-art.die,(x,y),w*1mm,h*1mm,scale*1mm)
+#let marked(x,y,h,scale,tx,ty,leftward:false) = {
+  let tip = ((tx - x)*scale*1mm,(ty - y)*scale*1788/1796*1mm)
+  let sign = if leftward {-1} else {1}
+  let delta(dx,dy) = (tip.first()+sign*dx*1mm,tip.last()+dy*1mm)
+  block(width:136mm,height:h*1mm)[
+    #place(top+left,crop(x,y,136,h,scale))
+    #for (c,t) in ((black,.97mm),(ray,.63mm)) {
+      place(top+left,curve(curve.move(delta(-27,-12)),curve.cubic(delta(-20,-16),delta(-8,-9),tip),
+        curve.move(delta(-4,-.85)),curve.line(tip),curve.line(delta(-.9,-4)),
+        stroke:(paint:c,thickness:t,cap:"round",join:"round")))
+    }
   ]
-  #opener(a)
-  #v(3mm)
-  #intro(size: 14pt)[Start with a picture of a chip. How much can you learn before you need the design files?]
-  #v(3mm)
-  #picture("wafer", width: 100%, height: 66mm, fit: "cover")
-  #caption("01", color: gold)[A real wafer catches the light. Each outline encloses a possible die. Detail by #photo-credit("wafer", color: white). Whole wafer above by #byline("disk").]
-  #v(3.5mm)
+}
+#let observe(words) = {
+  v(1.7mm)
+  die-credit(words)
+  v(4mm)
+}
+#page-body(a.section,[Open silicon],fill:black,tint:acid,dark:true)[
+  #bookmark(a)
+  #set text(fill:white)
+  #let (first, second) = title-parts(a, a.break_after)
+  #big("Anton",57pt,first,color:white)
+  #v(.4mm)
+  #big("Anton",57pt,second,color:acid)
+  #v(4mm)
+  #intro[Put a finger on a single rectangle. What would convince you that it holds a bit of memory?]
+  #v(4mm)
+  #block(height:97mm)[#place(top+left,dx:-16mm,crop(.06,.036,168,97,254))]
+  #observe[An enlargement from the upper edge of the cover image. The arrows on the next pages return to this same design.]
   #pair([
-    #subhead([A question of scale], color: gold)
-    Imagine a friend sends you a picture of a chip. The border looks like a row of tiny gold teeth. You might guess that each tooth carries a signal to the outside world. Can you count them to learn how many inputs the chip has?
-
-    First, make sure you are counting on the right scale. The photograph above shows a slice of silicon carrying many copies of a design. Follow one boundary all the way around before you zoom in.
-  ], [
-    #subhead([Choose one square], color: gold)
-    On the facing page the frame has changed. We are looking down on a single invented chip. This time the small repeated shapes belong to the design itself.
-
-    Give yourself a sheet of paper with two columns. In the first, sketch a shape you can see. In the second, write the job you suspect it performs. Leave a little room under every guess for the name of a file that would settle the question.
+    #label([Start with an observation],color:acid)
+    #v(2mm)
+    There are stripes. Some run the width of a large rectangular block. Others break into shorter bands. You can compare their spacing without knowing the name of a single circuit.
+  ],[
+    #label([Then make a prediction],color:acid)
+    #v(2mm)
+    If two blocks are instances of one design, their boundaries should match after a possible rotation or reflection. What would you look for in a second view to test your prediction?
   ])
 ]
-#pagebreak(weak: true)
-#leaf(dark: true)[
-  #set text(fill: white)
-  #label([FIG. 02   /   A map for the eye], size: 13pt, color: gold)
-  #h(1fr)#small[Concept drawing   •   No process scale]
+#pagebreak(weak:true)
+#leaf[
+  #big("Anton",33pt,[MEET THE ECOS CHIP])
+  #v(2mm)
+  #picture(cover-art.die,width:136mm)
+  #observe[Full view at the orientation used on the cover. The color key belongs to the original display. There is no physical scale here.]
+  #pair([
+    #subhead[Keep your bearings]
+    Start at the large square in the upper left. Travel clockwise around the outer row of rectangles. When you reach the bottom edge, count the rows of repeated blocks just inside it.
+  ],[
+    #subhead[Know the source]
+    ECOS supplied this rendered image. The four cover names are editorial identifications awaiting design confirmation. These pages use them to explain what to check. They do not identify a particular R1 model.
+  ])
+]
+#pagebreak(weak:true)
+#leaf[
+  #panel-title("01",[The pad ring])
+  #intro[How can a signal leave the world of microscopic wires and reach a board you can hold? Start at the perimeter.]
   #v(4mm)
-  #picture("map", width: 100%)
-  #v(4mm)
-  #grid(columns: (1fr,1fr,1fr), gutter: gutter,
-    landmark("1", [Edge])[Pick a corner. The outer squares represent pads. The triangle helps you keep track of orientation as you rotate the image.],
-    landmark("2", [Tiles])[Find a matching pair along the top. Then look below the center. What changes when you compare the two bands?],
-    landmark("3", [Mark])[The yellow B is artwork. It helps you orient the drawing but tells you nothing about the circuit’s function.])
-  #v(3mm)
-  #small[*Try it.* Trace the top edge clockwise, then turn the drawing a quarter turn. Locate the same corner using the diagonal cut. Which clues still work when the legend is out of sight?]
+  #marked(.19,.795,65,328,.44,.97)
+  #observe[Bottom edge. The arrow lands on the repeated perimeter band. Follow the boundary sideways to find the next unit.]
+  #pair([
+    #subhead[Walk the edge]
+    A pad cell can provide a place for an electrical connection to the world outside the die. Depending on the design, nearby circuitry may protect the interface or drive the load. Some positions can carry a supply or a return instead of a data signal.
+
+    Count the obvious red rectangles in a short run. Pick a corner and try the same method there. A turn in the routing or a change in the cell type can break the pattern. A count from the screenshot is a hypothesis.
+
+    #v(3mm)
+    #press-line([Try it],[Mark three neighboring positions. Write down one visible fact and one question for the pad list.])
+  ],[
+    #crop(.834,.835,66,51,405)
+    #caption([Turn])[Right-hand corner, same ECOS image. The lines bend around the edge.]
+    #v(3mm)
+    #subhead[Find the missing link]
+    To map one pad to a package terminal, ask for a pad list and the bonding drawing for the same revision. The package can rearrange signals. Reading along the edge alone cannot give you a board pinout.
+  ])
+
+]
+#pagebreak(weak:true)
+#leaf[
+  #panel-title("02",[Where the clock begins])
+  #marked(.022,.023,90,294,.18,.18,leftward:true)
+  #observe[The square on the upper left is marked PLL on the cover. Its border makes it easy to locate again even if the viewer changes the colors.]
+  #pair([
+    #subhead[Listen for a beat]
+    A phase-locked loop compares a reference signal with a signal fed back from an oscillator. If the feedback edges drift, the loop changes the oscillator. A divider in the feedback path can make the output run faster than the reference.
+
+    As a pencil exercise, put a divide-by-four block in that path. If the feedback has one rising edge for every reference edge in lock, the oscillator must have supplied four. This example describes a principle. It specifies no frequency for ECOS.
+  ],[
+    #subhead[Why a separate square?]
+    Some functions need an internal layout that a digital cell placer could disturb. Designers can prepare the block separately, then give the placement tools a boundary and named connection points.
+
+    From this view you can locate an edge, compare the pitch inside and outside it, and notice the surrounding bands. You cannot determine which of those bands carries power or provides isolation simply from its color.
+  ])
   #v(1fr)
-  #rule(color: gold)
-  #v(1.3mm)
-  #small[The colors separate drawing elements. Neither the colors nor the decorative lines describe a fabrication process. The wafer opposite and this illustration are unrelated.]
+  #press-line([Ask the designer],[Which instance occupies the marked box? Trace its reference input and output in the matching design hierarchy before assigning a clock source or a multiplication ratio.])
 ]
-#pagebreak(weak: true)
+#pagebreak(weak:true)
 #leaf[
-  #set par(spacing: 9pt)
-  #big("Anton", 35pt, [READ THE REPETITION])
-  #v(3mm)
-  #let die = picture.with("map")
-  #pair(loupe(die, .00, .00, 204mm,204mm),loupe(die, .369,.074, 280mm,280mm))
-  #caption("03")[Two details from Figure 2. The boundary changes direction at the corner. The two interior tiles repeat at a regular pitch. Try finding both locations on the previous page.]
-  #v(3.2mm)
+  #panel-title("03",[A sea of memory])
+  #marked(.335,.019,79,288,.60,.20)
+  #observe[Upper array. Pick the marked block and compare its striped interior with its neighbors. The cover calls these RAM macros.]
   #pair([
-    #subhead[Count connections]
-    Even on a real design with a ring of bond pads, some pads may carry power or ground. Several may share a net. A pad list and the package connections would let you sort them out. Compare the names on the two lists before you count.
+    #subhead[Reuse is visible]
+    A memory macro is a reusable block with a defined footprint and interface. An implementation team can place several copies of one macro. Each copy can receive a different address selection while the geometries inside look alike.
 
-    Picture a toy chip with eight pads. Two connect to a supply, two to ground, two to a clock and reset, and the last pair carry data. If you count pads you get eight. Count data terminals and you get two. If those last signals can both drive and receive, the number you call inputs depends on how you use them.
+    Trace one outline on transparent paper. Slide it along the row. Does it line up with the next outline? Mirror it and try the lower row. Notice the narrow gaps between groups as well as the repeated shapes themselves.
+  ],[
+    #subhead[Count bits with care]
+    Suppose a design instantiates four memories, each 256 words deep and 32 bits wide. The raw capacity would be 4 × 256 × 32 bits, or 4 KiB. To work that out you needed a word count and width as well as an instance count.
 
-    #subhead[Find the parent]
-    The paired rectangles look a little like books on a shelf. Could this be a memory array? Repetition is good evidence of a regular structure, but a row of compute units could also repeat.
-
-    With a layout file, pick one rectangle and find its cell in the hierarchy browser. A cell is a reusable drawing. An instance places a copy at a particular location, possibly turned or mirrored.
-  ], [
-    #subhead[Look inside the box]
-    Two blocks that refer to the same cell give you stronger evidence than two blocks of the same color. Check the instance transform. If you rotate the page to line up their outside edges, a mirrored copy may still look wrong. Look for one tiny detail that breaks the symmetry.
-
-    In KLayout, step down one level with *Increment Hierarchy*. A plain box may resolve into smaller boxes. The viewer is revealing the contents of child cells. A flattened file may have lost those convenient boundaries.
-
-    Try the reverse trip. Reduce the depth, then make a note of the first level at which the two tiles disappear into the same box. You have found an enclosing part of the drawing that you can revisit.
-    #v(1mm)
-    #sidebar([A test for the notebook])[
-      Choose an off-center detail. Predict where its twin should appear under a mirror flip. Check against the actual instance and record its cell name. A failed prediction can be as useful as a match.
-    ]
+    None of those numbers follows from the colored stripes. Extra circuitry for repair, checking or decoding can take space too. A large rectangle need not store more user data than a smaller rectangle in another design.
   ])
-  #links("hier","layers")
+  #v(1fr)
+  #block(width:100%,inset:3.5mm,fill:acid)[
+    #subhead[Open the hierarchy]
+    #source("hier")[Look one level down in KLayout.] Match a reference name to its instances and transformations. Confirm the memory organization in the macro documentation before filling in the arithmetic.
+  ]
 ]
-#pagebreak(weak: true)
+#pagebreak(weak:true)
 #leaf[
-  #set par(spacing: 9pt)
-  #big("Anton", 35pt, [FOLLOW ONE WIRE])
-  #v(3mm)
+  #panel-title("04",[The standard cell fabric])
+  #marked(.245,.28,92,270,.43,.52)
+  #observe[Center field. The label points inside the orange region. This is the editorial target, with no individual gate boundaries resolved at this scale.]
   #pair([
-    #subhead[Two directions]
-    Pick a small region with a horizontal stripe and a vertical one. Read their layer and datatype pairs. Use the process layer map to identify the materials. Our example calls the metals M1 and M2. Your viewer can paint them any color you like.
+    #subhead[From expressions to rows]
+    Start with a single logic expression. A synthesis tool chooses cells that implement it from a library. A placer assigns those instances legal sites, often in rows with a common height. A router then connects their pins.
 
-    Start on the left and put your finger over the vertical stripe. Imagine a thin sheet of insulation between the two strips. Can you travel from the left edge to the top edge while staying on metal?
+    Now look at the field between the larger blocks. Unlike a memory macro, a patch of logic can contain many different small instances. At this zoom level those differences can disappear into a texture.
   ],[
-    #subhead[The missing connection]
-    In a physical stack two metals can pass at different heights. A view from above collapses that height into a single patch of color. A via provides a conducting path through the insulation.
+    #subhead[Change the question]
+    Is the orange shape a boundary, a selection or geometry from a particular layer? A screenshot with no layer list cannot answer that. To identify cells, obtain the placement database, select an instance and read its library master.
 
-    On the right the via cut overlaps both metal shapes. If you followed M1 in from the left, you could turn onto M2 here. Remove the cut and that local path disappears.
+    At the Tool Bench we have a design whose inputs you can inspect. Compare the register names in its netlist with their physical instances. Keep its results separate from the ECOS artwork.
   ])
-  #v(3mm)
-  #pair(cross(), cross(via: true))
-  #cap("4")[*Two conceptual crossings.* Only the square V1 on the right links the strips in this teaching model. These enlarged examples are separate from the map on page #page-ref("layout", offset: 1).]
-  #v(3.5mm)
+  #v(1fr)
+  #press-line([Take it to the bench],[#footlink("tools")[From RTL to GDS   /   page #page-ref("tools")] #h(1mm) See the floorplan and routes of the small counter used in this issue.])
+]
+#pagebreak(weak:true)
+#leaf[
+  #panel-title("05",[Following the metal])
+  #intro[Two strips overlap in a top view. Can you turn the corner without leaving the conductor?]
+  #v(5mm)
+  #pair(cross(),cross(via:true))
+  #cap("A")[Separate teaching geometry. A V1 cut joins M1 and M2 on the right. The ECOS image does not supply these layer assignments.]
+  #v(5mm)
   #pair([
-    #subhead[Test your claim]
-    Two wires that cross here could still join elsewhere. Trace both branches or extract a netlist using the process connectivity rules. To check the intended circuit, compare the extracted connections with the schematic in a layout-versus-schematic (LVS) check.
+    #subhead[Find the missing shape]
+    Imagine a thin sheet of insulation under the horizontal strip. In the left picture it separates the metal levels at this crossing. In the right picture a conducting path through that insulation connects them.
 
-    A useful report names a pair of endpoints, the layers along the way and the specific crossing at which the route changes height. Another reader can retrace your steps.
+    Cover the little square with a fingertip. You have changed what you can see. You have changed nothing in the design database.
   ],[
-    #subhead[Check the display]
-    In KLayout, hide the cut layer and predict what will change. Restore it before tracing. Hiding a layer leaves its shapes in the database. Deleting a cut from the layout would be a different experiment.
+    #subhead[Follow both ends]
+    Two wires that pass at different heights could still meet somewhere else. To decide, follow them to the next branch or extract the connections with a technology-specific rule set.
 
-    #sidebar([Turn to the tool bench])[
-      On page #page-ref("tools", offset: 3), a real KLayout export shows both crossings. Match each pattern to Figure 4. What detail lets you choose?
-    ]
+    A layout-versus-schematic check compares the extracted network with the intended one. The colored marks are useful for finding a question to ask that check.
   ])
-  #links("lvs","hier","layers")
+  #v(1fr)
+  #picture("klayout",width:100%)
+  #caption([B   /   KLayout export])[A separate Blit exercise using synthetic layers 1/0, 2/0 and 3/0. The small cut appears only on the right. The scale bar belongs to this exercise.]
+  #links("layers","lvs")
+]
+#pagebreak(weak:true)
+#leaf[
+  #panel-title("06",[Read it yourself])
+  #pair([
+    #picture("wafer",width:66mm,height:60mm,fit:"cover")
+    #caption([C   /   Wafer])[General illustration. #photo-credit("wafer") This photograph is unrelated to the ECOS layout.]
+  ],[
+    #subhead[Choose your evidence]
+    A wafer photograph shows repeated dies. A layer viewer lets you inspect the geometry inside one design. A netlist names the components and their connections. Each resolves a different question.
+
+    Start with the controlled crossing experiment on the facing page. Its two examples differ by exactly one cut.
+  ])
+  #v(5mm)
+  #step(1,[Make the pair])
+  In a Python environment with the optional KLayout package, run the command below from the magazine checkout. The saved teaching export was made with version 0.30.4.
+  #v(2.3mm)
+  #code-panel("python examples/layout/crossings.py")
+  #v(4mm)
+  #step(2,[Hide one layer])
+  Open the generated layout in KLayout. Find the top cell and the third layer. Switch its visibility off. Both crossings should now look alike. Turn it back on and find the extra box. Compare what you saw with the prediction you made on the facing page.
+  #v(4mm)
+  #step(3,[Write one reproducible observation])
+  Record the cell name, the layer and datatype pairs, a pair of endpoints and the particular crossing you inspected. For a real design also record the revision, the process layer map and the connectivity rules. A second reader should be able to retrace your steps.
+  #v(1fr)
+  #block(fill:black,inset:4mm,width:100%)[
+    #label([Next   /   #page-ref("retrosoc")],color:acid,size:11pt)
+    #v(1.8mm)
+    #text(fill:white)[#footlink("retrosoc")[The retroSoC R1 Family]   /   From a picture to design records, a roadmap and six very different questions about computing.]
+  ]
 ]

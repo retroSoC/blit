@@ -1,0 +1,95 @@
+#import "../layout.typ": *
+#let a = item("credits")
+#let fonts = json("/fonts/manifest.json").fonts
+#let rev = sys.inputs.at("revision",default:"unversioned source")
+#let capline(title) = {
+  v(3mm)
+  rule(color:black)
+  v(1.6mm)
+  label(title,color:plum,size:11pt)
+  v(1.6mm)
+}
+#page-body(a.section,[Editorial record],tint:black)[
+  #bookmark(a)
+  #display(40pt,upper(a.title),color:black)
+  #v(3mm)
+  #block(fill:acid,width:100%,inset:4mm)[
+    #label([Inaugural special   /   #issue.brand #issue.id],color:black,size:11pt)
+    #v(1.8mm)
+    #display(23pt,editorial,color:black)
+    #v(1.4mm)
+    #text(size:10.5pt)[Open Silicon Monthly   /   English   /   Free PDF   /   #issue.expected_pages pages]
+  ]
+  #v(3mm)
+  #pair([
+    #capline([Editorial responsibility])
+    The collective byline covers the reporting, teaching text, layouts and examples in this edition. AI tools assisted drafting, programming and page composition. Project credits identify the sources of artwork and technical records. They imply no endorsement.
+
+    #capline([Technical review])
+    #if issue.status=="reviewed" [
+      Article review references are retained with the approved source. #issue.publication_date
+    ] else [
+      Editorial proof. Technical review is pending. The ECOS die labels require confirmation from the design team. No hardware measurements or independent fabrication checks are claimed.
+    ]
+    #capline([Run a test])
+    On page #page-ref("blink",offset:item("blink").trace_offset) find the LED trace. Compare it with the saved output from the same input. For the EDA lab, keep the clock constraints, tool image and final reports together.
+  ],[
+    #capline([Software and evidence])
+    #link(issue.repository,strong[github.com/retroSoC/blit]) \
+    Source   /   #code(rev) \
+    Typeset with Typst #read("/.typst-version").trim().
+
+    #code[examples/pathfinding/] holds the two search exercises. #code[examples/blink/] contains the divider and failure probe. For the hardware flow see #code[examples/rtl-to-gds/]. The face demo runs from #code[examples/face/].
+
+    #capline([Contribute and correct])
+    #link(issue.editorial.contribute,strong[Read the contribution guide]). Explain the problem, include a diagram or program and record what you observed. Identify the rights holder for each photo.
+
+    #link(issue.editorial.corrections,strong[Open a correction]). Cite the article, revision, location and the smallest example that shows the discrepancy. Please exclude credentials and private project files.
+  ])
+  #v(1fr)
+  #small[*Versions*   /   This edition quotes the tool build used for each experiment. If you obtain a different result, save your command, exact revision and first mismatch before changing the example.]
+  #v(3mm)
+  #press-line([Reuse Blit work],[
+    Original Blit writing, captions and illustrations use #link("https://creativecommons.org/licenses/by/4.0/")[*CC BY 4.0*]. Credit the work and identify changes. Our templates, scripts and executable examples use MIT. Individual source assets retain the terms opposite.
+  ])
+]
+#pagebreak(weak:true)
+#page-body(a.section,[Photography and sources],tint:black)[
+  #big("Anton",41pt,[BEHIND THE PICTURES],color:black)
+  #v(3mm)
+  #intro[Follow the credit to the original. Keep the corresponding notice with a crop or a marked photograph.]
+  #v(5mm)
+  #pair([
+    #capline([ECOS])
+    #cover-credit(strong[Chip layout © ECOS.])
+    #ecos("board")[Development board], #ecos("robot")[robot photograph] and #ecos("pixel-art")[pixel artwork] © ECOS.
+    #robot-credit[Robot line art by Blit after a photo © ECOS.] All rights reserved. Used with permission. These assets are excluded from the Blit CC BY grant.
+
+    #capline([The R1 plates])
+    #let root = supplement.repository+"/blob/"+supplement.commit+"/"
+    #link(supplement.repository,strong(supplement.credit)) supplied the original drawings. The #supplement.figures.len() plates retain the upstream #link(root+"LICENSE")[license], #link(root+"NOTICE")[notice] and #link(root+"ATTRIBUTIONS.md")[attributions]. Blit has enlarged details proportionally. Figure numbers in the article link to the original drawing sources.
+
+    #capline([Type])
+    #small[#fonts.map(f=>f.family).dedup().join(", "). SIL Open Font License 1.1. The font manifest retains version and checksum data alongside the original notices.]
+  ],[
+    #capline([Photography])
+    #for id in ("wafer","diode","pico","poppy","k3-kit","th1520"){
+      let f = find-art(id)
+      text(size:9.2pt,weight:700,f.at("photo_label",default:f.title))
+      linebreak()
+      photo-credit(id)
+      v(2.6mm)
+    }
+    #small[The Pico, Poppy and TH1520 crops retain their respective ShareAlike terms. The PDF carries the original Apache notice for the K3 carrier photo. Follow each product link for the technical source.]
+  ])
+  #v(1fr)
+  #press-line([Three images, three kinds of evidence],[
+    The ECOS die is a supplied image. The R1 drawings come from draft design documents. Blit’s blink geometry comes from a separate run on sky130hd. A match in color, shape or placement across these sources cannot identify one design as another.
+  ])
+  #v(5mm)
+  #block(width:100%,fill:black,inset:4mm)[
+    #label([For a complete source trail],color:acid)
+    #v(1.5mm)
+    #text(fill:white)[The checkout includes #code[credits.json] for asset origins and changes, #code[issue.json] for reporting sources and #code[LICENSING.md] for reuse. #if proof [Private source proof. Do not distribute.]]
+  ]
+]

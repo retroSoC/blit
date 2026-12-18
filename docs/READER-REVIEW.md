@@ -1,27 +1,27 @@
 # Issue 000 review session
 
-For the reader session, use only a verified public 72-page proof. Do not circulate private
+For the reader session, use only a verified public 96-page proof. Do not circulate private
 images, synthetic stress cases or comparison PDFs. Obtain permission before
 sharing a proof or contacting anyone. This form does not count as feedback.
 
-## Current 72-page proof
+## Current 96-page proof
 
-Review the entire new issue together. Identify each department first from
-its composition. Check the two-page contents against starts 04, 06, 10, 46,
-50, 54, 58, 62 and 66. Confirm that the hero opens 06. Follow the cross-reference
-from page 9 to the KLayout view on 53. Examine each of the 35 spreads and
-both covers, then record the tested revision and file hash.
+Check both covers and all 47 spreads. Compare the eleven index rows with
+04, 06, 08, 16, 52, 58, 64, 70, 76, 84 and 94. Open all six R1 chapter
+links and check the PDF outline. Use the Cover Story to find Tool Bench on 58, then KLayout on 63.
 
-Check that all three header phrases fit on one line. Find the four arrow
-tips and compare the circular detail with the lower-right corner of the die.
-Follow the headline to 6, the R1 teaser to 10 and the robot to 66. Check the roadmap on 12, pin 35 on 29
-and the MINI architecture on 35. Open a linked figure credit and distinguish
-reference packaging from released dimensions.
+Check the single-line cover header, the four arrow tips and the lower-right
+corner in the lens. Follow the headline to 8, the R1 teaser to 16 and the
+robot to 84. Record visual legibility separately from engineering approval.
+Find the roadmap on 18, the PIOLITE details on 33, pin 35 on 35 and the
+MINI architecture on 41. Match a figure to its companion plate.
 
-For pages 68–71, locate each linked photo source and try the website codes.
-Check that the captions distinguish historical server scenes and the TH1520
-example from the products under discussion. The two profiles have no index
-rows. The colophon and the credit reference on page 2 should agree on 72.
+Compare the constraints, final routes and timing evidence on 58–63. Read
+the injected failure on 68 beside the bench on 69. On 76–87 distinguish
+readable markings, proposed wiring checks and software-only expressions.
+Follow the K3 kit and TH1520 credits. Scan the website codes on 91 and 93.
+The profiles have no contents rows. Check the masthead link to the waveform
+on 73 and the contribution and correction links on the back.
 
 ## Capture one observation per reviewer
 
@@ -33,8 +33,8 @@ Use a pseudonym. Separate direct observations from proposed changes.
 | --- | --- |
 | Start from the contents and navigate to a feature and the lab | Expected and actual physical page, confusion or delay |
 | Read a spread at screen width and then a single page | Column order, line length, reading distance and zoom changes |
-| Follow an illustration and its caption on pages 6–9 | Whether the reader can match the detail to the source figure |
-| Follow the listing and timing panel on pages 60–61 | Smallest unreadable label, line or symbol and zoom needed |
+| Follow an illustration and its caption on pages 8–15 | Whether the reader can match the detail to the source figure |
+| Follow the listing and timing panel on pages 72–73 | Smallest unreadable label, line or symbol and zoom needed |
 | Inspect the closing credits | Contrast, hierarchy and clarity of reuse notes |
 
 For each problem record page or spread, region, action, observed result,
@@ -53,17 +53,17 @@ supply reader responses.
 ## Local editor session for the rehearsal
 
 Keep this separate from the public session. Use the [strict rehearsal](PRODUCTION.md#editorial-rehearsal)
-from the same checkout. Only the editor reviews the 72- and 74-page trial PDFs locally.
+from the same checkout. Only the editor reviews the 96- and 98-page trial PDFs locally.
 Do not send the rehearsal, stress cases or comparison output to readers.
 Record the outer source revision and the rehearsal PDF hash separately.
 
 - Follow each contents row. Check for the two-page shift after the longer story.
-- Trace A to D on page 6. Compare X and Y on page 7 to the source picture.
+- Trace A to D on page 8. Compare X and Y on page 9 to the source picture.
   Ask the editor what evidence distinguishes a crossing from a connection.
-- Read pages 8–11 of the expanded trial in sequence. Check that the change of view, hierarchy
+- Read pages 10–13 of the expanded trial in sequence. Check that the change of view, hierarchy
   exercise and prediction table follow from the opening without a gap.
-- Check the divider listing and its step on 62, the waveform on 63 and the
-  reference back to 63 on page 74.
+- Check the divider listing and its step on 74, the waveform on 75 and the
+  reference back to 75 on page 96.
 
 ## Disposition
 

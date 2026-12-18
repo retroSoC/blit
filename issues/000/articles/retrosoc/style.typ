@@ -1,6 +1,10 @@
 #import "../../layout.typ": *
 #import "/templates/sections/spotlight.typ": *
 #let head = item("retrosoc")
+#let chapter-mark(offset,body) = {
+  let section = supplement.chapters.find(x=>x.offset==offset)
+  landmark(section.title,body,level:if offset==0 {1} else {2})
+}
 #let repo = supplement.repository
 #let permalink = repo + "/blob/" + supplement.commit + "/"
 #let art(id) = supplement.figures.find(a=>a.id==id)
@@ -12,10 +16,10 @@
 #let portrait(i, width) = detail("tiny-r1-product-line",if i < 3 {8.1} else {97.2},
   26.9 + calc.rem(i,3)*35.75,26.5,26.5,width)
 #let doc(path,words) = link(permalink + path, words)
-#let local(n,body) = link((page:head.page + n - 10, x:0pt,y:0pt),body)
-#let tag(n,body) = local(n,[#body  /  #str(head.page + n - 10)])
+#let local(n,body) = link((page:head.page + n - 1, x:0pt,y:0pt),body)
+#let tag(n,body) = local(n,[#body  /  #str(head.page + n - 1)])
 #let sheet-r(n, name, body, dark:false, fill:none, metal:false, reading:none) = {
-  let credit = supplement.figures.enumerate().filter(((i,f))=>n in f.pages)
+  let credit = supplement.figures.enumerate().filter(((i,f))=>n in f.leaves)
   let paper = if fill != none {fill} else if dark {charcoal} else {white}
   let accent = if dark {if metal {honey} else {orchid}} else if metal {brass} else {violet}
   let sources = if credit.len() > 0 [
@@ -27,7 +31,7 @@
     }
   ] else { doc("README.md",[retroSoC / ECOS Team]) }
   leaf(issue.id, head.section, name, body, paper, accent, dark, sources,
-    if reading != none {doc(reading.first(),reading.last())} else {[R1  /  #page-number(n - 9)]})
+    if reading != none {doc(reading.first(),reading.last())} else {[R1  /  #page-number(n)]})
 }
 #let chart(n, id, title, words, pro:false) = {
   let color = if pro {brass} else {violet}

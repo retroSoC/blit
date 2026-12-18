@@ -20,6 +20,7 @@
 #let supplement = {
   let spec = json("articles/retrosoc/spotlight.json")
   spec.figures = spec.figures.map(f => find-art("retrosoc-" + f.id) + f)
+  spec.chapters = item("retrosoc").chapters
   spec
 }
 // The two editions differ only in where they read the original die image.
@@ -32,7 +33,7 @@
   image("/" + art.path, alt: art.title, ..options)
 }
 #let cite(id, body) = source(id, text(fill: sea, weight: 700, body))
-// Compact, linked attributions for the small crops. Full notices are on the back.
+// Compact, linked attributions for the small crops. Full notices are in the masthead.
 #let byline(id) = {
   let a = find-art(id)
   link(a.source_url, a.at("short_credit", default: a.credit_text))
@@ -62,4 +63,33 @@
     ],
     text(size: 9.4pt,links),
     if qr != none {source(site, picture(qr,width: 16mm))} else {box(height: 16mm)})
+}
+
+// Bookmarks are attached to the first typeset leaf, independently of the contents.
+#let bookmark(entry) = {
+  show heading: it => []
+  place(top+left,heading(level:1,bookmarked:true,entry.section+" / "+entry.title))
+}
+#let acid = rgb("#d9fc21")
+#let ray = rgb("#00e5e5")
+#let editorial = issue.authors.first().credit
+#let ecos(id, body) = link(find-art("ecos-"+id).source_url,body)
+#let detail-window(id, pos, width, height, full) = {
+  let f = find-art(id)
+  let full-height = full * f.pixel_height / f.pixel_width
+  assert(pos.at(0) >= 0 and pos.at(1)>=0 and pos.at(0)*full+width <= full+.02mm and
+    pos.at(1)*full-height+height <= full-height+.02mm, message:"Check detail window: "+id)
+  block(width:width,height:height,clip:true,above:0pt,below:0pt)[
+    #place(top+left,dx:-pos.first()*full,dy:-pos.last()*full-height,
+      picture(id,width:full,height:full-height,fit:"contain"))
+  ]
+}
+#let footlink(id,body) = jump(item(id),text(size:9pt,weight:700,body))
+#let die-credit(body) = small[#cover-credit[© #cover-owner   /   ECOS layout] #h(1.4mm) #body]
+#let press-line(title,body,accent:ink) = {
+  rule(color:accent,weight:1pt)
+  v(2mm)
+  label(title,color:accent,size:10.5pt)
+  v(1.5mm)
+  body
 }

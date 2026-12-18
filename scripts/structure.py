@@ -44,25 +44,62 @@ def check_plan(issue, *, before_inserts=False):
                         f"Invalid {key} for {row['id']}")
         cursor += row["pages"]
     require(cursor - 1 == issue["expected_pages"], "Article budgets do not fill the issue")
-    inserts = [] if before_inserts else ["brand-insert", "brand-insert"]
-    require([r["template"] for r in rows if not r["in_toc"]] == ["cover", "contents", *inserts, "back-cover"]
-            and rows[1]["page"] == 2 and rows[1]["pages"] == 2 and rows[-1]["pages"] == 1,
-            "Check the cover, two-page contents, brand inserts and colophon")
-    if inserts:
-        require([r["id"] for r in rows[-4:]] == ["community", "spacemit", "xuantie", "back"]
-                and [r["template"] for r in rows[-3:]] == [*inserts, "back-cover"],
-                "Expected SpacemiT and XuanTie between Community Builds and the back cover")
-    sections = [r for r in rows if r["in_toc"]]
-    if len(sections) > 2 and sections[2]["template"] == "spotlight":
-        require(sections[2]["id"] == "retrosoc" and sections[1]["template"] == "feature",
-                "Product Spotlight must follow the cover story")
-        sections.pop(2)
+    require(rows[0]["template"] == "cover" and rows[0]["pages"] == 1 and
+            rows[1]["template"] == "contents" and rows[1]["pages"] == 2 and
+            rows[-1]["template"] == "back-cover" and rows[-1]["pages"] == 1,
+            "Check both covers and the facing index")
+    for row in rows[1:-1]:
+        require(row["page"] % 2 == 0 and row["pages"] % 2 == 0, f"Unpaired spread: {row['id']}")
+    inserts = [r for r in rows if r["template"] == "brand-insert"]
+    require([r["id"] for r in inserts] == ([] if before_inserts else ["spacemit", "xuantie"]),
+            "Expected SpacemiT and XuanTie profiles in reading order")
+    require(all(r["in_toc"] == (r["template"] not in
+                {"cover", "contents", "brand-insert", "back-cover"}) for r in rows),
+            "Check the index flags")
+    extras = {"founding", "credits", "spotlight"}
+    sections = [r for r in rows if r["in_toc"] and r["template"] not in extras]
+    if "editorial" in issue:
+        check_editorial(issue)
     kinds = {"briefs", "feature", "classroom", "tools", "deep-dive", "workshop", "hardware", "community"}
     require(len(sections) == 8 and {r["template"] for r in sections} == kinds,
             "Expected the eight distinct Issue 000 sections")
     feature = next(r for r in sections if r["template"] == "feature")
     require(feature["id"] == issue["cover_story"] and feature["title"] == rows[0]["title"],
             "Cover story and cover headline disagree")
+
+
+STAGES = ("draft", "edited", "technically-reviewed", "layout-reviewed", "approved", "frozen")
+
+
+def check_editorial(issue):
+    desk = issue["editorial"]
+    require(desk["stage"] in STAGES, "Invalid desk stage")
+    by_id = {a["id"]: a for a in issue["articles"]}
+    for name, template in (("retrosoc", "spotlight"), ("founding", "founding"), ("credits", "credits")):
+        require(by_id.get(name, {}).get("template") == template, f"Missing {name}")
+    lead = by_id[issue["cover_story"]]
+    feature = by_id["retrosoc"]
+    require(feature["page"] == lead["page"] + lead["pages"], "Keep R1 after the cover story")
+    offsets = [c["offset"] for c in feature["chapters"]]
+    require(offsets == sorted(set(offsets)) and offsets[0] == 0 and offsets[-1] < feature["pages"]
+            and all(n % 2 == 0 for n in offsets), "Invalid R1 chapter targets")
+    for row in by_id.values():
+        require(row["stage"] in STAGES, f"Unknown editorial stage for {row['id']}")
+        if STAGES.index(row["stage"]) >= STAGES.index("technically-reviewed"):
+            require(row.get("technical_review"), f"Missing review evidence for {row['id']}")
+    if issue["status"] == "reviewed" and issue["id"] == "000":
+        require_frozen(issue)
+
+
+def require_frozen(issue):
+    desk = issue.get("editorial", {})
+    require(desk.get("stage") == "frozen" and issue.get("publication_date")
+            and all(row["stage"] == "frozen" and row["technical_review"] for row in issue["articles"]),
+            "Issue 000 needs a dated editorial freeze and article reviews")
+    evidence = desk.get("cover_verification", {})
+    require(set(evidence) == {"PLL", "RAM MACROS", "STANDARD CELLS", "PAD RING"}
+            and all(isinstance(x, str) and x.strip() for x in evidence.values()),
+            "All four die annotations need design evidence")
 
 
 def records(number, edition, *, historical=False):
@@ -77,10 +114,10 @@ def records(number, edition, *, historical=False):
     before_inserts = historical and count == 32
     has_spotlight = any(row.get("template") == "spotlight" for row in issue["articles"])
     if number == "000" and not legacy:
-        prior = historical and (count == 36 or before_inserts) and not has_spotlight
-        require((prior or (count == 72 and has_spotlight)) and
-                issue["language"] == "en" and issue["status"] == "prototype",
-                "Issue 000 requires 72 English prototype pages including the R1 spotlight")
+        prior = historical and "editorial" not in issue
+        require((prior or (has_spotlight and "editorial" in issue)) and
+                issue["language"] == "en" and issue["status"] in ("prototype", "reviewed"),
+                "Issue 000 requires an English plan and the R1 spotlight")
     if "cover_story" in issue or (number == "000" and not legacy):
         check_plan(issue, before_inserts=before_inserts)
     articles = issue["articles"]
@@ -116,9 +153,11 @@ def records(number, edition, *, historical=False):
         article = file(directory / entry["file"], directory / "articles")
         require(article not in required, f"Duplicate article file: {article}")
         required.add(article)
+        for evidence in entry.get("evidence", []):
+            required.add(file(evidence, "examples"))
         if "program" in entry:
             required.add(file(entry["program"], "examples"))
-        if entry.get("in_toc"):
+        if entry.get("in_toc") and entry["template"] not in ("founding", "credits"):
             required.add(file(f"templates/sections/{entry['template']}.typ", "templates/sections"))
         if "example" in entry:
             for key in ("rtl", "testbench"):
@@ -178,7 +217,7 @@ def records(number, edition, *, historical=False):
             details = inspect_svg(path)
             if name in vectors:
                 figure = vectors.pop(name)
-                require(asset["creator"] == spec["credit"] and asset["used_in"] == ["retrosoc"]
+                require(asset["creator"] == spec["credit"] and "retrosoc" in asset["used_in"]
                         and figure["source"] in figure["inputs"] and figure["selector"]
                         and all(figure[k] == details[k] for k in ("width", "height"))
                         and all(re.fullmatch("[a-f0-9]{64}", h) for h in figure["inputs"].values()),

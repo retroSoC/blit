@@ -31,12 +31,15 @@
 #pdf.attach("Apache-2.0.txt", read("/" + find-art("sp-notice").path, encoding: none),
   mime-type: "text/plain", description: "Original license and copyright notice for the K3-CoM260 detail.")
 #leaf[
+  #bookmark(a)
   #set text(fill: white, size: 9.8pt)
   #ribbon([K3], [AI COMPUTING], [AT THE EDGE], 84pt)
   #photo-strip[
-    #place(top+left, dx: -139mm, dy: -82mm, picture("k3-kit", width: 446mm, height: 250.875mm))
+    #block(width:168mm,height:86mm,fill:white)[
+      #place(top+left,dx:7.6mm,dy:0mm,picture("k3-kit",width:152.8mm))
+    ]
   ]
-  #small[#text(fill: silver)[K3-CoM260 carrier. Detail from  ]#photo-credit("k3-kit", color: silver)]
+  #small[#text(fill: silver)[K3-CoM260 carrier and interface labels. Photo from  ]#photo-credit("k3-kit", color: silver)]
   #v(3.4mm)
   #pair(number([8 × X100], [CPU cores]), number([8 × A100], [AI cores]))
   #v(2.8mm)
@@ -59,9 +62,23 @@
   #set text(fill: white, size: 9.8pt)
   #ribbon([V100], [RISC-V AT], [SERVER SCALE], 84pt)
   #photo-strip[
-    #picture("nersc", width: trim.width, height: 86mm, fit: "cover")
+    #block(width:168mm,height:86mm,fill:rgb("#111a16"),inset:(x:16mm,y:6mm))[
+      #label([Two designs   /   One core count],color:silver)
+      #v(5mm)
+      #grid(columns:(29mm,1fr),gutter:4mm,align:horizon,
+        display(39pt,[06],color:lime),[
+          #display(22pt,[KUNMINGHU V2R2],color:white)
+          #v(2mm)
+          #grid(columns:(10mm,)*6,gutter:2mm,..range(6).map(i=>rect(width:10mm,height:9mm,fill:lime)))
+        ],
+        display(39pt,[40],color:white),[
+          #display(22pt,[X100],color:white)
+          #v(2mm)
+          #grid(columns:(8mm,)*10,gutter:1.6mm,..range(40).map(i=>rect(width:8mm,height:4mm,stroke:.7pt+lime)))
+        ])
+    ]
   ]
-  #small[#text(fill: silver)[NERSC, 2011. Server aisle for context. Photo by  ]#photo-credit("nersc", color: silver)]
+  #small[#text(fill:silver)[Blit count key   /   Each mark represents one core in the #cite-sp("sp-v100")[published configuration]. This is a count, not a floorplan.]]
   #v(3.4mm)
   #number([46], [RISC-V cores])
   #h(1fr)#code[6 × Kunminghu V2R2   +   40 × X100]

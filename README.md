@@ -9,19 +9,21 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Blit Prototype 0** is a 72-page English design proof with eight recurring
-departments. *Inside the Chip* leads into [The retroSoC R1 Family](issues/000/articles/retrosoc/main.typ),
-an independent Product Spotlight on pages 10–45. Two profiles
-of SpacemiT and XuanTie follow Community Builds on pages 68–71 and stay
-outside the contents. The [inaugural cover proof](docs/reviews/Inaugural-cover.md)
-retains the [ECOS layout](docs/reviews/ECOS-cover.md) from the
-[36-page edition](docs/reviews/Profiles-36.md). The [32-page](docs/reviews/Sections-32.md)
-and [eight-page](docs/reviews/M3-closeout.md) proofs remain available from
-their recorded revisions.
+**Inside the Chip** is the [96-page editorial proof](docs/reviews/Inaugural-96.md)
+of the inaugural special. Start with the ECOS die on page 8. Explore all six
+[retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 16–51.
+Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 58
+or [draw a face](examples/face/face.py) with 192 bytes on page 84.
+Eight recurring departments sit alongside a founding letter, the R1 special,
+two independent profiles and a credits spread.
+
+The [approved cover and 72-page baseline](https://github.com/retroSoC/blit/tree/401bdba819562812e3890bc006541b95e86115f5)
+and the [36-page](docs/reviews/Profiles-36.md), [32-page](docs/reviews/Sections-32.md)
+and [eight-page](docs/reviews/M3-closeout.md) proofs remain historical references.
 
 | I want to | Start here |
 | --- | --- |
-| Read or rebuild the prototype | [Local build](#local-build) and [page guide](issues/000/README.md) |
+| Read or rebuild the proof | [Local build](#local-build) and [page guide](issues/000/README.md) |
 | Replace an article or change a picture | [Editing rehearsal](#editing-rehearsal) and [section templates](docs/SECTIONS.md) |
 | Review a proof | [Reader and editor sessions](docs/READER-REVIEW.md) and [R1 review](docs/reviews/2026-12-18-retrosoc.md) |
 | Contribute a change | [Contribution guide](CONTRIBUTING.md) and [open tasks](PLAN.md) |
@@ -48,40 +50,42 @@ python scripts/verify.py 000
 
 The first fetch verifies 49 downloads against the [issue credits](issues/000/credits.json).
 These include [38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
-the [ECOS layout](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0), nine
+[four ECOS assets](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0), six
 upstream photographs and the board image license. The files stay in ignored
 caches. Subsequent builds work offline with these caches, the pinned tools
 and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 72-page public proof with attributed photography and original diagrams |
+| `blit-000.pdf` | 96-page public proof with attributed photography and original diagrams |
 | `pages/page-*.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `70-71.png` | All 35 facing spreads |
+| `spreads/02-03.png` through `94-95.png` | All 47 facing spreads |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
 For a partial layout run `python scripts/build.py 000 --draft`. Only the
 page-count mismatch becomes a warning. Finish with the strict command.
 
-The new cover identifies Issue 000 as the planned inaugural special.
-The interior remains a prototype. The cover uses the ECOS layout and a
-line drawing based on the ECOS robot photograph with permission.
+The editorial desk targets early 2027. Issue 000 still has draft status,
+pending technical review and no publication date. Release packaging remains
+disabled. The cover uses the ECOS layout and a drawing after the robot photo.
+
 ECOS retains its rights. The optional
 [local source proof](issues/000/README.md#editions-and-reuse) stays under
 `build/000/private/`. Never publish the build directory as a whole.
 
 ### Editing rehearsal
 
-After setup, run this exercise to see how a four-page feature moves the lab.
+After setup, run this exercise to see how a longer opening moves the lab.
 
 ```sh
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies the 72-page control, the replacement feature and
-the 74-page expansion. Inspect the two enlarged crossings on page 7,
-the extension on pages 10–11 and the shifted lab on pages 60–63.
+The report identifies a 96-page control, a 96-page replacement and a
+98-page expansion. Inspect the crossing details on page 9, the extension
+on pages 12–13 and the shifted lab on pages 72–77.
+
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 
 ## Engineering workflow

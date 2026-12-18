@@ -24,9 +24,9 @@
   label(body,color:color,size:10.5pt)
   v(1.7mm)
 }
-#let landmark(title, body) = {
+#let landmark(title, body, level:1) = {
   show heading: it => body
-  heading(level:1, outlined:true,bookmarked:true,title)
+  heading(level:level, outlined:true,bookmarked:true,title)
 }
 #let leaf(id, section, name, body, paper, accent, dark, sources, note) = {
   pagebreak(weak:true)

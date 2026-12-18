@@ -5,7 +5,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from common import cli, compiler, digest, parser, read_json, write_json
+from common import cli, compiler, digest, parser, output_path, read_json, write_json
 from pdfcheck import inspect_pdf, toc_targets
 from structure import records, require
 from verify import verify
@@ -17,14 +17,19 @@ def vector_pages(reader, start, count):
 
 
 def bookmarks(reader):
-    return {b.title: reader.get_destination_page_number(b) + 1
-            for b in reader.outline if hasattr(b, "title")}
+    def entries(nodes):
+        for item in nodes:
+            if isinstance(item, list):
+                yield from entries(item)
+            else:
+                yield item.title, reader.get_destination_page_number(item) + 1
+    return dict(entries(reader.outline))
 
 
-def make_review(_):
+def make_review(args):
     from pypdf import PdfReader, PdfWriter
 
-    out = Path("build/000")
+    out = output_path("000", custom=args.out_dir)
     source = Path("issues/000/articles/retrosoc")
     info, warnings = verify("000", out)
     require(not warnings, f"Check warnings before extracting: {warnings}")
@@ -43,8 +48,8 @@ def make_review(_):
     pdf = out / "blit-000.pdf"
     original = PdfReader(pdf, strict=True)
     vector_pages(original, start, count)
-    nav = bookmarks(original)
-    require(list(nav.values()) == [start+i for i in (0, 6, 18, 24, 32, 34)],
+    nav = {k: v for k, v in bookmarks(original).items() if start <= v < start + count}
+    require(nav == {c["title"]: start+c["offset"] for c in row["chapters"]},
             f"Check R1 chapter bookmarks: {nav}")
     pages = inspect_pdf(pdf)["pages"]
     require(start in [item.get("page") for item in pages[0]["links"]], "Missing cover jump")
@@ -58,6 +63,7 @@ def make_review(_):
         figure["figure"] = label
         figure["source_url"] = url + figure["source"]
         hits = [n for n, p in enumerate(chapter, start) if label in p["text"]]
+        figure["pages"] = [start + n - 1 for n in figure["leaves"]]
         require(hits == figure["pages"], f"Check pages of {label}: {hits}")
         for n in hits:
             require(figure["creator"] in pages[n-1]["text"] and
@@ -119,4 +125,6 @@ def make_review(_):
 
 
 if __name__ == "__main__":
-    cli(parser(__doc__, issue=False), make_review)
+    p = parser(__doc__, issue=False)
+    p.add_argument("--out-dir", type=Path)
+    cli(p, make_review)

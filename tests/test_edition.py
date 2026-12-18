@@ -19,12 +19,12 @@ class Edition(unittest.TestCase):
     def test_budget_overlap_and_missing_template(self):
         for article, field, value in (
             ("briefs", "pages", 3), ("layout", "page", 5), ("classroom", "template", "feature"),
-            ("retrosoc", "in_toc", False), ("blink", "trace_offset", 4), ("cover", "title", "Another issue"),
+            ("retrosoc", "in_toc", False), ("blink", "trace_offset", None), ("cover", "title", "Another issue"),
         ):
             with self.subTest(article=article, field=field):
                 issue = read_json(ROOT / "issues/000/issue.json")
                 row = next(a for a in issue["articles"] if a["id"] == article)
-                row[field] = value
+                row[field] = row["pages"] if field == "trace_offset" else value
                 with self.assertRaises(ValueError):
                     check_plan(issue)
 

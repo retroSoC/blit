@@ -15,7 +15,7 @@
 - Design reference: the rich editorial design of Make, adapted into an original
   Blit identity and using Blit content and legally usable assets.
 - The initial eight-page prototype established the format. The expanded
-  Issue 000 has 72 pages. Regular issues set their own page budgets.
+  Issue 000 has a 96-page editorial budget. Regular issues set their own page budgets.
 
 ## Working defaults
 
@@ -66,13 +66,13 @@ real authoring need and one deterministic conversion path.
 
 ## Editorial design proof
 
-Issue **000** is planned as the inaugural special edition. Its cover
-carries that designation during editorial development. The interior and
-release metadata retain **Blit Prototype 0** until final approval. The
-current packaging tool still excludes 000. The [page guide](../issues/000/README.md) lists the
-72-page allocation including the R1 Product Spotlight and two unlisted brand profiles. Choose one Cover Story per issue. Keep the eight
-[reporting formats](SECTIONS.md) independent of their subjects. Each
+Issue **000** is the planned inaugural special. Its [current proof](reviews/Inaugural-96.md)
+is under editorial review. The [page guide](../issues/000/README.md)
+lists the founding letter, eight [reporting formats](SECTIONS.md), one
+R1 Product Spotlight, two unlisted brand profiles and credits. Any
 department can cover silicon, AI, algorithms, embedded systems or robotics.
+Choose one Cover Story per issue. Keep the production status at `prototype`
+until the issue is approved and frozen. Release packaging still excludes 000.
 
 Use user-supplied articles first. Otherwise write complete, sourced teaching
 material and identify it as prototype content. A conceptual circuit may be

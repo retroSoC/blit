@@ -8,6 +8,7 @@
 #let rtl = read("/" + a.example.rtl).trim()
 #let bench = read("/" + a.example.testbench)
 #leaf[
+  #bookmark(a)
   #opener(a)
   #intro[A clock can tick millions of times before you see a light change. Build a divider and watch it slow down, one simulated edge at a time.]
   #v(3mm)
@@ -136,4 +137,70 @@
   #v(3mm)
   #strip([Pass or fail?], [A deliberately late counter   /   see page #page-ref("agent-harness",offset:2)],fill:marine)
   #links("icarus")
+]
+
+#pagebreak(weak:true)
+#leaf[
+  #brush([Break it, then fix it],size:36pt)
+  #v(4mm)
+  #intro[You have a passing divider. Can you recognize a failure from just one line of output?]
+  #v(4mm)
+  #let trial = json("../assets/tools/bench.json")
+  #instruction(7,[Write a prediction])
+  #pair([
+    With HALF set to four, list the old count seen by the circuit at the first four active rising edges. Circle the edge on which you expect the LED to change. The first old count is zero.
+  ],[
+    Now imagine that the comparator waits for four. Before running the test write down the first edge that can distinguish those two choices. What will the counter read one nanosecond later?
+  ])
+  #v(4mm)
+  #pair(
+    kit([Published condition],code(trial.original)),
+    kit([Temporary edit],code(trial.mutation)))
+  #v(5mm)
+  #instruction(8,[Run both experiments])
+  These commands use the repository root. You need Python, Yosys and Icarus Verilog with its runtime. The second command builds the modified source in a temporary directory.
+  #v(2mm)
+  #code-panel("python scripts/check_examples.py 000\npython examples/blink/probe.py")
+  #v(4mm)
+  #code-panel(trial.failures.join("\n"),title:[First failing sample from each edited run])
+  #v(4mm)
+  #instruction(9,[Read from the right])
+  #pair([
+    The last two numbers are the expected count and LED state. The middle line says the output should already be high at edge four. The counter still holds four instead of zero. That points us back to the condition.
+  ],[
+    The probe expects all three edited runs to fail. The ordinary lab expects all three originals to pass. Repeat the first command. If it now fails, check which file you edited before changing the bench.
+  ])
+  #v(1fr)
+  #strip([Keep the evidence],[The harness story starts on page #page-ref("agent-harness")],fill:marine)
+]
+#pagebreak(weak:true)
+#leaf[
+  #brush([From simulation to hardware],size:29pt)
+  #v(4mm)
+  #intro[Prepare a one-page board plan. Leave a blank wherever the schematic or a device document still has to answer a question.]
+  #v(4mm)
+  #instruction(10,[Find three nets])
+  #table(columns:(24mm,1fr,1fr),inset:2.3mm,stroke:none,fill:(x,y)=>if y==0 {marine} else if calc.odd(y){white},
+    ..("RTL port","Find in the board files","Record before mapping").map(t=>label(t,color:white)),
+    code("clk"),[Oscillator and clock path],[Frequency and period],
+    code("rst"),[Push button or supervisor],[Polarity and synchronization],
+    code("led"),[Indicator and resistor],[Active level and I/O bank])
+  #v(4mm)
+  #pair([
+    #subhead([Pick the target],color:marine)
+    This Verilog design needs programmable logic or a silicon design flow. A microcontroller board runs software. An LED on a Pico is a useful comparison for what the user sees, but a Pico firmware image cannot configure an FPGA.
+
+    For an FPGA, match the board revision to its schematic and constraints. Check the pin names, voltage standard, output drive and current limit against the exact device and circuit.
+  ],[
+    #subhead([Count again],color:marine)
+    A 10 ns test clock makes our waveform short enough to inspect. It says nothing about the oscillator on your desk. For one visible cycle per second, divide the board clock frequency by two to obtain HALF in clock ticks.
+
+    A mechanical button may bounce or change between edges. Plan the input conditioning and reset synchronization for the chosen board before using it to control a synchronous circuit.
+  ])
+  #v(5mm)
+  #kit([A result a second person could repeat])[
+    Record the board revision, constraints, clock source, divider parameter and programming tool. Save the build report. If you later measure a period, keep the instrument settings and trace with it. This issue records simulated LED transitions and a separate ASIC implementation exercise.
+  ]
+  #v(1fr)
+  #small[Next   /   #footlink("hardware")[Read the ECOS board on page #page-ref("hardware")]. Use its markings to build a list of questions for the schematic.]
 ]

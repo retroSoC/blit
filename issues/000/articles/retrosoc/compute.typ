@@ -1,6 +1,6 @@
 #import "style.typ": *
 
-#chart(14,"r1-spec-compute",[Choosing the right compute engine])[
+#chart(5,"r1-spec-compute",[Choosing the right compute engine])[
   #signpost([Give every core a job])
   A camera doorbell sleeps most of the time. When someone presses the switch, it has to capture an image and ring the bell. Add a network service that keeps a searchable archive. Which task justifies a second CPU?
 
@@ -16,7 +16,7 @@
   #signpost([One more question])
   What if the archive is on a remote server? A smaller device might handle acquisition and leave the searchable index elsewhere. Moving a software boundary can change your choice of processor without changing a single pixel.
 ]
-#chart(15,"r1-spec-compute",[A big number needs a workload], pro:true)[
+#chart(6,"r1-spec-compute",[A big number needs a workload], pro:true)[
   #signpost([Challenge the chart],color:brass)
   Suppose you are editing a sound recording. A filter can split samples into blocks. Updating the waveform on screen can run independently. Moving a playhead in response to a click still has to feel immediate.
 

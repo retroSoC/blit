@@ -1,9 +1,9 @@
 #import "style.typ": *
 
-#sheet-r(16,[02   /   TINY Gen1],dark:true,reading:("docs/ip/tiny-soc.md",[TINY design contract]))[
+#sheet-r(7,[02   /   TINY Gen1],dark:true,reading:("docs/ip/tiny-soc.md",[TINY design contract]))[
   #signpost([In development   /   Compact control MCU],color:orchid)
   #v(4mm)
-  #landmark("R1 TINY — Small by design")[#deck([Small by design],size:53pt,color:white)]
+  #chapter-mark(6)[#deck([Small by design],size:53pt,color:white)]
   #v(5mm)
   #pair([
     #portrait(0,83mm)
@@ -35,7 +35,7 @@
     ])
   ])
 ]
-#sheet-r(17,[TINY   /   At a glance],reading:("docs/ip/tiny-ics55-platform.md",[Platform notes]))[
+#sheet-r(8,[TINY   /   At a glance],reading:("docs/ip/tiny-ics55-platform.md",[Platform notes]))[
   #deck[Let the peripherals do it]
   #v(3mm)
   #intro[Set up a transfer, do something else, then collect the result. That rhythm explains the curious mix of blocks on this MCU.]
@@ -59,7 +59,7 @@
   #v(2mm)
   #intro(size:11pt)[Bench question   /   After a transfer, which event proves the final word arrived? Keep that question open as you turn the page.]
 ]
-#sheet-r(18,[TINY   /   The fabric],reading:("rtl/tiny/integration/soc_topology.json",[RTL topology]))[
+#sheet-r(9,[TINY   /   The fabric],reading:("rtl/tiny/integration/soc_topology.json",[RTL topology]))[
   #deck[Inside a tiny MCU]
   #v(2mm)
   #pic("tiny-soc-functional")
@@ -71,7 +71,7 @@
     Clock, reset and interrupt state matter just as much as the address. A disabled block cannot respond the way your driver expects. Find the RCU before blaming the data path.
   ])
 ]
-#sheet-r(19,[TINY   /   Address decoding],reading:("docs/ip/tiny-soc.md",[Memory contract]))[
+#sheet-r(10,[TINY   /   Address decoding],reading:("docs/ip/tiny-soc.md",[Memory contract]))[
   #deck[Where does a write go?]
   #v(3mm)
   #grid(columns:(60mm,1fr),gutter:5mm,
@@ -96,7 +96,7 @@
   #align(center,detail("dma",28.4,148,123,26.8,128mm))
   #note[*DMA detail.* Follow the write grant to the response on the right. The eight channels share a single AXI master.]
 ]
-#chart(20,"r1-spec-memory",[Memory changes everything])[
+#chart(11,"r1-spec-memory",[Memory changes everything])[
   #signpost([Room for a second frame])
   Two sampled frames from our example occupy 76,800 bytes before padding. That leaves 54,272 bytes in TINY’s SRAM for everything else, assuming no other reservations. A linker map tells you how much is really free.
 
@@ -112,7 +112,7 @@
   #signpost([On the linker map])
   Find the end of static data and the space set aside for the stack. Now mark both frame buffers at their aligned addresses. If the intervals overlap, change the resolution or the placement before changing the code that copies pixels.
 ]
-#chart(21,"r1-spec-memory",[Capacity is only half the story],pro:true)[
+#chart(12,"r1-spec-memory",[Capacity is only half the story],pro:true)[
   #signpost([The waiting game],color:brass)
   Imagine a graphics routine reading a texture. A nearby cache can satisfy repeated accesses quickly. A stream that walks through fresh data may spend most of its time waiting for the memory controller.
 

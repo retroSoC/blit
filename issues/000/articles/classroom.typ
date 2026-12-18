@@ -4,7 +4,9 @@
 #let leaf = department.with(issue.id, a)
 #import "../assets/classroom/maps.typ": trace, maze
 #let program = read("/"+a.program)
+#let route-script = read("/"+a.evidence.first())
 #leaf[
+  #bookmark(a)
   #label([Lesson 01     /     Graph search],color:teal,size:12pt)
   #v(3mm)
   #opener(a)
@@ -37,8 +39,8 @@
     #subhead([Distance still to go],color:teal)
     Count the horizontal moves between a square and G. Add the vertical moves. That sum is the Manhattan distance, our estimate *h*. It tells us how far we would have to walk if all the walls disappeared.
   ],[
-    #picture("pixels", width:100%,height:39mm)
-    #caption("B",color:teal)[The same idea works for a sprite moving one pixel at a time on a display.]
+    #maze(15,unit:5.2)
+    #caption("B",color:teal)[Processed cells and the frontier after 15 visits. The orange marks are still waiting.]
     #v(2mm)
     Here the goal sits at (9, 3). At (3, 3) you have spent three steps and still need at least six. The route through this square therefore costs at least nine.
 
@@ -128,4 +130,87 @@
       Open (4, 3) in a copy. Predict the cost before running it. You can now go straight to the second barrier. The trip up and back still adds four moves to the nine horizontal ones. Check for a total of thirteen.
     ]
   ])
+]
+
+#pagebreak(weak:true)
+#leaf[
+  #lesson([From robot paths to chip routing],size:26pt)
+  #intro[Imagine a second map floating just above the first. Where would you pay to change floors?]
+  #v(4mm)
+  #let demo = json("../assets/classroom/layers.json")
+  #let board(layer,trip) = {
+    let unit = 6.6mm
+    block(width:66mm,height:46.2mm)[
+      #for y in range(7) {
+        for x in range(10) {
+          let k = (x,y)
+          let via = k in demo.portals
+          let taken = (x,y,layer) in trip.path
+          let occupied = layer==0 and k in trace.walls
+          let c = if occupied {ink} else if taken {if layer==0 {teal} else {rgb("#ef8131")}} else {rgb("#d1e8e3")}
+          point(x*6.6,y*6.6,rect(width:unit - .35mm,height:unit - .35mm,fill:c,inset:0pt,
+            align(center+horizon,if via {circle(radius:1.6mm,fill:white,stroke:1.2pt+ink)}
+              else if layer==0 and k==trace.path.first(){label([S],color:white)} else if layer==0 and k==trace.path.last(){label([G],color:white)})))
+        }
+      }
+    ]
+  }
+  #let trip = demo.runs.first()
+  #pair(board(0,trip),board(1,trip))
+  #caption([E   /   Computed projection],color:teal)[The lower sheet has the original walls. The upper one is clear. Rings at (2, 3) and (8, 3) are the only legal sites for a via in this puzzle.]
+  #v(5mm)
+  #pair([
+    #task("04","Add a coordinate")[
+      A rover at (2, 3) used to be in exactly one place. Give the route a layer number and suddenly (2, 3, 0) and (2, 3, 1) describe different states. The points share a drawing coordinate. To connect them you have to pay a vertical step.
+
+      Start on layer zero, walk two spaces, go up, cross six spaces and come back down. One more horizontal step reaches the target. Count the two vias separately.
+    ]
+  ],[
+    #task("05","Price the shortcut")[
+      Give a planar move a cost of one. Each layer change now costs #trip.price. Our search finds #trip.moves planar moves and #trip.vias.len() changes. Their combined cost is #trip.cost. Compare that with #trace.cost on the original map.
+
+      The Manhattan estimate still works here. Even on the other layer, reaching the destination requires at least the remaining horizontal and vertical distance in the plane.
+    ]
+  ])
+  #v(1fr)
+  #panel([A second traveler],fill:rgb("#ffd9ae"))[
+    Put a second line on the same upper track. If the track has capacity for one signal, decide which net keeps it. The individual shortest paths now compete for the same resource.
+  ]
+]
+#pagebreak(weak:true)
+#leaf[
+  #lesson([When a detour wins])
+  #let demo = json("../assets/classroom/layers.json")
+  #let trip = demo.runs.last()
+  #pair([
+    #maze(trace.steps.len(),route:true)
+    #caption([F   /   One layer],color:teal)[The original path remains available in the two-layer puzzle.]
+  ],[
+    #task("06","Raise the price")[
+      Each via now costs #trip.price. A direct run across the top would cost 9 + 2 × #trip.price. That exceeds the price of walking around the walls. The least expensive path stays on layer zero.
+
+      Try a price of four. Here the detour and shortcut tie. The particular route printed by the heap can depend on its tie rule.
+    ]
+  ])
+  #v(5mm)
+  #table(columns:(1fr,1fr,1fr,1fr),stroke:none,inset:2mm,fill:(x,y)=>if y==0 {rgb("#b3e3d6")} else {white},
+    [*Via price*],[*Planar steps*],[*Changes*],[*Cost*],
+    ..demo.runs.map(t=>(str(t.price),str(t.moves),str(t.vias.len()),str(t.cost))).flatten())
+  #v(4mm)
+  #task("07","Replay it")[
+    Run both cases, then ask for the tie. Each point in the printed path is an x coordinate, a y coordinate and a layer. A change of layer at the same x and y is a paid via.
+  ]
+  #v(2.5mm)
+  #code-panel("python "+a.evidence.first()+"\npython "+a.evidence.first()+" --via 4")
+  #v(1.5mm)
+  #small[Source   /   #code(route-script.split("\n").find(l=>l.starts-with("PORTALS =")))]
+  #v(4mm)
+  #pair([
+    #subhead([From a path to a net],color:teal)
+    A real router must respect track directions, widths, spacing and legal via patterns. A net can have several sinks. The job may involve connecting a tree rather than finding a path between two endpoints.
+  ],[
+    #subhead([Find the evidence],color:teal)
+    Our grid is an analogy. Turn to the #footlink("tools")[next story] for real geometry. Notice how the dense wires share a small area. Which of the toy rules would fail first if we tried to describe that picture?
+  ])
+  #links("flow","star")
 ]

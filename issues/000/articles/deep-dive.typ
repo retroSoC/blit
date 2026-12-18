@@ -4,9 +4,16 @@
 #let leaf = department.with(issue.id, a)
 #import "../assets/deep-dive/loop.typ": pipeline,divergence
 #let data = json("../assets/tools/bench.json")
+#let fault-source = read("/" + a.program).split("\n").find(s=>s.contains("good, late ="))
+#assert(fault-source != none and fault-source.contains(data.original) and fault-source.contains(data.mutation),
+  message:"Re-run the mutation probe before quoting its output.")
 #leaf(night:true)[
+  #bookmark(a)
   #set text(fill:white,size:10pt)
-  #opener(a)
+  #display(33pt,[HOW AN RTL VERIFICATION],color:white)
+  #v(1.5mm)
+  #display(32pt,[HARNESS CATCHES A BUG],color:signal)
+  #v(4mm)
   #intro[A divider can compile, run and blink at the wrong rate. What should an automated assistant be allowed to call a success?]
   #v(4mm)
   #pipeline
@@ -133,4 +140,69 @@
   #rule(color:navy)
   #v(1.2mm)
   #small[*Scope*   This example demonstrates the harness around a possible agent. It gives no performance estimate for any model, benchmark suite or fabricated device.]
+]
+
+#pagebreak(weak:true)
+#leaf(night:true)[
+  #set text(fill:white,size:10pt)
+  #label([Replay   /   A controlled fault],color:signal,size:12pt)
+  #v(3mm)
+  #display(39pt,[FOUR THINGS TO SAVE],color:white)
+  #v(3mm)
+  #intro[A reviewer should be able to challenge the verdict without trusting the person or program that made the change.]
+  #v(5mm)
+  #let log(title,mark,words) = {
+    rule(color:signal)
+    v(2.5mm)
+    grid(columns:(32mm,1fr),gutter:4mm,
+      display(18pt,title,color:signal),[
+        #text(font:mono,size:9pt,fill:white,mark)
+        #v(2mm)
+        #words
+      ])
+    v(7mm)
+  }
+  #log([TASK],[HALF = 4   /   first high on edge 4],[
+    Count active rising edges after a sampled reset. Keep a record of the reset sequence and when the testbench reads the outputs. Keep the stimulus identical between builds.
+  ])
+  #log([PATCH],fault-source.trim(),[
+    The probe copies the divider to a temporary directory and changes one predicate. The original file and the reference test never change. This is a deliberately injected fault.
+  ])
+  #log([TEST],data.failures.at(1),[
+    Icarus runs the edited design against the same reference. Save the parameter and the complete first mismatch. A compiler error would have stopped us before any edge could provide this evidence.
+  ])
+  #log([VERDICT],[Reject edit   /   restore baseline],[
+    Run the published source again with the same clock and parameter. The normal lab must pass independently. Then vary the parameter. A fix tailored to edge four might still fail with one or seven.
+  ])
+  #v(1fr)
+  #label([Test record   /   Blit Editorial Team],color:signal)
+  #v(1.5mm)
+  #small[This replay uses deterministic source mutation and simulation. No model made the edit. Use it as a test for a future agent integration.]
+]
+#pagebreak(weak:true)
+#leaf[
+  #display(35pt,[WHAT WOULD FOOL IT?])
+  #v(3mm)
+  #intro[Try reviewing the testbench as if it were the only part of the design that might be wrong.]
+  #v(5mm)
+  #chapter("08","Find the observation point")
+  #let bench = read("/"+item("blink").example.testbench).split("\n")
+  #let n = bench.position(line=>line.contains("task check"))
+  #code-panel(bench.slice(n,n+9).map(line=>line.slice(4)).join("\n"),title:[Excerpt from the fixed SystemVerilog bench])
+  #v(4mm)
+  #pair([
+    #chapter("09","Change a premise")
+    Read a register before the simulator has applied its scheduled update. The result can look like a one-cycle failure even if the counter is correct. That is why the bench waits after the rising edge. A different time unit or a much shorter clock would call for another sampling review.
+
+    The bench also examines the internal count. Ask which parts of its verdict should survive if someone substitutes a countdown implementation.
+  ],[
+    #chapter("10","Keep a second test")
+    A loop can overfit a short test without solving the task. Save at least one input that exercises a different behavior. For this divider try asserting reset when the output is already high. The ordinary lab includes precisely that case.
+
+    A clean result still belongs to the tests you ran. An engineer must decide whether the interface covers reset, startup, parameter range and the failure behavior that matters on the board.
+  ])
+  #v(1fr)
+  #band([Build the reference first],[
+    Turn to page #page-ref("blink",offset:2) for the source and page #page-ref("blink",offset:4) for the repair exercise. Preserve the unedited output beside the first failure.
+  ])
 ]

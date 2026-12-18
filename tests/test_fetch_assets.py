@@ -69,6 +69,6 @@ class InsertPlan(unittest.TestCase):
     def test_profiles_stay_paired_and_outside_the_index(self):
         for change in (dict(in_toc=True), dict(pages=1), dict(id="unknown")):
             issue = read_json("issues/000/issue.json")
-            issue["articles"][-2].update(change)
+            next(row for row in issue["articles"] if row["id"] == "xuantie").update(change)
             with self.assertRaisesRegex(ValueError, "brand spread|XuanTie"):
                 check_plan(issue)
