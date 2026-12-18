@@ -1,21 +1,25 @@
 # Issue 000 review session
 
-For the reader session, use only a verified public 36-page proof. Do not circulate private
+For the reader session, use only a verified public 72-page proof. Do not circulate private
 images, synthetic stress cases or comparison PDFs. Obtain permission before
 sharing a proof or contacting anyone. This form does not count as feedback.
 
-## Current 36-page proof
+## Current 72-page proof
 
 Review the entire new issue together. Identify each department first from
-its composition. Check the two-page contents against starts 04, 06, 10, 14,
-18, 22, 26 and 30. Confirm that the hero opens 06. Follow the cross-reference
-from page 9 to the KLayout view on 17. Examine each of the 17 spreads and
+its composition. Check the two-page contents against starts 04, 06, 10, 46,
+50, 54, 58, 62 and 66. Confirm that the hero opens 06. Follow the cross-reference
+from page 9 to the KLayout view on 53. Examine each of the 35 spreads and
 both covers, then record the tested revision and file hash.
 
-For pages 32–35, locate each linked photo source and try the website codes.
+Follow the R1 cover teaser to 10. Check the roadmap on 12, pin 35 on 29
+and the MINI architecture on 35. Open a linked figure credit and distinguish
+reference packaging from released dimensions.
+
+For pages 68–71, locate each linked photo source and try the website codes.
 Check that the captions distinguish historical server scenes and the TH1520
 example from the products under discussion. The two profiles have no index
-rows. The colophon and the credit reference on page 2 should agree on 36.
+rows. The colophon and the credit reference on page 2 should agree on 72.
 
 ## Capture one observation per reviewer
 
@@ -28,7 +32,7 @@ Use a pseudonym. Separate direct observations from proposed changes.
 | Start from the contents and navigate to a feature and the lab | Expected and actual physical page, confusion or delay |
 | Read a spread at screen width and then a single page | Column order, line length, reading distance and zoom changes |
 | Follow an illustration and its caption on pages 6–9 | Whether the reader can match the detail to the source figure |
-| Follow the listing and timing panel on pages 24–25 | Smallest unreadable label, line or symbol and zoom needed |
+| Follow the listing and timing panel on pages 60–61 | Smallest unreadable label, line or symbol and zoom needed |
 | Inspect the closing credits | Contrast, hierarchy and clarity of reuse notes |
 
 For each problem record page or spread, region, action, observed result,
@@ -47,7 +51,7 @@ supply reader responses.
 ## Local editor session for the rehearsal
 
 Keep this separate from the public session. Use the [strict rehearsal](PRODUCTION.md#editorial-rehearsal)
-from the same checkout. Only the editor reviews the 36- and 38-page trial PDFs locally.
+from the same checkout. Only the editor reviews the 72- and 74-page trial PDFs locally.
 Do not send the rehearsal, stress cases or comparison output to readers.
 Record the outer source revision and the rehearsal PDF hash separately.
 
@@ -56,8 +60,8 @@ Record the outer source revision and the rehearsal PDF hash separately.
   Ask the editor what evidence distinguishes a crossing from a connection.
 - Read pages 8–11 of the expanded trial in sequence. Check that the change of view, hierarchy
   exercise and prediction table follow from the opening without a gap.
-- Check the divider listing and its step on 26, the waveform on 27 and the
-  reference back to 27 on page 38.
+- Check the divider listing and its step on 62, the waveform on 63 and the
+  reference back to 63 on page 74.
 
 ## Disposition
 

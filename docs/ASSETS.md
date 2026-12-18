@@ -19,7 +19,7 @@ Prefer editable originals under 100 KiB. Review the reuse and editing value
 of larger files. A new Git blob above 1 MiB requires a reviewed path, digest
 and reason for an original source or pinned engineering dependency. Size
 exceptions cannot admit photos, external assets or unfinished masters.
-Prepare a lighter publication export above 10 MiB. First-party JPEG and PNG
+Prepare a lighter publication export above 10 MiB. First-party JPEG, PNG and approved SVG
 exports may be at most 64 MiB each. Keep the existing font manifest and
 notices. The approved Issue 000 sources stay in place.
 
@@ -104,11 +104,20 @@ each record. The following illustrative record describes a synthetic target.
 
 Review both disclosure and file distribution before setting the two
 rights fields. Use lowercase ASCII names, digits, hyphens or underscores,
-with a JPEG or PNG extension. Keep IDs stable. The checker rejects metadata
+with a JPEG, PNG or SVG extension. Keep IDs stable. For raster images the checker rejects metadata
 containers including EXIF and text comments. It reads the actual image,
 checks dimensions and caps single-frame exports at 64 megapixels. Strip
 metadata in the editorial export process. Inspect the pixels for sensitive
 content and check attribution yourself.
+
+First-party SVG is limited to passive, self-contained Typst exports.
+Keep an explicit positive width, height and viewBox. The inspector allows
+outlined glyphs, internal references, clipping paths and gradients. The
+R1 roadmap's pinned upstream citations are navigation links only. Scripts,
+embedded images, fonts, remote resources, stylesheets, foreign objects and
+nested SVG documents fail validation. The public web allowlist is unchanged.
+Retain the upstream license and attribution references. A private proof
+does not clear files for upload or publication.
 
 ```sh
 python scripts/prepare_assets.py check --issue 998 --input <batch>
@@ -204,4 +213,4 @@ temporary checkout. It must fail if either release is unavailable. It restores
 the first version into a third checkout without networking and checks the
 page pixels. The ordinary PR workflow runs the local exercise, which cannot
 substitute for anonymous hosted verification. Neither mode changes Issue 000
-or adds files to its 56-file package.
+or adds files to its 110-file package.

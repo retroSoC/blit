@@ -58,5 +58,5 @@
   #v(1fr)
   #rule(color:lilac)
   #v(1.6mm)
-  #text(size:9pt)[Original Blit prose, captions and artwork use #text(weight:700,fill:gold,link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0]). Credit the source and identify changes. Templates, scripts and executable examples use *MIT*. Third-party works retain their own terms. See #code[LICENSING.md].]
+  #text(size:9pt)[Original Blit prose, captions and artwork use #text(weight:700,fill:gold,link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0]). Credit the source and identify changes. Templates, scripts and executable examples use *MIT*. R1 figures © retroSoC / ECOS Team, used by permission. Upstream terms apply. See #code[LICENSING.md].]
 ]

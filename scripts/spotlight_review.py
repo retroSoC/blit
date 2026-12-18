@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: MIT
+"""Verify the public R1 proof, then extract the article and full-size source plates."""
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+
+from common import cli, compiler, digest, parser, read_json, write_json
+from pdfcheck import inspect_pdf, toc_targets
+from structure import records, require
+from verify import verify
+
+
+def vector_pages(reader, start, count):
+    for i in range(start - 1, start - 1 + count):
+        require(not reader.pages[i].images.keys(), f"Unexpected PDF image on page {i+1}")
+
+
+def bookmarks(reader):
+    return {b.title: reader.get_destination_page_number(b) + 1
+            for b in reader.outline if hasattr(b, "title")}
+
+
+def make_review(_):
+    from pypdf import PdfReader, PdfWriter
+
+    out = Path("build/000")
+    source = Path("issues/000/articles/retrosoc")
+    info, warnings = verify("000", out)
+    require(not warnings, f"Check warnings before extracting: {warnings}")
+    spec = read_json(source / "spotlight.json")
+    issue, active, _ = records("000", "public")
+    by_id = {a["id"]: a for a in active}
+    for item in spec["figures"]:
+        release = by_id["retrosoc-" + item["id"]]
+        item["asset_id"] = release["id"]
+        item["release_url"] = release["source_url"]
+        for key in ("title", "creator", "sha256", "size_bytes", "license", "license_url",
+                    "release_tag", "download_url", "path"):
+            item[key] = release[key]
+    row = next(a for a in issue["articles"] if a["template"] == "spotlight")
+    start, count = row["page"], row["pages"]
+    pdf = out / "blit-000.pdf"
+    original = PdfReader(pdf, strict=True)
+    vector_pages(original, start, count)
+    nav = bookmarks(original)
+    require(list(nav.values()) == [start+i for i in (0, 6, 18, 24, 32, 34)],
+            f"Check R1 chapter bookmarks: {nav}")
+    pages = inspect_pdf(pdf)["pages"]
+    require(start in [item.get("page") for item in pages[0]["links"]], "Missing cover jump")
+    chapter = pages[start-1:start-1+count]
+    require(all(not p["outside"] and spec["credit"] in p["text"] for p in chapter),
+            "Missing page credit or misplaced text in R1")
+    url = spec["repository"] + "/blob/" + spec["commit"] + "/"
+    inventory = {**spec, "issue": "000", "start": start, "pdf_sha256": info["pdf_sha256"]}
+    for i, figure in enumerate(inventory["figures"], 1):
+        label = f"Fig. {i:02}"
+        figure["figure"] = label
+        figure["source_url"] = url + figure["source"]
+        hits = [n for n, p in enumerate(chapter, start) if label in p["text"]]
+        require(hits == figure["pages"], f"Check pages of {label}: {hits}")
+        for n in hits:
+            require(figure["creator"] in pages[n-1]["text"] and
+                    figure["source_url"] in [link.get("url") for link in pages[n-1]["links"]],
+                    f"Missing credit for {label} on page {n}")
+
+    dest = out / "review"
+    dest.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=out) as tmp:
+        work = Path(tmp)
+        plates = work / "retrosoc-plates.pdf"
+        article = work / "retrosoc-feature.pdf"
+        args = [str(compiler()[0]), "compile", "--root", ".", "--font-path", "fonts",
+                "--ignore-system-fonts", "--ignore-embedded-fonts", "--creation-timestamp",
+                str(info["timestamp"]), str(source / "plates.typ"), str(plates)]
+        run = subprocess.run(args, text=True, capture_output=True, encoding="utf8")
+        require(not run.returncode and not run.stderr, run.stderr)
+        full = PdfReader(plates, strict=True)
+        require(len(full.pages) == len(spec["figures"]), "Unexpected plate count")
+        vector_pages(full, 1, len(full.pages))
+        require([p.title for p in full.outline] == [f["title"] for f in spec["figures"]],
+                "Out-of-order figure companion")
+        writer = PdfWriter()
+        writer.append(original, pages=(start-1, start-1+count))
+        writer.add_metadata({"/Title": row["title"], "/Subject": "Blit local editorial proof"})
+        writer.write(str(article))
+        excerpt = PdfReader(article, strict=True)
+        require(len(excerpt.pages) == count and
+                bookmarks(excerpt) == {title: n-start+1 for title, n in nav.items()},
+                "Extracted pages or bookmarks changed")
+        vector_pages(excerpt, 1, count)
+        proof = inspect_pdf(article)["pages"]
+        for a, b in zip(chapter, proof):
+            require(a["text"] == b["text"], "Article text changed during extraction")
+            links = [dict(link, page=link["page"]-start+1) if "page" in link else link
+                     for link in a["links"]]
+            require(links == b["links"], "Extracted link or destination changed")
+
+        words = sum(len(re.findall(r"[A-Za-z0-9]+(?:[’-][A-Za-z]+)*",
+                        p["text"].split("MONTHLY", 1)[-1].split(spec["credit"], 1)[0]))
+                    for p in chapter)
+        result = dict(scope="public-proof", issue=info["issue"], revision=info["revision"],
+                      dirty=info["dirty"], issue_pages=info["pages"], start=start, length=count,
+                      pages_png=len(list((out / "pages").glob("*.png"))),
+                      facing_pairs=len(list((out / "spreads").glob("*.png"))),
+                      core_files=len(info["outputs"])+1, warnings=warnings,
+                      contents=toc_targets(pages), bookmarks=nav, figures=len(full.pages),
+                      approximate_words_including_headings_and_commands=words,
+                      pdf_sha256=info["pdf_sha256"], article_sha256=digest(article),
+                      plates_sha256=digest(plates), upstream=spec["commit"],
+                      raster_images_in_article=0, raster_images_in_companion=0,
+                      upstream_simulations_run=False, magazine_released=False)
+        require(digest(pdf) == info["pdf_sha256"], "Proof changed during review")
+        for item in [article, plates]:
+            item.replace(dest / item.name)
+        write_json(dest / "source-inventory.json", inventory)
+        write_json(dest / "verification.json", result)
+    return dict(message=f"Verified article and {len(full.pages)} source plates in {dest}", **result)
+
+
+if __name__ == "__main__":
+    cli(parser(__doc__, issue=False), make_review)

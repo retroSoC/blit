@@ -7,14 +7,14 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 36,
+  "expected_pages": 72,
   "publication_date": null,
   "authors": [
     {
       "id": "prototype",
       "credit": "Blit editorial prototype",
       "role": "AI-assisted text, diagrams and examples",
-      "review": "Human review of this edition pending"
+      "review": "Editorial proof reviewed 18 December 2026"
     }
   ],
   "articles": [
@@ -80,9 +80,27 @@
       "break_after": 1
     },
     {
+      "id": "retrosoc",
+      "file": "articles/retrosoc/main.typ",
+      "section": "Product Spotlight",
+      "template": "spotlight",
+      "title": "The retroSoC R1 Family",
+      "deck": "Six designs, two working profiles and a watch with a pin shortage.",
+      "author": "prototype",
+      "in_toc": true,
+      "pages": 36,
+      "topics": [
+        "RISC-V",
+        "MCU",
+        "Linux",
+        "Packaging"
+      ],
+      "page": 10
+    },
+    {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 10,
+      "page": 46,
       "pages": 4,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -100,7 +118,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 14,
+      "page": 50,
       "pages": 4,
       "title": "Three Tools, One Chip",
       "section": "Tool Bench",
@@ -116,7 +134,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 18,
+      "page": 54,
       "pages": 4,
       "title": "How an RTL Agent Checks Its Work",
       "section": "Deep Dive",
@@ -134,7 +152,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 22,
+      "page": 58,
       "pages": 4,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -158,7 +176,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 26,
+      "page": 62,
       "pages": 4,
       "title": "A Tour of Raspberry Pi Pico",
       "section": "Hardware Tour",
@@ -174,7 +192,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 30,
+      "page": 66,
       "pages": 2,
       "title": "Robots You Can Build",
       "section": "Community Builds",
@@ -190,7 +208,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 32,
+      "page": 68,
       "pages": 2,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -206,7 +224,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 34,
+      "page": 70,
       "pages": 2,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -222,7 +240,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 36,
+      "page": 72,
       "pages": 1,
       "title": "Join the Workbench",
       "section": "Colophon",

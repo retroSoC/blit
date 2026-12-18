@@ -53,6 +53,10 @@ def check_plan(issue, *, before_inserts=False):
                 and [r["template"] for r in rows[-3:]] == [*inserts, "back-cover"],
                 "Expected SpacemiT and XuanTie between Community Builds and the back cover")
     sections = [r for r in rows if r["in_toc"]]
+    if len(sections) > 2 and sections[2]["template"] == "spotlight":
+        require(sections[2]["id"] == "retrosoc" and sections[1]["template"] == "feature",
+                "Product Spotlight must follow the cover story")
+        sections.pop(2)
     kinds = {"briefs", "feature", "classroom", "tools", "deep-dive", "workshop", "hardware", "community"}
     require(len(sections) == 8 and {r["template"] for r in sections} == kinds,
             "Expected the eight distinct Issue 000 sections")
@@ -71,9 +75,12 @@ def records(number, edition, *, historical=False):
     require(type(count) is int and count > 0, "Invalid expected page count")
     legacy = historical and count == 8 and "cover_story" not in issue
     before_inserts = historical and count == 32
+    has_spotlight = any(row.get("template") == "spotlight" for row in issue["articles"])
     if number == "000" and not legacy:
-        require((count == 36 or before_inserts) and issue["language"] == "en" and issue["status"] == "prototype",
-                "Issue 000 requires 36 English prototype pages")
+        prior = historical and (count == 36 or before_inserts) and not has_spotlight
+        require((prior or (count == 72 and has_spotlight)) and
+                issue["language"] == "en" and issue["status"] == "prototype",
+                "Issue 000 requires 72 English prototype pages including the R1 spotlight")
     if "cover_story" in issue or (number == "000" and not legacy):
         check_plan(issue, before_inserts=before_inserts)
     articles = issue["articles"]
@@ -85,6 +92,21 @@ def records(number, edition, *, historical=False):
     require(articles and articles[0]["page"] == 1, "First article must start on the cover")
     for name in ("main.typ", "issue.json", "credits.json"):
         required.add(file(directory / name, directory))
+    vectors = {}
+    if has_spotlight:
+        chapter = directory / "articles/retrosoc"
+        path = file(chapter / "spotlight.json", chapter)
+        required.add(path)
+        spec = read_json(path)
+        entry = next(row for row in articles if row["template"] == "spotlight")
+        require(spec["schema_version"] == 1 and len(spec["figures"]) == 38
+                and re.fullmatch("[a-f0-9]{40}", spec["commit"])
+                and spec["repository"] == "https://github.com/retroSoC/retroSoC"
+                and entry["pages"] == 2 * len(spec["spreads"]), "Invalid R1 source or budget")
+        for part in ["style.typ", *spec["parts"]]:
+            required.add(file(chapter / part, chapter))
+        index(spec["figures"], "R1 figure")
+        vectors = {"retrosoc-" + f["id"]: f for f in spec["figures"]}
     previous = 0
     for entry in articles:
         page = entry["page"]
@@ -151,8 +173,19 @@ def records(number, edition, *, historical=False):
             require(Path(path).stat().st_size == asset["size_bytes"], f"Asset size mismatch: {name}")
         if "sha256" in asset:
             require(digest(path) == asset["sha256"], f"Asset checksum mismatch: {name}")
+        if mode == "release" and path.endswith(".svg"):
+            from svg_asset import inspect_svg
+            details = inspect_svg(path)
+            if name in vectors:
+                figure = vectors.pop(name)
+                require(asset["creator"] == spec["credit"] and asset["used_in"] == ["retrosoc"]
+                        and figure["source"] in figure["inputs"] and figure["selector"]
+                        and all(figure[k] == details[k] for k in ("width", "height"))
+                        and all(re.fullmatch("[a-f0-9]{64}", h) for h in figure["inputs"].values()),
+                        f"Check R1 source and dimensions: {name}")
         required.add(path)
         active.append(asset)
+    require(not vectors, f"Missing release figures: {sorted(vectors)}")
     return issue, active, required
 
 

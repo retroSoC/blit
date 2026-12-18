@@ -54,6 +54,9 @@ def install(stream, path, asset, limit):
                 temp.write(chunk)
         require(size == asset.get("size_bytes", size) and sha.hexdigest() == asset["sha256"],
                 f"Unexpected web file for {asset['id']}. Check the size, source and rights.")
+        if path.suffix == ".svg":
+            from svg_asset import inspect_svg
+            inspect_svg(temp.name)
         # Link a complete file without replacing a concurrent writer's edits.
         try:
             os.link(temp.name, path)
@@ -82,6 +85,9 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
         name = asset["id"]
         if path.exists():
             require(valid(path, asset), f"Checksum mismatch: {path}. Move it aside and fetch again.")
+            if path.suffix == ".svg":
+                from svg_asset import inspect_svg
+                inspect_svg(path)
             reused.append(name)
             continue
         require(not check, f"Missing cached file: {path}")

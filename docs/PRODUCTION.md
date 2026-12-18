@@ -2,7 +2,8 @@
 
 Use the [original prototype review](../issues/000/REVIEW.md) for historical
 context, the [accepted 32-page section review](reviews/Sections-32.md)
-and the [36-page insert review](reviews/Profiles-36.md) for current work. Check the actual Actions run for a revision.
+and the [36-page insert review](reviews/Profiles-36.md) for prior editions.
+The [R1 review](reviews/2026-12-18-retrosoc.md) covers the current edition. Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
 
@@ -53,7 +54,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-36-page count. Do not change `expected_pages` simply to pass an incomplete
+72-page count. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -69,7 +70,7 @@ The build performs the following checks and exports.
 
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
-Page images for this issue run from `page-01.png` to `page-36.png`. The script compares PDF and PNG dependency hashes from Typst and rejects
+Page images for this issue run from `page-01.png` to `page-72.png`. The script compares PDF and PNG dependency hashes from Typst and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
 
@@ -81,11 +82,11 @@ back managed files and reports exit 3 with the requested directory and
 a complete alternative under `runs/`. Read the reported path or rerun
 after closing the viewer. Never use an old proof to validate a new run.
 
-The default Issue 000 build reads four ECOS files from its first-party
-cache. Its optional `--private-cover` proof uses the editor’s separate inputs
+The default Issue 000 build reads four ECOS images and 38 R1 vectors from first-party
+caches. Its optional `--private-cover` proof uses the editor’s separate inputs
 under `references/private/000/ecos/` and stays in `build/000/private/`.
 The disposable 999 rehearsal and 123 release exercise retain the published
-000 tag and source links. Their copied records must match the original
+000 tags and source links. Their copied records must match the original
 release pins exactly apart from the local cache path.
 The compiler never downloads images. Never upload the parent tree recursively.
 
@@ -95,6 +96,22 @@ The same fetch command accepts pinned blit-assets records. Use
 Keep the ignored `first-party/` directories separate from upstream `web/`
 files. CI checks new blobs and runs a local [998 exercise](ASSETS.md#issue-998-trial).
 The optional public check needs two separately approved test releases.
+
+### R1 Product Spotlight
+
+The default public build includes the 36-page [R1 article](../issues/000/articles/retrosoc/main.typ).
+The [figure index](../issues/000/articles/retrosoc/spotlight.json) records
+upstream drawing functions, input hashes, dimensions and uses. The issue
+credits supply the 38 download identities, rights, hashes and cache paths.
+Use the ordinary fetch command. A clean checkout requires no earlier local
+proof or retroSoC source checkout.
+
+After the strict build run `python scripts/spotlight_review.py --json`.
+It checks the chapter bookmarks, figure links, page credits and absence
+of raster artwork in the chapter and plates. It writes the excerpt, full
+plate companion and two JSON records under `build/000/review/`. Regenerate
+them after rebuilding. These optional files are outside the CI allowlist.
+See [technical review](reviews/2026-12-18-retrosoc.md).
 
 ### Public third-party assets
 
@@ -251,9 +268,9 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 36 | Regular public-input control |
-| `replacement/` | 36 | Alternative four-page feature, a landscape diagram and two crossing crops |
-| `rehearsal/` | 38 | Two extra pages, all later starts moved by two and closing lab reference on page 38 pointing to 27 |
+| `baseline/` | 72 | Regular public-input control |
+| `replacement/` | 72 | Alternative four-page feature, a landscape diagram and two crossing crops |
+| `rehearsal/` | 74 | Two extra pages. R1 starts on 12 and the closing lab reference on page 74 points to 63 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the feature in a disposable copy,
@@ -307,11 +324,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 56 required files to a fresh directory. The
+proof, then copies only the 110 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 36 pages, 17 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 72 pages, 35 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

@@ -17,6 +17,11 @@
 
 #let stories = issue.articles.filter(x => x.at("in_toc", default: false))
 #let find-art(id) = credit.find(a => a.id == id)
+#let supplement = {
+  let spec = json("articles/retrosoc/spotlight.json")
+  spec.figures = spec.figures.map(f => find-art("retrosoc-" + f.id) + f)
+  spec
+}
 // Local source proofs and publicly pinned exports share the reviewed artwork.
 #let cover-art = if proof {
   (robot: "private-robot", die: "private-die", board: "private-board", pixels: "private-pixels")

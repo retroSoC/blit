@@ -52,5 +52,5 @@
   #v(1fr)
   #rule()
   #v(1mm)
-  #label([Next   /   Classroom]) #h(2mm) Trace a route on a different kind of grid on page #page-ref("classroom").
+  #label([Also   /   Classroom]) #h(2mm) Trace a route on a different kind of grid on page #page-ref("classroom").
 ]
