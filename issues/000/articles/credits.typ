@@ -55,10 +55,11 @@
 ]
 #pagebreak(weak:true)
 #page-body(a.section,[Photography and sources],tint:black)[
-  #big("Anton",41pt,[BEHIND THE PICTURES],color:black)
+  #set par(leading:5.3pt,spacing:4pt)
+  #big("Anton",38pt,[BEHIND THE PICTURES],color:black)
   #v(3mm)
   #intro[Follow the credit to the original. Keep the corresponding notice with a crop or a marked photograph.]
-  #v(5mm)
+  #v(3mm)
   #pair([
     #capline([ECOS])
     #cover-credit(strong[Chip layout © ECOS.])
@@ -71,6 +72,11 @@
 
     #capline([Type])
     #small[#fonts.map(f=>f.family).dedup().join(", "). SIL Open Font License 1.1. The font manifest retains version and checksum data alongside the original notices.]
+
+    #capline([Official product artwork])
+    #small[
+      © SpacemiT   /   #link(find-art("k3-render").source_url)[K3 and V100 renders], #link(find-art("k3-architecture").source_url)[K3x] and #link(find-art("v100-architecture").source_url)[V100] diagrams.       © XuanTie   /   #link(find-art("c950-render").source_url)[C950 rendering and architecture].       Used with permission. All rights reserved. The six images fall outside Blit’s CC BY grant.
+    ]
   ],[
     #capline([Photography])
     #for id in ("wafer","diode","pico","poppy","k3-kit","th1520"){
@@ -78,7 +84,7 @@
       text(size:9.2pt,weight:700,f.at("photo_label",default:f.title))
       linebreak()
       photo-credit(id)
-      v(2.6mm)
+      v(2.1mm)
     }
     #small[The Pico, Poppy and TH1520 crops retain their respective ShareAlike terms. The PDF carries the original Apache notice for the K3 carrier photo. Follow each product link for the technical source.]
   ])
@@ -86,7 +92,7 @@
   #press-line([Three images, three kinds of evidence],[
     The ECOS die is a supplied image. The R1 drawings come from draft design documents. Blit’s blink geometry comes from a separate run on sky130hd. A match in color, shape or placement across these sources cannot identify one design as another.
   ])
-  #v(5mm)
+  #v(3mm)
   #block(width:100%,fill:black,inset:4mm)[
     #label([For a complete source trail],color:acid)
     #v(1.5mm)

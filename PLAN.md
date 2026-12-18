@@ -2,14 +2,13 @@
 
 ## M4 — Issue 000 inaugural special edition
 
-Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Inaugural-96.md)
+Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Commercial-profiles-100.md)
 undated until the editorial desk agrees a freeze date.
 
 ### M4.1–M4.5 — Outstanding reviews and evidence
 
-- [ ] Check the 98-page local rehearsal with an editor. Recheck chapter
-      navigation, figure references, small technical labels and facing
-      spreads after any further edits to the approved 96-page proof.
+- [ ] Check small labels, credits and navigation with an editor in the
+      102-page local rehearsal. Recheck spreads affected by subsequent edits.
 - [ ] Obtain the die identity, revision, publication scope and separate ECOS
       engineer confirmations or matching design records for PLL, RAM MACROS,
       STANDARD CELLS and PAD RING. Record the evidence before release.
@@ -27,9 +26,9 @@ undated until the editorial desk agrees a freeze date.
       planned specifications with matching drawings. Reserve TINY and MINI
       execution reports for later issues.
 - [ ] Confirm independent profile disclosures, current product claims and
-      permission for each illustration. Use licensed kit photos or parameter
-      layouts unless matching media rights are documented. Seek cleared project
-      photos for SO-101 and Reachy Mini or retain the labeled concepts.
+      continued coverage of the documented artwork permissions at freeze.
+      Seek cleared project photos for SO-101 and Reachy Mini or retain the
+      labeled concepts.
 
 ### M4.6 — Freeze and publication
 

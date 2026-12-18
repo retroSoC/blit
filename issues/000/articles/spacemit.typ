@@ -4,45 +4,65 @@
 #let blackboard = rgb("#080b09")
 #let silver = rgb("#c8d2c9")
 #let leaf = page-body.with([Company profile], [#strong(a.section)   /   #a.title], fill: blackboard, dark: true, tint: lime)
-#let number(n, name) = {
-  display(26pt, n, color: lime)
-  h(1.6mm)
-  label(name, size: 10pt, color: white)
-}
-#let ribbon(model, top, bottom, size) = {
-  grid(columns: (auto,1fr), gutter: 4mm, align: horizon,
-    big("Anton", size, model, color: lime),
-    align(right)[
-      #display(31pt, top, color: white)
-      #v(-.7mm)
-      #display(31pt, bottom, color: white)
-    ])
-  v(4mm)
-}
-#let photo-strip(content) = {
-  block(width: 100%, height: 86mm)[
-    #place(top+left, dx: -side, block(width: trim.width, height: 86mm, clip: true, content))
-    #place(bottom+left, dx: -side, line(length: trim.width, stroke: 1.4pt + lime))
-  ]
-  v(1.4mm)
-}
 #let cite-sp(id, body) = source(id, text(fill: lime, weight: 700, body))
+#let line-sp(n, name) = profile-line(n,name,lime)
+#let number(n, name) = {
+  display(25pt, n, color:lime)
+  v(1.5mm)
+  label(name, size:10pt, color:white)
+}
+// The two original files have different amounts of black space above the package.
+// The window removes only empty black margins. Keep the entire reflection.
+#let hero(model, id, title, deck, size, w, shift) = {
+  block(width:100%,height:66mm)[
+    #point(-16,0,block(width:trim.width,height:66mm,fill:black,clip:true)[
+      #place(top+left,dx:119mm - w / 2,dy:shift,box(width:w,height:w*1.125,picture(id,width:w,height:w*1.125)))
+      #point(16,6,block(width:70mm)[
+        #big("Anton",size,model,color:lime)
+        #v(4mm)
+        #display(26pt,title,color:white)
+        #v(.6mm)
+        #display(26pt,deck,color:white)
+      ])
+      #point(16,60,vendor-credit(id,silver))
+    ])
+  ]
+  v(3mm)
+}
+#let architecture(model,id) = {
+  big("Anton",34pt,upper([Inside the #model]),color:white)
+  v(2mm)
+  let w = 140mm
+  let f = find-art(id)
+  block(width:frame,height:w*f.dimensions.last()/f.dimensions.first())[
+    #point(-2,0,block(width:w,fill:white,picture(id,width:w)))
+  ]
+  v(1.6mm)
+  vendor-credit(id,silver)
+  h(1fr)
+  text(size:caption-size,fill:silver,link(f.source_url)[English product brief   /   03])
+  v(2.5mm)
+}
+#let key(title) = subhead(title,color:lime,size:11pt)
 
 #pdf.attach("Apache-2.0.txt", read("/" + find-art("sp-notice").path, encoding: none),
   mime-type: "text/plain", description: "Original license and copyright notice for the K3-CoM260 detail.")
 #leaf[
   #bookmark(a)
-  #set text(fill: white, size: 9.8pt)
-  #ribbon([K3], [AI COMPUTING], [AT THE EDGE], 84pt)
-  #photo-strip[
-    #block(width:168mm,height:86mm,fill:white)[
-      #place(top+left,dx:7.6mm,dy:0mm,picture("k3-kit",width:152.8mm))
-    ]
-  ]
-  #small[#text(fill: silver)[K3-CoM260 carrier and interface labels. Photo from  ]#photo-credit("k3-kit", color: silver)]
-  #v(3.4mm)
-  #pair(number([8 × X100], [CPU cores]), number([8 × A100], [AI cores]))
-  #v(2.8mm)
+  #set text(fill:white)
+  #line-sp("01",[Key Stone   /   Edge AI])
+  #hero("K3","k3-render",[AI COMPUTING],[AT THE EDGE],93pt,96mm,-44mm)
+  #grid(columns:(91mm,1fr),gutter:5mm,align:horizon,
+    picture("k3-kit",width:91mm),[
+      #number([8 × X100],[CPU cores])
+      #v(4mm)
+      #rule(color:lime)
+      #v(4mm)
+      #number([8 × A100],[AI cores])
+    ])
+  #v(1.6mm)
+  #small[#text(fill:silver)[K3-CoM260 carrier and interface labels. Photo from ]#photo-credit("k3-kit",color:silver)]
+  #v(4mm)
   #pair([
     A robot spots a cup. Before its gripper can close, software has to collect a frame, locate the rim and decide whether to move. Which parts of that job can run in parallel?
 
@@ -53,36 +73,51 @@
     SpacemiT targets AI PCs, robotics and edge devices. To explore the hardware, look for the module socket in the photo and compare the carrier with the connectors in the kit guide.
   ])
   #v(1fr)
-  #profile-foot(lime, silver, [
-    #cite-sp("sp-brief")[K3 product brief] #h(3mm) #cite-sp("sp-kit")[Developer kit]
-  ])
+  #profile-foot(lime,silver,[#cite-sp("sp-brief")[K3 product brief] #h(3mm) #cite-sp("sp-kit")[Developer kit]])
 ]
 #pagebreak(weak:true)
 #leaf[
-  #set text(fill: white, size: 9.8pt)
-  #ribbon([V100], [RISC-V AT], [SERVER SCALE], 84pt)
-  #photo-strip[
-    #block(width:168mm,height:86mm,fill:rgb("#111a16"),inset:(x:16mm,y:6mm))[
-      #label([Two designs   /   One core count],color:silver)
-      #v(5mm)
-      #grid(columns:(29mm,1fr),gutter:4mm,align:horizon,
-        display(39pt,[06],color:lime),[
-          #display(22pt,[KUNMINGHU V2R2],color:white)
-          #v(2mm)
-          #grid(columns:(10mm,)*6,gutter:2mm,..range(6).map(i=>rect(width:10mm,height:9mm,fill:lime)))
-        ],
-        display(39pt,[40],color:white),[
-          #display(22pt,[X100],color:white)
-          #v(2mm)
-          #grid(columns:(8mm,)*10,gutter:1.6mm,..range(40).map(i=>rect(width:8mm,height:4mm,stroke:.7pt+lime)))
-        ])
-    ]
+  #set text(fill:white)
+  #line-sp("02",[System map   /   Edge AI])
+  #architecture([K3],"k3-architecture")
+  #pair([
+    #key([Follow a frame])
+    Imagine buffering a MIPI camera frame in DDR memory for AI processing. Find X100 clusters A and B above the green coherent bus and A100 clusters C and D below it.
+  ],[
+    #key([Find the controller])
+    The K3x series map groups a real-time core and control interfaces in the RCPU block. Look below for DDR and high-speed I/O. A driver trace would locate actual pixel transfers.
+  ])
+  #v(1fr)
+  #profile-foot(lime,silver,[#cite-sp("sp-k3")[Explore K3] #h(3mm) #cite-sp("sp-brief")[Read the original diagram]])
+]
+#pagebreak(weak:true)
+#leaf[
+  #set text(fill:white)
+  #line-sp("03",[Vital Stone   /   Server CPU])
+  #hero("V100","v100-render",[RISC-V AT],[SERVER SCALE],80pt,82mm,-27.5mm)
+  #block(width:100%,fill:rgb("#111a16"),inset:(x:4mm,y:3mm))[
+    #label([Two designs   /   One core count],color:silver)
+    #v(2mm)
+    #grid(columns:(46mm,1fr),gutter:5mm,[
+      #display(27pt,[06],color:lime)
+      #v(1mm)
+      #label([Kunminghu V2R2],color:white)
+      #v(2.6mm)
+      #grid(columns:(1fr,)*6,gutter:1.2mm,..range(6).map(i=>rect(width:100%,height:11.6mm,fill:lime)))
+    ],[
+      #display(27pt,[40],color:white)
+      #v(1mm)
+      #label([X100],color:white)
+      #v(2.6mm)
+      #grid(columns:(1fr,)*10,gutter:.8mm,..range(40).map(i=>rect(width:100%,height:2.3mm,stroke:.55pt+lime)))
+    ])
   ]
-  #small[#text(fill:silver)[Blit count key   /   Each mark represents one core in the #cite-sp("sp-v100")[published configuration]. This is a count, not a floorplan.]]
-  #v(3.4mm)
-  #number([46], [RISC-V cores])
+  #v(1.5mm)
+  #small[#text(fill:silver)[Blit count key  /  Each mark represents one core in the #cite-sp("sp-v100")[published configuration].\ This is a count, not a floorplan.]]
+  #v(2mm)
+  #display(25pt,[46],color:lime) #label([RISC-V cores],color:white,size:10pt)
   #h(1fr)#code[6 × Kunminghu V2R2   +   40 × X100]
-  #v(2.8mm)
+  #v(3mm)
   #pair([
     Follow a request into a data center. A server might be reading blocks from storage, preparing an input for a model or sending results to many clients. A single request can spend much of its life waiting for data.
 
@@ -93,7 +128,20 @@
     SpacemiT announced a Red Hat Enterprise Linux 10.2 developer preview for V100. Use that milestone to check which libraries your service still needs.
   ])
   #v(1fr)
-  #profile-foot(lime, silver, [
-    #cite-sp("sp-rhel")[RHEL preview] #h(3mm) #cite-sp("sp-site")[spacemit.com]
-  ], site: "sp-site", qr: "spacemit-qr")
+  #profile-foot(lime,silver,[#cite-sp("sp-rhel")[RHEL preview] #h(3mm) #cite-sp("sp-v100")[V100 specifications]])
+]
+#pagebreak(weak:true)
+#leaf[
+  #set text(fill:white)
+  #line-sp("04",[System map   /   Server CPU])
+  #architecture([V100],"v100-architecture")
+  #pair([
+    #key([Count the clusters])
+    Ten clusters numbered 0 to 9 contain four X100 cores each. Below them, clusters 10 to 15 each contain one Kunminghu core. Find the separate management block at left.
+  ],[
+    #key([Look to the edges])
+    Find DDR5 channels A to H on both sides, then the PCIe 5.0 controllers above and below. A storage transfer can use both. Check each interface before blaming a busy CPU.
+  ])
+  #v(1fr)
+  #profile-foot(lime,silver,[#cite-sp("sp-site")[spacemit.com]],site:"sp-site",qr:"spacemit-qr")
 ]

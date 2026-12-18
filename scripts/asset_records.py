@@ -8,6 +8,21 @@ from urllib.parse import urlsplit
 REPO = "retroSoC/blit-assets"
 RELEASES = f"https://github.com/{REPO}/releases"
 WEB_HOSTS = {"raw.githubusercontent.com", "upload.wikimedia.org"}
+# Permission covers individual resources, not arbitrary objects on shared CDNs.
+PROFILE_MEDIA = {
+    "https://cdn-resource.spacemit.com/file/officialweb/assets/images/products/productsummary/K3.webp":
+        ("k3-render", "spacemit/web/k3.webp"),
+    "https://cdn-resource.spacemit.com/file/chip/K3/K3_brief_en.pdf":
+        ("k3-architecture", "spacemit/web/k3-architecture.png"),
+    "https://cdn-resource.spacemit.com/file/officialweb/assets/images/products/productsummary/V100.webp":
+        ("v100-render", "spacemit/web/v100.webp"),
+    "https://cdn-resource.spacemit.com/file/chip/V100/v100_brief_en.pdf":
+        ("v100-architecture", "spacemit/web/v100-architecture.png"),
+    "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/userFiles/1355904/1774166425438/cc5505abab8bebeb763f0f743a61367a.jpg":
+        ("c950-render", "xuantie/web/c950.jpg"),
+    "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/userFiles/1355904/1774166625408/38d8d896f52ba2e0cd445db14c677e5b.png":
+        ("c950-architecture", "xuantie/web/c950-architecture.png"),
+}
 CDN = "release-assets.githubusercontent.com"
 MIB = 1024 * 1024
 FIRST_LIMIT = 64 * MIB
@@ -55,7 +70,8 @@ def kind(asset, *, historical=False):
 
 def origin(url):
     parts = urlsplit(url)
-    require(parts.scheme == "https" and parts.netloc in WEB_HOSTS and not parts.fragment,
+    require(parts.scheme == "https" and (parts.netloc in WEB_HOSTS or url in PROFILE_MEDIA)
+            and not parts.fragment,
             f"Unsupported public asset origin: {url}")
     return parts
 
@@ -73,11 +89,29 @@ def check_download(number, asset):
             and re.fullmatch(SLUG, path.parts[3])
             and asset["path"] == path.as_posix(), f"Invalid public download record: {name}")
     if mode == "web":
-        require(path.parent.name == "web"
-                and (path.suffix.lower() in (".jpg", ".jpeg", ".png")
-                     or path.as_posix() == f"issues/{number}/assets/spacemit/web/Apache-2.0.license"),
-                f"Invalid web input path: {name}")
-        origin(asset["download_url"])
+        url = asset["download_url"]
+        origin(url)
+        if url in PROFILE_MEDIA:
+            require(PROFILE_MEDIA[url] == (name, "/".join(path.parts[3:]))
+                    and asset.get("permission", "").strip() and asset.get("license")
+                    and asset.get("credit_text") and asset.get("creator")
+                    and type(asset.get("size_bytes")) is int and 0 < asset["size_bytes"] <= WEB_LIMIT
+                    and len(asset.get("dimensions", [])) == 2
+                    and all(type(i) is int and 0 < i <= 4096 for i in asset["dimensions"]),
+                    f"Check the approved profile artwork and credit for {name}")
+        else:
+            require(name not in {item[0] for item in PROFILE_MEDIA.values()}
+                    and path.parent.name == "web"
+                    and (path.suffix.lower() in (".jpg", ".jpeg", ".png")
+                         or path.as_posix() == f"issues/{number}/assets/spacemit/web/Apache-2.0.license"),
+                    f"Invalid web input path: {name}")
+        if url.endswith(".pdf") and url in PROFILE_MEDIA:
+            spec = asset.get("extract")
+            require(isinstance(spec, dict) and spec.get("page") == 3 and spec.get("object") == "/X1"
+                    and re.fullmatch("[a-f0-9]{64}", spec.get("pdf_sha256", "")),
+                    f"Expected a pinned English brief for {name}")
+        else:
+            require("extract" not in asset, f"Unsupported document extraction for {name}")
         return WEB_LIMIT
 
     tag = asset["release_tag"]

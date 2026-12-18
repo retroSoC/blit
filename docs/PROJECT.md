@@ -15,7 +15,7 @@
 - Design reference: the rich editorial design of Make, adapted into an original
   Blit identity and using Blit content and legally usable assets.
 - The initial eight-page prototype established the format. The expanded
-  Issue 000 has a 96-page editorial budget. Regular issues set their own page budgets.
+  Issue 000 has a 100-page editorial budget. Regular issues set their own page budgets.
 
 ## Working defaults
 
@@ -66,7 +66,7 @@ real authoring need and one deterministic conversion path.
 
 ## Editorial design proof
 
-Issue **000** is the planned inaugural special. Its [current proof](reviews/Inaugural-96.md)
+Issue **000** is the planned inaugural special. Its [current proof](reviews/Commercial-profiles-100.md)
 is under editorial review. The [page guide](../issues/000/README.md)
 lists the founding letter, eight [reporting formats](SECTIONS.md), one
 R1 Product Spotlight, two unlisted brand profiles and credits. Any

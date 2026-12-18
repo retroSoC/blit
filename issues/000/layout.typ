@@ -51,7 +51,27 @@
 }
 #let page-ref(id, offset: 0) = str(page-of(item(id), offset: offset))
 
-// Inserts share only a disclosure and a resource line. The QR links to the same site.
+#let acid = rgb("#d9fc21")
+// The badge belongs to the body grid. Running heads and outside folios stay clear.
+#let profile-line(index, subject, tint, light: false) = {
+  grid(columns: (auto, 1fr, 46mm), column-gutter: 3mm, align: horizon,
+    [
+      #text(font:mono,size:9pt,fill:tint,index)
+      #h(1.4mm)#label(subject, color:tint, size:10pt)
+    ],
+    line(length: 100%, stroke: .55pt + tint),
+    rect(width:46mm,height:8mm,radius:4mm,inset:0pt,fill:acid,
+      stroke:if light { .5pt + black } else {none},
+      align(center + horizon, text(font:sans, size:10pt, weight:700, fill:black,
+        top-edge:"cap-height",bottom-edge:"baseline",[Editor Recommendation]))))
+  v(3mm)
+}
+#let vendor-credit(id, tone) = {
+  let work = find-art(id)
+  text(size:caption-size,fill:tone,link(work.source_url,work.credit_text))
+}
+
+
 #let profile-foot(accent, color, links, site: none, qr: none) = {
   rule(color: accent)
   v(2mm)
@@ -62,7 +82,7 @@
       #text(fill: color,size: caption-size)[No sponsorship or affiliation.]
     ],
     text(size: 9.4pt,links),
-    if qr != none {source(site, picture(qr,width: 16mm))} else {box(height: 16mm)})
+    if qr != none {source(site, picture(qr,width: 16mm))} else {box(height: 11mm)})
 }
 
 // Bookmarks are attached to the first typeset leaf, independently of the contents.
@@ -70,7 +90,6 @@
   show heading: it => []
   place(top+left,heading(level:1,bookmarked:true,entry.section+" / "+entry.title))
 }
-#let acid = rgb("#d9fc21")
 #let ray = rgb("#00e5e5")
 #let editorial = issue.authors.first().credit
 #let ecos(id, body) = link(find-art("ecos-"+id).source_url,body)
