@@ -7,7 +7,7 @@
 #let brush(title,size:32pt,color:marine) = big("Kalam",size,upper(title),weight:700,color:color)
 #let instruction(n,title) = {
   grid(columns:(9mm,1fr),gutter:2mm,align:horizon,
-    circle(radius:4.5mm,fill:marine,inset:0pt,align(center+horizon,display(14pt,str(n),color:white))),
+    dot-number(n, color: marine, radius: 4.5mm, size: 14pt),
     brush(title,size:18pt))
   v(2mm)
 }

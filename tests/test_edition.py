@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: MIT
 """Check the editable plan, the identity of a spread, and the computed exercise."""
 from collections import deque
+from io import BytesIO
 import json
 from pathlib import Path
+import subprocess
 import sys
 import unittest
 
@@ -12,10 +14,32 @@ sys.path.insert(0, str(ROOT / "examples/pathfinding"))
 
 from astar import GOAL, START, WALLS, neighbors, solve
 from structure import check_plan
-from common import read_json
+from common import compiler, read_json
 
 
 class Edition(unittest.TestCase):
+    def test_caption_letters_are_centered(self):
+        from PIL import Image
+
+        # Black paper isolates the disk, and a second mask isolates the white ink.
+        # At 508 ppi a 5 mm marker spans 100 pixels. Allow for font side bearings.
+        cmd = [str(compiler()[0]), "compile", "--root", ".", "--font-path", "fonts",
+               "--ignore-system-fonts", "--ignore-embedded-fonts", "--format", "png",
+               "--ppi", "508", "-", "-"]
+        for letter in "ABCD":
+            with self.subTest(letter=letter):
+                source = ('#import "/templates/components.typ": cap\n'
+                          '#set page(width: 18mm, height: auto, margin: 0pt, fill: black)\n'
+                          f'#cap("{letter}")[]')
+                png = subprocess.check_output(cmd, cwd=ROOT, input=source.encode())
+                image = Image.open(BytesIO(png)).convert("L")
+                disk = image.getbbox()
+                glyph = image.point(lambda v: 255 if v > 180 else 0).getbbox()
+                self.assertIsNotNone(glyph)
+                for axis in (0, 1):
+                    center = (disk[axis] + disk[axis + 2]) / 2
+                    self.assertAlmostEqual((glyph[axis] + glyph[axis + 2]) / 2, center, delta=2)
+
     def test_budget_overlap_and_missing_template(self):
         for article, field, value in (
             ("briefs", "pages", 3), ("layout", "page", 5), ("classroom", "template", "feature"),

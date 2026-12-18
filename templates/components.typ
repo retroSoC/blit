@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MIT
 #import "theme.typ": *
+#let dot-number(n, color: plum, radius: 3mm, size: 10pt) = circle(
+  radius: radius, fill: color, inset: 0pt,
+  align(center + horizon, display(size, [#n], color: white)))
+
 #let cap(marker, body) = grid(columns: (5mm, 1fr), gutter: 1.2mm, align: horizon,
-  circle(radius: 2.5mm, fill: plum, inset: 0pt, display(9pt, marker, color: white)),
+  dot-number(marker, radius: 2.5mm, size: 9pt),
   text(size: caption-size, body))
 #let step(n, body) = {
   grid(columns: (8mm, 1fr), gutter: 1.6mm, align: horizon,
@@ -55,8 +59,6 @@
   text(size: caption-size)[#label(id, color: color, size: caption-size) #h(1mm)#body]
 }
 #let point(x, y, body) = place(top + left, dx: x*1mm, dy: y*1mm, body)
-#let dot-number(n, color: plum) = circle(radius: 3mm, fill: color, inset: 0pt,
-  align(center + horizon, display(10pt, str(n), color: white)))
 #let strip(title, note, fill: ink, color: white) = block(width: 100%, inset: (x: 3mm,y: 2mm), fill: fill)[
   #label(title, color: color, size: 10pt)#h(1fr)#text(size: 9pt, fill: color, note)
 ]
