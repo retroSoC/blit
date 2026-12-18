@@ -46,8 +46,9 @@
     #v(1mm)
     Names link to sources. Profiles on pages #page-ref("spacemit")–#page-ref("xuantie",offset:1) credit photos in place. Crops retain the original terms. See #code[credits.json] and the attached K3 license.
     #v(2mm)
-    #cover-credit(text(fill:gold,weight:700)[Cover images © #cover-owner.])
-    All rights reserved. Used with permission. The chip layout also appears in the contents.
+    #cover-credit(text(fill:gold,weight:700)[Chip layout © #cover-owner.])
+    #robot-credit[Robot line art by Blit after a photo © ECOS.]
+    All rights reserved. Used with permission.
     #v(1.2mm)
     #if proof [
       *Local proof only. Do not distribute.*

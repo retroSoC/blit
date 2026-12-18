@@ -16,29 +16,47 @@ the reference PDF and the chosen screen layout, with no claim about print trim.
 
 ## Cover
 
-Use the lower-left purple concept. The top 16% carries a white geometric
-wordmark and robot roundel. Its chamfered i dot echoes the orientation mark
-on a package. The dark strip links the Cover Story to its actual opening
-page and gives the page and department counts. Keep the issue number at
-the foot. The prototype designation stays inside the magazine.
-Two tight title lines lead into a nearly square full-layout picture occupying
-63% of the width. A narrow reading list, plus sign and two smaller images
-complete the cover. Keep the chip boundary visible. Fit supplied imagery
-without erasing watermarks. The contents use a rotated detail of the
-cover image. The teaching map on pages 7 and 8 has its own geometry.
+The inaugural special uses a black field and the complete ECOS layout.
+Keep **OPEN SILICON MONTHLY**, **INAUGURAL ISSUE · SPECIAL EDITION** and
+the issue number on one baseline. Use 9.5–10 pt IBM Plex Mono on the
+outside and 10.5 pt Barlow Semi Condensed Bold in lime between them.
+Let the two gaps share the remaining width.
 
-Use a single flowing right column with a hanging indent. Set the lead
-heading at 14.5 pt, section labels and bold entries at 12.5 pt in Barlow
-Semi Condensed Bold. Set the deck at 10.5 pt and regular entries at
-11.5 pt in Barlow. Use natural glyph widths and keep phrases such as
-`A* search` intact. Adjust breaks and spacing before touching the type size.
-The cover list must clear the footer.
+Center the 117 mm plate at 26.6 mm from the top. Keep its 1796 × 1788
+aspect ratio and color. Scale the same image 2.05× in a 55 mm circular
+window centered at (132, 131) mm. Retain the lower-right turn of the pad
+ring and its black surround. The rim is 0.9 mm. Keep the four names as
+searchable text and the arrows as editable Typst curves. Measure targets
+from the upper left of the unmodified image.
+
+| Label | X | Y | Visual target |
+| --- | ---: | ---: | --- |
+| PLL | 18% | 18% | Upper-left isolated rectangle |
+| RAM MACROS | 60% | 20% | Repeated upper array |
+| STANDARD CELLS | 43% | 52% | Left of center inside the orange region |
+| PAD RING | 44% | 97% | Perimeter pads along the bottom |
+
+These labels follow editorial identification. The supplied PNG alone
+cannot establish physical connectivity or confirm macro functions.
+Keep the contents crop and the teaching diagrams on pages 7–8 distinct.
+
+Set the one-line headline in 64 pt Barlow Semi Condensed Black. Reduce
+the point size proportionally for longer rehearsal headlines. Link the
+headline and deck to the Cover Story. Tint the original 352 × 114
+wordmark on this page only, keeping its 91.83 × 29.74 mm canvas. Place
+the 42.5 mm white ECOS robot drawing on the right. Link both robot and
+caption to Community Builds. Use the issue record for the bottom R1
+reference and page count. Keep the full layout credit visible and
+link the robot photograph from the colophon.
 
 | Color | Use |
 | --- | --- |
-| `#4D3688` | Masthead, cover feature and back cover |
-| `#E0C9E7` | Cover ground, insets |
-| `#241C32` / `#20192B` | Text, code panels and issue strip |
+| `#000000` / `#FFFFFF` | Cover ground, labels and robot linework |
+| `#D9FC21` | Special edition line, lens rim and front wordmark |
+| `#00E5E5` | Hand-drawn annotation arrows |
+| `#FAF9F4` | Cover headline |
+| `#4D3688` / `#E0C9E7` | Cover Story, back cover and interior insets |
+| `#241C32` / `#20192B` | Interior text and dark panels |
 | `#FFE367` | Highlights on dark fields and practical advice |
 | `#E9F6FC` / `#48E0D0` | Tutorial paper and second signal trace |
 
@@ -102,8 +120,8 @@ frame cannot shrink the source image. Keep cropping away from body text.
 
 ## Product Spotlight
 
-Keep the Cover Story hero and put the R1 teaser beside the cross in the
-cover rail. List the spotlight once, directly after the Cover Story. Give
+Keep the Cover Story hero in the contents and the R1 teaser at the foot
+of the cover. List the spotlight once, directly after the Cover Story. Give
 the nine index rows a 3 mm closing gap. Follow the first R1 spread with
 alternating architecture, application and selection spreads. On the
 four specification spreads, keep the original three-model panels at equal

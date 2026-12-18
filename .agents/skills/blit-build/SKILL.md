@@ -29,8 +29,8 @@ Never modify expected page counts, font hashes or credit status to pass a check.
 
 Use `--draft` only for intentionally incomplete work. It never qualifies as a
 verified proof. Only use `--private-cover` for requested local review with
-the four matching originals. Keep every such output under the private root.
-Missing originals block that edition only. Do not upload them or the parent tree.
+the matching ECOS layout PNG. Keep that output under the private root.
+A missing local layout blocks that edition only. Do not upload them or the parent tree.
 
 Return the edition, path, revision state, page count and any unresolved input.
 Use the verification workflow for acceptance. See docs/PRODUCTION.md.

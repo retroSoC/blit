@@ -1,9 +1,12 @@
 # Blit — pending work
 
-## M4 — Issue 001
+## M4 — Issue 000 inaugural special edition
 
-- [ ] Choose the editorial theme, contributors, human editor, sources and page budget.
-- [ ] Replace cover placeholders and prototype teaching copy with accepted work.
+- [ ] Complete the editorial lineup, contributor credits, human editing and page budget.
+- [ ] Replace remaining prototype copy with accepted work and confirm the four ECOS
+      cover annotations against the design records before publication.
+- [ ] At editorial freeze, align the interior identity, issue status, publication date
+      and candidate packaging rules for 000. Retain human approval for publication.
 - [ ] Verify technical claims, visual layout, contributor credits and redistribution
       terms for every source asset and for the resulting PDF.
 - [ ] Verify an off-machine backup and restoration before the first regular release.

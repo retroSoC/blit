@@ -66,8 +66,10 @@ real authoring need and one deterministic conversion path.
 
 ## Editorial design proof
 
-Display **Blit Prototype 0** and Issue **000**. Reserve **001** for the
-first regular issue. The [page guide](../issues/000/README.md) lists the
+Issue **000** is planned as the inaugural special edition. Its cover
+carries that designation during editorial development. The interior and
+release metadata retain **Blit Prototype 0** until final approval. The
+current packaging tool still excludes 000. The [page guide](../issues/000/README.md) lists the
 72-page allocation including the R1 Product Spotlight and two unlisted brand profiles. Choose one Cover Story per issue. Keep the eight
 [reporting formats](SECTIONS.md) independent of their subjects. Each
 department can cover silicon, AI, algorithms, embedded systems or robotics.
