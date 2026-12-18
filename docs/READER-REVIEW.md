@@ -1,13 +1,13 @@
 # Issue 000 review session
 
-For the reader session, use only a verified public 96-page proof. Do not circulate private
+For the reader session, use only a verified public 100-page proof. Do not circulate private
 images, synthetic stress cases or comparison PDFs. Obtain permission before
 sharing a proof or contacting anyone. This form does not count as feedback.
 
-## Current 96-page proof
+## Current 100-page proof
 
-Check both covers and all 47 spreads. Compare the eleven index rows with
-04, 06, 08, 16, 52, 58, 64, 70, 76, 84 and 94. Open all six R1 chapter
+Check both covers and all 49 spreads. Compare the eleven index rows with
+04, 06, 08, 16, 52, 58, 64, 70, 76, 84 and 98. Open all six R1 chapter
 links and check the PDF outline. Use the Cover Story to find Tool Bench on 58, then KLayout on 63.
 
 Check the single-line cover header, the four arrow tips and the lower-right
@@ -19,7 +19,12 @@ MINI architecture on 41. Match a figure to its companion plate.
 Compare the constraints, final routes and timing evidence on 58–63. Read
 the injected failure on 68 beside the bench on 69. On 76–87 distinguish
 readable markings, proposed wiring checks and software-only expressions.
-Follow the K3 kit and TH1520 credits. Scan the website codes on 91 and 93.
+Follow the K3 kit and TH1520 credits. Scan the website codes on 93 and 97.
+Read pages 90–97 at fit-to-page size. Check the eight badges under the
+running heads, the package reflections, original diagram legends and
+independent disclosures. Enlarge the K3x and V100 plates and follow each
+source to page 3 of the corresponding brief. Distinguish the C950 IP
+render from the C910 example. Check the credits on 99.
 The profiles have no contents rows. Check the masthead link to the waveform
 on 73 and the contribution and correction links on the back.
 
@@ -53,7 +58,7 @@ supply reader responses.
 ## Local editor session for the rehearsal
 
 Keep this separate from the public session. Use the [strict rehearsal](PRODUCTION.md#editorial-rehearsal)
-from the same checkout. Only the editor reviews the 96- and 98-page trial PDFs locally.
+from the same checkout. Only the editor reviews the 100- and 102-page trial PDFs locally.
 Do not send the rehearsal, stress cases or comparison output to readers.
 Record the outer source revision and the rehearsal PDF hash separately.
 
@@ -63,7 +68,7 @@ Record the outer source revision and the rehearsal PDF hash separately.
 - Read pages 10–13 of the expanded trial in sequence. Check that the change of view, hierarchy
   exercise and prediction table follow from the opening without a gap.
 - Check the divider listing and its step on 74, the waveform on 75 and the
-  reference back to 75 on page 96.
+  reference back to 75 on page 100.
 
 ## Disposition
 

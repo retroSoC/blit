@@ -4,7 +4,9 @@ Use the [original prototype review](../issues/000/REVIEW.md) for historical
 context, the [accepted 32-page section review](reviews/Sections-32.md)
 and the [36-page insert review](reviews/Profiles-36.md) for prior editions.
 The [R1 review](reviews/2026-12-18-retrosoc.md) covers the earlier 72-page proof.
-Use the [96-page review](reviews/Inaugural-96.md) for the inaugural draft.
+The [96-page review](reviews/Inaugural-96.md) records the accepted baseline.
+Use the [commercial profile review](reviews/Commercial-profiles-100.md)
+for the 100-page proof.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -56,7 +58,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-96-page budget. Do not change `expected_pages` simply to pass an incomplete
+100-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -72,7 +74,10 @@ The build performs the following checks and exports.
 
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
-Page images for this issue run from `page-01.png` to `page-96.png`. The script compares PDF and PNG dependency hashes from Typst and rejects
+Single-page PNGs use the digit count of the actual page total. This edition
+runs from `page-001.png` to `page-100.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `98-99.png`. Folios retain their natural
+two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
 
@@ -137,11 +142,11 @@ to web photos and other public third-party material regardless of file format.
    PDF. Check every occurrence, including thumbnails, the cover and
    captions for figures based on third-party data.
 
-The current downloader accepts JPEG and PNG files plus the registered
-SpacemiT license notice. It allows `upload.wikimedia.org` and
-`raw.githubusercontent.com`. For a new host or format, review the source
-and extend the downloader and its checks before using the asset. Never
-work around a rejected download by committing the file.
+The downloader accepts registered JPEG and PNG files from
+`upload.wikimedia.org` and `raw.githubusercontent.com`, plus the SpacemiT
+license notice and the specific product artwork described below.
+Review any new origin or format before changing the allowlist.
+Keep the HTTPS, 16 MiB, hash and no-redirect checks.
 
 Reuse a matching cache offline. If a file fails verification, move it aside
 and fetch again. If the upstream bytes changed, review the source, rights,
@@ -151,11 +156,40 @@ The PDF attaches the upstream Apache license and copyright notice unchanged.
 The two site codes are local PNGs. Recheck their destinations after a site
 change in both PDF and page previews.
 
-Both CI jobs fetch before rendering. Comparison can reuse matching bytes
-in a temporary base archive. Older revisions with tracked inputs, including
-[the 32-page reference](https://github.com/retroSoC/blit/tree/f2844c83b951e374a01deaff90743cbfd9dfd880),
+Both CI jobs fetch before rendering. Comparison reuses matching inputs
+in a temporary base archive. Older revisions with tracked inputs,
+including the [32-page reference](https://github.com/retroSoC/blit/tree/f2844c83b951e374a01deaff90743cbfd9dfd880),
 still build with their own tools. An archive of this revision needs the
 fetch step. Preserve the old commits.
+
+### Commercial profile artwork
+
+[Issue credits](../issues/000/credits.json) record the editor-confirmed
+permission for six specific third-party figures. The grant covers scripted
+retrieval, public builds and CI, proportional layout and distribution in
+the credited PDF. The source sites' general terms are distinct from this
+permission. Keep the original rights and the source link by every figure.
+Do not republish the files separately or put them in Git or blit-assets.
+
+Only the six reviewed URLs on the two additional CDN hosts are eligible.
+The [URL list](../scripts/asset_records.py) also checks the destination
+and figure ID. The two SpacemiT package illustrations use WebP, the
+XuanTie banner uses JPEG and its diagram uses PNG. The remaining two
+URLs identify English product briefs. For each, verify `extract.pdf_sha256`
+before opening the PDF, then check the third page, image object `/X1`
+and native dimensions. Preserve every RGBA sample. Encode the PNG using
+filter 0 and standard-library zlib at level 6 so the host Pillow encoder
+does not change its hash. Validate the final `size_bytes`, `sha256`, type
+and dimensions. Cache only the figure. An offline restore reads the same
+verified PNG directly. No brief PDF is stored in the issue or review set.
+
+After a strict public build run `python scripts/profile_review.py --json`.
+For an isolated proof pass the same `--out-dir` as the builder. The tool
+writes `review/commercial-profiles.pdf` and `review/verification.json`
+under that directory, outside the upload list. It verifies the eight pages,
+recommendation labels, credits, source URLs, native image dimensions,
+bookmarks and developer kit notice. Inspect the four spreads and scan
+the two website codes from both the PDF and PNGs.
 
 ## 3. Typst CLI reference
 
@@ -275,9 +309,9 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 96 | Public control |
-| `replacement/` | 96 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 98 | R1 begins on 18. The masthead on 96 points to the waveform on 75 |
+| `baseline/` | 100 | Public control |
+| `replacement/` | 100 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 102 | R1 begins on 18. The masthead on 100 points to the waveform on 75 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
@@ -359,11 +393,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 146 required files to a fresh directory. The
+proof, then copies only the 152 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 96 pages, 47 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 100 pages, 49 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

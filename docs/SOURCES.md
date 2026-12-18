@@ -70,5 +70,5 @@ covers permission boundaries. For repository-local workflows see the
   No reference magazine or extracted photograph is part of these sources.
 - [EDA reproduction](../examples/rtl-to-gds/README.md) documents the exact
   flow, sources and constraints behind the measured divider geometry.
-- [Editorial proof record](reviews/Inaugural-96.md) distinguishes local
+- [Editorial proof record](reviews/Commercial-profiles-100.md) distinguishes local
   verification from outstanding technical approval.

@@ -31,8 +31,8 @@ def check_plan(issue, *, before_inserts=False):
                 all(isinstance(t, str) and t.strip() for t in row["topics"]), "Missing topic")
         require(type(row["in_toc"]) is bool, "Invalid contents flag")
         if row["template"] == "brand-insert":
-            require(not row["in_toc"] and cursor % 2 == 0 and row["pages"] == 2,
-                    f"Expected an unlisted two-page brand spread: {row['id']}")
+            require(not row["in_toc"] and cursor % 2 == 0 and row["pages"] % 2 == 0,
+                    f"Expected an unlisted brand spread: {row['id']}")
         elif row["in_toc"]:
             require(cursor % 2 == 0 and row["pages"] % 2 == 0, f"Unpaired spread: {row['id']}")
         if "break_after" in row:

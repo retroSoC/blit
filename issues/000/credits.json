@@ -1480,6 +1480,184 @@
         "hardware"
       ],
       "rights_status": "cleared"
+    },
+    {
+      "id": "k3-render",
+      "path": "issues/000/assets/spacemit/web/k3.webp",
+      "title": "K3 / Product rendering",
+      "creator": "SpacemiT",
+      "ownership": "third-party",
+      "storage": "web",
+      "source_url": "https://www.spacemit.com/products",
+      "download_url": "https://cdn-resource.spacemit.com/file/officialweb/assets/images/products/productsummary/K3.webp",
+      "accessed": "2026-12-18",
+      "license": "Used with permission",
+      "license_url": null,
+      "permission": "Editor-confirmed permission, 2026-12-18. Blit may retrieve the official artwork by script, use it in public builds and CI, and distribute the credited PDF with proportional placement. All rights reserved. No standalone redistribution.",
+      "credit_text": "Product rendering © SpacemiT. Used with permission.",
+      "modifications": "Proportional placement, original colors and labels.",
+      "used_in": [
+        "spacemit",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "80347dd9d11249d46f0a4d61039673559acaea76000ca7fa2c7632a7cc831855",
+      "size_bytes": 26418,
+      "dimensions": [
+        960,
+        1080
+      ]
+    },
+    {
+      "id": "k3-architecture",
+      "path": "issues/000/assets/spacemit/web/k3-architecture.png",
+      "title": "K3x Series AI CPU / Architecture diagram",
+      "creator": "SpacemiT",
+      "ownership": "third-party",
+      "storage": "web",
+      "source_url": "https://cdn-resource.spacemit.com/file/chip/K3/K3_brief_en.pdf#page=3",
+      "download_url": "https://cdn-resource.spacemit.com/file/chip/K3/K3_brief_en.pdf",
+      "accessed": "2026-12-18",
+      "license": "Used with permission",
+      "license_url": null,
+      "permission": "Editor-confirmed permission, 2026-12-18. Blit may retrieve the official artwork by script, use it in public builds and CI, and distribute the credited PDF with proportional placement. All rights reserved. No standalone redistribution.",
+      "credit_text": "Architecture diagram © SpacemiT. Used with permission.",
+      "modifications": "Lossless extraction of the original image from page 3 of the English product brief. Proportional placement, original colors and labels.",
+      "used_in": [
+        "spacemit",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "395c4190c77f5692fb36df753ad5e4e9ce41159bfd8dd1059216b4ee212d3ebe",
+      "size_bytes": 1364057,
+      "dimensions": [
+        2439,
+        2237
+      ],
+      "extract": {
+        "pdf_sha256": "1fda71ef883534745aee6a944559b3a22bb3beb7787dd56f2ad31888b31d2c1f",
+        "page": 3,
+        "object": "/X1"
+      }
+    },
+    {
+      "id": "v100-render",
+      "path": "issues/000/assets/spacemit/web/v100.webp",
+      "title": "V100 / Product rendering",
+      "creator": "SpacemiT",
+      "ownership": "third-party",
+      "storage": "web",
+      "source_url": "https://www.spacemit.com/products",
+      "download_url": "https://cdn-resource.spacemit.com/file/officialweb/assets/images/products/productsummary/V100.webp",
+      "accessed": "2026-12-18",
+      "license": "Used with permission",
+      "license_url": null,
+      "permission": "Editor-confirmed permission, 2026-12-18. Blit may retrieve the official artwork by script, use it in public builds and CI, and distribute the credited PDF with proportional placement. All rights reserved. No standalone redistribution.",
+      "credit_text": "Product rendering © SpacemiT. Used with permission.",
+      "modifications": "Proportional placement, original colors and labels.",
+      "used_in": [
+        "spacemit",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "49b440fd1ed599b6bb2a4d1afce83e34cd37a1c070ed7413f1e6752512ac820f",
+      "size_bytes": 62256,
+      "dimensions": [
+        960,
+        1080
+      ]
+    },
+    {
+      "id": "v100-architecture",
+      "path": "issues/000/assets/spacemit/web/v100-architecture.png",
+      "title": "V100 / Architecture diagram",
+      "creator": "SpacemiT",
+      "ownership": "third-party",
+      "storage": "web",
+      "source_url": "https://cdn-resource.spacemit.com/file/chip/V100/v100_brief_en.pdf#page=3",
+      "download_url": "https://cdn-resource.spacemit.com/file/chip/V100/v100_brief_en.pdf",
+      "accessed": "2026-12-18",
+      "license": "Used with permission",
+      "license_url": null,
+      "permission": "Editor-confirmed permission, 2026-12-18. Blit may retrieve the official artwork by script, use it in public builds and CI, and distribute the credited PDF with proportional placement. All rights reserved. No standalone redistribution.",
+      "credit_text": "Architecture diagram © SpacemiT. Used with permission.",
+      "modifications": "Lossless extraction of the original image from page 3 of the English product brief. Proportional placement, original colors and labels.",
+      "used_in": [
+        "spacemit",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "f4e70530c778ef005beb052ad6dc91078d859854dc6a705e707bac79174d0e98",
+      "size_bytes": 379466,
+      "dimensions": [
+        1280,
+        1171
+      ],
+      "extract": {
+        "pdf_sha256": "dcdc4ff382f9a641f699e1e0dc6df6140609189ac6103cd21b74bc7c7d12a313",
+        "page": 3,
+        "object": "/X1"
+      }
+    },
+    {
+      "id": "c950-render",
+      "path": "issues/000/assets/xuantie/web/c950.jpg",
+      "title": "C950 / Product rendering",
+      "creator": "XuanTie",
+      "ownership": "third-party",
+      "storage": "web",
+      "source_url": "https://www.xrvm.com/product/xuantie/C950",
+      "download_url": "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/userFiles/1355904/1774166425438/cc5505abab8bebeb763f0f743a61367a.jpg",
+      "accessed": "2026-12-18",
+      "license": "Used with permission",
+      "license_url": null,
+      "permission": "Editor-confirmed permission, 2026-12-18. Blit may retrieve the official artwork by script, use it in public builds and CI, and distribute the credited PDF with proportional placement. All rights reserved. No standalone redistribution.",
+      "credit_text": "Product rendering © XuanTie. Used with permission.",
+      "modifications": "Proportional placement, original colors and labels.",
+      "used_in": [
+        "xuantie",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "a4bdbae0a1b3ff777fbbcb20a51fc5ec7cf53438928b77db54c70ce7118c9941",
+      "size_bytes": 461522,
+      "dimensions": [
+        3840,
+        880
+      ]
+    },
+    {
+      "id": "c950-architecture",
+      "path": "issues/000/assets/xuantie/web/c950-architecture.png",
+      "title": "C950 / Architecture diagram",
+      "creator": "XuanTie",
+      "ownership": "third-party",
+      "storage": "web",
+      "source_url": "https://www.xrvm.com/product/xuantie/C950",
+      "download_url": "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/userFiles/1355904/1774166625408/38d8d896f52ba2e0cd445db14c677e5b.png",
+      "accessed": "2026-12-18",
+      "license": "Used with permission",
+      "license_url": null,
+      "permission": "Editor-confirmed permission, 2026-12-18. Blit may retrieve the official artwork by script, use it in public builds and CI, and distribute the credited PDF with proportional placement. All rights reserved. No standalone redistribution.",
+      "credit_text": "Architecture diagram © XuanTie. Used with permission.",
+      "modifications": "Proportional placement, original colors and labels.",
+      "used_in": [
+        "xuantie",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "4b1102a85c1a45d4d0023065d115a4d7f4422293f1cc1bfeba6c162b661c9308",
+      "size_bytes": 415602,
+      "dimensions": [
+        762,
+        660
+      ]
     }
   ]
 }

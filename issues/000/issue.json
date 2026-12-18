@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 96,
+  "expected_pages": 100,
   "publication_date": null,
   "authors": [
     {
@@ -292,7 +292,7 @@
       "id": "spacemit",
       "file": "articles/spacemit.typ",
       "page": 90,
-      "pages": 2,
+      "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
       "template": "brand-insert",
@@ -309,8 +309,8 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 92,
-      "pages": 2,
+      "page": 94,
+      "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
       "template": "brand-insert",
@@ -335,7 +335,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 94,
+      "page": 98,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -344,7 +344,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 96,
+      "page": 100,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",

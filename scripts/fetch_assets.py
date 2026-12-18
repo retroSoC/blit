@@ -3,14 +3,17 @@
 from contextlib import closing
 import hashlib
 from http.client import HTTPException
+from io import BytesIO
 import os
+import struct
+import zlib
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 import time
 import urllib.request
 from urllib.parse import urlsplit
 
-from asset_records import CDN, RELEASES, WEB_LIMIT, check_download, kind, origin, require
+from asset_records import CDN, PROFILE_MEDIA, RELEASES, WEB_LIMIT, check_download, kind, origin, require
 from common import check_issue, cli, confined, digest, parser, read_json
 from structure import index
 
@@ -36,9 +39,48 @@ def download(url):
 
 def valid(path, asset):
     return (path.is_file() and not path.is_symlink()
-            and (path.stat().st_size == asset["size_bytes"] if kind(asset) == "release"
+            and (path.stat().st_size == asset["size_bytes"] if "size_bytes" in asset
                  else path.stat().st_size <= WEB_LIMIT)
             and digest(path) == asset["sha256"])
+
+
+def diagram_png(image):
+    """Use the original RGBA samples, filter 0 and one IDAT on both OSes.
+
+    Pillow wheels can link different zlib implementations. Their default
+    re-encodings disagree at the byte level even for identical PDF pixels.
+    """
+    def chunk(tag, payload):
+        return struct.pack(">I", len(payload)) + tag + payload + struct.pack(">I", zlib.crc32(tag + payload))
+
+    rgba = image.convert("RGBA")
+    pixels = rgba.tobytes()
+    width = rgba.width * 4
+    rows = b"".join(b"\0" + pixels[i:i + width] for i in range(0, len(pixels), width))
+    header = struct.pack(">IIBBBBB", rgba.width, rgba.height, 8, 6, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+            + chunk(b"IDAT", zlib.compress(rows, level=6)) + chunk(b"IEND", b""))
+
+
+def brief_figure(stream, asset):
+    """Read only the reviewed XObject from the pinned PDF, never cache the brief."""
+    from pypdf import PdfReader
+    from pypdf.errors import PdfReadError
+
+    spec = asset["extract"]
+    raw = stream.read(WEB_LIMIT + 1)
+    require(len(raw) <= WEB_LIMIT and hashlib.sha256(raw).hexdigest() == spec["pdf_sha256"],
+            f"Unexpected source brief for {asset['id']}")
+    try:
+        pdf = PdfReader(BytesIO(raw), strict=True)
+        require(len(pdf.pages) == 3, "Expected a three-page product brief")
+        page = pdf.pages[spec["page"] - 1]
+        obj = page["/Resources"]["/XObject"][spec["object"]]
+        require(obj["/Subtype"] == "/Image" and [obj["/Width"], obj["/Height"]] == asset["dimensions"],
+                f"Wrong image in {asset['id']} brief")
+        return BytesIO(diagram_png(page.images[spec["object"]].image))
+    except (PdfReadError, KeyError, IndexError) as error:
+        raise ValueError(f"Invalid document or image object for {asset['id']}") from error
 
 
 def install(stream, path, asset, limit):
@@ -54,6 +96,13 @@ def install(stream, path, asset, limit):
                 temp.write(chunk)
         require(size == asset.get("size_bytes", size) and sha.hexdigest() == asset["sha256"],
                 f"Unexpected web file for {asset['id']}. Check the size, source and rights.")
+        if asset.get("download_url") in PROFILE_MEDIA:
+            from PIL import Image
+            with Image.open(temp.name) as picture:
+                expected = {".webp": "WEBP", ".png": "PNG", ".jpg": "JPEG"}[path.suffix]
+                require(picture.format == expected and list(picture.size) == asset["dimensions"],
+                        f"Wrong image format or dimensions for {asset['id']}")
+                picture.verify()
         if path.suffix == ".svg":
             from svg_asset import inspect_svg
             inspect_svg(temp.name)
@@ -102,7 +151,8 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
             for attempt in range(3):
                 try:
                     with closing(download(asset["download_url"])) as stream:
-                        install(stream, path, asset, limit)
+                        data = brief_figure(stream, asset) if "extract" in asset else stream
+                        install(data, path, asset, limit)
                     break
                 except (OSError, HTTPException) as error:
                     if attempt == 2:

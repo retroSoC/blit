@@ -1,8 +1,10 @@
 # Blit 000 · Inside the Chip
 
-This [96-page editorial proof](../../docs/reviews/Inaugural-96.md) develops
+This [100-page editorial proof](../../docs/reviews/Commercial-profiles-100.md) develops
 the planned inaugural special. Publication still requires verification and
-approval. The [previous 72-page edition](https://github.com/retroSoC/blit/tree/401bdba819562812e3890bc006541b95e86115f5)
+approval. The [96-page proof](../../docs/reviews/Inaugural-96.md) is
+preserved at [6fd4435](https://github.com/retroSoC/blit/tree/6fd443514c68821c91510332d244d5eedcf1cf80).
+The [previous 72-page edition](https://github.com/retroSoC/blit/tree/401bdba819562812e3890bc006541b95e86115f5)
 preserves the first [R1 article](../../docs/reviews/2026-12-18-retrosoc.md).
 
 The initial [ECOS cover](../../docs/reviews/ECOS-cover.md) first appeared in the
@@ -34,10 +36,10 @@ Keep a single manuscript per entry.
 | 70–75 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
 | 76–83 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
 | 84–89 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
-| 90–91 | [SpacemiT](articles/spacemit.typ) | K3 development kit and V100 core mix |
-| 92–93 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, decode width and the C910 example |
-| 94–95 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
-| 96 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
+| 90–93 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
+| 94–97 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
+| 98–99 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
+| 100 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
 
 The [physical design record](../../examples/rtl-to-gds/README.md) distinguishes
 the sky130hd run from the ECOS image. Run `python examples/face/face.py --play`
@@ -58,6 +60,14 @@ contains 38 unmodified exports by retroSoC / ECOS Team. They retain the
 upstream license, notices and applicable third-party terms. After a
 verified default build, run `python scripts/spotlight_review.py --json`
 to extract the article and a full-size figure companion for inspection.
+
+## Chip profiles
+
+Each profile has its own opening bookmark and stays outside the contents.
+A repeated Editor Recommendation badge marks the editors' reading choice.
+The pages remain independent profiles. The [artwork workflow](../../docs/PRODUCTION.md#commercial-profile-artwork)
+uses two product briefs and four direct image sources. The six figures
+retain manufacturer rights and are excluded from the Blit content license.
 
 ## Editions and reuse
 

@@ -62,7 +62,10 @@ def prepare(args):
     env = {k: v for k, v in os.environ.items() if k in
            {"PATH", "Path", "PATHEXT", "SYSTEMROOT", "TEMP", "TMP", "LANG", "LD_LIBRARY_PATH"}}
     import PIL
-    env.update(PYTHONPATH=str(Path(PIL.__file__).resolve().parent.parent),
+    import pypdf
+    # The pinned packages may live in separate local and user directories.
+    deps = [str(Path(pkg.__file__).resolve().parent.parent) for pkg in (PIL, pypdf)]
+    env.update(PYTHONPATH=os.pathsep.join(dict.fromkeys(deps)),
                GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_COUNT="0",
                PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
 
@@ -127,7 +130,10 @@ def prepare(args):
         require(proc.returncode == 3, f"Expected relocation: {proc.stdout}")
         (output / "last-attempt.json").write_text(proc.stdout, encoding="utf-8")
     if n == 7:
-        (output / "pages/page-03.png").write_bytes(b"simulated stale preview")
+        width = len(str(read_json(output / "build-info.json")["pages"]))
+        preview = output / f"pages/page-{3:0{width}}.png"
+        require(preview.is_file(), "Missing third page for stale-preview trial")
+        preview.write_bytes(b"simulated stale preview")
     if n in (17, 19):
         release_fixture(folder, run, snapshot, n == 19)
     require(not run("git", "remote"), "Unexpected remote in trial")
