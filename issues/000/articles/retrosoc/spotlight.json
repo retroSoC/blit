@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "parts": [
+    "family.typ",
+    "compute.typ",
+    "tiny.typ",
+    "applications.typ",
+    "packaging.typ",
+    "mini.typ",
+    "future.typ",
+    "getting-started.typ"
+  ],
+  "spreads": [
+    "Meet the family",
+    "The road to R1",
+    "Compute and AI",
+    "Small by design",
+    "Inside a tiny MCU",
+    "Memory and interconnect",
+    "From camera to display",
+    "A smartwatch on a single MCU",
+    "Programmable I/O",
+    "From silicon to package",
+    "PCB footprint",
+    "Beyond the chip",
+    "Two cores, two roles",
+    "Who boots Linux?",
+    "Graphics and media",
+    "Connecting the system",
+    "Four future designs",
+    "Start building"
+  ],
+  "repository": "https://github.com/retroSoC/retroSoC",
+  "commit": "963b5c7ead70dc68551df8fa4aaafaf12fe36c90",
+  "accessed": "2026-12-18",
+  "credit": "retroSoC / ECOS Team",
+  "rights": "First-party permission for Blit. All upstream rights and notices retained. No CC BY grant for these figures.",
+  "notices": [
+    "LICENSE",
+    "NOTICE",
+    "ATTRIBUTIONS.md"
+  ],
+  "documents": {
+    "tiny": {
+      "document_id": "RS-TINY-DS",
+      "version": "0.2",
+      "status": "DRAFT",
+      "date": "2026-11-24",
+      "source_revision": "6ae635311cfe411d1be3eea2fbfa0e1790a99afe",
+      "author": "Yuchi Miao",
+      "maintainer": "ECOS Team, ICT, CAS",
+      "file": "publications/datasheets/tiny/tiny.json"
+    },
+    "mini": {
+      "document_id": "RS-MINI-DS",
+      "version": "0.5",
+      "status": "DRAFT",
+      "date": "2026-11-18",
+      "source_revision": "6ae635311cfe411d1be3eea2fbfa0e1790a99afe",
+      "author": "Yuchi Miao",
+      "maintainer": "ECOS Team, ICT, CAS",
+      "file": "publications/datasheets/mini.json"
+    }
+  },
+  "figures": [
+    {
+      "id": "tiny-r1-product-line",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/feature-highlights.typ",
+      "selector": "r1-product-line",
+      "inputs": {
+        "publications/datasheets/tiny/feature-highlights.typ": "cab157ae989c8dfba89cf9f1e8e158faab339eec90290f5c1cd495d57ab5f55a",
+        "publications/datasheets/tiny/chip-logo-outlines.json": "1a13a0f2909109c3bf3dc439b6e4241c2f7b82525b72acca95e9d27f03671638",
+        "publications/datasheets/tiny/r1-roadmap.json": "54632144a4d1bf4f375a0c15ff7c89c72c40ce1782fa2d25a7dade902d8101c8"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        10,
+        11,
+        16,
+        34,
+        42,
+        43
+      ],
+      "width": 528.377952756,
+      "height": 409.322834646,
+      "placement": "Complete plate and proportional detail crops"
+    },
+    {
+      "id": "r1-roadmap",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/r1-roadmap.typ",
+      "selector": "r1-roadmap",
+      "inputs": {
+        "publications/datasheets/tiny/r1-roadmap.typ": "0e0a5d994368a3fd1a4a3154cd38bb53c10504a2118c71ce0ba73c471295d8ca",
+        "publications/datasheets/tiny/r1-roadmap.json": "54632144a4d1bf4f375a0c15ff7c89c72c40ce1782fa2d25a7dade902d8101c8"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        12,
+        13
+      ],
+      "width": 510.236220472,
+      "height": 561.25984252,
+      "placement": "Complete plate and proportional detail crops"
+    },
+    {
+      "id": "r1-spec-compute",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/r1-specifications.typ",
+      "selector": "r1-specification-plate / compute",
+      "inputs": {
+        "publications/datasheets/tiny/r1-specifications.typ": "052db0886d7a498f88bc2ecb20fba9e84e73a764091b55e9941bffaf135c3e83",
+        "publications/datasheets/tiny/r1-specifications.json": "6a9029fccd14a0fb7c70886314ae4abc1db8a807cc2826ca4a923de70c1b9774"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        14,
+        15
+      ],
+      "width": 510.236220472,
+      "height": 722.834645669,
+      "placement": "Original three-model panels at equal scale, with planning qualifications in the adjacent English column"
+    },
+    {
+      "id": "tiny-gen1-highlights",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/feature-highlights.typ",
+      "selector": "feature-highlights",
+      "inputs": {
+        "publications/datasheets/tiny/feature-highlights.typ": "cab157ae989c8dfba89cf9f1e8e158faab339eec90290f5c1cd495d57ab5f55a",
+        "publications/datasheets/tiny/tiny.json": "0c57b88f42eaff369c9b3c750b3d32aadf4c54fe9f1706ef3150eeef88919057"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        17
+      ],
+      "width": 510.236220472,
+      "height": 296.522834646,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "tiny-soc-functional",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/soc-functional.typ",
+      "selector": "functional-canvas",
+      "inputs": {
+        "publications/datasheets/tiny/soc-functional.typ": "a8d6ec031930cc7aae1ad8b5d4a253901786223fbebaefe5c14a17e84fa9a0d0",
+        "publications/datasheets/tiny/soc-functional.json": "27dc459fd98b5825a853aa72c5bfdfdfb9c094b92c3ef27b354623ede0349123"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        18
+      ],
+      "width": 510.236220472,
+      "height": 603.779527559,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "address-map",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/address-map.typ",
+      "selector": "address-map",
+      "inputs": {
+        "publications/datasheets/tiny/address-map.typ": "8ce80b813c1778e6ca3da8e5bcb8aaf8b0635eae05c050955188424703c2248f",
+        "publications/datasheets/tiny/tiny.json": "0c57b88f42eaff369c9b3c750b3d32aadf4c54fe9f1706ef3150eeef88919057"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        19
+      ],
+      "width": 510.236220472,
+      "height": 585.637795276,
+      "placement": "Detail crop. See the full plate in the local figure companion."
+    },
+    {
+      "id": "dma",
+      "document": "tiny",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / dma",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/tiny/diagram-circuits.json": "7fa42606934e7de83ae7a0204e5323aaaa982b73aab6db706f38503b410b1a20",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10",
+        "publications/tiny_diagram_reference.py": "59afc75f334cc3778014934fb8d986b6991b1439d7a981e1634aa881edce671e"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        19
+      ],
+      "width": 510.236220472,
+      "height": 543.078020423,
+      "placement": "Detail crop. See the full plate in the local figure companion."
+    },
+    {
+      "id": "r1-spec-memory",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/r1-specifications.typ",
+      "selector": "r1-specification-plate / memory",
+      "inputs": {
+        "publications/datasheets/tiny/r1-specifications.typ": "052db0886d7a498f88bc2ecb20fba9e84e73a764091b55e9941bffaf135c3e83",
+        "publications/datasheets/tiny/r1-specifications.json": "6a9029fccd14a0fb7c70886314ae4abc1db8a807cc2826ca4a923de70c1b9774"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        20,
+        21
+      ],
+      "width": 510.236220472,
+      "height": 722.834645669,
+      "placement": "Original three-model panels at equal scale, with planning qualifications in the adjacent English column"
+    },
+    {
+      "id": "dvp",
+      "document": "tiny",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / dvp",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/tiny/diagram-circuits.json": "7fa42606934e7de83ae7a0204e5323aaaa982b73aab6db706f38503b410b1a20",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10",
+        "publications/tiny_diagram_reference.py": "59afc75f334cc3778014934fb8d986b6991b1439d7a981e1634aa881edce671e"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        22
+      ],
+      "width": 510.236220472,
+      "height": 455.204004675,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "ppalite",
+      "document": "tiny",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / ppalite",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/tiny/diagram-circuits.json": "7fa42606934e7de83ae7a0204e5323aaaa982b73aab6db706f38503b410b1a20",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10",
+        "publications/tiny_diagram_reference.py": "59afc75f334cc3778014934fb8d986b6991b1439d7a981e1634aa881edce671e"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        23
+      ],
+      "width": 510.236220472,
+      "height": 384.337862943,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "smartwatch",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/smartwatch.typ",
+      "selector": "smartwatch",
+      "inputs": {
+        "publications/datasheets/tiny/smartwatch.typ": "d67a91529ec54bde98f3a03411a411e945cc59f1705c92e5a7af504a11cd964e",
+        "publications/datasheets/tiny/sections/product-use.typ": "204b2da61227855db304d8989d5527cebf797020ff8165259aa2463a87dd3b41"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        24,
+        25
+      ],
+      "width": 510.236220472,
+      "height": 572.598425197,
+      "placement": "Complete plate and proportional detail crops"
+    },
+    {
+      "id": "piolite",
+      "document": "tiny",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / piolite",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/tiny/diagram-circuits.json": "7fa42606934e7de83ae7a0204e5323aaaa982b73aab6db706f38503b410b1a20",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10",
+        "publications/tiny_diagram_reference.py": "59afc75f334cc3778014934fb8d986b6991b1439d7a981e1634aa881edce671e"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        26
+      ],
+      "width": 510.236220472,
+      "height": 568.589831447,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "piolite-detail-gpio-ownership",
+      "document": "tiny",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / piolite-detail-gpio-ownership",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/tiny/diagram-circuits.json": "7fa42606934e7de83ae7a0204e5323aaaa982b73aab6db706f38503b410b1a20",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10",
+        "publications/tiny_diagram_reference.py": "59afc75f334cc3778014934fb8d986b6991b1439d7a981e1634aa881edce671e"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        27
+      ],
+      "width": 510.236220472,
+      "height": 477.88117003,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "piolite-detail-dma-transport",
+      "document": "tiny",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / piolite-detail-dma-transport",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/tiny/diagram-circuits.json": "7fa42606934e7de83ae7a0204e5323aaaa982b73aab6db706f38503b410b1a20",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10",
+        "publications/tiny_diagram_reference.py": "59afc75f334cc3778014934fb8d986b6991b1439d7a981e1634aa881edce671e"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        27
+      ],
+      "width": 510.236220472,
+      "height": 503.392981053,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-marking",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/package-figures.typ",
+      "selector": "qfn-marking",
+      "inputs": {
+        "publications/datasheets/tiny/package-figures.typ": "7213f79ca0b3f09825b08250b5497796c2177b39b22400b048bc8dc0b7598965",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        28
+      ],
+      "width": 510.236220472,
+      "height": 340.157480315,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-top",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/package-figures.typ",
+      "selector": "qfn-pin-view / top",
+      "inputs": {
+        "publications/datasheets/tiny/package-figures.typ": "7213f79ca0b3f09825b08250b5497796c2177b39b22400b048bc8dc0b7598965",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        28
+      ],
+      "width": 510.236220472,
+      "height": 317.480314961,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-bottom",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/package-figures.typ",
+      "selector": "qfn-pin-view / bottom",
+      "inputs": {
+        "publications/datasheets/tiny/package-figures.typ": "7213f79ca0b3f09825b08250b5497796c2177b39b22400b048bc8dc0b7598965",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        28
+      ],
+      "width": 510.236220472,
+      "height": 317.480314961,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-pinout",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/package-figures.typ",
+      "selector": "qfn-pinout",
+      "inputs": {
+        "publications/datasheets/tiny/package-figures.typ": "7213f79ca0b3f09825b08250b5497796c2177b39b22400b048bc8dc0b7598965",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        29
+      ],
+      "width": 510.236220472,
+      "height": 532.913385827,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-mechanical",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/package-figures.typ",
+      "selector": "qfn-mechanical",
+      "inputs": {
+        "publications/datasheets/tiny/package-figures.typ": "7213f79ca0b3f09825b08250b5497796c2177b39b22400b048bc8dc0b7598965",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        30
+      ],
+      "width": 510.236220472,
+      "height": 500.880191929,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-copper",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/package-figures.typ",
+      "selector": "qfn-copper",
+      "inputs": {
+        "publications/datasheets/tiny/package-figures.typ": "7213f79ca0b3f09825b08250b5497796c2177b39b22400b048bc8dc0b7598965",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        31
+      ],
+      "width": 510.236220472,
+      "height": 513.070866142,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-mask",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/package-figures.typ",
+      "selector": "qfn-layer / mask",
+      "inputs": {
+        "publications/datasheets/tiny/package-figures.typ": "7213f79ca0b3f09825b08250b5497796c2177b39b22400b048bc8dc0b7598965",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        31
+      ],
+      "width": 260.787401575,
+      "height": 269.291338583,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-paste",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/package-figures.typ",
+      "selector": "qfn-layer / paste",
+      "inputs": {
+        "publications/datasheets/tiny/package-figures.typ": "7213f79ca0b3f09825b08250b5497796c2177b39b22400b048bc8dc0b7598965",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        31
+      ],
+      "width": 260.787401575,
+      "height": 269.291338583,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-vias",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/package-figures.typ",
+      "selector": "qfn-layer / vias",
+      "inputs": {
+        "publications/datasheets/tiny/package-figures.typ": "7213f79ca0b3f09825b08250b5497796c2177b39b22400b048bc8dc0b7598965",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        31
+      ],
+      "width": 260.787401575,
+      "height": 269.291338583,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-carrier-tape",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/assembly-references.typ",
+      "selector": "carrier-tape",
+      "inputs": {
+        "publications/datasheets/tiny/assembly-references.typ": "aca3425abe3bd8f80743ad52b10c5f9f5f3d66709f1361e32b869b5571a6e2c2",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        32
+      ],
+      "width": 510.236220472,
+      "height": 411.023622047,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-reel",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/assembly-references.typ",
+      "selector": "reel",
+      "inputs": {
+        "publications/datasheets/tiny/assembly-references.typ": "aca3425abe3bd8f80743ad52b10c5f9f5f3d66709f1361e32b869b5571a6e2c2",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        32
+      ],
+      "width": 510.236220472,
+      "height": 354.330708661,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-reel-box",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/assembly-references.typ",
+      "selector": "reel-box",
+      "inputs": {
+        "publications/datasheets/tiny/assembly-references.typ": "aca3425abe3bd8f80743ad52b10c5f9f5f3d66709f1361e32b869b5571a6e2c2",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        33
+      ],
+      "width": 510.236220472,
+      "height": 405.354330709,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "qfn-reflow",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/assembly-references.typ",
+      "selector": "reflow",
+      "inputs": {
+        "publications/datasheets/tiny/assembly-references.typ": "aca3425abe3bd8f80743ad52b10c5f9f5f3d66709f1361e32b869b5571a6e2c2",
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        33
+      ],
+      "width": 510.236220472,
+      "height": 303.307086614,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "mini-functional",
+      "document": "mini",
+      "source": "publications/datasheets/soc-architecture.typ",
+      "selector": "soc-functional-diagram",
+      "inputs": {
+        "publications/datasheets/soc-architecture.typ": "3c8f231d6010f9cef9dfa086832b3fb5a02fe24855b4a5a17ddaf8ef21ebb0ff",
+        "publications/datasheets/soc-architecture.json": "1b2b63e482cfcafdd1b05c82933c3f97b4c14ca668e747df8eb8666cb9b67414"
+      },
+      "method": "Original Typst view re-exported from the pinned Mini sources",
+      "pages": [
+        35
+      ],
+      "width": 510.236220472,
+      "height": 720.421721211,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "mini-boot",
+      "document": "mini",
+      "source": "publications/datasheets/sections/product-use.typ",
+      "selector": "sequence-diagram / Asymmetric Linux system",
+      "inputs": {
+        "publications/datasheets/sections/product-use.typ": "d3b2c88b3fd0f74ff236503e07fbf186f9aab9690e473534faaf4d0f7a867ef0",
+        "publications/datasheets/system-figures.typ": "26242754e062bd63ea49a06059583acb9903961e73380c8db3dbbec6f373d97f"
+      },
+      "method": "Original Typst view re-exported from the pinned Mini sources",
+      "pages": [
+        36
+      ],
+      "width": 510.236220472,
+      "height": 123.307086614,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "hp-mailbox",
+      "document": "mini",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / hp-mailbox",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/diagram-circuits.json": "a8a95ee0c9e6ed39de7dce5a6da14aa54cc1aeb2b902962dc77937a8245a9ad9",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10"
+      },
+      "method": "Original Typst view re-exported from the pinned Mini sources",
+      "pages": [
+        36
+      ],
+      "width": 510.236220472,
+      "height": 285.581349963,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "sdram-detail-axi-channels",
+      "document": "mini",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / sdram-detail-axi-channels",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/diagram-circuits.json": "a8a95ee0c9e6ed39de7dce5a6da14aa54cc1aeb2b902962dc77937a8245a9ad9",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10"
+      },
+      "method": "Original Typst view re-exported from the pinned Mini sources",
+      "pages": [
+        37
+      ],
+      "width": 510.236220472,
+      "height": 378.668571604,
+      "placement": "Original plate at native proportions"
+    },
+    {
+      "id": "r1-spec-graphics",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/r1-specifications.typ",
+      "selector": "r1-specification-plate / graphics",
+      "inputs": {
+        "publications/datasheets/tiny/r1-specifications.typ": "052db0886d7a498f88bc2ecb20fba9e84e73a764091b55e9941bffaf135c3e83",
+        "publications/datasheets/tiny/r1-specifications.json": "6a9029fccd14a0fb7c70886314ae4abc1db8a807cc2826ca4a923de70c1b9774"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        38,
+        39
+      ],
+      "width": 510.236220472,
+      "height": 722.834645669,
+      "placement": "Original three-model panels at equal scale, with planning qualifications in the adjacent English column"
+    },
+    {
+      "id": "jpeg",
+      "document": "mini",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / jpeg",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/diagram-circuits.json": "a8a95ee0c9e6ed39de7dce5a6da14aa54cc1aeb2b902962dc77937a8245a9ad9",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10"
+      },
+      "method": "Original Typst view re-exported from the pinned Mini sources",
+      "pages": [
+        38
+      ],
+      "width": 510.236220472,
+      "height": 536.496558194,
+      "placement": "Detail crop. See the full plate in the local figure companion."
+    },
+    {
+      "id": "ga2d",
+      "document": "mini",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / ga2d",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/diagram-circuits.json": "a8a95ee0c9e6ed39de7dce5a6da14aa54cc1aeb2b902962dc77937a8245a9ad9",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10"
+      },
+      "method": "Original Typst view re-exported from the pinned Mini sources",
+      "pages": [
+        38
+      ],
+      "width": 510.236220472,
+      "height": 514.275478285,
+      "placement": "Detail crop. See the full plate in the local figure companion."
+    },
+    {
+      "id": "apu",
+      "document": "mini",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / apu",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/system-reference.json": "a587350f91e4bcac1b3fb4f1a69945f816fe8efa4451ef2062d346e663b73156",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10"
+      },
+      "method": "Original Typst view re-exported from the pinned Mini sources",
+      "pages": [
+        39
+      ],
+      "width": 510.236220472,
+      "height": 607.818785372,
+      "placement": "Detail crop. See the full plate in the local figure companion."
+    },
+    {
+      "id": "npu",
+      "document": "mini",
+      "source": "publications/ip-block-diagrams.typ",
+      "selector": "ip-block-view / npu",
+      "inputs": {
+        "publications/ip-block-diagrams.typ": "ab7ac489bde83610f36f924b276e13f843d554692ef1ee4b7d620a3ca8a72c35",
+        "publications/datasheets/diagram-circuits.json": "a8a95ee0c9e6ed39de7dce5a6da14aa54cc1aeb2b902962dc77937a8245a9ad9",
+        "publications/ip_block_layout.py": "5b28fed40e8cb5a9c55207b8d8e5d7eea96bd719f42280e42f546a0104fcf4fc",
+        "publications/ip_block_reference.py": "9a6c38c4016decff4f84c708048d8515d52d94362535942b5f7694c3064c8c10"
+      },
+      "method": "Original Typst view re-exported from the pinned Mini sources",
+      "pages": [
+        39
+      ],
+      "width": 510.236220472,
+      "height": 633.330596395,
+      "placement": "Detail crop. See the full plate in the local figure companion."
+    },
+    {
+      "id": "r1-spec-connectivity",
+      "document": "tiny",
+      "source": "publications/datasheets/tiny/r1-specifications.typ",
+      "selector": "r1-specification-plate / connectivity",
+      "inputs": {
+        "publications/datasheets/tiny/r1-specifications.typ": "052db0886d7a498f88bc2ecb20fba9e84e73a764091b55e9941bffaf135c3e83",
+        "publications/datasheets/tiny/r1-specifications.json": "6a9029fccd14a0fb7c70886314ae4abc1db8a807cc2826ca4a923de70c1b9774"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        40,
+        41
+      ],
+      "width": 510.236220472,
+      "height": 722.834645669,
+      "placement": "Original three-model panels at equal scale, with planning qualifications in the adjacent English column"
+    },
+    {
+      "id": "board-minimum",
+      "document": "tiny",
+      "source": "publications/specifications/figures.typ",
+      "selector": "connection / minimum",
+      "inputs": {
+        "publications/specifications/figures.typ": "6757b0e74c4bf5778efa8c30c8f653d3ecebad8f5972757cce085e51e10c351c",
+        "publications/datasheets/tiny/tiny.json": "0c57b88f42eaff369c9b3c750b3d32aadf4c54fe9f1706ef3150eeef88919057"
+      },
+      "method": "Upstream standalone SVG, matched to the Tiny build manifest",
+      "pages": [
+        44
+      ],
+      "width": 510.236220472,
+      "height": 416.692913386,
+      "placement": "Original plate at native proportions"
+    }
+  ],
+  "export": {
+    "typst": "typst 0.15.1 (9dfd3a08)",
+    "media_revision": "0405410177d22b93bd657f7895cb154e83646df0",
+    "fonts": {
+      "fonts/fira-code/FiraCodeNerdFont-Regular.ttf": "04923cf3e044220532b321cf436fc3d30b4b418910263036304004f6e5f02bb6",
+      "fonts/inter/Inter-VariableFont_opsz,wght.ttf": "0be2399ea925f1f83ff974764761da9860ec50742ed29a5d4c1ffd0c5c7ac3a8"
+    },
+    "versions": {
+      "tiny_build_source": "43a3556914bc863f5cd759ce476d3eeb8da7e284",
+      "mini_architecture_source": "80486b9fe3664c85b17c0ac093f8a9eddc34ba15"
+    }
+  }
+}

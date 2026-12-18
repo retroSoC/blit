@@ -60,7 +60,7 @@ for repeated treatments and keep artwork-specific framing beside the art.
 Before proposing a replacement spread, try the [editing rehearsal](docs/PRODUCTION.md#editorial-rehearsal).
 Review the map, both enlargements, neighboring spreads, final lines, printed
 page references and link targets. If a longer article shifts the lab, allocate
-whole spreads and update the planned starts together. Keep Issue 000 at 36
+whole spreads and update the planned starts together. Keep Issue 000 at 72
 pages and leave trial material in the isolated exercise.
 
 In the PR, distinguish the strict public proof from local experiments. Record

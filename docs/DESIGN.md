@@ -57,7 +57,7 @@ The cover list must clear the footer.
   diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair from 2–3 through 34–35. Page 36 stands alone. Read each page from top to bottom, left to
+  alone. Pair from 2–3 through 70–71. Page 72 stands alone. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
@@ -100,6 +100,17 @@ the full 16:9 drawing spans the frame. Page 7 enlarges two windows from the
 same vector. Explicitly scale both dimensions in a clipped window so the
 frame cannot shrink the source image. Keep cropping away from body text.
 
+## Product Spotlight
+
+Keep the Cover Story hero and put the R1 teaser beside the cross in the
+cover rail. List the spotlight once, directly after the Cover Story. Give
+the nine index rows a 3 mm closing gap. Follow the first R1 spread with
+alternating architecture, application and selection spreads. On the
+four specification spreads, keep the original three-model panels at equal
+scale. Set their explanatory columns toward the gutter. Use purple for
+embedded systems and gold for professional concepts. Preserve all source
+marks, qualification notes, linked credits and the original proportions.
+
 ## Independent profiles
 
 Keep the eight reporting formats in the contents. After Community Builds,
@@ -108,10 +119,10 @@ even start, two pages and `in_toc: false`. Keep the shared disclosure,
 source links and website code in `profile-foot` in the issue layout.
 Keep the model typography and image windows in their respective articles.
 
-- On 32–33, pair black (`#080B09`) and lime (`#B5E600`) with Anton model
+- On 68–69, pair black (`#080B09`) and lime (`#B5E600`) with Anton model
   numbers. Align the 86 mm photographic bands. The socket in the K3 kit
   faces the receding server aisle. Give the historical scene its own caption.
-- On 34–35, put deep purple (`#6126B9`) on silver paper (`#F6F5FA`). Pair
+- On 70–71, put deep purple (`#6126B9`) on silver paper (`#F6F5FA`). Pair
   the large C950 name with a narrow server detail. Compare decode widths
   using type and label the vector widths separately. Keep the TH1520
   photograph next to the paragraph about C910-based silicon.

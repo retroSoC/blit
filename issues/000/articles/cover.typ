@@ -56,10 +56,23 @@
     [Follow a signal],
   ))
   #v(4.7mm)
-  #block(width: 40*u, height: 40*u)[
+  #let cross = block(width: 40*u, height: 40*u)[
     #place(left + horizon, rect(width: 40*u, height: 9*u, fill: plum))
     #place(center + top, rect(width: 9*u, height: 40*u, fill: plum))
   ]
+  #{
+    let story = item("retrosoc")
+    jump(story, grid(columns:(27*u,1fr),gutter:2mm,align:horizon,
+      scale(65%,reflow:true,cross),
+      [
+        #set par(leading:3pt)
+        #display(11.3pt,[The retroSoC R1 Family],color:plum)
+        #v(1.6mm)
+        #text(size:9.5pt)[Six designs. One open platform.]
+        #v(1.5mm)
+        #label([Page #story.page],size:9pt)
+      ]))
+  }
   #v(4.7mm)
   #reading-list([On the bench], (
     [Make an LED blink #box[in Verilog]],
@@ -69,7 +82,7 @@
     [Tour the Pico],
     [Open silicon roundup],
     [Build a robot #box[that can move]],
-  ), gap: 16pt)
+  ), gap: 13.5pt)
 ]
 #at(442, 278, context {
   assert(measure(rail).height <= 650*u, message: "Reflow the cover reading list before the footer.")

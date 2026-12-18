@@ -14,7 +14,7 @@ FIRST_LIMIT = 64 * MIB
 WEB_LIMIT = 16 * MIB
 VERSION = r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)"
 SLUG = r"[a-z0-9][a-z0-9_-]{0,79}"
-IMAGE = SLUG + r"\.(?:jpg|jpeg|png)"
+IMAGE = SLUG + r"\.(?:jpg|jpeg|png|svg)"
 
 
 def require(condition, message):

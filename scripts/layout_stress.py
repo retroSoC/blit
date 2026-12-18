@@ -199,7 +199,7 @@ def run_case(case, dest, binary):
             shutil.copytree(ROOT / name, root / name)
         shutil.copytree(ROOT / "issues/000", src)
         (root / "scripts").mkdir()
-        for name in ("common", "asset_records", "structure", "publish", "build", "verify", "pdfcheck"):
+        for name in ("common", "asset_records", "svg_asset", "structure", "publish", "build", "verify", "pdfcheck"):
             shutil.copyfile(ROOT / f"scripts/{name}.py", root / f"scripts/{name}.py")
         for name in (".typst-version", "requirements.txt"):
             shutil.copyfile(ROOT / name, root / name)
@@ -268,5 +268,5 @@ def stress(args):
 if __name__ == "__main__":
     options = parser(__doc__, issue=False)
     options.add_argument("--rehearsal", action="store_true",
-                         help="Check the 36-page control, replacement and 38-page expansion")
+                         help="Check the control, replacement and two-page expansion")
     cli(options, stress)

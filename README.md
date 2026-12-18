@@ -9,9 +9,10 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Blit Prototype 0** is a 36-page English design proof with eight recurring
-departments. Its Cover Story is *Inside the Chip*. Two independent profiles
-of SpacemiT and XuanTie follow Community Builds on pages 32–35 and stay
+**Blit Prototype 0** is a 72-page English design proof with eight recurring
+departments. *Inside the Chip* leads into [The retroSoC R1 Family](issues/000/articles/retrosoc/main.typ),
+an independent Product Spotlight on pages 10–45. Two profiles
+of SpacemiT and XuanTie follow Community Builds on pages 68–71 and stay
 outside the contents. The [ECOS cover review](docs/reviews/ECOS-cover.md)
 updates the [36-page baseline](docs/reviews/Profiles-36.md). The [32-page](docs/reviews/Sections-32.md)
 and [eight-page](docs/reviews/M3-closeout.md) proofs remain available from
@@ -21,7 +22,7 @@ their recorded revisions.
 | --- | --- |
 | Read or rebuild the prototype | [Local build](#local-build) and [page guide](issues/000/README.md) |
 | Replace an article or change a picture | [Editing rehearsal](#editing-rehearsal) and [section templates](docs/SECTIONS.md) |
-| Review a proof | [Reader and editor sessions](docs/READER-REVIEW.md) and [insert review](docs/reviews/Profiles-36.md) |
+| Review a proof | [Reader and editor sessions](docs/READER-REVIEW.md) and [R1 review](docs/reviews/2026-12-18-retrosoc.md) |
 | Contribute a change | [Contribution guide](CONTRIBUTING.md) and [open tasks](PLAN.md) |
 
 See [first-party assets](docs/ASSETS.md) for approved publication
@@ -44,18 +45,19 @@ python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The first fetch verifies 14 downloads against the [issue credits](issues/000/credits.json).
-These include the [four ECOS images](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0), nine
+The first fetch verifies 52 downloads against the [issue credits](issues/000/credits.json).
+These include [38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
+the [four ECOS images](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0), nine
 upstream photographs and the board image license. The files stay in ignored
 caches. Subsequent builds work offline with these caches, the pinned tools
 and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 36-page public proof with attributed photography and original diagrams |
+| `blit-000.pdf` | 72-page public proof with attributed photography and original diagrams |
 | `pages/page-*.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `34-35.png` | All 17 facing spreads |
+| `spreads/02-03.png` through `70-71.png` | All 35 facing spreads |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
 For a partial layout run `python scripts/build.py 000 --draft`. Only the
@@ -74,9 +76,9 @@ After setup, run this exercise to see how a four-page feature moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies the 36-page control, the replacement feature and
-the 38-page expansion. Inspect the two enlarged crossings on page 7,
-the extension on pages 10–11 and the shifted lab on pages 24–27.
+The report identifies the 72-page control, the replacement feature and
+the 74-page expansion. Inspect the two enlarged crossings on page 7,
+the extension on pages 10–11 and the shifted lab on pages 60–63.
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 
 ## Engineering workflow

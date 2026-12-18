@@ -17,11 +17,14 @@ from common import read_json
 
 class Edition(unittest.TestCase):
     def test_budget_overlap_and_missing_template(self):
-        for index, field, value in ((2, "pages", 3), (3, "page", 5), (4, "template", "feature"),
-                                    (7, "trace_offset", 4), (0, "title", "Another issue")):
-            with self.subTest(index=index, field=field):
+        for article, field, value in (
+            ("briefs", "pages", 3), ("layout", "page", 5), ("classroom", "template", "feature"),
+            ("retrosoc", "in_toc", False), ("blink", "trace_offset", 4), ("cover", "title", "Another issue"),
+        ):
+            with self.subTest(article=article, field=field):
                 issue = read_json(ROOT / "issues/000/issue.json")
-                issue["articles"][index][field] = value
+                row = next(a for a in issue["articles"] if a["id"] == article)
+                row[field] = value
                 with self.assertRaises(ValueError):
                     check_plan(issue)
 

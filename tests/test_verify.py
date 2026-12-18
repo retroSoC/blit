@@ -28,8 +28,8 @@ class Records(unittest.TestCase):
             english(chr(0x4e2d), "caption")
 
     def test_spread_list(self):
-        files = names("000", 36)
-        self.assertEqual(len(files), 55)
+        files = names("000", 72)
+        self.assertEqual(len(files), 109)
         self.assertIn("spreads/06-07.png", files)
         self.assertNotIn("spreads/03-04.png", files)
 
@@ -51,7 +51,7 @@ class Integration(unittest.TestCase):
     def run_tool(self, *args, code=0, tool="build"):
         proc = subprocess.run([sys.executable, f"scripts/{tool}.py", "000", "--json", *args],
                               cwd=self.repo, env=self.env, capture_output=True, text=True,
-                              encoding="utf-8", timeout=90)
+                              encoding="utf-8", timeout=180)
         self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
         data = json.loads(proc.stdout)
         self.assertEqual(data["exit_code"], code)
@@ -121,16 +121,16 @@ class Integration(unittest.TestCase):
             # Extra page in an isolated test copy, all required inputs retained.
             with (self.repo / path).open("a", encoding="utf-8") as f:
                 f.write("\n#pagebreak()\nExtra test page\n")
-            self.assertIn("rendered 37", self.run_tool(code=1)["message"])
+            self.assertIn("rendered 73", self.run_tool(code=1)["message"])
             self.assertTrue(self.run_tool("--draft")["warnings"])
             self.assertIn("strict proof", self.run_tool(tool="verify", code=1)["message"])
         finally:
             shutil.copyfile(ROOT / path, self.repo / path)
         self.run_tool()
-        self.assertEqual(self.run_tool(tool="verify")["pages"], 36)
+        self.assertEqual(self.run_tool(tool="verify")["pages"], 72)
         out = self.repo / "build/000"
-        self.assertFalse((out / "pages/page-37.png").exists())
-        self.assertFalse((out / "spreads/36-37.png").exists())
+        self.assertFalse((out / "pages/page-73.png").exists())
+        self.assertFalse((out / "spreads/72-73.png").exists())
         (out / "pages/page-01.png").write_bytes(b"damaged")
         self.assertIn("Output changed", self.run_tool(tool="verify", code=1)["message"])
 
@@ -139,7 +139,7 @@ class Integration(unittest.TestCase):
         try:
             with (self.repo / path).open("a", encoding="utf-8") as f:
                 f.write("// " + "X" * 130 + "\n")
-            self.assertEqual(self.run_tool()["pages"], 36)
+            self.assertEqual(self.run_tool()["pages"], 72)
             warnings = self.run_tool(tool="verify")["warnings"]
             self.assertTrue(any("Check RTL line" in w for w in warnings))
             self.assertIn("warnings", self.run_tool(tool="package_proof", code=1)["message"])
@@ -166,14 +166,25 @@ class Integration(unittest.TestCase):
         self.assertNotIn("Prototype 0", pdf.pages[0].extract_text())
         self.assertIn("Cover images © ECOS", pdf.pages[0].extract_text())
         self.assertIn("All rights reserved", pdf.pages[-1].extract_text())
-        for page, ids in {1: cover, 2: ["ecos-chip-layout"], 36: cover,
+        for page, ids in {1: cover, 2: ["ecos-chip-layout"], 72: cover,
                           3: ["disk", "diode", "pico", "poppy"],
-                          6: ["wafer", "disk"], 22: ["diode"], 26: ["pico"], 27: ["pico"],
-                          29: ["pico"], 30: ["poppy"], 32: ["k3-kit"], 33: ["nersc"],
-                          34: ["cables"], 35: ["th1520"]}.items():
+                          6: ["wafer", "disk"], 58: ["diode"], 62: ["pico"], 63: ["pico"],
+                          65: ["pico"], 66: ["poppy"], 68: ["k3-kit"], 69: ["nersc"],
+                          70: ["cables"], 71: ["th1520"]}.items():
             links = {a.get_object().get("/A", {}).get("/URI") for a in pdf.pages[page-1]["/Annots"]}
             for name in ids:
                 self.assertIn(records[name]["source_url"], links, (page, name))
+        inventory = json.loads((root / "articles/retrosoc/spotlight.json").read_text(encoding="utf-8"))
+        for i, figure in enumerate(inventory["figures"], 1):
+            record = records["retrosoc-" + figure["id"]]
+            self.assertEqual(inputs[record["path"]], record["sha256"])
+            uri = f'{inventory["repository"]}/blob/{inventory["commit"]}/{figure["source"]}'
+            for n in figure["pages"]:
+                page = pdf.pages[n-1]
+                self.assertIn(f"Fig. {i:02}", page.extract_text())
+                self.assertIn(uri, [a.get_object().get("/A", {}).get("/URI") for a in page["/Annots"]])
+        self.assertEqual([pdf.get_destination_page_number(d) + 1 for d in pdf.outline],
+                         [10, 16, 28, 34, 42, 44])
         notice = (self.repo / records["sp-notice"]["path"]).read_bytes()
         self.assertEqual([data for entry in pdf.attachments.values() for data in entry], [notice])
 
@@ -203,9 +214,9 @@ class Integration(unittest.TestCase):
             with (self.repo / article).open("a", encoding="utf-8") as source:
                 source.write("\n#pagebreak()\nExtra page before the feature.\n")
             message = self.run_tool(code=1)["message"]
-            self.assertIn("Expected 36 pages, rendered 37", message)
+            self.assertIn("Expected 72 pages, rendered 73", message)
             self.assertIn("layout: expected page 6, found page 7", message)
             draft = self.run_tool("--draft")
-            self.assertIn("blink: expected page 22, found page 23", draft["warnings"][0])
+            self.assertIn("blink: expected page 58, found page 59", draft["warnings"][0])
         finally:
             shutil.copyfile(ROOT / article, self.repo / article)

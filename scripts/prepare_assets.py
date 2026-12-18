@@ -25,7 +25,10 @@ EXPORT = {"file", "section", "used_in", "rights_status", "repository_and_pdf", *
 def inspect_image(path):
     from PIL import Image
     require(path.is_file() and path.resolve() == path.absolute() and re.fullmatch(IMAGE, path.name),
-            "Use a flat, lowercase JPEG or PNG filename without links")
+            "Use a flat, lowercase JPEG, PNG or SVG filename without links")
+    if path.suffix == ".svg":
+        from svg_asset import inspect_svg
+        return inspect_svg(path)
     size = path.stat().st_size
     require(0 < size <= FIRST_LIMIT, f"Invalid file size: {path.name}")
     with Image.open(path) as image:

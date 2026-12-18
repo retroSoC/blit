@@ -16,7 +16,7 @@
       #v(1mm)
       #text(size:9.5pt,entry.deck)
     ]))
-  v(4.5mm)
+  v(3mm)
 }
 #page-body([Front Matter], index.title,fill:rgb("#f7eff9"))[
   #display(52pt,upper(index.title))#h(1fr)#display(30pt,issue.id,color:plum)
@@ -61,6 +61,6 @@
     #subhead(issue.title)
     *Open Silicon Monthly* is a free PDF magazine for students and makers. This English prototype brings together eight ways to explore an idea, from a dated dispatch to a working simulation.
 
-    Text and diagrams are AI-assisted teaching material. Sources are linked throughout. This edition awaits human review.
+    The R1 spotlight adds an independent tour of six designs. Original figures retain upstream rights. Sources are linked throughout.
   ])
 ]
