@@ -82,9 +82,12 @@ back managed files and reports exit 3 with the requested directory and
 a complete alternative under `runs/`. Read the reported path or rerun
 after closing the viewer. Never use an old proof to validate a new run.
 
-The default Issue 000 build reads four ECOS images and 38 R1 vectors from first-party
-caches. Its optional `--private-cover` proof uses the editor’s separate inputs
-under `references/private/000/ecos/` and stays in `build/000/private/`.
+The default Issue 000 build reads the ECOS layout and 38 R1 vectors from
+the first-party caches. The robot is an editable line drawing. The original
+photograph remains a credited reference. The board and pixel image belong
+to the earlier cover. The optional `--private-cover` proof reads only
+`references/private/000/ecos/ecos-die.png` in place of the public layout
+and stays in `build/000/private/`.
 The disposable 999 rehearsal and 123 release exercise retain the published
 000 tags and source links. Their copied records must match the original
 release pins exactly apart from the local cache path.

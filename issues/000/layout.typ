@@ -22,12 +22,9 @@
   spec.figures = spec.figures.map(f => find-art("retrosoc-" + f.id) + f)
   spec
 }
-// Local source proofs and publicly pinned exports share the reviewed artwork.
-#let cover-art = if proof {
-  (robot: "private-robot", die: "private-die", board: "private-board", pixels: "private-pixels")
-} else {
-  (robot: "ecos-robot", die: "ecos-chip-layout", board: "ecos-board", pixels: "ecos-pixel-art")
-}
+// The two editions differ only in where they read the original die image.
+#let cover-art = (die: if proof { "private-die" } else { "ecos-chip-layout" })
+#let robot-credit(body) = link(find-art("robot-outline").reference_url, body)
 #let cover-owner = find-art(cover-art.die).credit_text
 #let cover-credit(body) = if proof { body } else { link(find-art(cover-art.die).source_url, body) }
 #let picture(id, ..options) = {

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="166 0 740 622" fill="#000" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+  <title>ECOS four-legged desktop robot</title>
+  <desc>Blit line study after the ECOS photograph. Stacked boards, exposed headers, servo horns and a smiling OLED. ECOS retains rights in the source.</desc>
+  <defs>
+    <g id="fastener" stroke-width="4">
+      <ellipse rx="12" ry="16"/>
+      <path fill="none" d="M-5 -6L5 6M5 -6L-5 6"/>
+    </g>
+    <g id="pin" stroke-width="3.6">
+      <path d="M0 0V32L3 39L6 32V0Z" fill="#fff"/>
+    </g>
+    <g id="pins">
+      <use xlink:href="#pin"/>
+      <use xlink:href="#pin" x="14"/>
+      <use xlink:href="#pin" x="28"/>
+      <use xlink:href="#pin" x="42"/>
+    </g>
+    <g id="hole">
+      <ellipse rx="15" ry="19"/>
+      <path stroke-width="3" fill="none" d="M-10 7Q-16 -8 2 -13M8 -8Q14 5 1 13"/>
+    </g>
+  </defs>
+
+  <!-- Back pair and the outboard servo at the left. -->
+  <g id="rear">
+    <path d="M755 276L880 290L874 392Q872 408 858 406Q845 405 844 388L836 352L777 355Z"/>
+    <path d="M852 367L859 393" stroke-width="4"/>
+    <path d="M668 315L724 306L751 338L737 414Q734 433 721 429L712 425L709 371L670 363Z"/>
+    <path d="M225 244L282 214L380 243L376 304L282 335L221 292Z"/>
+    <path d="M227 251L254 244L283 264L291 319L239 328Q212 322 210 286Q208 259 227 251Z"/>
+    <ellipse cx="233" cy="289" rx="23" ry="36"/>
+    <path fill="none" stroke-width="3.5" d="M246 253Q273 277 257 317M256 249Q286 276 270 311M304 276L353 259M303 289L365 268M303 303L349 289"/>
+    <path d="M180 274Q191 262 212 265Q228 266 230 286Q232 304 212 311L221 385Q221 396 208 397L200 390L187 320Q173 311 180 274Z"/>
+    <ellipse cx="191" cy="292" rx="8" ry="15" stroke-width="4"/>
+    <path d="M197 320L212 385" fill="none" stroke-width="3"/>
+  </g>
+
+  <!-- Lower deck, servo cases and the exposed cable loops. -->
+  <g id="chassis">
+    <path d="M339 309L566 257L865 256L864 350L725 399L678 391L671 423L522 473L373 396Z"/>
+    <path d="M519 368L677 329L673 420L529 466Z"/>
+    <path d="M685 319L826 279L823 360L724 398L685 383Z"/>
+    <g stroke-width="4" fill="none">
+      <path d="M537 443L665 402M542 453L666 413M565 368L567 429M584 364L584 420M608 354L607 415M628 350L628 403"/>
+      <path d="M736 384L811 356L813 319M746 333V371M760 329V365M775 325V360M790 319V355"/>
+      <path d="M826 303L850 295V344L833 350M547 384L558 381V412L547 416Z"/>
+    </g>
+    <use xlink:href="#fastener" transform="translate(724 389) scale(.62)"/>
+    <path d="M642 318Q663 346 734 326L754 324L753 351Q746 369 696 373L695 394Q677 411 640 404Z"/>
+    <g fill="none" stroke-width="5">
+      <path d="M653 350Q736 349 749 333M650 361Q725 360 748 347M648 372Q681 375 694 367M646 385Q676 390 693 380M646 396Q675 401 692 391"/>
+    </g>
+    <path d="M224 218L595 165L894 231L894 350L863 369L829 357L830 293L548 381L545 496L505 509L485 492L473 381L373 325L381 379L358 366L350 307L287 274L291 342L274 333L267 267L229 247Z"/>
+    <path d="M224 218L599 162L894 231L501 345Z"/>
+    <g fill="none">
+      <path d="M501 345L505 508M501 388L544 376M862 366L866 278L886 272M227 240L341 295L360 309L503 386" stroke-width="4"/>
+      <path d="M236 224L494 348M236 232L497 358M359 314L496 383M249 216L497 333L866 234" stroke-width="3"/>
+      <path d="M514 356L630 324M514 366L631 333M842 268L885 255M842 260L885 247M513 463L529 456M512 473L528 466M512 483L528 476" stroke-width="3.3"/>
+    </g>
+    <use xlink:href="#fastener" transform="translate(359 364) rotate(-7) scale(.72)"/>
+    <use xlink:href="#fastener" transform="translate(268 303) rotate(-8) scale(.65)"/>
+  </g>
+
+  <!-- Near servo hub and horn. -->
+  <g id="front-horn">
+    <path d="M380 335L466 373L490 452L444 477L407 482L381 451Z"/>
+    <path d="M392 368L421 358Q459 354 469 399Q481 451 449 474L422 483Q389 491 369 439Q354 386 392 368Z"/>
+    <ellipse cx="402" cy="427" rx="36" ry="58" transform="rotate(-13 402 427)"/>
+    <path d="M408 365Q453 384 448 445Q446 464 434 476M382 389Q411 378 423 426Q431 460 407 474" fill="none" stroke-width="4.4"/>
+    <path d="M342 401Q351 393 388 387Q408 383 416 414Q424 448 407 458L397 467L406 588Q406 603 387 612Q371 614 368 594L353 472Q336 458 338 424Z"/>
+    <path d="M347 402Q370 395 381 428L385 467L394 594L388 605M364 478L378 587" stroke-width="4" fill="none"/>
+    <use xlink:href="#fastener" transform="translate(357 434) rotate(-11) scale(.84)"/>
+    <use xlink:href="#fastener" transform="translate(483 445) rotate(-12)"/>
+  </g>
+
+  <!-- Stacked controller, edge headers and plugs. -->
+  <g id="electronics">
+    <path d="M286 168L346 91L557 87L777 143L755 247L562 269L390 222L297 202Z"/>
+    <path d="M468 63L633 69L838 49L850 116L665 197L481 130Z"/>
+    <path d="M307 107L453 83L451 127L319 153Z"/>
+    <g transform="translate(314 110) skewY(-10) skewX(4)">
+      <use xlink:href="#pins"/><use xlink:href="#pins" x="56"/><use xlink:href="#pins" x="112"/>
+    </g>
+    <path d="M298 94L505 39L658 36L782 47L614 85L460 118L455 92L302 116Z"/>
+    <path d="M298 94L504 39L755 44L661 61L508 58Z"/>
+    <path d="M302 101L464 72L461 91L307 113Z"/>
+    <path d="M316 86L312 81L324 78L329 82M341 79L335 73L349 70L354 76M368 72L364 66L377 63L383 68M398 65L394 57L408 54L413 61M427 56L426 50L441 46L448 51" fill="none" stroke-width="5"/>
+    <path d="M548 38L550 23L592 9L636 11Q646 13 645 29L639 40Z"/>
+    <path d="M590 11Q579 14 586 35L638 38M597 23H631" fill="none" stroke-width="4"/>
+    <path d="M520 150L658 193L654 269L530 246Z"/>
+    <g transform="translate(528 196) skewY(17)">
+      <use xlink:href="#pins"/><use xlink:href="#pins" x="56"/><use xlink:href="#pin" x="112"/>
+    </g>
+    <path d="M517 155L660 189L660 234L519 193Z"/>
+    <path d="M521 184L659 224M532 167V187M548 173V192M566 178V197M583 185V202M601 190V207M619 196V213M637 200V218" stroke-width="4" fill="none"/>
+    <path d="M483 85Q492 74 510 77L661 104L660 168Q594 165 492 137Q478 131 483 85Z"/>
+    <path d="M485 107L661 142M491 121L660 156M493 90Q566 109 641 113M526 51L517 75M565 50L563 81M610 54L608 84" stroke-width="4" fill="none"/>
+    <path d="M316 140Q283 152 285 188L304 204L339 186L354 159Z"/>
+    <path d="M344 167L365 143L396 161L369 198Z"/>
+    <path d="M354 168L366 157L373 162L362 175ZM366 180L378 167L385 172L374 186Z" fill="#fff" stroke="none"/>
+  </g>
+
+  <!-- Distinct wire bundles, with black separation between crossing cables. -->
+  <g id="leads" fill="none">
+    <path d="M313 164Q339 113 415 153T501 213Q528 220 541 207M384 152C440 148 454 194 497 198M390 167C436 175 439 202 483 208" stroke-width="7"/>
+    <path d="M475 181C433 192 457 233 481 239Q512 248 553 228M472 200Q450 228 546 211M472 219Q465 239 549 221M500 146Q497 201 543 216" stroke="#000" stroke-width="14"/>
+    <path d="M475 181C433 192 457 233 481 239Q512 248 553 228M472 200Q450 228 546 211M472 219Q465 239 549 221M500 146Q497 201 543 216" stroke-width="6.5"/>
+    <path d="M460 124L475 138L492 135M329 199L381 219L451 209M391 210L430 203" stroke-width="4"/>
+  </g>
+
+  <!-- Front OLED bezel and printed pixel expression. -->
+  <g id="oled">
+    <path d="M651 64L837 46L849 74L838 261L811 274L808 300L648 362L640 351Z"/>
+    <path d="M654 63L841 45L840 104L832 263L815 268L814 303L649 358Z"/>
+    <use xlink:href="#hole" transform="translate(673 85) skewY(-7) scale(.85)"/>
+    <use xlink:href="#hole" transform="translate(824 67) skewY(-7) scale(.72)"/>
+    <use xlink:href="#hole" transform="translate(666 334) skewY(-19) scale(.93)"/>
+    <use xlink:href="#hole" transform="translate(797 286) skewY(-19) scale(.84)"/>
+    <g fill="#fff" stroke="none" transform="translate(709 66) skewY(-6)">
+      <path d="M0 3H13V16H0ZM25 3H38V16H25ZM50 3H63V16H50ZM75 3H88V16H75Z"/>
+      <path d="M0 23H15V27H0ZM23 23H39V27H23ZM48 23H65V27H48ZM73 23H89V27H73Z"/>
+    </g>
+    <path d="M654 124L850 97L836 236L652 285Z"/>
+    <path d="M666 131L841 106L828 228L664 273Z" stroke-width="3.5"/>
+    <path d="M662 285L831 241L829 258L662 302Z" fill="#fff" stroke-width="3"/>
+    <path d="M705 274L777 253L772 305L715 325Z"/>
+    <path d="M717 287L764 273M718 297L764 283M718 306L763 293" fill="none" stroke-width="3"/>
+    <g fill="#fff" stroke="none" transform="matrix(1 -.195 -.042 1 690 172)">
+      <path d="M0 0H13V4H24V8H35V12H42V19H35V22H24V26H13V30H0V23H9V19H20V16H28V14H19V11H9V7H0Z"/>
+      <path d="M131 0H119V4H108V8H98V12H91V19H98V22H108V26H119V30H131V23H123V19H112V16H104V14H112V11H123V7H131Z"/>
+      <path fill-rule="evenodd" d="M49 28H83V37H79V46H73V51H59V47H53V39H49ZM56 34V38H60V43H72V39H76V34Z"/>
+      <path d="M2 37H7V49H2ZM11 34H16V48H11ZM20 32H25V44H20ZM108 33H113V45H108ZM117 35H122V48H117ZM126 37H131V49H126Z"/>
+    </g>
+  </g>
+</svg>

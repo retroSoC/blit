@@ -12,7 +12,9 @@ its composition. Check the two-page contents against starts 04, 06, 10, 46,
 from page 9 to the KLayout view on 53. Examine each of the 35 spreads and
 both covers, then record the tested revision and file hash.
 
-Follow the R1 cover teaser to 10. Check the roadmap on 12, pin 35 on 29
+Check that all three header phrases fit on one line. Find the four arrow
+tips and compare the circular detail with the lower-right corner of the die.
+Follow the headline to 6, the R1 teaser to 10 and the robot to 66. Check the roadmap on 12, pin 35 on 29
 and the MINI architecture on 35. Open a linked figure credit and distinguish
 reference packaging from released dimensions.
 

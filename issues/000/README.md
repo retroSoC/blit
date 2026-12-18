@@ -2,7 +2,7 @@
 
 The default [72-page proof](../../docs/reviews/2026-12-18-retrosoc.md)
 retains the eight departments and adds one indexed Product Spotlight.
-The [ECOS cover](../../docs/reviews/ECOS-cover.md) first appeared in the
+The initial [ECOS cover](../../docs/reviews/ECOS-cover.md) first appeared in the
 [36-page edition](../../docs/reviews/Profiles-36.md).
 Issue 000 is a prototype with no publication date.
 The eight-page [accepted precursor](https://github.com/retroSoC/blit/tree/180f1f70b9a505c653d3572abc79a6ba4e44baa8)
@@ -19,7 +19,7 @@ Keep a single manuscript per entry.
 
 | Pages | Manuscript | Editorial focus |
 | --- | --- | --- |
-| 01 | [Cover](articles/cover.typ) | Current headline, optical fit and actual teasers |
+| 01 | [Cover](articles/cover.typ) | Annotated ECOS layout, robot line art and three linked stories |
 | 02–03 | [Contents](articles/contents.typ) | Nine rows, a hero link and the editor's note |
 | 04–05 | [In Brief](articles/briefs.typ) | Six dated records with original links |
 | 06–09 | [Cover Story](articles/layout.typ) | Wafer, illustrative die, enlarged details and connections |
@@ -62,13 +62,15 @@ text and artwork use [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt). The
 examples. Photographs and fonts retain their individual terms.
 
 The [ECOS release](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0) supplies the
-four images on the default cover and the layout detail on page 2.
-© ECOS. All rights reserved. Used with permission. These files are
-excluded from the CC BY 4.0 license on original Blit content. Retain
-the watermarks. Pages 7–8 still use the original teaching illustration.
+layout on pages 1 and 2. The [robot drawing](assets/cover/robot-outline.svg)
+is a study after the original ECOS photo in the same release. The cover
+credits and colophon preserve ECOS rights. The layout, photograph and
+adapted drawing are excluded from Blit's CC BY 4.0 grant. The unmodified
+photo, board and pixel greeting stay at their original release URLs.
+Pages 7–8 still use the original teaching illustration.
 
-For the optional local source proof, use the four supplied PNGs
-registered in [credits.json](credits.json) under `references/private/000/ecos/`.
+For the optional local source proof, use the supplied layout PNG registered
+in [credits.json](credits.json) at `references/private/000/ecos/ecos-die.png`.
 The earlier input set stays separate. From the repository root, run
 
 ```sh

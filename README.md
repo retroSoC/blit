@@ -13,8 +13,9 @@ projects, including the algorithms and tools behind them.
 departments. *Inside the Chip* leads into [The retroSoC R1 Family](issues/000/articles/retrosoc/main.typ),
 an independent Product Spotlight on pages 10–45. Two profiles
 of SpacemiT and XuanTie follow Community Builds on pages 68–71 and stay
-outside the contents. The [ECOS cover review](docs/reviews/ECOS-cover.md)
-updates the [36-page baseline](docs/reviews/Profiles-36.md). The [32-page](docs/reviews/Sections-32.md)
+outside the contents. The [inaugural cover proof](docs/reviews/Inaugural-cover.md)
+retains the [ECOS layout](docs/reviews/ECOS-cover.md) from the
+[36-page edition](docs/reviews/Profiles-36.md). The [32-page](docs/reviews/Sections-32.md)
 and [eight-page](docs/reviews/M3-closeout.md) proofs remain available from
 their recorded revisions.
 
@@ -45,9 +46,9 @@ python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The first fetch verifies 52 downloads against the [issue credits](issues/000/credits.json).
+The first fetch verifies 49 downloads against the [issue credits](issues/000/credits.json).
 These include [38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
-the [four ECOS images](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0), nine
+the [ECOS layout](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0), nine
 upstream photographs and the board image license. The files stay in ignored
 caches. Subsequent builds work offline with these caches, the pinned tools
 and the bundled fonts. The build exports the following files under `build/000/`.
@@ -63,8 +64,10 @@ and the bundled fonts. The build exports the following files under `build/000/`.
 For a partial layout run `python scripts/build.py 000 --draft`. Only the
 page-count mismatch becomes a warning. Finish with the strict command.
 
-The default build includes the ECOS cover. ECOS retains all rights to the
-four images. Blit uses them with permission. The optional
+The new cover identifies Issue 000 as the planned inaugural special.
+The interior remains a prototype. The cover uses the ECOS layout and a
+line drawing based on the ECOS robot photograph with permission.
+ECOS retains its rights. The optional
 [local source proof](issues/000/README.md#editions-and-reuse) stays under
 `build/000/private/`. Never publish the build directory as a whole.
 
