@@ -25,14 +25,39 @@ class AnnualPicks(TestCase):
     def test_board_allocations_and_evidence(self):
         check_plan(self.issue)
         cards = self.issue["articles"][-4]["chapters"]
-        self.assertEqual([c["offset"] for c in cards], [0, 2, 3, 4, 6, 8, 9, 10, 11])
-        self.assertEqual([c["key"] for c in cards if c["pages"] == 2], ["lpi", "k3", "duo"])
+        self.assertEqual([c["offset"] for c in cards], [0, 2, 3, 4, 6, 8, 9, 10, 11, 12])
+        self.assertEqual([c["key"] for c in cards if c["pages"] == 2], ["lpi", "k3", "duo", "mosaico"])
         self.assertEqual(cards[1]["chip"], "JH7110S")
         for field, change in [("key", cards[0]["key"]), ("offset", 3), ("community", "")]:
             broken = deepcopy(self.issue)
             broken["articles"][-4]["chapters"][1][field] = change
             with self.assertRaises(ValueError):
                 check_plan(broken)
+
+    def test_closing_project_and_profile_order(self):
+        for change in (dict(chip="ESP32-P4"), dict(key="other"), dict(pages=1)):
+            broken = deepcopy(self.issue)
+            broken["articles"][-4]["chapters"][-1].update(change)
+            with self.assertRaisesRegex(ValueError, "ESP-Mosaico"):
+                check_plan(broken)
+        self.issue["articles"][-8]["profiles"].reverse()
+        with self.assertRaisesRegex(ValueError, "processor profiles"):
+            check_plan(self.issue)
+
+    def test_previous_nine_board_guide(self):
+        # The comparison tool applies the current validator to the 122-page base.
+        rows = self.issue["articles"]
+        rows[-8].pop("profiles")
+        self.assertEqual(rows.pop(-5)["id"], "espressif")
+        boards = rows[-4]
+        boards["pages"] -= boards["chapters"].pop()["pages"]
+        start = boards["page"] - 4
+        for row in rows[-4:]:
+            row["page"] = start
+            start += row["pages"]
+        self.issue["expected_pages"] = start - 1
+        self.assertEqual(self.issue["expected_pages"], 122)
+        check_plan(self.issue)
 
     def test_opener_calibration(self):
         placed = {}

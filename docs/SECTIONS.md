@@ -120,5 +120,5 @@ uses the first four Cover Story pages for a different question and a landscape d
 The [extension](../tests/fixtures/reflow/extension.typ) adds a paper exercise.
 Check the two independent views of X and Y on page 15 and the new spread
 on pages 18–19. Look for the lab on page 78, the listing on 80,
-the trace on 81, profiles on 100–107 and the masthead reference on 122. Preserve these results
+the trace on 81, profiles on 100–111 and the masthead reference on 128. Preserve these results
 locally and keep the regular issue inputs unchanged.

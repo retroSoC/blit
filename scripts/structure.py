@@ -51,14 +51,19 @@ def check_plan(issue, *, before_inserts=False):
     for row in rows[1:-1]:
         require(row["page"] % 2 == 0 and row["pages"] % 2 == 0, f"Unpaired spread: {row['id']}")
     inserts = [r for r in rows if r["template"] == "brand-insert"]
-    require([r["id"] for r in inserts] == ([] if before_inserts else ["spacemit", "xuantie"]),
-            "Expected SpacemiT and XuanTie profiles in reading order")
+    annual = next((r for r in rows if r["id"] == "annual-picks"), {})
+    # Older guides predate the Espressif profile and explicit profile order.
+    pair = ["spacemit", "xuantie"]
+    order = annual.get("profiles", pair)
+    require(order in (pair, pair + ["espressif"]) and
+            [r["id"] for r in inserts] == ([] if before_inserts else order),
+            "Check the processor profiles and their reading order")
     require(all(r["in_toc"] == (r["template"] not in
                 {"cover", "contents", "brand-insert", "boards", "selector", "back-cover"}) for r in rows),
             "Check the index flags")
     extras = {"founding", "people", "founders", "credits", "spotlight", "annual-picks"}
     if any(r["template"] in ("annual-picks", "boards", "selector") for r in rows):
-        check_annual(rows)
+        check_annual(rows, order)
     sections = [r for r in rows if r["in_toc"] and r["template"] not in extras]
     if "editorial" in issue:
         check_editorial(issue)
@@ -73,17 +78,24 @@ def check_plan(issue, *, before_inserts=False):
 STAGES = ("draft", "edited", "technically-reviewed", "layout-reviewed", "approved", "frozen")
 
 
-def check_annual(rows):
-    """One index entry covers both profiles, the nine boards and the selector."""
-    tail = rows[-8:]
+def check_annual(rows, order):
+    """Keep the brand spreads, board directory and project selector together."""
+    tail = rows[-(6 + len(order)):]
     require([a["id"] for a in tail] == [
-        "community", "annual-picks", "spacemit", "xuantie", "boards", "selector", "credits", "back"
+        "community", "annual-picks", *order, "boards", "selector", "credits", "back"
     ], "Check the annual reading order")
-    require([a["pages"] for a in tail[1:6]] == [2, 4, 4, 12, 2], "Check annual allocations")
-    require(all(tail[i]["id"] == tail[i]["template"] for i in (1, 4, 5)), "Wrong special section")
-    lineup = tail[4]["chapters"]
-    require(len(lineup) == 9 and len({b["key"] for b in lineup}) == 9,
-            "Expect nine distinct recommendations")
+    guide, boards, selector = tail[1], tail[-4], tail[-3]
+    require(guide["pages"] == selector["pages"] == 2 and
+            all(a["pages"] == 4 for a in tail[2:-4]), "Check annual allocations")
+    require(all(a["id"] == a["template"] for a in (guide, boards, selector)), "Wrong special section")
+    lineup = boards["chapters"]
+    count = 10 if "espressif" in order else 9
+    require(len(lineup) == len({b["key"] for b in lineup}) == count,
+            "Expected distinct board recommendations")
+    if "espressif" in order:
+        kit = lineup[-1]
+        require(kit["key"] == "mosaico" and kit["chip"] == "ESP32-S31" and kit["pages"] == 2,
+                "Check the closing ESP-Mosaico spread")
     pos = 0
     for number, board in enumerate(lineup, 1):
         require(board["number"] == number and board["pages"] in (1, 2) and board["offset"] == pos
@@ -93,7 +105,7 @@ def check_annual(rows):
             "grade", "history", "project", "ram", "storage", "year"
         )), "Incomplete board evidence")
         pos += board["pages"]
-    require(pos == tail[4]["pages"], "Guide budget mismatch")
+    require(pos == boards["pages"], "Guide budget mismatch")
 
 
 def check_founders(entry):
@@ -233,7 +245,7 @@ def records(number, edition, *, historical=False):
     for name in ("main.typ", "issue.json", "credits.json"):
         required.add(file(directory / name, directory))
     if number == "000" and not historical:
-        require("annual-picks" in ids, "Missing annual guide")
+        require({"annual-picks", "espressif"} <= ids, "Missing annual guide or Espressif profile")
         require("people" in ids, "Missing team and contributor directory")
     if "people" in ids:
         roster = file(directory / "people.json", directory)
@@ -242,6 +254,8 @@ def records(number, edition, *, historical=False):
     if "annual-picks" in ids:
         required.add(file(directory / "picks.typ", directory))
         boards = next(a for a in articles if a["id"] == "boards")
+        if "espressif" in ids:
+            required.add(file(directory / "articles/esp-mosaico.typ", directory / "articles"))
         for board in boards["chapters"]:
             require(all(board[key] in sources for key in ("official", "community", "history")),
                     f"Missing source for {board['key']}")

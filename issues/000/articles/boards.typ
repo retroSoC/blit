@@ -438,3 +438,6 @@
   #v(1fr)
   #panel(radio,fill:rgb("#d5ea8b"),highlight:news,fg:news)[Send one reading to a local receiver each minute. Disconnect the network for two updates. Can your receiver distinguish an old sample from a new one with an identical value? Show the age beside the number.]
 ]
+
+#pagebreak(weak:true)
+#include "esp-mosaico.typ"

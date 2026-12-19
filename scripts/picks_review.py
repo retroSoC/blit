@@ -18,7 +18,8 @@ def check_guide(full, excerpt, first, last):
     pages = excerpt["pages"]
     require(len(pages) == last - first + 1, "Wrong excerpt length")
     marks = [(name, n - first + 1) for name, n in full["bookmarks"] if first <= n <= last]
-    require(len(marks) == 13 and marks == excerpt["bookmarks"], "Wrong guide outline")
+    # The full outline has already been checked against issue.json by verify().
+    require(marks and marks == excerpt["bookmarks"], "Wrong guide outline")
     internal = external = 0
     for n, page in enumerate(pages, first):
         old = full["pages"][n - 1]

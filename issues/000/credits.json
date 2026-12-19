@@ -3147,6 +3147,229 @@
       "rights_status": "cleared",
       "sha256": "c765a16ffc39023feff1cc6e514a1f834a62b2588714b1ae94b5a40328f36aca",
       "size_bytes": 2949
+    },
+    {
+      "id": "ep-p4",
+      "path": "issues/000/assets/espressif/web/ep-p4.png",
+      "title": "ESP32-P4X-Function-EV-Board V1.6",
+      "creator": "Espressif Systems",
+      "credit_text": "Espressif Systems",
+      "source_url": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp32-p4x-function-ev-board/esp32-p4x-function-ev-board-isometric_v1.6.png",
+      "accessed": "2026-12-19",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_reference": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing",
+      "modifications": "Proportional layout and detail windows. Original colors and markings retained. Crops retain CC BY-SA 4.0.",
+      "used_in": [
+        "espressif"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "bc14bde4ac32bc70aea1a2b17ca0a2c1d219ce8276c7ac642ad86eec9e90bb8c",
+      "size_bytes": 384727,
+      "dimensions": [
+        1740,
+        1579
+      ],
+      "pixel_width": 1740,
+      "pixel_height": 1579,
+      "download_url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp32-p4x-function-ev-board/esp32-p4x-function-ev-board-isometric_v1.6.png"
+    },
+    {
+      "id": "ep-p4-map",
+      "path": "issues/000/assets/espressif/web/ep-p4-map.png",
+      "title": "ESP32-P4X-Function-EV-Board V1.6, annotated view",
+      "creator": "Espressif Systems",
+      "credit_text": "Espressif Systems",
+      "source_url": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp32-p4x-function-ev-board/esp32-p4x-function-ev-board-annotated-photo-front_v1.6.png",
+      "accessed": "2026-12-19",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_reference": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing",
+      "modifications": "Proportional layout and detail windows. Original colors and markings retained. Crops retain CC BY-SA 4.0.",
+      "used_in": [
+        "espressif"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "3b3618994d46d46adfe1d6fd5df41587c264b17d8c70109fa519d4a35fdc2dbe",
+      "size_bytes": 2607809,
+      "dimensions": [
+        1981,
+        1263
+      ],
+      "pixel_width": 1981,
+      "pixel_height": 1263,
+      "download_url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp32-p4x-function-ev-board/esp32-p4x-function-ev-board-annotated-photo-front_v1.6.png"
+    },
+    {
+      "id": "ep-s31",
+      "path": "issues/000/assets/espressif/web/ep-s31.png",
+      "title": "ESP32-S31-Function-CoreBoard-1 with ESP32-S31-WROOM-3",
+      "creator": "Espressif Systems",
+      "credit_text": "Espressif Systems",
+      "source_url": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp32-s31-function-coreboard-1/esp32-s31-function-coreboard-1-isometric.png",
+      "accessed": "2026-12-19",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_reference": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing",
+      "modifications": "Proportional layout and detail windows. Original colors and markings retained. Crops retain CC BY-SA 4.0.",
+      "used_in": [
+        "espressif"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "035c844d4c15bd6abe9a3d90914f47def9855f47be76381a6da3d966a84ff137",
+      "size_bytes": 6580597,
+      "dimensions": [
+        4032,
+        3024
+      ],
+      "pixel_width": 4032,
+      "pixel_height": 3024,
+      "download_url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp32-s31-function-coreboard-1/esp32-s31-function-coreboard-1-isometric.png"
+    },
+    {
+      "id": "ep-display",
+      "path": "issues/000/assets/espressif/web/ep-display.png",
+      "title": "ESP-Mosaico V1.0 display unit",
+      "creator": "Espressif Systems",
+      "credit_text": "Espressif Systems",
+      "source_url": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp-mosaico/esp-mosaico-isometric.png",
+      "accessed": "2026-12-19",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_reference": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing",
+      "modifications": "Proportional layout and detail windows. Original colors and markings retained. Crops retain CC BY-SA 4.0.",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "7bb6095d0881b80fc4bb7c80eb83f4d7d8f88507fc079547ddd3e823f2adf050",
+      "size_bytes": 1341356,
+      "dimensions": [
+        1600,
+        1633
+      ],
+      "pixel_width": 1600,
+      "pixel_height": 1633,
+      "download_url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp-mosaico/esp-mosaico-isometric.png"
+    },
+    {
+      "id": "ep-front",
+      "path": "issues/000/assets/espressif/web/ep-front.png",
+      "title": "ESP-Mosaico V1.0 CoreBoard, component side",
+      "creator": "Espressif Systems",
+      "credit_text": "Espressif Systems",
+      "source_url": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp-mosaico/esp-mosaico-coreboard-front.png",
+      "accessed": "2026-12-19",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_reference": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing",
+      "modifications": "Proportional layout and detail windows. Original colors and markings retained. Crops retain CC BY-SA 4.0.",
+      "used_in": [
+        "espressif",
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "de1f6af8c011b96a89bbd2ba835c9e7a9fb75c2db5fa76bd79fed299aa88ec69",
+      "size_bytes": 649687,
+      "dimensions": [
+        885,
+        719
+      ],
+      "pixel_width": 885,
+      "pixel_height": 719,
+      "download_url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp-mosaico/esp-mosaico-coreboard-front.png"
+    },
+    {
+      "id": "ep-back",
+      "path": "issues/000/assets/espressif/web/ep-back.png",
+      "title": "ESP-Mosaico V1.0 CoreBoard, motor side",
+      "creator": "Espressif Systems",
+      "credit_text": "Espressif Systems",
+      "source_url": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp-mosaico/esp-mosaico-coreboard-back.png",
+      "accessed": "2026-12-19",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_reference": "https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing",
+      "modifications": "Proportional layout and detail windows. Original colors and markings retained. Crops retain CC BY-SA 4.0.",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "19e73429edd203baf9883e06d355eb0d49dcb0c4b5a19899ef9a7296653148a2",
+      "size_bytes": 1764406,
+      "dimensions": [
+        1400,
+        1298
+      ],
+      "pixel_width": 1400,
+      "pixel_height": 1298,
+      "download_url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/558e2c3691bb8740c2ad486629e4beeaf096efc5/docs/_static/esp-mosaico/esp-mosaico-coreboard-back.png"
+    },
+    {
+      "id": "esp-qr",
+      "path": "issues/000/assets/espressif/site.png",
+      "title": "QR code for the Espressif website",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Encoded esp-web with Segno 1.6.6, error M, scale 12, four-module border.",
+      "used_in": [
+        "espressif"
+      ],
+      "rights_status": "cleared",
+      "sha256": "13796ee42f2cbb6a3f5c9791c719a12a114aa3eb25fc12930ea30e5de219872a"
+    },
+    {
+      "id": "p4-flow",
+      "path": "issues/000/assets/espressif/p4-flow.svg",
+      "title": "From camera sensor to display / simplified application data flow",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original editable vector explanation by Blit based on the linked specifications and source.",
+      "used_in": [
+        "espressif"
+      ],
+      "rights_status": "cleared",
+      "sha256": "621ca799f302e5bf12575fad1d374964d25bd74bca1c90699a5f1a112b84ce1d"
+    },
+    {
+      "id": "s31-flow",
+      "path": "issues/000/assets/espressif/s31-flow.svg",
+      "title": "From radio to user interface / simplified functional overview",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original editable vector explanation by Blit based on the linked specifications and source.",
+      "used_in": [
+        "espressif"
+      ],
+      "rights_status": "cleared",
+      "sha256": "fa68b2f35b0e3fdcde480e13e3b2d70735910b40c06d3bebbad9c0f3152ab898"
+    },
+    {
+      "id": "motion-icons",
+      "path": "issues/000/assets/espressif/motion.svg",
+      "title": "Three motion prompts / shake, tilt and flip",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original editable vector explanation by Blit based on the linked specifications and source.",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "sha256": "2b4ce770e3a930de57f14c4de558ab389e2bfad0f5a406e336f81e5caf23c1a5"
     }
   ]
 }

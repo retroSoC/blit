@@ -44,7 +44,7 @@ class ReflowTests(unittest.TestCase):
         for article in issue["articles"]:
             pages[article["page"] - 1]["text"] = article["title"]
         pages[1]["links"] = [dict(page=i) for i in (14, 4, 6, 8, 12, 14, 22, 22, 28, 40, 46, 54, 56)]
-        pages[2]["links"] = [dict(page=i) for i in (58, 64, 70, 76, 82, 90, 96, 120)]
+        pages[2]["links"] = [dict(page=i) for i in (58, 64, 70, 76, 82, 90, 96, 126)]
         self.assertFalse(analyze(issue, dict(pages=pages), [])["flags"])
         pages[13]["text"], pages[14]["text"] = "", pages[13]["text"]
         flags = analyze(issue, dict(pages=pages), ["MISSING"])["flags"]
@@ -55,9 +55,9 @@ class ReflowTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             dest = Path(tmp) / "proof"
             info = run_case("rehearsal", dest, compiler()[0])
-            self.assertEqual(info["pages"], 124)
-            self.assertEqual(info["article_starts"], [4, 6, 8, 12, 14, 24, 60, 66, 72, 78, 84, 92, 98, 100, 104, 108, 120, 122, 124])
-            self.assertEqual(info["destinations"], [14, 4, 6, 8, 12, 14, 24, 24, 30, 42, 48, 56, 58, 60, 66, 72, 78, 84, 92, 98, 122])
+            self.assertEqual(info["pages"], 130)
+            self.assertEqual(info["article_starts"], [4, 6, 8, 12, 14, 24, 60, 66, 72, 78, 84, 92, 98, 100, 104, 108, 112, 126, 128, 130])
+            self.assertEqual(info["destinations"], [14, 4, 6, 8, 12, 14, 24, 24, 30, 42, 48, 56, 58, 60, 66, 72, 78, 84, 92, 98, 128])
             self.assertGreater(info["checked_paragraphs"], 0)
             with Image.open(dest / "pages/page-015.png") as png:
                 image = png.convert("RGB")

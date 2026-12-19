@@ -9,7 +9,7 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Inside the Chip** is the [122-page editorial proof](docs/reviews/Team-Contributors-122.md)
+**Inside the Chip** is the [128-page editorial proof](docs/reviews/Espressif-128.md)
 of the inaugural special. [Meet the editors and submit a story](issues/000/articles/people.typ)
 on pages 6–7. The external contributors are fictional layout examples.
 Read about [ECOS Team](issues/000/articles/ecos-team.typ) on pages 8–9 and
@@ -19,10 +19,15 @@ Read the cover layout on page 14 and explore the six
 Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 64
 or [draw a face](examples/face/face.py) with 192 bytes on page 90.
 
-[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 96–119.
-Compare processor architectures, explore [nine boards](issues/000/articles/boards.typ)
+[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 96–125.
+Compare processor architectures, explore [ten boards](issues/000/articles/boards.typ)
 and [choose a first project](issues/000/articles/selector.typ).
 
+Follow [Espressif](issues/000/articles/espressif.typ) from the ESP32-P4 camera path
+to the ESP32-S31 radio on pages 106–109. Try a [motion project](issues/000/articles/esp-mosaico.typ)
+with the ESP-Mosaico kit on pages 122–123.
+
+The [122-page proof](docs/reviews/Team-Contributors-122.md) introduced the editorial directory.
 The [120-page proof](docs/reviews/Blit-Picks-120.md) introduced the annual guide.
 The [104-page proof](docs/reviews/Chip-wall-104.md) introduced the chip wall.
 The [102-page proof](docs/reviews/Founders-102.md) introduced the founders.
@@ -61,7 +66,7 @@ python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The first fetch verifies 93 downloads against the [issue credits](issues/000/credits.json).
+The first fetch verifies 99 downloads against the [issue credits](issues/000/credits.json).
 These include [38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
 [four cover assets](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0),
 [four ECOS Team layouts](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2),
@@ -73,18 +78,18 @@ and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 122-page public proof with attributed photography and original diagrams |
-| `pages/page-001.png` through `page-122.png` | Physical pages at 120 PPI |
+| `blit-000.pdf` | 128-page public proof with attributed photography and original diagrams |
+| `pages/page-001.png` through `page-128.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `120-121.png` | All 60 facing spreads |
+| `spreads/02-03.png` through `126-127.png` | All 63 facing spreads |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
 Run `python scripts/people_review.py --json` for the two-page directory and
 submission guide with a 300 ppi preview. Use `python scripts/team_review.py --json` for the four-page founders excerpt and
-two 300 ppi spreads. Use `python scripts/profile_review.py --json` to extract the eight pages
+two 300 ppi spreads. Use `python scripts/profile_review.py --json` to extract the twelve pages
 of [commercial profiles](docs/PRODUCTION.md#commercial-profile-artwork)
 from a verified default proof. Run `python scripts/picks_review.py --json`
-for the 24-page guide with remapped links, bookmarks and license notices.
+for the 30-page guide with remapped links, bookmarks and license notices.
 For a partial layout run `python scripts/build.py 000 --draft`. Only the
 page-count mismatch becomes a warning. Finish with the strict command.
 
@@ -104,8 +109,8 @@ After setup, run this exercise to see how a longer opening moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies a 122-page control, a 122-page replacement and a
-124-page expansion. Inspect the crossing details on page 15, the extension
+The report identifies a 128-page control, a 128-page replacement and a
+130-page expansion. Inspect the crossing details on page 15, the extension
 on pages 18–19 and the shifted lab on pages 78–83.
 
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).

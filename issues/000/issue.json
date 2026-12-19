@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 122,
+  "expected_pages": 128,
   "publication_date": null,
   "authors": [
     {
@@ -410,9 +410,14 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "deck": "RISC-V chips, processor IP and nine boards for your next build.",
+      "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 96
+      "page": 96,
+      "profiles": [
+        "spacemit",
+        "xuantie",
+        "espressif"
+      ]
     },
     {
       "id": "spacemit",
@@ -451,6 +456,25 @@
       "technical_review": null
     },
     {
+      "id": "espressif",
+      "file": "articles/espressif.typ",
+      "page": 106,
+      "pages": 4,
+      "title": "Pixels and Protocols",
+      "section": "Espressif",
+      "template": "brand-insert",
+      "topics": [
+        "RISC-V",
+        "Multimedia",
+        "Wireless",
+        "IoT"
+      ],
+      "in_toc": false,
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
       "id": "boards",
       "file": "articles/boards.typ",
       "section": "Board guide",
@@ -462,7 +486,7 @@
         "Community"
       ],
       "in_toc": false,
-      "pages": 12,
+      "pages": 14,
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
@@ -751,9 +775,42 @@
           "official": "board-xiao",
           "community": "board-xiao-community",
           "history": "board-xiao-history"
+        },
+        {
+          "key": "mosaico",
+          "name": "ESP-Mosaico",
+          "brand": "Espressif",
+          "chip": "ESP32-S31",
+          "cpu": "Dual RV32 + LP RV32",
+          "ram": "16 MB PSRAM",
+          "storage": "16 MB NOR / 1 Gbit NAND",
+          "tools": "ESP-IDF",
+          "best": "Touch & motion",
+          "first": "Read a gesture",
+          "limit": "Check the board revision",
+          "year": "2026 · Launch",
+          "result": "BSP 0.2.1 / imu_gesture",
+          "grade": "Example source",
+          "checked": "19 DEC 2026",
+          "support": "Board support",
+          "goal": "Turn motion into a signal.",
+          "project": "Tilt the board and read the gesture log.",
+          "tone": "AF2030",
+          "photos": [
+            "ep-display",
+            "ep-front",
+            "ep-back"
+          ],
+          "title": "ESP-Mosaico",
+          "number": 10,
+          "offset": 12,
+          "pages": 2,
+          "official": "esp-mosaic",
+          "community": "esp-bsp",
+          "history": "esp-launch"
         }
       ],
-      "page": 106
+      "page": 110
     },
     {
       "id": "selector",
@@ -771,7 +828,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 118
+      "page": 124
     },
     {
       "id": "credits",
@@ -784,7 +841,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 120,
+      "page": 126,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -793,7 +850,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 122,
+      "page": 128,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -1656,6 +1713,177 @@
       "title": "LED lab",
       "org": "RuyiSDK",
       "url": "https://github.com/ruyisdk/board-docs/tree/e617ddeaf0710bca94755d6cb884a332ee0f8c64/VisionFive2Lite/GPIO_LED",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "esp-p4",
+      "title": "ESP32-P4 high-performance SoC",
+      "url": "https://www.espressif.com/en/products/socs/esp32-p4",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-p4spec",
+      "title": "ESP32-P4 Series datasheet v0.7 / product overview",
+      "url": "https://documentation.espressif.com/esp32-p4_datasheet_en.pdf#page=2",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-s31",
+      "title": "ESP32-S31 multi-protocol SoC",
+      "url": "https://www.espressif.com/en/products/socs/esp32-s31",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-s31spec",
+      "title": "ESP32-S31 Series datasheet v0.6 / product overview",
+      "url": "https://documentation.espressif.com/esp32-s31_datasheet_en.pdf#page=2",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-mass",
+      "title": "ESP32-S31 enters mass production / 27 July 2026",
+      "url": "https://www.espressif.com/en/news/ESP32_S31_Mass_Production",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-launch",
+      "title": "ESP-Mosaico launch / 20 October 2026",
+      "url": "https://www.espressif.com/en/news/ESP_Mosaico_Release",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "esp-p4radio",
+      "title": "ESP32-P4 external wireless connectivity",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32p4/get-started/index.html",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-isp",
+      "title": "ESP-IDF / image signal processor",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32p4/api-reference/peripherals/isp.html",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-p4ev",
+      "title": "ESP32-P4X-Function-EV-Board user guide",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-s31ev",
+      "title": "ESP32-S31-Function-CoreBoard-1 user guide",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s31/esp32-s31-function-coreboard-1/user_guide.html",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-mosaic",
+      "title": "ESP-Mosaico CoreBoard V1.0 user guide",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s31/esp-mosaico/user_guide_v1.0.html",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards",
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-v12",
+      "title": "CoreBoard V1.2 hardware changes",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s31/esp-mosaico/user_guide.html#hardware-revision-details",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "esp-bsp",
+      "title": "ESP-Mosaico board support package / compatibility",
+      "url": "https://github.com/esp-mosaico/esp-mosaico-bsp/tree/aafebfd503b1701584b6e42fae396e9ff551f697",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "esp-demo",
+      "title": "ESP-Mosaico example / BMI270 gestures",
+      "url": "https://github.com/esp-mosaico/esp-mosaico-bsp/tree/aafebfd503b1701584b6e42fae396e9ff551f697/examples/imu_gesture",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "esp-code",
+      "title": "imu_gesture / classifier, event gate and feedback",
+      "url": "https://github.com/esp-mosaico/esp-mosaico-bsp/blob/aafebfd503b1701584b6e42fae396e9ff551f697/examples/imu_gesture/main/main.c",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "esp-web",
+      "title": "Espressif Systems",
+      "url": "https://www.espressif.com/",
+      "org": "Espressif Systems",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "espressif"
+      ]
+    },
+    {
+      "id": "esp-sim",
+      "title": "Wokwi / ESP-Mosaico finger-paint simulation",
+      "url": "https://github.com/wokwi/esp-mosaico-demo",
+      "org": "Wokwi",
       "accessed": "2026-12-19",
       "used_in": [
         "boards"
