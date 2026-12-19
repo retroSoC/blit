@@ -40,7 +40,7 @@
   ],[
     #capline([Software and evidence])
     #link(issue.repository,strong[github.com/retroSoC/blit]) \
-    Source   /   #code(rev) \
+    Source   /   #code("c6cc57d + local edit") \
     Typeset with Typst #read("/.typst-version").trim().
 
     #code[examples/pathfinding/] holds the two search exercises. #code[examples/blink/] contains the divider and failure probe. For the hardware flow see #code[examples/rtl-to-gds/]. The face demo runs from #code[examples/face/].
@@ -62,7 +62,7 @@
   #set par(leading:5.3pt,spacing:4pt)
   #big("Anton",38pt,[BEHIND THE PICTURES],color:black)
   #v(3mm)
-  #intro[Follow the credit to the original. Keep the corresponding notice with a crop or a marked photograph.]
+  #intro[Follow a credit to its source. Keep the notice with each crop.]
   #v(3mm)
   #pair([
     #capline([ECOS])
@@ -88,7 +88,7 @@
       text(size:9.2pt,weight:700,f.at("photo_label",default:f.title))
       linebreak()
       photo-credit(id)
-      v(2.1mm)
+      v(1.35mm)
     }
     #small[The Pico, Poppy and TH1520 crops retain their respective ShareAlike terms. The PDF carries the original Apache notice for the K3 carrier photo. Follow each product link for the technical source.]
     #capline([Founders gallery])
@@ -96,15 +96,17 @@
       #source("ecos-official",strong[© ECOS Team])   /   #link(find-art("team-shuttle").source_url)[Four original layouts] and #link(find-art("team-mark").source_url)[17 additional layouts and the logo].
       Four of the #founders.collections.map(c=>c.plates.len()).sum() layouts are external collaborations. All rights reserved by the respective owners. These works are excluded from Blit’s CC BY grant.
     ]
+    #capline([Blit Picks 2026])
+    #small[See the #jump(item("annual-picks"),strong[annual guide]) for photo credits and the attached Picks notices for rights and changes. Crops keep their source licenses.]
   ])
   #v(1fr)
   #press-line([Three images, three kinds of evidence],[
-    The ECOS die is a supplied image. The R1 drawings come from draft design documents. Blit’s blink geometry comes from a separate run on sky130hd. A match in color, shape or placement across these sources cannot identify one design as another.
+    ECOS supplied the die image. R1 plates come from draft documents. Blit ran the divider on sky130hd. A visual match cannot establish chip identity.
   ])
   #v(3mm)
   #block(width:100%,fill:black,inset:4mm)[
     #label([For a complete source trail],color:acid)
     #v(1.5mm)
-    #text(fill:white)[The checkout includes #code[credits.json] for asset origins and changes, #code[issue.json] for reporting sources and #code[LICENSING.md] for reuse. #if proof [Private source proof. Do not distribute.]]
+    #text(fill:white)[See #code[credits.json] for assets, #code[issue.json] for reporting sources and #code[LICENSING.md] for reuse. #if proof [Private source proof. Do not distribute.]]
   ]
 ]

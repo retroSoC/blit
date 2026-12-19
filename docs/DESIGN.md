@@ -76,7 +76,7 @@ link the robot photograph from the colophon.
   diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair from 2–3 through 102–103. Page 104 stands alone. Read each page from top to bottom, left to
+  alone. Pair from 2–3 through 118–119. Page 120 stands alone. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
@@ -144,9 +144,24 @@ scale. Set their explanatory columns toward the gutter. Use purple for
 embedded systems and gold for professional concepts. Preserve all source
 marks, qualification notes, linked credits and the original proportions.
 
+## Blit Picks 2026
+
+Give the annual guide one index row and 13 bookmarks. Keep all eight regular
+departments. On page 94 the 55 × 9.5 mm recommendation badge starts at
+(12 mm, 17 mm). Keep the lettering, the upper margin and the photo credits clear.
+Use the photographed edges to align five boards and the RP2350A on horizontal
+and vertical axes. Calibrate the PCB or package body to 1.10×. Include ports
+in the 5 ± 0.3 mm gaps. Correct camera roll with rotation alone. Keep the
+smallest effective density at or above 300 ppi.
+
+Put the three RP2350 boards together. The two SparkFun photographs illustrate
+scale only. Retain the badge on pages 96–115 and omit it on the guide and
+selector leaves. Give each board its own palette. Read the specifications,
+project prompts and comparison rows from the same chapter records.
+
 ## Independent profiles
 
-Keep the eight departments in the index. After Community Builds, give
+Keep the eight departments in the index. After the annual opener, give
 each profile two facing pairs with an even start and `in_toc: false`.
 Use `profile-line` at the beginning of each body. Keep the existing
 `BLIT / 000` header clear above it. The 46 × 8 mm capsule begins at
@@ -156,18 +171,18 @@ Use a 0.5 pt black outline only on the silver pages. It marks an
 editorial selection. Keep the independence and sponsorship statements
 visible in `profile-foot` on every leaf.
 
-- On 94–95 and 96–97, pair black (`#080B09`) and lime (`#B5E600`)
+- On 96–97 and 98–99, pair black (`#080B09`) and lime (`#B5E600`)
   with Anton model names. Each left page pairs the package rendering
   and reflection with a product title. Preserve the full K3 carrier
   photograph and V100 count key. Use matching 140 mm white-backed
   diagram panels at right. Keep the K3x series designation.
-- On 98–101, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
+- On 100–103, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
   C950 banner spans the trim. The architecture figure is 128 mm wide.
   Place the eight-wide decode illustration and worked example on the
   following leaf. Keep the comparison and TH1520 photograph together.
 - Link every picture caption to its official source and distinguish the
   manufacturer's illustration from a measured device. Scan the QR codes
-  on 97 and 101 in both the PDF and single-page previews.
+  on 99 and 103 in both the PDF and single-page previews.
 
 ## Front and back matter
 

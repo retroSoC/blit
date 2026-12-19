@@ -48,7 +48,7 @@ Two-page departments close on their opening spread.
 3. Set `break_after` to the number of words in the first display line
    where a title is split. Look at both lines at final size. For the cover
    story also update the cover record and inspect its hand-fitted teasers.
-   Keep all cover promises accurate. The current contents have twelve rows including the letter, founders, spotlight and credits.
+   Keep all cover promises accurate. The current contents have thirteen rows including the letter, founders, spotlight, annual guide and credits.
    The R1 chapter links use offsets inside that article.
 4. Replace the article text and its artwork. Keep figure-specific coordinates
    in the issue. Use `page-ref` with a zero-based offset from the referenced
@@ -120,5 +120,5 @@ uses the first four Cover Story pages for a different question and a landscape d
 The [extension](../tests/fixtures/reflow/extension.typ) adds a paper exercise.
 Check the two independent views of X and Y on page 13 and the new spread
 on pages 16–17. Look for the lab on page 76, the listing on 78,
-the trace on 79, profiles on 96–103 and the masthead reference on 104. Preserve these results
+the trace on 79, profiles on 98–105 and the masthead reference on 120. Preserve these results
 locally and keep the regular issue inputs unchanged.

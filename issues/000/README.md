@@ -1,8 +1,10 @@
 # Blit 000 · Inside the Chip
 
-This [104-page editorial proof](../../docs/reviews/Chip-wall-104.md) develops
+This [120-page editorial proof](../../docs/reviews/Blit-Picks-120.md) develops
 the planned inaugural special. Publication still requires verification and
-approval. The [102-page proof](../../docs/reviews/Founders-102.md) is
+approval. The [104-page proof](../../docs/reviews/Chip-wall-104.md) remains at
+[c6cc57d](https://github.com/retroSoC/blit/tree/c6cc57d04cd9bc96f870860c9b34c0cd4c48fe70).
+The [102-page proof](../../docs/reviews/Founders-102.md) is
 preserved at [60ebbca](https://github.com/retroSoC/blit/tree/60ebbca1d205a5884154e30e3eb3a22c6f206537).
 The [100-page baseline](../../docs/reviews/Commercial-profiles-100.md)
 is preserved at [b7f7c79](https://github.com/retroSoC/blit/tree/b7f7c7912637806e36dd22d8fd662af98587cfff).
@@ -29,7 +31,7 @@ Keep a single manuscript per entry.
 | Pages | Manuscript | Editorial focus |
 | --- | --- | --- |
 | 01 | [Cover](articles/cover.typ) | Annotated ECOS layout, robot line art and three linked stories |
-| 02–03 | [Contents](articles/contents.typ) | Twelve linked entries, cover story and R1 chapter guide |
+| 02–03 | [Contents](articles/contents.typ) | Thirteen linked entries, cover story and R1 chapter guide |
 | 04–05 | [Why Blit?](articles/founding.typ) | A letter from the editors and three reading paths |
 | 06–07 | [ECOS Team](articles/ecos-team.typ) | The founders, ECOS2507 and the community shuttle |
 | 08–09 | [The Chip Wall](articles/ecos-team.typ) | Nine student layouts, four collaborations and eight ECC tape-outs |
@@ -42,10 +44,13 @@ Keep a single manuscript per entry.
 | 74–79 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
 | 80–87 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
 | 88–93 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
-| 94–97 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
-| 98–101 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
-| 102–103 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
-| 104 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
+| 94–95 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
+| 96–99 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
+| 100–103 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
+| 104–115 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
+| 116–117 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
+| 118–119 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
+| 120 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
 
 The [physical design record](../../examples/rtl-to-gds/README.md) distinguishes
 the sky130hd run from the ECOS image. Run `python examples/face/face.py --play`
@@ -81,6 +86,14 @@ contains 38 unmodified exports by retroSoC / ECOS Team. They retain the
 upstream license, notices and applicable third-party terms. After a
 verified default build, run `python scripts/spotlight_review.py --json`
 to extract the article and a full-size figure companion for inspection.
+
+## Blit Picks 2026
+
+The guide has one contents entry. Its [shared layouts](picks.typ) use the
+board chapter data in [issue.json](issue.json). The two SparkFun products
+on page 94 illustrate scale only. The recommendation list has nine boards.
+Keep official product claims separate from dated community test results.
+See the [photo workflow](../../docs/PRODUCTION.md#annual-guide-photographs).
 
 ## Chip profiles
 

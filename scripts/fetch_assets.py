@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Verify registered public inputs and fetch missing files by their exact pins."""
+import base64
 from contextlib import closing
 import hashlib
 from http.client import HTTPException
@@ -13,7 +14,8 @@ import time
 import urllib.request
 from urllib.parse import urlsplit
 
-from asset_records import CDN, PROFILE_MEDIA, RELEASES, WEB_LIMIT, check_download, kind, origin, require
+from asset_records import (CDN, PROFILE_MEDIA, RELEASES, WEB_LIMIT, check_download, kind,
+                           origin, photo_windows, require)
 from common import check_issue, cli, confined, digest, parser, read_json
 from structure import index
 
@@ -83,6 +85,49 @@ def brief_figure(stream, asset):
         raise ValueError(f"Invalid document or image object for {asset['id']}") from error
 
 
+def keep_complete(temp, path, asset):
+    """Publish only a complete, verified file without replacing a concurrent edit."""
+    try:
+        os.link(temp, path)
+    except FileExistsError:
+        require(valid(path, asset), f"Another process changed {path}")
+
+
+def make_window(photo, asset, view):
+    """Clip the original bytes with an editorial path. No SVG is downloaded."""
+    width, height = asset["dimensions"]
+    w = view["basis"]
+    h = w * height / width
+    mime = "image/png" if photo.suffix == ".png" else "image/jpeg"
+    x, y, dx, dy = view["box"]
+    data = base64.b64encode(photo.read_bytes()).decode("ascii")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'width="{dx}" height="{dy}" viewBox="{x} {y} {dx} {dy}">\n'
+            f'<defs><clipPath id="contour"><path d="{view["outline"]}" clip-rule="evenodd"/></clipPath></defs>\n'
+            f'<g clip-path="url(#contour)"><image width="{w}" height="{h}" '
+            f'xlink:href="data:{mime};base64,{data}"/></g></svg>').encode("ascii")
+
+
+def prepare_windows(queue, directory, check):
+    for photo, (asset, _) in queue.items():
+        for target, view in photo_windows(asset):
+            path = confined(target, directory / "assets")
+            expected = make_window(photo, asset, view)
+            require(hashlib.sha256(expected).hexdigest() == view["sha256"],
+                    f"Photo window and pin disagree: {target}")
+            if path.exists():
+                require(valid(path, view), f"Checksum mismatch: {path}. Move it aside and fetch again.")
+                continue
+            require(not check, f"Missing photographic window: {path}")
+            temp = NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False)
+            try:
+                with temp:
+                    temp.write(expected)
+                keep_complete(temp.name, path, view)
+            finally:
+                Path(temp.name).unlink(missing_ok=True)
+
+
 def install(stream, path, asset, limit):
     size = 0
     sha = hashlib.sha256()
@@ -96,21 +141,17 @@ def install(stream, path, asset, limit):
                 temp.write(chunk)
         require(size == asset.get("size_bytes", size) and sha.hexdigest() == asset["sha256"],
                 f"Unexpected web file for {asset['id']}. Check the size, source and rights.")
-        if asset.get("download_url") in PROFILE_MEDIA:
+        if "dimensions" in asset:
             from PIL import Image
             with Image.open(temp.name) as picture:
-                expected = {".webp": "WEBP", ".png": "PNG", ".jpg": "JPEG"}[path.suffix]
+                expected = {".webp": "WEBP", ".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG"}[path.suffix]
                 require(picture.format == expected and list(picture.size) == asset["dimensions"],
                         f"Wrong image format or dimensions for {asset['id']}")
                 picture.verify()
         if path.suffix == ".svg":
             from svg_asset import inspect_svg
             inspect_svg(temp.name)
-        # Link a complete file without replacing a concurrent writer's edits.
-        try:
-            os.link(temp.name, path)
-        except FileExistsError:
-            require(valid(path, asset), f"Another process changed {path}")
+        keep_complete(temp.name, path, asset)
     finally:
         Path(temp.name).unlink(missing_ok=True)
 
@@ -160,6 +201,7 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
                                          f"{type(error).__name__}") from error
                     time.sleep(2 ** attempt)
         fetched.append(name)
+    prepare_windows(queue, directory, check)
     return dict(fetched=fetched, cached=reused,
                 message=f"Verified {len(queue)} public downloads, {len(reused)} cached.")
 

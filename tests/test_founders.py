@@ -25,16 +25,16 @@ class FoundersProof(TestCase):
 
     def test_public_spreads_and_navigation(self):
         check_plan(self.issue)
-        self.assertEqual(self.issue["expected_pages"], 104)
+        self.assertEqual(self.issue["expected_pages"], 120)
         rows = self.issue["articles"]
         self.assertEqual([a["id"] for a in rows[2:5]], ["founding", "ecos-team", "briefs"])
         self.assertEqual((rows[3]["page"], rows[3]["pages"], rows[4]["page"]), (6, 4, 10))
-        self.assertEqual(sum(a["in_toc"] for a in rows), 12)
+        self.assertEqual(sum(a["in_toc"] for a in rows), 13)
         marks = list(expected_marks(self.issue))
-        self.assertEqual(len(marks), 22)
+        self.assertEqual(len(marks), 33)
         self.assertEqual(marks[2:4], [("Founders / ECOS Team", 6), ("Founders / The Chip Wall", 8)])
         self.assertEqual(planned_links(self.issue),
-                         [12, 4, 6, 10, 12, 20, 20, 26, 38, 44, 52, 54, 56, 62, 68, 74, 80, 88, 102])
+                         [12, 4, 6, 10, 12, 20, 20, 26, 38, 44, 52, 54, 56, 62, 68, 74, 80, 88, 94, 118])
         self.assertEqual(self.issue["authors"][0]["credit"], "Blit Editorial Team")
         bylines = {a["id"]: a["credit"] for a in self.issue["authors"]}
         self.assertEqual(bylines[rows[3]["author"]], "ECOS Team")
@@ -91,6 +91,6 @@ class FoundersProof(TestCase):
         self.team["pages"] = 2
         for row in self.issue["articles"][4:]:
             row["page"] -= 2
-        self.issue["expected_pages"] = 102
+        self.issue["expected_pages"] -= 2
         check_plan(self.issue)
-        self.assertEqual(len(list(expected_marks(self.issue))), 21)
+        self.assertEqual(len(list(expected_marks(self.issue))), 32)

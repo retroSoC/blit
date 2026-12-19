@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 104,
+  "expected_pages": 120,
   "publication_date": null,
   "authors": [
     {
@@ -367,9 +367,29 @@
       "program": "examples/face/face.py"
     },
     {
+      "id": "annual-picks",
+      "file": "articles/picks-opener.typ",
+      "section": "Annual guide",
+      "template": "annual-picks",
+      "title": "Blit Picks 2026",
+      "topics": [
+        "RISC-V",
+        "Hardware",
+        "Community"
+      ],
+      "in_toc": true,
+      "pages": 2,
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null,
+      "deck": "RISC-V chips, processor IP and nine boards for your next build.",
+      "cutoff": "2026-12-19",
+      "page": 94
+    },
+    {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 94,
+      "page": 96,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -387,7 +407,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 98,
+      "page": 100,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -403,6 +423,329 @@
       "technical_review": null
     },
     {
+      "id": "boards",
+      "file": "articles/boards.typ",
+      "section": "Board guide",
+      "template": "boards",
+      "title": "Lichee Pi 4A",
+      "topics": [
+        "RISC-V",
+        "Hardware",
+        "Community"
+      ],
+      "in_toc": false,
+      "pages": 12,
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null,
+      "chapters": [
+        {
+          "key": "lpi",
+          "name": "Lichee Pi 4A",
+          "brand": "Sipeed",
+          "chip": "TH1520",
+          "cpu": "4 × C910",
+          "ram": "8 or 16 GB",
+          "storage": "eMMC / microSD",
+          "tools": "RevyOS",
+          "best": "Linux desktop",
+          "first": "Serial console",
+          "limit": "Check carrier revision",
+          "year": "2023 · Beta",
+          "result": "RevyOS 20260504",
+          "grade": "GOOD",
+          "checked": "18 NOV 2026",
+          "support": "Ruyi board guide",
+          "goal": "Find the first line of kernel output.",
+          "project": "Capture a serial log and record the OS image.",
+          "tone": "7C234C",
+          "photos": [
+            "lpi",
+            "lpc",
+            "th1520"
+          ],
+          "title": "Lichee Pi 4A",
+          "number": 1,
+          "offset": 0,
+          "pages": 2,
+          "official": "board-lpi",
+          "community": "board-lpi-community",
+          "history": "board-lpi-history"
+        },
+        {
+          "key": "vf-lite",
+          "name": "VisionFive 2 Lite",
+          "brand": "StarFive",
+          "chip": "JH7110S",
+          "cpu": "4 RISC-V cores",
+          "ram": "4 or 8 GB",
+          "storage": "microSD / eMMC",
+          "tools": "U-Boot",
+          "best": "Linux & GPIO",
+          "first": "Boot log to GPIO",
+          "limit": "Choose a Lite image",
+          "year": "2025 · Launch",
+          "result": "Ubuntu 24.04.5",
+          "grade": "BASIC",
+          "checked": "26 OCT 2026",
+          "support": "Ubuntu install",
+          "goal": "Go from boot log to light.",
+          "project": "Save the console log, then toggle a GPIO.",
+          "tone": "143B76",
+          "photos": [
+            "lite-lab",
+            "lite-top"
+          ],
+          "title": "VisionFive 2 Lite",
+          "number": 2,
+          "offset": 2,
+          "pages": 1,
+          "official": "board-vf-lite",
+          "community": "board-vf-lite-community",
+          "history": "board-vf-lite-history"
+        },
+        {
+          "key": "bpi",
+          "name": "BPI-F3",
+          "brand": "Banana Pi",
+          "chip": "SpacemiT K1",
+          "cpu": "8 × X60",
+          "ram": "2–16 GB",
+          "storage": "eMMC / M.2",
+          "tools": "Armbian",
+          "best": "Network storage",
+          "first": "Local file share",
+          "limit": "Check M.2 device type",
+          "year": "2024 · Sale",
+          "result": "Armbian 26.11.3 XFCE",
+          "grade": "GOOD",
+          "checked": "16 DEC 2026",
+          "support": "U-Boot guide",
+          "goal": "Move a file across your LAN.",
+          "project": "Check a folder transfer byte for byte.",
+          "tone": "936400",
+          "photos": [
+            "bpi"
+          ],
+          "title": "BPI-F3",
+          "number": 3,
+          "offset": 3,
+          "pages": 1,
+          "official": "board-bpi",
+          "community": "board-bpi-community",
+          "history": "board-bpi-history"
+        },
+        {
+          "key": "k3",
+          "name": "K3-CoM260",
+          "brand": "SpacemiT",
+          "chip": "Key Stone K3",
+          "cpu": "8 X100 + 8 A100",
+          "ram": "32 GB option",
+          "storage": "UFS / SD / NVMe",
+          "tools": "Bianbu",
+          "best": "Edge AI",
+          "first": "Classify a photo",
+          "limit": "Module needs a carrier",
+          "year": "2026 · Kit",
+          "result": "Bianbu 4.0.6 LXQt",
+          "grade": "GOOD",
+          "checked": "15 SEP 2026",
+          "support": "Ubuntu install",
+          "goal": "Run a classifier on one image.",
+          "project": "Try a second crop. Does the label change?",
+          "tone": "437511",
+          "photos": [
+            "com",
+            "k3-kit"
+          ],
+          "title": "K3-CoM260",
+          "number": 4,
+          "offset": 4,
+          "pages": 2,
+          "official": "board-k3",
+          "community": "board-k3-community",
+          "history": "board-k3-history"
+        },
+        {
+          "key": "duo",
+          "name": "Duo S",
+          "brand": "Milk-V",
+          "chip": "SG2000",
+          "cpu": "C906 / Arm option",
+          "ram": "512 MB",
+          "storage": "microSD / eMMC¹",
+          "tools": "Linux + RTOS",
+          "best": "Tiny Linux",
+          "first": "LED to sensor",
+          "limit": "Match ISA and image",
+          "year": "2023 · Docs",
+          "result": "Debian 1.9.6",
+          "grade": "BASIC",
+          "checked": "08 SEP 2026",
+          "support": "Ruyi board guide",
+          "goal": "Give Linux a heartbeat.",
+          "project": "Read a sensor while an LED blinks.",
+          "tone": "00657C",
+          "photos": [
+            "duo"
+          ],
+          "title": "Duo S",
+          "number": 5,
+          "offset": 6,
+          "pages": 2,
+          "official": "board-duo",
+          "community": "board-duo-community",
+          "history": "board-duo-history"
+        },
+        {
+          "key": "k230",
+          "name": "CanMV-K230",
+          "brand": "Canaan",
+          "chip": "Kendryte K230",
+          "cpu": "Two C908 cores",
+          "ram": "1 or 2 GB",
+          "storage": "microSD",
+          "tools": "CanMV",
+          "best": "Machine vision",
+          "first": "Object detection",
+          "limit": "Match sensor and image",
+          "year": "2023 · Board",
+          "result": "RT-Thread Smart / smart-linux",
+          "grade": "BASIC",
+          "checked": "25 NOV 2026",
+          "support": "Ruyi test report",
+          "goal": "Teach a camera to spot an object.",
+          "project": "Move the light and repeat a detection.",
+          "tone": "125F57",
+          "photos": [
+            "k-poweron"
+          ],
+          "title": "CanMV-K230",
+          "number": 6,
+          "offset": 8,
+          "pages": 1,
+          "official": "board-k230",
+          "community": "board-k230-community",
+          "history": "board-k230-history"
+        },
+        {
+          "key": "pico2",
+          "name": "Pico 2",
+          "brand": "Raspberry Pi",
+          "chip": "RP2350",
+          "cpu": "Hazard3 option",
+          "ram": "520 KB SRAM",
+          "storage": "4 MB flash",
+          "tools": "Pico SDK",
+          "best": "RISC-V MCU",
+          "first": "RISC-V blink",
+          "limit": "Select the RISC-V build",
+          "year": "2024 · Launch",
+          "result": "Zephyr • RP2350 RISC-V target",
+          "grade": "Board support",
+          "checked": "19 DEC 2026",
+          "support": "Zephyr targets",
+          "goal": "Choose a different processor.",
+          "project": "Check the ELF header for RISC-V.",
+          "tone": "AA164E",
+          "photos": [
+            "pico"
+          ],
+          "title": "Pico 2",
+          "number": 7,
+          "offset": 9,
+          "pages": 1,
+          "official": "board-pico2",
+          "community": "board-pico2-community",
+          "history": "board-pico2-history"
+        },
+        {
+          "key": "longan",
+          "name": "Longan Nano",
+          "brand": "Sipeed",
+          "chip": "GD32VF103",
+          "cpu": "RV32 MCU",
+          "ram": "32 KiB SRAM",
+          "storage": "128 KiB flash",
+          "tools": "C / Zephyr",
+          "best": "Bare metal",
+          "first": "GPIO to LCD",
+          "limit": "Standard board vs Lite",
+          "year": "2019 · Datasheet",
+          "result": "Zephyr • longan_nano target",
+          "grade": "Board support",
+          "checked": "19 DEC 2026",
+          "support": "Zephyr board",
+          "goal": "Learn what a register changes.",
+          "project": "Show one count on an LED and an LCD.",
+          "tone": "B83318",
+          "photos": [
+            "long-diagram",
+            "longb"
+          ],
+          "title": "Longan Nano",
+          "number": 8,
+          "offset": 10,
+          "pages": 1,
+          "official": "board-longan",
+          "community": "board-longan-community",
+          "history": "board-longan-history"
+        },
+        {
+          "key": "xiao",
+          "name": "XIAO ESP32C3",
+          "brand": "Seeed Studio",
+          "chip": "ESP32-C3",
+          "cpu": "RV32 Wi-Fi MCU",
+          "ram": "400 KB SRAM",
+          "storage": "4 MB flash",
+          "tools": "Arduino",
+          "best": "Wireless sensing",
+          "first": "Wi-Fi sensor",
+          "limit": "Fit the external antenna",
+          "year": "2022 · Launch",
+          "result": "TinyGo • xiao-esp32c3 target",
+          "grade": "Board support",
+          "checked": "19 DEC 2026",
+          "support": "TinyGo board",
+          "goal": "Put a sensor on the network.",
+          "project": "Publish one reading and its age.",
+          "tone": "386516",
+          "photos": [
+            "xiao-f",
+            "xiao-b"
+          ],
+          "title": "XIAO ESP32C3",
+          "number": 9,
+          "offset": 11,
+          "pages": 1,
+          "official": "board-xiao",
+          "community": "board-xiao-community",
+          "history": "board-xiao-history"
+        }
+      ],
+      "page": 104
+    },
+    {
+      "id": "selector",
+      "file": "articles/selector.typ",
+      "section": "Field guide",
+      "template": "selector",
+      "title": "Which board should you build with?",
+      "topics": [
+        "RISC-V",
+        "Hardware",
+        "Community"
+      ],
+      "in_toc": false,
+      "pages": 2,
+      "author": "editors",
+      "stage": "draft",
+      "technical_review": null,
+      "page": 116
+    },
+    {
       "id": "credits",
       "file": "articles/credits.typ",
       "section": "Masthead",
@@ -413,7 +756,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 102,
+      "page": 118,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -422,7 +765,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 104,
+      "page": 120,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -947,6 +1290,348 @@
         "credits"
       ],
       "accessed": "2026-12-19"
+    },
+    {
+      "id": "board-lpi",
+      "title": "Sipeed / Lichee Pi 4A",
+      "org": "Sipeed",
+      "url": "https://wiki.sipeed.com/hardware/en/lichee/th1520/lpi4a/1_intro.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-lpi-community",
+      "title": "Ruyi board guide",
+      "org": "Ruyi",
+      "url": "https://boards.ruyisdk.org/boards/LicheePi4A/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-lpi-history",
+      "title": "Lichee Pi 4A / 2023 · Beta",
+      "org": "Sipeed",
+      "url": "https://wiki.sipeed.com/hardware/en/lichee/th1520/lpi4a/2_unbox.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-vf-lite",
+      "title": "StarFive / VisionFive 2 Lite",
+      "org": "StarFive",
+      "url": "https://starfivetech.com/en/index.php?c=show&id=15&s=hardware",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-vf-lite-community",
+      "title": "Ubuntu install",
+      "org": "Ubuntu",
+      "url": "https://ubuntu.com/hardware/docs/boards/how-to/ubuntu_supported/starfive-visionfive-2-lite/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-vf-lite-history",
+      "title": "VisionFive 2 Lite / 2025 · Launch",
+      "org": "StarFive",
+      "url": "https://www.starfivetech.com/en/index.php?c=show&id=186&s=news",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-bpi",
+      "title": "Banana Pi / BPI-F3",
+      "org": "Banana Pi",
+      "url": "https://docs.banana-pi.org/en/BPI-F3/BananaPi_BPI-F3",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-bpi-community",
+      "title": "U-Boot guide",
+      "org": "U-Boot",
+      "url": "https://docs.u-boot.org/en/latest/board/spacemit/bananapi-f3.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-bpi-history",
+      "title": "BPI-F3 / 2024 · Sale",
+      "org": "Banana Pi",
+      "url": "https://banana-pi.org/en/product-news/551.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-k3",
+      "title": "SpacemiT / K3-CoM260",
+      "org": "SpacemiT",
+      "url": "https://www.spacemit.com/community/development-kit/k3-com260",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-k3-community",
+      "title": "Ubuntu install",
+      "org": "Ubuntu",
+      "url": "https://ubuntu.com/hardware/docs/boards/how-to/ubuntu_supported/spacemit-k3/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-k3-history",
+      "title": "K3-CoM260 / 2026 · Kit",
+      "org": "Banana Pi",
+      "url": "https://www.banana-pi.org/en/product-news/593.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-duo",
+      "title": "Milk-V / Duo S",
+      "org": "Milk-V",
+      "url": "https://milkv.io/duo-s",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-duo-community",
+      "title": "Ruyi board guide",
+      "org": "Ruyi",
+      "url": "https://boards.ruyisdk.org/boards/Duo_S/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-duo-history",
+      "title": "Duo S / 2023 · Docs",
+      "org": "Milk-V",
+      "url": "https://milkv.io/docs/duo/overview",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-k230",
+      "title": "Canaan / CanMV-K230",
+      "org": "Canaan",
+      "url": "https://www.kendryte.com/k230_canmv/en/main/userguide/boards/canmv_k230.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-k230-community",
+      "title": "Ruyi test report",
+      "org": "Ruyi",
+      "url": "https://matrix.ruyisdk.org/reports/K230-RT-Thread-README/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-k230-history",
+      "title": "CanMV-K230 / 2023 · Board",
+      "org": "CNX Software",
+      "url": "https://www.cnx-software.com/2023/10/24/canmv-k230-ai-development-board-features-kendryte-k230-dual-core-64-bit-risc-v-processor/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-pico2",
+      "title": "Raspberry Pi / Pico 2",
+      "org": "Raspberry Pi",
+      "url": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-pico2-community",
+      "title": "Zephyr targets",
+      "org": "Zephyr",
+      "url": "https://docs.zephyrproject.org/latest/boards/raspberrypi/rpi_pico2/doc/index.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-pico2-history",
+      "title": "Pico 2 / 2024 · Launch",
+      "org": "Raspberry Pi",
+      "url": "https://www.raspberrypi.com/news/raspberry-pi-pico-2-our-new-5-microcontroller-board-on-sale-now/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-longan",
+      "title": "Sipeed / Longan Nano",
+      "org": "Sipeed",
+      "url": "https://wiki.sipeed.com/hardware/en/longan/Nano/Longan_nano.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-longan-community",
+      "title": "Zephyr board",
+      "org": "Zephyr",
+      "url": "https://docs.zephyrproject.org/latest/boards/sipeed/longan_nano/doc/index.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-longan-history",
+      "title": "Longan Nano / 2019 · Datasheet",
+      "org": "Sipeed",
+      "url": "https://akizukidenshi.com/goodsaffix/sipeed_longan_nano_datasheet_V1.0.pdf",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-xiao",
+      "title": "Seeed Studio / XIAO ESP32C3",
+      "org": "Seeed Studio",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-xiao-community",
+      "title": "TinyGo board",
+      "org": "TinyGo",
+      "url": "https://tinygo.org/docs/reference/microcontrollers/featured/xiao-esp32c3/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "board-xiao-history",
+      "title": "XIAO ESP32C3 / 2022 · Launch",
+      "org": "Seeed Studio",
+      "url": "https://forum.seeedstudio.com/t/5-pieces-xiao-esp32c3-giveaway/265106",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "picks-matrix",
+      "title": "2026 OS reports",
+      "org": "RuyiSDK",
+      "url": "https://matrix.ruyisdk.org/reports/",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "annual-picks",
+        "boards",
+        "selector"
+      ]
+    },
+    {
+      "id": "picks-sdk",
+      "title": "AI SDK",
+      "org": "SpacemiT",
+      "url": "https://github.com/spacemit-com/docs-ai/blob/main/en/application_tools/ai-sdk.md",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "picks-cam",
+      "title": "Camera guide",
+      "org": "Canaan",
+      "url": "https://github.com/kendryte/k230_canmv_docs/blob/main/en/quick_start.md",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "picks-milk",
+      "title": "Duo S quick start",
+      "org": "Milk-V",
+      "url": "https://milkv.io/docs/duo/getting-started/duos",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "picks-pico",
+      "title": "Pico SDK targets",
+      "org": "Raspberry Pi",
+      "url": "https://github.com/raspberrypi/pico-sdk/blob/master/cmake/pico_pre_load_platform.cmake",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "picks-arduino",
+      "title": "Espressif 32",
+      "org": "PlatformIO",
+      "url": "https://docs.platformio.org/page/platforms/espressif32.html",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
+    },
+    {
+      "id": "picks-led",
+      "title": "LED lab",
+      "org": "RuyiSDK",
+      "url": "https://github.com/ruyisdk/board-docs/tree/e617ddeaf0710bca94755d6cb884a332ee0f8c64/VisionFive2Lite/GPIO_LED",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "boards"
+      ]
     }
   ],
   "editorial_license": "CC-BY-4.0",

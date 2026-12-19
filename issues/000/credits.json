@@ -352,7 +352,8 @@
       "credit_text": "SpacemiT docs-ros",
       "used_in": [
         "spacemit",
-        "credits"
+        "credits",
+        "boards"
       ],
       "rights_status": "cleared",
       "repository_and_pdf": true,
@@ -392,12 +393,30 @@
       "credit_text": "Popolon",
       "used_in": [
         "xuantie",
-        "credits"
+        "credits",
+        "boards"
       ],
       "rights_status": "cleared",
       "repository_and_pdf": true,
       "sha256": "07dbca31bbad8b74bfbdad0ec424d7f5d189fcd206270065760d7566dfd922c8",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/THead_TH1520.jpeg"
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/THead_TH1520.jpeg",
+      "dimensions": [
+        1146,
+        1161
+      ],
+      "views": {
+        "th1520": {
+          "basis": 553,
+          "box": [
+            7,
+            10,
+            521,
+            474
+          ],
+          "outline": "M37 18 L527 11 L525 479 L8 482 L18 265 L31 26 Z",
+          "sha256": "c386ae5daffc5a8862450a40b22c562dfd1837c2c8577b3cd2651ba30143f85a"
+        }
+      }
     },
     {
       "id": "robot-outline",
@@ -2229,6 +2248,710 @@
       "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.3/team-mark-77b73483ee3adcc9.svg",
       "path": "issues/000/assets/founders/first-party/team-mark-77b73483ee3adcc9.svg",
       "reference_url": "https://openecos.com/res/img/web/ecos/logo.svg"
+    },
+    {
+      "id": "pick-lpi",
+      "path": "issues/000/assets/picks/web/lpi.jpg",
+      "title": "Lichee Pi 4A in its box",
+      "creator": "Popolon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sipeed_Lichee_Pi_4A_in_its_box.jpg",
+      "accessed": "2026-12-19",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_reference": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Full view or proportional detail. No redrawing.",
+      "credit_text": "Popolon",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "cd7e49535743cd9d5af48b729583a857c11279bd1619c1647a397c60c12f54a5",
+      "size_bytes": 3672823,
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Sipeed_Lichee_Pi_4A_in_its_box.jpg",
+      "dimensions": [
+        4128,
+        2322
+      ]
+    },
+    {
+      "id": "pick-pico",
+      "path": "issues/000/assets/picks/web/pico.jpg",
+      "title": "Raspberry Pi Pico 2 and its RP2350, top view",
+      "creator": "Profpcde",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Top_view_of_a_Raspberry_Pi_Pico_2_microcontroller_board.jpg",
+      "accessed": "2026-12-19",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "rights_reference": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "Profpcde",
+      "used_in": [
+        "boards",
+        "annual-picks"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "ef0b46331855fe2f206d4fcf62e4b8c0723b437b8ee32d98e3455eb002876b24",
+      "size_bytes": 1714803,
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Top_view_of_a_Raspberry_Pi_Pico_2_microcontroller_board.jpg",
+      "dimensions": [
+        3024,
+        4032
+      ],
+      "views": {
+        "pico": {
+          "basis": 420,
+          "box": [
+            131,
+            83,
+            163,
+            396
+          ],
+          "outline": "M132.2 100 L182 98 L182 84 L237 84 L238 97 L286.7 97 L286.7 102.10000000000001c-5 0 -5 7.6 0 7.6 L287.0 121.03000000000002c-5 0 -5 7.6 0 7.6 L287.3 139.95999999999998c-5 0 -5 7.6 0 7.6 L287.59999999999997 158.89c-5 0 -5 7.6 0 7.6 L287.9 177.82c-5 0 -5 7.6 0 7.6 L288.2 196.75c-5 0 -5 7.6 0 7.6 L288.5 215.68c-5 0 -5 7.6 0 7.6 L288.8 234.60999999999999c-5 0 -5 7.6 0 7.6 L289.09999999999997 253.54000000000002c-5 0 -5 7.6 0 7.6 L289.4 272.46999999999997c-5 0 -5 7.6 0 7.6 L289.7 291.40000000000003c-5 0 -5 7.6 0 7.6 L290.0 310.33c-5 0 -5 7.6 0 7.6 L290.3 329.26c-5 0 -5 7.6 0 7.6 L290.59999999999997 348.19c-5 0 -5 7.6 0 7.6 L290.9 367.11999999999995c-5 0 -5 7.6 0 7.6 L291.2 386.05c-5 0 -5 7.6 0 7.6 L291.5 404.97999999999996c-5 0 -5 7.6 0 7.6 L291.8 423.91c-5 0 -5 7.6 0 7.6 L292.09999999999997 442.84c-5 0 -5 7.6 0 7.6 L292.4 461.77000000000004c-5 0 -5 7.6 0 7.6 L292.4 473 L137.8 477 L137.653 472.37000000000006c5 0 5 -7.6 0 -7.6 L137.36599999999999 453.34000000000003c5 0 5 -7.6 0 -7.6 L137.07899999999998 434.31c5 0 5 -7.6 0 -7.6 L136.792 415.28000000000003c5 0 5 -7.6 0 -7.6 L136.505 396.25000000000006c5 0 5 -7.6 0 -7.6 L136.218 377.22c5 0 5 -7.6 0 -7.6 L135.93099999999998 358.19c5 0 5 -7.6 0 -7.6 L135.64399999999998 339.16c5 0 5 -7.6 0 -7.6 L135.357 320.13000000000005c5 0 5 -7.6 0 -7.6 L135.07 301.1c5 0 5 -7.6 0 -7.6 L134.783 282.07c5 0 5 -7.6 0 -7.6 L134.49599999999998 263.04c5 0 5 -7.6 0 -7.6 L134.20899999999997 244.01000000000002c5 0 5 -7.6 0 -7.6 L133.922 224.98000000000002c5 0 5 -7.6 0 -7.6 L133.635 205.95000000000002c5 0 5 -7.6 0 -7.6 L133.34799999999998 186.92000000000002c5 0 5 -7.6 0 -7.6 L133.06099999999998 167.89000000000001c5 0 5 -7.6 0 -7.6 L132.774 148.86c5 0 5 -7.6 0 -7.6 L132.487 129.83c5 0 5 -7.6 0 -7.6 L132.2 110.8c5 0 5 -7.6 0 -7.6 ZM160.1 113a7.9 7.9 0 1 0 15.8 0a7.9 7.9 0 1 0 -15.8 0ZM244.1 112a7.9 7.9 0 1 0 15.8 0a7.9 7.9 0 1 0 -15.8 0ZM165.1 463a7.9 7.9 0 1 0 15.8 0a7.9 7.9 0 1 0 -15.8 0ZM250.1 461a7.9 7.9 0 1 0 15.8 0a7.9 7.9 0 1 0 -15.8 0ZM139.72 107.0a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM271.77 105.75a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM140.0 126.02a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM272.08 124.67a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM140.28 145.04a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM272.39 143.6a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM140.57000000000002 164.06a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM272.7 162.53a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM140.85000000000002 183.08a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM273.01 181.45a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM141.13000000000002 202.1a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM273.32 200.38a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM141.41 221.12a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM273.63 219.3a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM141.69 240.14a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM273.94 238.22a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM141.98000000000002 259.16a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM274.25 257.15a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM142.26000000000002 278.18a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM274.56 276.08a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM142.54000000000002 297.2a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM274.87 295.0a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM142.82000000000002 316.22a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM275.18 313.93a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM143.10000000000002 335.24a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM275.49 332.85a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM143.39000000000001 354.26a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM275.79999999999995 351.77a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM143.67000000000002 373.28a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM276.10999999999996 370.7a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM143.95000000000002 392.3a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM276.41999999999996 389.62a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM144.23000000000002 411.32a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM276.72999999999996 408.55a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM144.51000000000002 430.34a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM277.03999999999996 427.48a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM144.8 449.36a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM277.34999999999997 446.4a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM145.08 468.38a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0ZM277.65999999999997 465.32a3.98 3.98 0 1 0 7.96 0a3.98 3.98 0 1 0 -7.96 0Z",
+          "sha256": "6d58033146fef0d1d6a375c00e23c835d101e0e05c7917f184914fd2bf1c1596",
+          "geometry": {
+            "width": 24.28486648,
+            "angle": 90.86735988,
+            "x": 115.92961617,
+            "y": 168.23315164
+          },
+          "calibration": {
+            "name": "Raspberry Pi Pico 2",
+            "size": [
+              51,
+              21
+            ],
+            "axis": [
+              [
+                209.4,
+                98.5
+              ],
+              [
+                215.1,
+                475
+              ]
+            ],
+            "rotation": 180,
+            "source": "https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008299-DS-3-pico-2-datasheet.pdf#page=8"
+          }
+        },
+        "rp": {
+          "basis": 3024,
+          "box": [
+            1342,
+            1894,
+            386,
+            384
+          ],
+          "outline": "M1343 1902L1718 1895L1727 2268L1350 2276Z",
+          "sha256": "609a08fcad6f310d5319feca6b18e980cf5fdd1af49b6a0f4f9eb4eb91797ad9",
+          "geometry": {
+            "width": 7.90321514,
+            "angle": 1.14271641,
+            "x": 133.85600918,
+            "y": 188.57313202
+          },
+          "calibration": {
+            "name": "RP2350A",
+            "size": [
+              7,
+              7
+            ],
+            "axis": [
+              [
+                1346.5,
+                2089
+              ],
+              [
+                1722.5,
+                2081.5
+              ]
+            ],
+            "rotation": 0,
+            "source": "https://www.raspberrypi.com/products/rp2350/"
+          }
+        }
+      }
+    },
+    {
+      "id": "pick-longb",
+      "path": "issues/000/assets/picks/web/longb.jpg",
+      "title": "Longan Nano / photographed underside",
+      "creator": "Popolon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sipeed_Nano_back.jpg",
+      "accessed": "2026-12-19",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_reference": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "Popolon",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "d7bfd4b44bf2ed9a4823df6dc7116f219e61d1c23ef67ca6a06a775717aff333",
+      "size_bytes": 822839,
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Sipeed_Nano_back.jpg",
+      "dimensions": [
+        2694,
+        1959
+      ],
+      "views": {
+        "longb": {
+          "basis": 560,
+          "box": [
+            12,
+            117,
+            505,
+            209
+          ],
+          "outline": "M74 265 L83 231 L65 228 L66 215 L82 212 L83 194 L92 168 L98 143 L110 146 L116 126 Q118 119 126 119 L278 140 L293 151 L307 152 L319 146 L495 168 Q503 169 503 177 V243 H516 V281 H503 V315 Q503 324 493 324 L303 299 L290 289 L272 288 L261 294 L79 270 ZM34.0 149.0l65 6l-1 4l-65 -6ZM27.9 171.8l65 6l-1 4l-65 -6ZM21.8 194.6l65 6l-1 4l-65 -6ZM15.700000000000003 217.4l65 6l-1 4l-65 -6Z",
+          "sha256": "5c5ebfe87bdc35dcb740769a22d465667159dd6cfff279fa166e512043f52a2c"
+        }
+      }
+    },
+    {
+      "id": "pick-duo",
+      "path": "issues/000/assets/picks/web/duo.png",
+      "title": "Milk-V Duo S",
+      "creator": "RuyiSDK",
+      "source_url": "https://github.com/ruyisdk/board-docs/blob/e617ddeaf0710bca94755d6cb884a332ee0f8c64/Duo_S/images/duos-figure-01.png",
+      "accessed": "2026-12-19",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_reference": "https://github.com/ruyisdk/board-docs/blob/e617ddeaf0710bca94755d6cb884a332ee0f8c64/README.md#-license",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "RuyiSDK",
+      "used_in": [
+        "boards",
+        "annual-picks"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "87ef85428394d19ccbb24b3d7b224f16ec7b804aa9d825379b21f6da05ba43c5",
+      "size_bytes": 1389352,
+      "download_url": "https://raw.githubusercontent.com/ruyisdk/board-docs/e617ddeaf0710bca94755d6cb884a332ee0f8c64/Duo_S/images/duos-figure-01.png",
+      "dimensions": [
+        1000,
+        854
+      ],
+      "views": {
+        "duo": {
+          "basis": 560,
+          "box": [
+            0,
+            1,
+            560,
+            475
+          ],
+          "outline": "M68 101 V24 Q68 4 90 4 L520 3 Q539 4 539 21 V78 H545 V105 H539 V153 H545 V170 H539 V232 H558 V317 H539 V453 Q539 474 520 474 H88 Q70 473 70 454 V377 H17 L1 388 V326 L18 317 H70 V280 H5 Q1 279 1 274 V106 Q2 101 9 101 ZM82 31a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM499 30a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM83 448a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM499 446a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z",
+          "sha256": "ab30aaa19c88d6ff855ddc8aa44db400fc8b68501bde42648b2d18b21a36ad21",
+          "geometry": {
+            "width": 56.35731925,
+            "angle": 0.12190573,
+            "x": 115.0099694,
+            "y": 97.53237928
+          },
+          "calibration": {
+            "name": "Milk-V Duo S",
+            "size": [
+              43,
+              43
+            ],
+            "axis": [
+              [
+                69,
+                238
+              ],
+              [
+                539,
+                237
+              ]
+            ],
+            "rotation": 0,
+            "source": "https://milkv.io/duo-s"
+          }
+        }
+      }
+    },
+    {
+      "id": "pick-bpi",
+      "path": "issues/000/assets/picks/web/bpi.jpg",
+      "title": "BPI-F3 and 26-pin header",
+      "creator": "SpacemiT",
+      "source_url": "https://github.com/spacemit-com/docs-ros/blob/c11c1b35f8a0a91777e002156295071774878984/en/k1/03_Basic_applications/3.3_Pin_Applications/images/bpi-f3-pins.jpg",
+      "accessed": "2026-12-19",
+      "license": "Apache 2.0",
+      "license_url": "https://github.com/spacemit-com/docs-ros/blob/c11c1b35f8a0a91777e002156295071774878984/LICENSE",
+      "rights_reference": "https://github.com/spacemit-com/docs-ros/blob/c11c1b35f8a0a91777e002156295071774878984/LICENSE",
+      "modifications": "Full view or proportional detail. No redrawing.",
+      "credit_text": "SpacemiT",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "e52d81705ef21410e306497ff0d0e61642a508f27f0d0f5fdd73d11bbf669cd8",
+      "size_bytes": 321797,
+      "download_url": "https://raw.githubusercontent.com/spacemit-com/docs-ros/c11c1b35f8a0a91777e002156295071774878984/en/k1/03_Basic_applications/3.3_Pin_Applications/images/bpi-f3-pins.jpg",
+      "dimensions": [
+        1660,
+        767
+      ]
+    },
+    {
+      "id": "pick-k-poweron",
+      "path": "issues/000/assets/picks/web/k-poweron.png",
+      "title": "CanMV-K230 V1.0 during power-up",
+      "creator": "Canaan Bright Sight",
+      "source_url": "https://github.com/kendryte/k230_docs/blob/ea5d173286b44a0eb346a186f49d34c4682ca1b5/zh/images/CanMV-K230-poweron.png",
+      "accessed": "2026-12-19",
+      "license": "BSD-2-Clause",
+      "license_url": "https://github.com/kendryte/k230_docs/blob/ea5d173286b44a0eb346a186f49d34c4682ca1b5/LICENSE",
+      "rights_reference": "https://github.com/kendryte/k230_docs/blob/ea5d173286b44a0eb346a186f49d34c4682ca1b5/LICENSE",
+      "modifications": "Full view or proportional detail. No redrawing.",
+      "credit_text": "Canaan Bright Sight",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "d84c2f928fb67e093d0d8f8c05ba10af33741d0d661551f0735a0362efb28d96",
+      "size_bytes": 1397059,
+      "download_url": "https://raw.githubusercontent.com/kendryte/k230_docs/ea5d173286b44a0eb346a186f49d34c4682ca1b5/zh/images/CanMV-K230-poweron.png",
+      "dimensions": [
+        1046,
+        921
+      ]
+    },
+    {
+      "id": "pick-lite-top",
+      "path": "issues/000/assets/picks/web/lite-top.jpg",
+      "title": "StarFive VisionFive 2 Lite / overhead view",
+      "creator": "RuyiSDK",
+      "source_url": "https://github.com/ruyisdk/board-docs/blob/e617ddeaf0710bca94755d6cb884a332ee0f8c64/VisionFive2Lite/Button/device-connect.jpg",
+      "accessed": "2026-12-19",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_reference": "https://github.com/ruyisdk/board-docs/blob/e617ddeaf0710bca94755d6cb884a332ee0f8c64/README.md#-license",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "RuyiSDK",
+      "used_in": [
+        "annual-picks"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "cd08ff0247a1f73cb84d05d809855eec50b35329ce7cbcb9cbd7f12de2496136",
+      "size_bytes": 4655050,
+      "download_url": "https://raw.githubusercontent.com/ruyisdk/board-docs/e617ddeaf0710bca94755d6cb884a332ee0f8c64/VisionFive2Lite/Button/device-connect.jpg",
+      "dimensions": [
+        5697,
+        4273
+      ],
+      "views": {
+        "lite": {
+          "basis": 5697,
+          "box": [
+            1637,
+            96,
+            2412,
+            1654
+          ],
+          "outline": "M1649.55 196.49 L2225.31 180.31 L2241.49 233.47 L2796.44 231.16 L2796.44 184.93 L2856.56 184.93 L2863.5 231.16 L2979.11 231.16 L2979.11 108.65 L3381.45 101.71 L3386.08 226.54 L3617.3 224.23 L3621.93 104.02 L3843.91 104.02 L3855.47 231.16 L3943.34 221.92 L3987.27 231.16 L4010.39 256.59 L4024.27 307.45 L4042.76 1620.45 L4035.83 1659.74 L4012.7 1692.11 L3968.77 1703.67 L1864.59 1742.96 L1811.41 1726.78 L1760.54 1682.86 L1668.05 1666.68 L1649.55 1615.82 L1642.61 1303.75 L1665.73 1292.2 L1785.97 1289.89 L1781.35 1121.14 L1654.17 1114.2 L1649.55 767.46 L1665.73 742.03 L1779.04 739.72 L1776.72 638.01 L1651.86 635.7ZM3896.09 307.45a38 38 0 1 0 76 0a38 38 0 1 0 -76 0Z",
+          "sha256": "33ee902eaa69b8514abf35b6dbc4fbb7bc09e11f5f2db2396f328c4e34f495be",
+          "geometry": {
+            "width": 99.99555918,
+            "angle": -89.03457492,
+            "x": 48.59474923,
+            "y": 153.97590011
+          },
+          "calibration": {
+            "name": "VisionFive 2 Lite",
+            "size": [
+              85,
+              56
+            ],
+            "axis": [
+              [
+                1779,
+                993
+              ],
+              [
+                4034,
+                955
+              ]
+            ],
+            "rotation": -90,
+            "source": "https://doc-en.rvspace.org/VisionFive2Lite/PDF/VisionFive2_Lite_Datasheet.pdf#page=12"
+          }
+        }
+      }
+    },
+    {
+      "id": "pick-lite-lab",
+      "path": "issues/000/assets/picks/web/lite-lab.jpg",
+      "title": "VisionFive 2 Lite V1.1 on an LED test bench",
+      "creator": "RuyiSDK",
+      "source_url": "https://github.com/ruyisdk/board-docs/blob/e617ddeaf0710bca94755d6cb884a332ee0f8c64/VisionFive2Lite/GPIO_LED/LED_Blink_hardware.jpg",
+      "accessed": "2026-12-19",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_reference": "https://github.com/ruyisdk/board-docs/blob/e617ddeaf0710bca94755d6cb884a332ee0f8c64/README.md#-license",
+      "modifications": "Full view or proportional detail. No redrawing.",
+      "credit_text": "RuyiSDK",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "93afdab643c6105dcf54f591327b1be9aef3444692ee73a7a590f6b653f21708",
+      "size_bytes": 2977911,
+      "download_url": "https://raw.githubusercontent.com/ruyisdk/board-docs/e617ddeaf0710bca94755d6cb884a332ee0f8c64/VisionFive2Lite/GPIO_LED/LED_Blink_hardware.jpg",
+      "dimensions": [
+        4032,
+        3024
+      ]
+    },
+    {
+      "id": "pick-lpc",
+      "path": "issues/000/assets/picks/web/lpc.png",
+      "title": "Lichee Pi 4A carrier and LM4A",
+      "creator": "Sipeed Wiki",
+      "source_url": "https://github.com/sipeed/sipeed_wiki/blob/16f14cfc1066b0373e1943a39767ba9793a7b8b4/docs/hardware/assets/lichee/th1520/licheepi4a.png",
+      "accessed": "2026-12-19",
+      "license": "MIT",
+      "license_url": "https://github.com/sipeed/sipeed_wiki/blob/16f14cfc1066b0373e1943a39767ba9793a7b8b4/LICENSE",
+      "rights_reference": "https://github.com/sipeed/sipeed_wiki/blob/16f14cfc1066b0373e1943a39767ba9793a7b8b4/LICENSE",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "Sipeed Wiki",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "f571ca1754493807053048e547e0c8c59137cec6c5ef038033d1eab6fd32b1ca",
+      "size_bytes": 718475,
+      "download_url": "https://raw.githubusercontent.com/sipeed/sipeed_wiki/16f14cfc1066b0373e1943a39767ba9793a7b8b4/docs/hardware/assets/lichee/th1520/licheepi4a.png",
+      "dimensions": [
+        600,
+        467
+      ],
+      "views": {
+        "lpc": {
+          "basis": 600,
+          "box": [
+            1,
+            0,
+            598,
+            467
+          ],
+          "outline": "M3 10 H24 V2 H108 V23 H314 V2 H577 Q584 2 584 11 V24 H594 V71 H582 V164 H592 V292 H582 V315 H594 V343 H583 V370 H598 V449 H579 V465 L27 466 V451 H6 V402 H27 V391 H4 V318 H25 V287 H4 V215 H25 V200 H4ZM147 24a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM440 24a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM147 442a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM441 440a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z",
+          "sha256": "b3674e68cf604007dc34cf29ada45e0e8947f441ceb84a62045f027a675f6291"
+        },
+        "lm-detail": {
+          "basis": 600,
+          "box": [
+            145,
+            25,
+            277,
+            409
+          ],
+          "outline": "M145 25h277v409h-277Z",
+          "sha256": "201907e5e3ac1b44599a75fa8460e5bb17a81eca6f489b312ead0971262a6292"
+        }
+      }
+    },
+    {
+      "id": "pick-long-diagram",
+      "path": "issues/000/assets/picks/web/long-diagram.jpg",
+      "title": "Longan Nano / manufacturer views without LCD",
+      "creator": "Sipeed Wiki",
+      "source_url": "https://github.com/sipeed/sipeed_wiki/blob/bc1e99e1f17ae3b97a62fd8322df6c397209e527/docs/hardware/assets/Longan/nano/Longan_nano.126.jpg",
+      "accessed": "2026-12-19",
+      "license": "MIT",
+      "license_url": "https://github.com/sipeed/sipeed_wiki/blob/bc1e99e1f17ae3b97a62fd8322df6c397209e527/LICENSE",
+      "rights_reference": "https://github.com/sipeed/sipeed_wiki/blob/bc1e99e1f17ae3b97a62fd8322df6c397209e527/LICENSE",
+      "modifications": "Full view or proportional detail. No redrawing.",
+      "credit_text": "Sipeed Wiki",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "f01b0ee64fc9bc218a9e20d8fb830794e8f7cace71027b4c93b38dcfcba57962",
+      "size_bytes": 219379,
+      "download_url": "https://raw.githubusercontent.com/sipeed/sipeed_wiki/bc1e99e1f17ae3b97a62fd8322df6c397209e527/docs/hardware/assets/Longan/nano/Longan_nano.126.jpg",
+      "dimensions": [
+        800,
+        920
+      ]
+    },
+    {
+      "id": "pick-com",
+      "path": "issues/000/assets/picks/web/com.jpg",
+      "title": "K3-CoM260 kit / original high-resolution front and back views",
+      "creator": "SpacemiT",
+      "source_url": "https://github.com/spacemit-com/docs-ros/blob/c11c1b35f8a0a91777e002156295071774878984/zh/k3/02-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/assets/com260_apperance.jpg",
+      "accessed": "2026-12-19",
+      "license": "Apache 2.0",
+      "license_url": "https://github.com/spacemit-com/docs-ros/blob/c11c1b35f8a0a91777e002156295071774878984/LICENSE",
+      "rights_reference": "https://github.com/spacemit-com/docs-ros/blob/c11c1b35f8a0a91777e002156295071774878984/LICENSE",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "SpacemiT",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "2185dbff58e6c60ae4137a9285c12925ebd4a0ec561a2ad7a5c8fce064678aa3",
+      "size_bytes": 5043671,
+      "download_url": "https://raw.githubusercontent.com/spacemit-com/docs-ros/c11c1b35f8a0a91777e002156295071774878984/zh/k3/02-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/assets/com260_apperance.jpg",
+      "dimensions": [
+        5167,
+        7309
+      ],
+      "views": {
+        "com": {
+          "basis": 523,
+          "box": [
+            144.8,
+            109,
+            236,
+            216
+          ],
+          "outline": "M145 120Q145 115 150 115H269Q327 110 337 110L353 114H375Q380 114 380 119V310H370V317H349V323H309V317H303V324H270V318H262V324H227V316H219V322H179V317H169V321H146Z",
+          "sha256": "bd9ef185b3928662b0c70030c985769b58d930693c917d3a5b88359e5c74357b"
+        },
+        "com-base": {
+          "basis": 523,
+          "box": [
+            144.8,
+            447.8,
+            232.6,
+            205.7
+          ],
+          "outline": "M145 453Q145 448 150 448H372Q377 448 377 454V648Q377 653 372 653H150Q145 653 145 648Z",
+          "sha256": "3e87c1d6bb97acb45544829cb18dd20f04386b0955cc8ee524a79d01d9e56c99"
+        }
+      }
+    },
+    {
+      "id": "pick-xiao-f",
+      "path": "issues/000/assets/picks/web/xiao-f.png",
+      "title": "Seeed Studio XIAO ESP32C3 / front pinout detail",
+      "creator": "Seeed-Projects",
+      "source_url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series/blob/eeb8716fd7043543cf57dede34efd88c846a9388/pinout/XIAO_ESP32-C3_front_pinout.png",
+      "accessed": "2026-12-19",
+      "license": "MIT",
+      "license_url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series/blob/eeb8716fd7043543cf57dede34efd88c846a9388/LICENSE",
+      "rights_reference": "https://github.com/Seeed-Studio/OSHW-XIAO-Series/blob/eeb8716fd7043543cf57dede34efd88c846a9388/LICENSE",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "Seeed-Projects",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "ec46cb20e10331e7f2c84cba6f1b5e6470c6de96a47387b3cfbf9f659338612c",
+      "size_bytes": 2513772,
+      "download_url": "https://raw.githubusercontent.com/Seeed-Studio/OSHW-XIAO-Series/eeb8716fd7043543cf57dede34efd88c846a9388/pinout/XIAO_ESP32-C3_front_pinout.png",
+      "dimensions": [
+        7680,
+        4320
+      ],
+      "views": {
+        "xiao-f": {
+          "basis": 740,
+          "box": [
+            316.8,
+            101.9,
+            105.6,
+            136.5
+          ],
+          "outline": "M317 123Q317 113 327 113H342V102H397V113H412Q422 113 422 123V227Q422 238 411 238H328Q317 238 317 227Z",
+          "sha256": "59c8a80126645bac43bf921f341a2ce6d3ea4b96d976661719128500d29db433"
+        }
+      }
+    },
+    {
+      "id": "pick-xiao-b",
+      "path": "issues/000/assets/picks/web/xiao-b.png",
+      "title": "Seeed Studio XIAO ESP32C3 / rear pinout detail",
+      "creator": "Seeed-Projects",
+      "source_url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series/blob/eeb8716fd7043543cf57dede34efd88c846a9388/pinout/XIAO_ESP32-C3_back_pinout.png",
+      "accessed": "2026-12-19",
+      "license": "MIT",
+      "license_url": "https://github.com/Seeed-Studio/OSHW-XIAO-Series/blob/eeb8716fd7043543cf57dede34efd88c846a9388/LICENSE",
+      "rights_reference": "https://github.com/Seeed-Studio/OSHW-XIAO-Series/blob/eeb8716fd7043543cf57dede34efd88c846a9388/LICENSE",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "Seeed-Projects",
+      "used_in": [
+        "boards"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "1bebe1addc32740a15decef63a8077fcf9c3963e586d8652f38bcaa0498812eb",
+      "size_bytes": 2345370,
+      "download_url": "https://raw.githubusercontent.com/Seeed-Studio/OSHW-XIAO-Series/eeb8716fd7043543cf57dede34efd88c846a9388/pinout/XIAO_ESP32-C3_back_pinout.png",
+      "dimensions": [
+        7680,
+        4320
+      ],
+      "views": {
+        "xiao-b": {
+          "basis": 740,
+          "box": [
+            316.8,
+            95.8,
+            105.5,
+            132.5
+          ],
+          "outline": "M317 114Q317 104 327 104H342V96H397V104H411Q422 104 422 115V218Q422 228 411 228H328Q317 228 317 218Z",
+          "sha256": "86add1f32da28c82a73bcb6fd578c9eaa5b0ea905cb6ca137ba5a70b510ee047"
+        }
+      }
+    },
+    {
+      "id": "pick-pro",
+      "path": "issues/000/assets/picks/web/pro-micro-rp2350.jpg",
+      "title": "SparkFun Pro Micro RP2350 / top view",
+      "creator": "SparkFun Electronics",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DEV-24870-Pro-Micro-RP2350-Front.jpg",
+      "accessed": "2026-12-19",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "rights_reference": "https://commons.wikimedia.org/wiki/File:DEV-24870-Pro-Micro-RP2350-Front.jpg#Licensing",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "SparkFun Electronics",
+      "used_in": [
+        "annual-picks"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "fc3e28131a83b3b39ec4dec5f6e19c6d5b4022f4c2e58302c8ff092e7e81c296",
+      "size_bytes": 486875,
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/DEV-24870-Pro-Micro-RP2350-Front.jpg",
+      "dimensions": [
+        1000,
+        1000
+      ],
+      "views": {
+        "pro": {
+          "basis": 1000,
+          "box": [
+            123,
+            313,
+            777,
+            396
+          ],
+          "outline": "M126 317 L141.00 316.80 q18 20 36 0 L197.38 316.61 q18 20 36 0 L253.76 316.42 q18 20 36 0 L310.14 316.23 q18 20 36 0 L366.52 316.04 q18 20 36 0 L422.90 315.85 q18 20 36 0 L479.28 315.66 q18 20 36 0 L535.66 315.47 q18 20 36 0 L592.04 315.28 q18 20 36 0 L648.42 315.09 q18 20 36 0 L704.80 314.90 q18 20 36 0 L761.18 314.71 q18 20 36 0 L862.1 314.4 L862.6 406.3 H894 Q898.8 406.3 898.8 411 V597 Q898.8 602.8 894.5 602.8 H862.8 L863.5 706.5 L798.08 706.5 q-18 -24 -36 0 L741.55 706.5 q-18 -24 -36 0 L685.02 706.5 q-18 -24 -36 0 L628.49 706.5 q-18 -24 -36 0 L571.96 706.5 q-18 -24 -36 0 L515.43 706.5 q-18 -24 -36 0 L458.90 706.5 q-18 -24 -36 0 L402.37 706.5 q-18 -24 -36 0 L345.84 706.5 q-18 -24 -36 0 L289.31 706.5 q-18 -24 -36 0 L232.78 706.5 q-18 -24 -36 0 L176.25 706.5 q-18 -24 -36 0 L124.2 707.1 ZM148.3 342.35a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM147.9 679.1a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM204.61 342.22a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM204.28 679.12a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM260.91999999999996 342.09a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM260.65999999999997 679.14a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM317.22999999999996 341.96a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM317.03999999999996 679.16a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM373.53999999999996 341.83a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM373.41999999999996 679.18a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM429.84999999999997 341.7a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM429.79999999999995 679.2a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM486.15999999999997 341.57a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM486.17999999999995 679.22a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM542.47 341.44a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM542.56 679.24a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM598.78 341.31a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM598.9399999999999 679.26a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM655.09 341.18a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM655.3199999999999 679.28a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM711.4 341.05a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM711.6999999999999 679.3a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM767.7099999999999 340.92a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0ZM768.0799999999999 679.32a10.85 10.85 0 1 0 21.7 0a10.85 10.85 0 1 0 -21.7 0Z",
+          "sha256": "4c1cb76617451de4db615dd1ae5e365c177f369f0ccb8de7f98e2b525fd8e94b",
+          "geometry": {
+            "width": 38.18967275,
+            "angle": 0.07753145,
+            "x": 105.94888116,
+            "y": 194.36774176
+          },
+          "calibration": {
+            "name": "SparkFun Pro Micro RP2350",
+            "size": [
+              33.02,
+              17.78
+            ],
+            "axis": [
+              [
+                124.25,
+                511
+              ],
+              [
+                863.25,
+                510
+              ]
+            ],
+            "rotation": 0,
+            "source": "https://docs.sparkfun.com/SparkFun_Pro_Micro_RP2350/hardware_overview/"
+          }
+        }
+      }
+    },
+    {
+      "id": "pick-thing",
+      "path": "issues/000/assets/picks/web/thing-plus-rp2350.jpg",
+      "title": "SparkFun Thing Plus RP2350 / top view",
+      "creator": "SparkFun Electronics",
+      "source_url": "https://commons.wikimedia.org/wiki/File:25134-Thing-Plus-RP2350-Front.jpg",
+      "accessed": "2026-12-19",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "rights_reference": "https://commons.wikimedia.org/wiki/File:25134-Thing-Plus-RP2350-Front.jpg#Licensing",
+      "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
+      "credit_text": "SparkFun Electronics",
+      "used_in": [
+        "annual-picks"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "5a11650562578e4804e03e25a21650d19705ee62839455d328e2b2757ee5373d",
+      "size_bytes": 471293,
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/25134-Thing-Plus-RP2350-Front.jpg",
+      "dimensions": [
+        1000,
+        1000
+      ],
+      "views": {
+        "thing": {
+          "basis": 1000,
+          "box": [
+            90,
+            345,
+            806,
+            311
+          ],
+          "outline": "M112.4 439.4 V383 Q112.4 349 147 349 L309 348.9 L310.2 345.6 L392 346.3 L392.8 348.9 L858.9 348.1 Q892.3 348.1 892.3 382.5 V404 L895 404.5 V595.6 L892.5 596 V617.7 Q892 653 859 653.2 L145.7 654 Q112.6 653 112.6 618 V556.8 H94.2 Q91 556.7 91 553.6 L91.6 442.5 Q91.6 439.3 94.5 439.3 ZM122.6 383.5a22.4 22.4 0 1 0 44.8 0a22.4 22.4 0 1 0 -44.8 0ZM836.2 382.7a22.4 22.4 0 1 0 44.8 0a22.4 22.4 0 1 0 -44.8 0ZM122.6 620.7a22.4 22.4 0 1 0 44.8 0a22.4 22.4 0 1 0 -44.8 0ZM836.5 619.8a22.4 22.4 0 1 0 44.8 0a22.4 22.4 0 1 0 -44.8 0ZM425.45 365.4a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM459.36 365.35a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM493.27 365.3a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM527.1800000000001 365.25a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM561.09 365.2a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM595.0 365.15a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM628.9100000000001 365.1a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM662.82 365.05a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM696.73 365.0a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM730.6400000000001 364.95a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM764.5500000000001 364.9a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM798.46 364.85a9.55 9.55 0 1 0 19.1 0a9.55 9.55 0 1 0 -19.1 0ZM288.65000000000003 637.9a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM322.65000000000003 637.82a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM356.65000000000003 637.74a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM390.65000000000003 637.66a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM424.65000000000003 637.58a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM458.65000000000003 637.5a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM492.65000000000003 637.42a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM526.65 637.34a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM560.65 637.26a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM594.65 637.18a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM628.65 637.1a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM662.65 637.02a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM696.65 636.94a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM730.65 636.86a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM764.65 636.78a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM798.65 636.7a9.65 9.65 0 1 0 19.3 0a9.65 9.65 0 1 0 -19.3 0ZM629.05 467.7a9.35 9.35 0 1 0 18.7 0a9.35 9.35 0 1 0 -18.7 0ZM629.05 501.3a9.35 9.35 0 1 0 18.7 0a9.35 9.35 0 1 0 -18.7 0ZM629.05 535.9a9.35 9.35 0 1 0 18.7 0a9.35 9.35 0 1 0 -18.7 0Z",
+          "sha256": "06ee6924e02c456fec9c8805802139790e0448c2ca11aca0aa0994d44b05d561",
+          "geometry": {
+            "width": 66.31898789,
+            "angle": 180.07336203,
+            "x": 119.9872992,
+            "y": 138.88693376
+          },
+          "calibration": {
+            "name": "SparkFun Thing Plus RP2350",
+            "size": [
+              58.42,
+              22.86
+            ],
+            "axis": [
+              [
+                112,
+                501.5
+              ],
+              [
+                893,
+                500.5
+              ]
+            ],
+            "rotation": 180,
+            "source": "https://docs.sparkfun.com/SparkFun_Thing_Plus_RP2350/hardware_overview/"
+          }
+        }
+      }
+    },
+    {
+      "id": "picks-notices",
+      "path": "issues/000/assets/picks/NOTICE.txt",
+      "title": "Upstream notices for Blit Picks 2026",
+      "creator": "Blit Editorial Team and the credited upstream authors",
+      "license": "Individual terms reproduced in the notice",
+      "modifications": "Compiled license texts for the attached photography credits.",
+      "credit_text": "Blit Picks 2026",
+      "used_in": [
+        "annual-picks"
+      ],
+      "rights_status": "cleared",
+      "sha256": "4a4ae790f4c299837ad1558eee18180e0fc94d98e50d1a74fa159381853d065e"
     }
   ]
 }
