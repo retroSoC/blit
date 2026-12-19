@@ -25,7 +25,7 @@
 #let letter(t,s:9pt,c:news) = text(font:mono,size:s,fill:c,top-edge:"cap-height",bottom-edge:"baseline",t)
 #let giant(t,s:36pt,c:news) = big("Anton",s,t,color:c)
 #let photographs = credit.filter(f =>
-  "download_url" in f and (f.used_in.contains("annual-picks") or f.used_in.contains("boards")))
+  "download_url" in f and (f.used_in.contains("annual-picks") or f.used_in.contains("boards") or f.used_in.contains("espressif")))
 
 #let photo-view(k) = {
   let original = photographs.find(f => k in f.at("views", default: (:)))

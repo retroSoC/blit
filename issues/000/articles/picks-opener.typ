@@ -65,8 +65,8 @@
   #v(4mm)
   #text(size:13pt,weight:700)[We want a good first project, a way to see what went wrong and a community to turn to when the first boot stalls.]
   #v(3mm)
-  #text(size:10pt)[*Nine boards. Two processor families. A year of open computing.* Our focus is on Chinese makers. Some boards have been around for years. A working software trail still earns them space on our bench.]
-  #v(4.2mm)
+  #text(size:10pt)[*Ten boards. Three chip makers. A year of open computing.* Our focus is on Chinese makers. A solid software trail earns older boards a place on our bench, too.]
+  #v(3mm)
   #let way(n,phrase,body) = to(n,block(width:100%)[
     #block(width:100%,fill:volt,inset:2.3mm)[#display(24pt,page-number(n),color:news)]
     #v(2mm)
@@ -75,8 +75,8 @@
     #body
   ])
   #grid(columns:(1fr,1fr,1fr),gutter:3mm,
-   way(item("spacemit").page,[Explore the chips],[SpacemiT’s K3 and V100, then XuanTie C950 processor IP.]),
-   way(cards.page,[Choose a board],[Three longer tours and six shorter picks, from desktops to sensors.]),
+   way(item("spacemit").page,[Explore the chips],[SpacemiT, XuanTie CPU IP and Espressif’s P4 and S31.]),
+   way(cards.page,[Choose a board],[Four longer tours and six shorter picks, from desktops to sensors.]),
    way(selection.page,[Find your first project],[Compare memory, storage, software and the catch with each choice.]))
   #v(4mm)
   #rule(color:news,weight:1.3pt)
@@ -94,10 +94,10 @@
    question("02",[Software],[Can you find a board target or image that matches your exact revision?]),
    question("03",[Community],[Has another group published a test report, port or reproducible example?]),
    question("04",[Build potential],[Can a newcomer try one idea, change a variable and see the difference?]))
-  #v(4.5mm)
+  #v(3mm)
   #rule(color:news,weight:1pt)
   #v(2.4mm)
-  #grid(columns:(1fr,1fr,1fr),column-gutter:3.2mm,row-gutter:2.5mm,
+  #grid(columns:(1fr,1fr),column-gutter:5mm,row-gutter:1.85mm,
     ..line-up.map(b=>see(b,box[
       #letter(str(board-page(b)),s:9.2pt,c:shade(b))#h(1.6mm)#display(10.4pt,b.name,color:news)
     ])))
@@ -105,6 +105,6 @@
   #block(fill:news,inset:3.3mm,width:100%)[
     #label([Reading the evidence   /   19 DEC 2026],color:volt,size:10.6pt)
     #v(1.6mm)
-    #text(fill:white,size:9.5pt)[This is an editorial selection based on documentation. We did not bench-test the nine boards. #source("picks-matrix",text(fill:volt,weight:700)[RuyiSDK]) grades apply to the named system and date. Board targets indicate software support. Earlier dates mark a public announcement, manual or sale.]
+    #text(fill:white,size:9.5pt)[This is an editorial selection based on documentation. We did not bench-test these ten boards. #source("picks-matrix",text(fill:volt,weight:700)[RuyiSDK]) grades apply to the named system and date. Board targets indicate software support. Earlier dates mark a public announcement, manual or sale.]
   ]
 ]

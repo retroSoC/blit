@@ -1,8 +1,10 @@
 # Blit 000 · Inside the Chip
 
-This [122-page editorial proof](../../docs/reviews/Team-Contributors-122.md) develops
+This [128-page editorial proof](../../docs/reviews/Espressif-128.md) develops
 the planned inaugural special. Publication still requires verification and
-approval. The [120-page proof](../../docs/reviews/Blit-Picks-120.md) remains at
+approval. The [122-page proof](../../docs/reviews/Team-Contributors-122.md)
+remains at [a566e71](https://github.com/retroSoC/blit/tree/a566e7165ae16d1389c21d94f35687d12aad63d6).
+The [120-page proof](../../docs/reviews/Blit-Picks-120.md) remains at
 [ce0071e](https://github.com/retroSoC/blit/tree/ce0071ec002abecc71292096d5703a3ca58039cd).
 The [104-page proof](../../docs/reviews/Chip-wall-104.md) remains at
 [c6cc57d](https://github.com/retroSoC/blit/tree/c6cc57d04cd9bc96f870860c9b34c0cd4c48fe70).
@@ -50,10 +52,12 @@ Keep a single manuscript per entry.
 | 96–97 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
 | 98–101 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
 | 102–105 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
-| 106–117 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
-| 118–119 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
-| 120–121 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
-| 122 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
+| 106–109 | [Espressif](articles/espressif.typ) | ESP32-P4 imaging and ESP32-S31 radio and peripheral paths |
+| 110–121 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
+| 122–123 | [ESP-Mosaico](articles/esp-mosaico.typ) | Board tour and a three-gesture BMI270 project |
+| 124–125 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
+| 126–127 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
+| 128 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
 
 The [physical design record](../../examples/rtl-to-gds/README.md) distinguishes
 the sky130hd run from the ECOS image. Run `python examples/face/face.py --play`
@@ -102,7 +106,7 @@ to extract the article and a full-size figure companion for inspection.
 
 The guide has one contents entry. Its [shared layouts](picks.typ) use the
 board chapter data in [issue.json](issue.json). The two SparkFun products
-on page 96 illustrate scale only. The recommendation list has nine boards.
+on page 96 illustrate scale only. The recommendation list has ten boards, including four two-page tours.
 Keep official product claims separate from dated community test results.
 See the [photo workflow](../../docs/PRODUCTION.md#annual-guide-photographs).
 
@@ -111,15 +115,19 @@ See the [photo workflow](../../docs/PRODUCTION.md#annual-guide-photographs).
 Each profile has its own opening bookmark and stays outside the contents.
 A repeated Editor Recommendation badge marks the editors' reading choice.
 The pages remain independent profiles. The [artwork workflow](../../docs/PRODUCTION.md#commercial-profile-artwork)
-uses two product briefs and four direct image sources. The six figures
-retain manufacturer rights and are excluded from the Blit content license.
+uses two product briefs and four direct images for SpacemiT and XuanTie.
+Those six figures retain manufacturer rights. The six separate Espressif
+board images and crops retain CC BY-SA 4.0. The P4 and S31 paths are
+simplified Blit illustrations. The gesture walkthrough follows the
+[example source](https://github.com/esp-mosaico/esp-mosaico-bsp/tree/aafebfd503b1701584b6e42fae396e9ff551f697/examples/imu_gesture).
+No board test is claimed.
 
 ## Editions and reuse
 
 First run `python scripts/fetch_assets.py 000` to populate the ignored
 web and first-party caches. Run `python scripts/build.py 000` offline
 after that. The insert profiles carry their own photo credits, sources
-and QR links. The two website codes are small local PNGs derived from
+and QR links. The three website codes are small local PNGs derived from
 the site URLs in the issue record. Original editorial
 text and artwork use [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt). The
 [MIT license](../../LICENSE) covers the templates, tools and executable

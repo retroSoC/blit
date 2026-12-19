@@ -26,6 +26,7 @@ class Directory(TestCase):
         self.assets = {a["id"]: a for a in self.credits["assets"] if "people" in a["used_in"]}
 
     def test_previous_order_still_valid(self):
+        original = self.issue["expected_pages"]
         rows = self.issue["articles"]
         entry = rows.pop(3)
         self.assertEqual(entry["id"], "people")
@@ -33,7 +34,8 @@ class Directory(TestCase):
             row["page"] -= entry["pages"]
         self.issue["expected_pages"] -= entry["pages"]
         check_plan(self.issue)
-        self.assertEqual(self.issue["expected_pages"], 120)
+        self.assertEqual(entry["pages"], 2)
+        self.assertEqual(self.issue["expected_pages"], original - 2)
 
     def test_roster_and_order(self):
         check_people(self.roster, self.issue, self.credits)

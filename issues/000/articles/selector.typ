@@ -6,7 +6,7 @@
 #let fields=(9mm,34mm,32mm,29mm,32mm)
 #let board-row(b) = {
   rule(color:rgb("#b9c6bc"),weight:.5pt)
-  see(b,block(width:frame,inset:(y:1.52mm))[
+  see(b,block(width:frame,inset:(y:1.15mm))[
     #set par(leading:4pt)
     #grid(columns:fields,align:horizon,
       display(11pt,str(board-page(b)),color:shade(b)),
@@ -40,7 +40,7 @@
   ])
 ]
 #pagebreak(weak:true)
-#let routes = ("longan","pico2","xiao","duo","k230","vf-lite","lpi","bpi","k3")
+#let routes = ("longan","pico2","xiao","mosaico","duo","k230","vf-lite","lpi","bpi","k3")
 #page-body(selection.section,[Blit Picks 2026],fill:gradient.linear(linen,dew,angle:40deg),tint:tone)[
   #set text(fill:news)
   #giant([START WITH A QUESTION],s:35pt)
@@ -50,7 +50,7 @@
   #for key in routes {
     let b = get-board(key)
     rule(color:rgb("#879a8b"),weight:.55pt)
-    v(1.95mm)
+    v(1.25mm)
     see(b,grid(columns:(11mm,1fr,34mm),column-gutter:3mm,align:horizon,
       display(17pt,str(board-page(b)),color:shade(b)),
       [
@@ -63,13 +63,13 @@
         #v(1.4mm)
         #letter(upper(b.brand),s:8.3pt,c:tone)
       ]))
-    v(2.05mm)
+    v(1.3mm)
   }
   #v(1fr)
   #block(fill:tone,inset:3mm,width:frame)[
     #text(size:10pt,weight:700,fill:white)[Stuck on the first run? Record the board revision, software version and the last step that worked.]
     #v(2mm)
     #to(guide.page,label([Back to Blit Picks  /  #guide.page],color:volt,size:10pt))#h(1fr)
-    #to(selection.page,label([Compare all nine  /  #selection.page],color:volt,size:10pt))
+    #to(selection.page,label([Compare all ten  /  #selection.page],color:volt,size:10pt))
   ]
 ]

@@ -25,16 +25,16 @@ class FoundersProof(TestCase):
 
     def test_public_spreads_and_navigation(self):
         check_plan(self.issue)
-        self.assertEqual(self.issue["expected_pages"], 122)
+        self.assertEqual(self.issue["expected_pages"], 128)
         rows = self.issue["articles"]
         self.assertEqual([a["id"] for a in rows[2:6]], ["founding", "people", "ecos-team", "briefs"])
         self.assertEqual((self.team["page"], self.team["pages"], rows[5]["page"]), (8, 4, 12))
         self.assertEqual(sum(a["in_toc"] for a in rows), 14)
         marks = list(expected_marks(self.issue))
-        self.assertEqual(len(marks), 35)
+        self.assertEqual(len(marks), 37)
         self.assertEqual(marks[4:6], [("Founders / ECOS Team", 8), ("Founders / The Chip Wall", 10)])
         self.assertEqual(planned_links(self.issue),
-                         [14, 4, 6, 8, 12, 14, 22, 22, 28, 40, 46, 54, 56, 58, 64, 70, 76, 82, 90, 96, 120])
+                         [14, 4, 6, 8, 12, 14, 22, 22, 28, 40, 46, 54, 56, 58, 64, 70, 76, 82, 90, 96, 126])
         self.assertEqual(self.issue["authors"][0]["credit"], "Blit Editorial Team")
         bylines = {a["id"]: a["credit"] for a in self.issue["authors"]}
         self.assertEqual(bylines[self.team["author"]], "ECOS Team")
@@ -86,6 +86,7 @@ class FoundersProof(TestCase):
             check_plan(self.issue)
 
     def test_historical_spread(self):
+        current_marks = len(list(expected_marks(self.issue)))
         for key in ("chapters", "collections"):
             self.team.pop(key)
         self.team["pages"] = 2
@@ -93,4 +94,4 @@ class FoundersProof(TestCase):
             row["page"] -= 2
         self.issue["expected_pages"] -= 2
         check_plan(self.issue)
-        self.assertEqual(len(list(expected_marks(self.issue))), 34)
+        self.assertEqual(len(list(expected_marks(self.issue))), current_marks - 1)

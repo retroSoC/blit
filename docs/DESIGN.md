@@ -76,7 +76,7 @@ link the robot photograph from the colophon.
   diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair from 2–3 through 120–121. Page 122 stands alone. Read each page from top to bottom, left to
+  alone. Pair from 2–3 through 126–127. Page 128 stands alone. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
@@ -155,7 +155,7 @@ marks, qualification notes, linked credits and the original proportions.
 
 ## Blit Picks 2026
 
-Give the annual guide one index row and 13 bookmarks. Keep all eight regular
+Give the annual guide one index row and 15 bookmarks. Keep all eight regular
 departments. On page 96 the 55 × 9.5 mm recommendation badge starts at
 (12 mm, 17 mm). Keep the lettering, the upper margin and the photo credits clear.
 Use the photographed edges to align five boards and the RP2350A on horizontal
@@ -164,7 +164,7 @@ in the 5 ± 0.3 mm gaps. Correct camera roll with rotation alone. Keep the
 smallest effective density at or above 300 ppi.
 
 Put the three RP2350 boards together. The two SparkFun photographs illustrate
-scale only. Retain the badge on pages 98–117 and omit it on the guide and
+scale only. Retain the badge on pages 98–123 and omit it on the guide and
 selector leaves. Give each board its own palette. Read the specifications,
 project prompts and comparison rows from the same chapter records.
 
@@ -176,7 +176,7 @@ Use `profile-line` at the beginning of each body. Keep the existing
 `BLIT / 000` header clear above it. The 46 × 8 mm capsule begins at
 (106 mm, 18 mm) on a 168 × 252 mm page. Its 4 mm corners enclose
 **Editor Recommendation** in 10 pt Barlow Bold, black on `#D9FC21`.
-Use a 0.5 pt black outline only on the silver pages. It marks an
+Use a 0.5 pt black outline on light pages. It marks an
 editorial selection. Keep the independence and sponsorship statements
 visible in `profile-foot` on every leaf.
 
@@ -189,9 +189,14 @@ visible in `profile-foot` on every leaf.
   C950 banner spans the trim. The architecture figure is 128 mm wide.
   Place the eight-wide decode illustration and worked example on the
   following leaf. Keep the comparison and TH1520 photograph together.
+- On 106–109, place the Espressif evaluation boards against charcoal and
+  red. Pair each board with a warm white explanation of a data path.
+  Keep module and package labels distinct. Identify the simplified
+  illustrations as Blit artwork. Carry the red into the ESP-Mosaico
+  spread on 122–123. Keep the board revision and feedback together.
 - Link every picture caption to its official source and distinguish the
   manufacturer's illustration from a measured device. Scan the QR codes
-  on 101 and 105 in both the PDF and single-page previews.
+  on 101, 105 and 109 in both the PDF and single-page previews.
 
 ## Front and back matter
 

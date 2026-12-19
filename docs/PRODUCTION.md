@@ -10,7 +10,8 @@ for the 100-page proof. The [founders review](reviews/Founders-102.md)
 covers the earlier 102-page edition. See [The Chip Wall](reviews/Chip-wall-104.md)
 for the 104-page proof and [Blit Picks](reviews/Blit-Picks-120.md)
 for the 120-page proof. The [directory review](reviews/Team-Contributors-122.md)
-covers the current 122-page proof.
+covers the 122-page proof. The [Espressif review](reviews/Espressif-128.md)
+records the current 128-page proof.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -62,7 +63,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-122-page budget. Do not change `expected_pages` simply to pass an incomplete
+128-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -79,8 +80,8 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 Single-page PNGs use the digit count of the actual page total. This edition
-runs from `page-001.png` to `page-122.png`. Facing pairs use a minimum of
-two digits, from `02-03.png` to `120-121.png`. Folios retain their natural
+runs from `page-001.png` to `page-128.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `126-127.png`. Folios retain their natural
 two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
@@ -193,7 +194,7 @@ and fetch again. If the upstream bytes changed, review the source, rights,
 modifications and credits before updating a pin. Never substitute another asset
 silently. The board detail has PNG bytes despite its upstream JPG suffix.
 The PDF attaches the upstream Apache license and copyright notice unchanged.
-The two site codes are local PNGs. Recheck their destinations after a site
+The three site codes are local PNGs. Recheck their destinations after a site
 change in both PDF and page previews.
 
 Both CI jobs fetch before rendering. Comparison reuses matching inputs
@@ -204,7 +205,7 @@ fetch step. Preserve the old commits.
 
 ### Annual guide photographs
 
-The 93 pinned public inputs include 15 additional originals for Blit Picks. An optional `views` map on a photograph in `credits.json` describes
+The 99 pinned public inputs include 15 annual photographs and six Espressif board images. An optional `views` map on a photograph in `credits.json` describes
 local clips. Each record gives the coordinate width, view box, contour and
 SHA-256. The opener also stores the reference axis, nominal body dimensions,
 linked specification and placement. The original bitmap remains intact inside
@@ -244,13 +245,20 @@ does not change its hash. Validate the final `size_bytes`, `sha256`, type
 and dimensions. Cache only the figure. An offline restore reads the same
 verified PNG directly. No brief PDF is stored in the issue or review set.
 
+The six Espressif board images use the existing GitHub download path.
+Their [documentation license](https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing)
+covers the photographs and diagrams. Keep the originals in the ignored
+web cache and retain CC BY-SA 4.0 on crops. Keep the linked attribution
+beside each use, including both details on page 123. The two data paths
+and three gesture prompts are original Blit vector artwork.
+
 After a strict public build run `python scripts/profile_review.py --json`.
 For an isolated proof pass the same `--out-dir` as the builder. The tool
 writes `review/commercial-profiles.pdf` and `review/verification.json`
-under that directory, outside the upload list. It verifies the eight pages,
+under that directory, outside the upload list. It verifies the twelve pages,
 recommendation labels, credits, source URLs, native image dimensions,
-bookmarks and developer kit notice. Inspect the four spreads and scan
-the two website codes from both the PDF and PNGs.
+bookmarks and both rights notices. Inspect the six spreads and scan
+the three website codes from both the PDF and PNGs.
 
 ## 3. Typst CLI reference
 
@@ -370,9 +378,9 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 122 | Public control |
-| `replacement/` | 122 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 124 | R1 begins on 24. The masthead on 122 points to the waveform on 81 |
+| `baseline/` | 128 | Public control |
+| `replacement/` | 128 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 130 | R1 begins on 24. The masthead on 128 points to the waveform on 81 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
@@ -423,7 +431,7 @@ Adjust the affected `pages` allocations and every subsequent `page` in one
 edit. Match the sum to `expected_pages`. Figure uses are one-based leaves
 within R1. Chapter destinations and lab offsets are zero-based relative
 to their articles. Always verify the printed numbers, link targets, PDF
-outline and physical starts. The two brand profiles stay out of the contents.
+outline and physical starts. The three brand profiles stay out of the contents.
 The public review set has one PDF, one PNG per physical page, one preview
 per inner spread, the overview and a sanitized build record.
 
@@ -455,11 +463,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 185 required files to a fresh directory. The
+proof, then copies only the 194 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 122 pages, 60 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 128 pages, 63 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

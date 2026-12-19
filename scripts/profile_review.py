@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Extract the two verified Issue 000 profiles with their links, bookmarks and notice."""
+"""Extract the verified Issue 000 profiles with their links, bookmarks and notice."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -45,35 +45,38 @@ def make_review(args):
     require(not warnings, f"Resolve warnings before extraction: {warnings}")
     issue = read_json("issues/000/issue.json")
     profiles = [a for a in issue["articles"] if a["template"] == "brand-insert"]
-    first, second = profiles
-    start, end = first["page"] - 1, second["page"] - 1 + second["pages"]
-    require(first["pages"] == second["pages"] == 4 and end - start == 8, "Expected two four-page profiles")
+    start = profiles[0]["page"] - 1
+    end = profiles[-1]["page"] - 1 + profiles[-1]["pages"]
+    require(all(p["pages"] == 4 for p in profiles) and end - start == 4 * len(profiles),
+            "Expected consecutive four-page profiles")
     credits = {a["id"]: a for a in read_json("issues/000/credits.json")["assets"]}
     allocations = {
         0: ["k3-render", "k3-kit"], 1: ["k3-architecture"],
         2: ["v100-render"], 3: ["v100-architecture"],
         4: ["c950-render"], 5: ["c950-architecture"], 7: ["th1520"],
+        8: ["ep-p4", "ep-p4-map"], 10: ["ep-s31", "ep-front"],
     }
     pdf = out / "blit-000.pdf"
     original = PdfReader(pdf, strict=True)
-    notice = Path(credits["sp-notice"]["path"]).read_bytes()
-    notices = [data for name, group in original.attachments.items()
-               if Path(name).name == "Apache-2.0.txt" for data in group]
-    require(notices == [notice], "Check the developer kit notice")
+    notices = {Path(k).name: v[0] for k, v in original.attachments.items()}
+    require(notices.get("Apache-2.0.txt") == Path(credits["sp-notice"]["path"]).read_bytes(),
+            "Check the developer kit notice")
+    require("Picks-notices.txt" in notices, "Missing annual photo credits")
     target = out / "review"
     target.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=out) as scratch:
         copy = Path(scratch) / "commercial-profiles.pdf"
         writer = PdfWriter()
         writer.append(original, pages=(start, end))
-        writer.add_metadata({"/Title": "SpacemiT and XuanTie / Blit 000",
+        writer.add_metadata({"/Title": "Blit 000 / " + ", ".join(p["section"] for p in profiles),
                              "/Subject": "Editorial proof / Independent profiles"})
-        writer.add_attachment("Apache-2.0.txt", notice)
+        for name, data in notices.items():
+            writer.add_attachment(name, data)
         writer.write(str(copy))
         proof = PdfReader(copy, strict=True)
         marks = {a["section"] + " / " + a["title"]: a["page"] - start for a in profiles}
         require(len(proof.pages) == end - start and bookmarks(proof) == marks
-                and proof.attachments["Apache-2.0.txt"] == [notice], "Incomplete profile excerpt")
+                and {k: v[0] for k, v in proof.attachments.items()} == notices, "Incomplete profile excerpt")
         points, figures = [], []
         for pos, page in enumerate(proof.pages):
             src = original.pages[start + pos]
@@ -86,6 +89,10 @@ def make_review(args):
                 rec = credits[name]
                 require(rec["source_url"] in urls(page) and rec["credit_text"] in " ".join(text.split()),
                         f"Check visible credit and link for {name}")
+                if name.startswith("ep-"):
+                    require(rec["license_url"] in urls(page)
+                            and rec["source_url"].encode() in notices["Picks-notices.txt"],
+                            f"Check the board license and notices for {name}")
                 if "dimensions" in rec:
                     require(tuple(rec["dimensions"]) in dimensions(page), f"Missing original size for {name}")
                 figures.append(dict(id=name, page=number, source=rec["source_url"],

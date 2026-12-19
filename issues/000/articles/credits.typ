@@ -97,7 +97,7 @@
       Four of the #founders.collections.map(c=>c.plates.len()).sum() layouts are external collaborations. All rights reserved by the respective owners. These works are excluded from Blit’s CC BY grant.
     ]
     #capline([Blit Picks 2026])
-    #small[See the #jump(item("annual-picks"),strong[annual guide]) for photo credits and the attached Picks notices for rights and changes. Crops keep their source licenses.]
+    #small[#jump(item("annual-picks"),strong[Guide credits]) and the attached Picks notices cover photos and crops. #link(find-art("ep-p4").rights_reference)[Espressif board images] retain #link(find-art("ep-p4").license_url)[CC BY-SA 4.0]. Blit drew the data paths.]
   ])
   #v(1fr)
   #press-line([Three images, three kinds of evidence],[

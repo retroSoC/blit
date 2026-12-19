@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1020" width="1360" height="1020">
+<title>One ESP32-P4 frame path. Camera input, ISP, DMA and three uses of a frame buffer.</title>
+
+<rect x="0" y="0" width="1360" height="1020" rx="0" fill="#FFFFFF" stroke="#E8E5DE" stroke-width="3"/>
+<rect x="28" y="33" width="271" height="150" rx="7" fill="#1E2024" stroke="none" stroke-width="0"/>
+<path d="M64 83 H98 L108 69 H151 L160 83 H191 V135 H64 Z" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="126" cy="108" r="20" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+<circle cx="126" cy="108" r="7" fill="#D92835" stroke="none" stroke-width="0"/>
+<text x="207" y="117" text-anchor="start" font-family="Barlow" font-weight="700" font-size="34" fill="#FFFFFF">IN</text>
+<text x="161" y="167" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="27" fill="#FFFFFF">CAMERA</text>
+<path d="M301 108L355 108" stroke="#D92835" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M367 108l-19 -12v24z" stroke="none" stroke-width="0" fill="#D92835" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="369" y="33" width="275" height="150" rx="7" fill="#FBDDDD" stroke="none" stroke-width="0"/><text x="506.5" y="105" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="40" fill="#1E2024">MIPI CSI</text><text x="506.5" y="150" text-anchor="middle" font-family="Barlow" font-weight="400" font-size="31" fill="#1E2024">Sensor input</text>
+<path d="M646 108L700 108" stroke="#D92835" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M712 108l-19 -12v24z" stroke="none" stroke-width="0" fill="#D92835" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="714" y="33" width="275" height="150" rx="7" fill="#FBDDDD" stroke="none" stroke-width="0"/><text x="851.5" y="105" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="40" fill="#1E2024">ISP</text><text x="851.5" y="150" text-anchor="middle" font-family="Barlow" font-weight="400" font-size="31" fill="#1E2024">Process pixels</text>
+<path d="M991 108L1045 108" stroke="#D92835" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M1057 108l-19 -12v24z" stroke="none" stroke-width="0" fill="#D92835" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1059" y="33" width="273" height="150" rx="7" fill="#D92835" stroke="none" stroke-width="0"/><text x="1195.5" y="105" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="40" fill="#FFFFFF">DMA</text><text x="1195.5" y="150" text-anchor="middle" font-family="Barlow" font-weight="400" font-size="31" fill="#FFFFFF">Move a frame</text>
+<text x="32" y="249" text-anchor="start" font-family="Barlow" font-weight="400" font-size="31" fill="#55565B">DVP is an alternative camera input to the ISP.</text>
+<path d="M1195 184L1195 267" stroke="#D92835" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M1195 279l-12 -19h24z" stroke="none" stroke-width="0" fill="#D92835" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="28" y="281" width="1304" height="168" rx="7" fill="#1E2024" stroke="none" stroke-width="0"/>
+<rect x="65" y="318" width="20" height="92" rx="2" fill="#D92835" stroke="none" stroke-width="0"/>
+<rect x="92" y="318" width="20" height="92" rx="2" fill="#D92835" stroke="none" stroke-width="0"/>
+<rect x="119" y="318" width="20" height="92" rx="2" fill="#D92835" stroke="none" stroke-width="0"/>
+<rect x="146" y="318" width="20" height="92" rx="2" fill="#D92835" stroke="none" stroke-width="0"/>
+<rect x="173" y="318" width="20" height="92" rx="2" fill="#D92835" stroke="none" stroke-width="0"/>
+<rect x="200" y="318" width="20" height="92" rx="2" fill="#676a71" stroke="none" stroke-width="0"/>
+<rect x="227" y="318" width="20" height="92" rx="2" fill="#676a71" stroke="none" stroke-width="0"/>
+<text x="292" y="355" text-anchor="start" font-family="Barlow" font-weight="700" font-size="49" fill="#FFFFFF">Frame buffer</text>
+<text x="293" y="406" text-anchor="start" font-family="Barlow" font-weight="400" font-size="33" fill="#FFFFFF">System memory holds a frame until the next stage is ready.</text>
+<path d="M680 449L680 502" stroke="#D92835" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M234 502L1126 502" stroke="#D92835" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="680" cy="502" r="9" fill="#D92835" stroke="none" stroke-width="0"/>
+<path d="M234 502L234 549" stroke="#D92835" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M234 561l-12 -19h24z" stroke="none" stroke-width="0" fill="#D92835" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M680 502L680 549" stroke="#D92835" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M680 561l-12 -19h24z" stroke="none" stroke-width="0" fill="#D92835" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1126 502L1126 549" stroke="#D92835" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M1126 561l-12 -19h24z" stroke="none" stroke-width="0" fill="#D92835" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="28" y="562" width="412" height="188" rx="7" fill="#FFF1EE" stroke="none" stroke-width="0"/>
+<text x="234" y="622" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="41" fill="#1E2024">PPA</text>
+<text x="234" y="674" text-anchor="middle" font-family="Barlow" font-weight="400" font-size="34" fill="#1E2024">Scale or rotate</text>
+<text x="234" y="714" text-anchor="middle" font-family="Barlow" font-weight="400" font-size="34" fill="#1E2024">a region of pixels.</text>
+<rect x="474" y="562" width="412" height="188" rx="7" fill="#FFF1EE" stroke="none" stroke-width="0"/>
+<text x="680" y="622" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="41" fill="#1E2024">JPEG / H.264</text>
+<text x="680" y="674" text-anchor="middle" font-family="Barlow" font-weight="400" font-size="34" fill="#1E2024">Encode a still</text>
+<text x="680" y="714" text-anchor="middle" font-family="Barlow" font-weight="400" font-size="34" fill="#1E2024">or a video stream.</text>
+<rect x="920" y="562" width="412" height="188" rx="7" fill="#D92835" stroke="none" stroke-width="0"/>
+<text x="1126" y="622" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="41" fill="#FFFFFF">MIPI DSI</text>
+<text x="1126" y="674" text-anchor="middle" font-family="Barlow" font-weight="400" font-size="34" fill="#FFFFFF">Send display data</text>
+<text x="1126" y="714" text-anchor="middle" font-family="Barlow" font-weight="400" font-size="34" fill="#FFFFFF">to a panel.</text>
+<path d="M30 792L1330 792" stroke="#1E2024" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M680 826L680 983" stroke="#B9B9BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="38" y="862" text-anchor="start" font-family="Barlow" font-weight="700" font-size="36" fill="#B61C29">HP   /   2 × RISC-V</text>
+<text x="38" y="919" text-anchor="start" font-family="Barlow" font-weight="400" font-size="33" fill="#1E2024">Set up queues and hand buffers</text>
+<text x="38" y="960" text-anchor="start" font-family="Barlow" font-weight="400" font-size="33" fill="#1E2024">to the selected peripheral.</text>
+<text x="728" y="862" text-anchor="start" font-family="Barlow" font-weight="700" font-size="36" fill="#B61C29">LP   /   1 × RISC-V</text>
+<text x="728" y="919" text-anchor="start" font-family="Barlow" font-weight="400" font-size="33" fill="#1E2024">Monitor a wake source while</text>
+<text x="728" y="960" text-anchor="start" font-family="Barlow" font-weight="400" font-size="33" fill="#1E2024">the main system rests.</text>
+</svg>

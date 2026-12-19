@@ -2,13 +2,13 @@
 
 ## M4 — Issue 000 inaugural special edition
 
-Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Team-Contributors-122.md)
+Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Espressif-128.md)
 undated until the editorial desk agrees a freeze date.
 
 ### M4.1–M4.5 — Outstanding reviews and evidence
 
 - [ ] Check small labels, credits and navigation with an editor in the
-      124-page local rehearsal. Recheck spreads affected by subsequent edits.
+      130-page local rehearsal. Recheck spreads affected by subsequent edits.
 - [ ] Obtain the die identity, revision, publication scope and separate ECOS
       engineer confirmations or matching design records for PLL, RAM MACROS,
       STANDARD CELLS and PAD RING. Record the evidence before release.
@@ -30,6 +30,9 @@ undated until the editorial desk agrees a freeze date.
       execution reports for later issues.
 - [ ] Recheck annual guide software versions, board revisions and project
       links at freeze. Keep the two extra SparkFun boards as scale examples.
+- [ ] Check ESP-Mosaico touch part numbers against the fitted board before
+      printing a part number. Verify the V1.0 motor and status LED and the
+      V1.2 motor-only path before reporting hardware results.
 - [ ] Confirm independent profile disclosures, current product claims and
       continued coverage of the documented artwork permissions at freeze.
       Seek cleared project photos for SO-101 and Reachy Mini or retain the
