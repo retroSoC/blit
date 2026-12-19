@@ -11,7 +11,8 @@ covers the earlier 102-page edition. See [The Chip Wall](reviews/Chip-wall-104.m
 for the 104-page proof and [Blit Picks](reviews/Blit-Picks-120.md)
 for the 120-page proof. The [directory review](reviews/Team-Contributors-122.md)
 covers the 122-page proof. The [Espressif review](reviews/Espressif-128.md)
-records the current 128-page proof.
+records the 128-page proof. See the [In Brief selection](reviews/In-Brief-000.md)
+for the 130-page editorial proof.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -63,7 +64,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-128-page budget. Do not change `expected_pages` simply to pass an incomplete
+130-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -80,8 +81,8 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 Single-page PNGs use the digit count of the actual page total. This edition
-runs from `page-001.png` to `page-128.png`. Facing pairs use a minimum of
-two digits, from `02-03.png` to `126-127.png`. Folios retain their natural
+runs from `page-001.png` to `page-130.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `128-129.png`. Folios retain their natural
 two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
@@ -185,7 +186,7 @@ to web photos and other public third-party material regardless of file format.
 
 The downloader accepts registered JPEG and PNG files from
 `upload.wikimedia.org` and `raw.githubusercontent.com`, plus the editor portrait
-listed above, the SpacemiT license notice and the specific product artwork below.
+listed above, one credited Jornal da USP photograph, the SpacemiT license notice and the specific product artwork below.
 Review any new origin or format before changing the allowlist.
 Keep the HTTPS, 16 MiB, hash and no-redirect checks.
 
@@ -203,9 +204,26 @@ including the [32-page reference](https://github.com/retroSoC/blit/tree/f2844c83
 still build with their own tools. An archive of this revision needs the
 fetch step. Preserve the old commits.
 
+### In Brief photography and handout
+
+Use the [university article and reproduction notice](https://jornal.usp.br/universidade/placa-de-programacao-desenvolvida-na-usp-com-tecnologia-nacional-pode-ter-aplicacao-industrial-e-educacional/)
+for the MakerUSP photograph. Only its exact JPEG URL is allowed. Check
+the 1200 × 630 pixels, byte count, digest and linked credit to Daniela
+Gonçalves, USP Imagens and Jornal da USP. Leave the full scene intact.
+The two SpacemiT documentation details on page 14 reuse annual guide
+assets and keep the Apache notice.
+
+Run `python scripts/briefs_review.py --json` after strict public verification.
+Pass the same `--out-dir` as the build when reviewing a separate proof.
+The tool writes `review/in-brief.pdf` and `review/in-brief-verification.json`.
+The four-page PDF keeps the printed issue folios, news bookmark, chapter
+timestamps, credits and Apache notice. The two board references open the
+manufacturer guides in the excerpt. In the full issue they jump to 115 and
+116. These local extracts stay outside the CI review package.
+
 ### Annual guide photographs
 
-The 99 pinned public inputs include 15 annual photographs and six Espressif board images. An optional `views` map on a photograph in `credits.json` describes
+The 100 pinned public inputs include 15 annual photographs, six Espressif board images and the In Brief workshop photograph. An optional `views` map on a photograph in `credits.json` describes
 local clips. Each record gives the coordinate width, view box, contour and
 SHA-256. The opener also stores the reference axis, nominal body dimensions,
 linked specification and placement. The original bitmap remains intact inside
@@ -249,7 +267,7 @@ The six Espressif board images use the existing GitHub download path.
 Their [documentation license](https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing)
 covers the photographs and diagrams. Keep the originals in the ignored
 web cache and retain CC BY-SA 4.0 on crops. Keep the linked attribution
-beside each use, including both details on page 123. The two data paths
+beside each use, including both details on page 125. The two data paths
 and three gesture prompts are original Blit vector artwork.
 
 After a strict public build run `python scripts/profile_review.py --json`.
@@ -378,15 +396,15 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 128 | Public control |
-| `replacement/` | 128 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 130 | R1 begins on 24. The masthead on 128 points to the waveform on 81 |
+| `baseline/` | 130 | Public control |
+| `replacement/` | 130 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 132 | R1 begins on 26. The masthead on 130 points to the waveform on 83 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
 and preserves the last four and their art.
 The second edit adds [a paper exercise](../tests/fixtures/reflow/extension.typ).
-The verifier checks the two crossing centers on page 15 and the long prose
+The verifier checks the two crossing centers on page 17 and the long prose
 paragraphs on their assigned pages. Review clipped detail windows, titles,
 captions and endings visually. Follow the lab from the contents on page 3.
 
@@ -416,6 +434,13 @@ physical design environment. Ordinary builds read the checked snapshot.
 Do not substitute the old crossing exercise, the ECOS die or the Ibex
 example for the divider. The [failure probe](../examples/blink/README.md)
 uses a temporary copy and a fixed bench.
+
+### In Brief reporting
+
+Follow the [news desk workflow](IN-BRIEF.md). Record original dates and
+primary links before laying out a story. Preserve photo terms and build
+the news excerpt with its notices. Use relative page links to other
+articles and check the issue outline after a change in length.
 
 ### Editorial records
 
@@ -463,11 +488,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 194 required files to a fresh directory. The
+proof, then copies only the 197 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 128 pages, 63 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 130 pages, 64 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

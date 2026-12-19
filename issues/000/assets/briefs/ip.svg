@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="455" viewBox="0 0 560 455">
+<title>ISOLDE inventory and one example of a processor extension path</title>
+<rect x="0" y="0" width="560" height="455" rx="0" fill="#19191e" stroke="none" stroke-width="0"/>
+<text x="24" y="46" font-family="Barlow" text-anchor="start" font-weight="700" font-size="31" fill="#fee6df">IP CATALOGUE</text>
+<text x="22" y="130" font-family="Barlow" text-anchor="start" font-weight="700" font-size="77" fill="#ffffff">≈100</text>
+<text x="291" y="130" font-family="Barlow" text-anchor="start" font-weight="700" font-size="77" fill="#f79d79">≈70</text>
+<text x="26" y="170" font-family="Barlow" text-anchor="start" font-weight="400" font-size="33" fill="#ffffff">listed</text>
+<text x="295" y="170" font-family="Barlow" text-anchor="start" font-weight="400" font-size="33" fill="#ffffff">released</text>
+<rect x="25" y="197" width="44" height="25" rx="0" fill="#f79d79" stroke="none" stroke-width="0"/>
+<rect x="77" y="197" width="44" height="25" rx="0" fill="#f79d79" stroke="none" stroke-width="0"/>
+<rect x="129" y="197" width="44" height="25" rx="0" fill="#f79d79" stroke="none" stroke-width="0"/>
+<rect x="181" y="197" width="44" height="25" rx="0" fill="#f79d79" stroke="none" stroke-width="0"/>
+<rect x="233" y="197" width="44" height="25" rx="0" fill="#f79d79" stroke="none" stroke-width="0"/>
+<rect x="285" y="197" width="44" height="25" rx="0" fill="#f79d79" stroke="none" stroke-width="0"/>
+<rect x="337" y="197" width="44" height="25" rx="0" fill="#f79d79" stroke="none" stroke-width="0"/>
+<rect x="389" y="197" width="44" height="25" rx="0" fill="#585862" stroke="none" stroke-width="0"/>
+<rect x="441" y="197" width="44" height="25" rx="0" fill="#585862" stroke="none" stroke-width="0"/>
+<rect x="493" y="197" width="44" height="25" rx="0" fill="#585862" stroke="none" stroke-width="0"/>
+<path d="M25 254H535" fill="none" stroke="#53525c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="24" y="300" font-family="Barlow" text-anchor="start" font-weight="700" font-size="31" fill="#fee6df">ONE INTERFACE</text>
+<path d="M41 349h97M62 328v97M41 363h97M76 328v97M41 377h97M90 328v97M41 390h97M103 328v97M41 404h97M117 328v97" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="48" y="335" width="83" height="83" rx="6" fill="#19191e" stroke="#ffffff" stroke-width="4"/><circle cx="64.6" cy="351.6" r="3" fill="#ffffff" stroke="#ffffff" stroke-width="0"/><rect x="73.73" y="360.73" width="31.54" height="31.54" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M154 377h50m-11 -11l11 11 -11 11" fill="none" stroke="#f79d79" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="390" font-family="Barlow" text-anchor="middle" font-weight="700" font-size="36" fill="#ffffff">CV-X-IF</text>
+<path d="M392 377h50m-11 -11l11 11 -11 11" fill="none" stroke="#f79d79" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="469" y="339" width="67" height="77" rx="4" fill="#d93636" stroke="none" stroke-width="0"/>
+<text x="503" y="389" font-family="Barlow" text-anchor="middle" font-weight="700" font-size="32" fill="#ffffff">IP</text>
+</svg>

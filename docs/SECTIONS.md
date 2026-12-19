@@ -4,10 +4,16 @@ Pick a form of reporting first. The subject travels with the story. For example,
 a pathfinding algorithm can lead a lesson, a tool walkthrough or a long read.
 The template controls how a reader approaches it.
 
+## In Brief
+
+Use the [news desk guide](IN-BRIEF.md) for the LinkedIn and X watchlist,
+source checks, original reporting and illustrated spreads. The [Issue 000
+selection](reviews/In-Brief-000.md) records the eight stories and the leads held for later issues.
+
 ## Product Spotlight
 
 The indexed [R1 manuscript](../issues/000/articles/retrosoc/main.typ)
-occupies pages 22–57, immediately after the Cover Story. It is a special
+occupies pages 24–59, immediately after the Cover Story. It is a special
 feature outside the eight recurring departments. Its [template](../templates/sections/spotlight.typ)
 provides the page treatment and proportional crops. The article owns
 its selectors, panel boundaries and complete figure references.
@@ -22,14 +28,14 @@ Two-page departments close on their opening spread.
 
 | Treatment | Pages | Manuscript | What to carry into another topic |
 | --- | --- | --- | --- |
-| [In Brief](../templates/sections/briefs.typ) | 12–13 | [Roundup](../issues/000/articles/briefs.typ) | One lead with a dated source or a numerical comparison, two short briefs and three narrow dispatches. Use `dated` and `bulletin` with a date and a primary link. |
-| [Cover Story](../templates/sections/feature.typ) | 14–21 | [Inside the Chip](../issues/000/articles/layout.typ) | Pair an Anton headline with a close photograph. Give the facing page to a complete object. Return to the same image with enlarged regions and explicitly distinguish observed features from proposed functions. |
-| [Classroom](../templates/sections/classroom.typ) | 58–63 | [A*](../issues/000/articles/classroom.typ) | Give the lesson a number, a goal and prerequisites. Follow the initial picture with a worked example, a series of frames and an exercise. Use `lesson` for continuation headings and `task` for prompts. |
-| [Tool Bench](../templates/sections/tools.typ) | 64–69 | [From RTL to GDS](../issues/000/articles/tools.typ) | A dark overview establishes the stages. On light pages use `tool` to pair a tool with a file, then `takeaway` for the result or caveat. Distinguish local output from upstream instructions. |
-| [Deep Dive](../templates/sections/deep-dive.typ) | 70–75 | [Verification harness](../issues/000/articles/deep-dive.typ) | Start with a question and a system diagram on navy. Use `chapter` for the argument, `band` for a definition or reproduction note. Show a failure and the limit of the evidence. |
-| [Workshop](../templates/sections/workshop.typ) | 76–81 | [LED lab](../issues/000/articles/blink.typ) | Put the object and `kit` on the first page. Use `instruction` for ordered steps and lettered captions for nearby images. Keep the listing with its step. End with observations and troubleshooting. |
-| [Hardware Tour](../templates/sections/hardware.typ) | 82–89 | [ECOS and Pico](../issues/000/articles/hardware.typ) | Show the full product before a numbered `key`. Use `heading` above the internal map and interface guide. Keep all signals and claims tied to a named board revision. |
-| [Community Builds](../templates/sections/community.typ) | 90–95 | [Robots](../issues/000/articles/community.typ) | Reserve a tall photograph for the lead. Pair two `maker` entries with contrasting illustrations. Distinguish public profiles, contributed reports and interviews. |
+| [In Brief](../templates/sections/briefs.typ) | 12–15 | [Roundup](../issues/000/articles/briefs.typ) | Pair one illustrated feature with three dispatches on each spread. Label every date, link to the primary record and identify teaching diagrams. |
+| [Cover Story](../templates/sections/feature.typ) | 16–23 | [Inside the Chip](../issues/000/articles/layout.typ) | Pair an Anton headline with a close photograph. Give the facing page to a complete object. Return to the same image with enlarged regions and explicitly distinguish observed features from proposed functions. |
+| [Classroom](../templates/sections/classroom.typ) | 60–65 | [A*](../issues/000/articles/classroom.typ) | Give the lesson a number, a goal and prerequisites. Follow the initial picture with a worked example, a series of frames and an exercise. Use `lesson` for continuation headings and `task` for prompts. |
+| [Tool Bench](../templates/sections/tools.typ) | 66–71 | [From RTL to GDS](../issues/000/articles/tools.typ) | A dark overview establishes the stages. On light pages use `tool` to pair a tool with a file, then `takeaway` for the result or caveat. Distinguish local output from upstream instructions. |
+| [Deep Dive](../templates/sections/deep-dive.typ) | 72–77 | [Verification harness](../issues/000/articles/deep-dive.typ) | Start with a question and a system diagram on navy. Use `chapter` for the argument, `band` for a definition or reproduction note. Show a failure and the limit of the evidence. |
+| [Workshop](../templates/sections/workshop.typ) | 78–83 | [LED lab](../issues/000/articles/blink.typ) | Put the object and `kit` on the first page. Use `instruction` for ordered steps and lettered captions for nearby images. Keep the listing with its step. End with observations and troubleshooting. |
+| [Hardware Tour](../templates/sections/hardware.typ) | 84–91 | [ECOS and Pico](../issues/000/articles/hardware.typ) | Show the full product before a numbered `key`. Use `heading` above the internal map and interface guide. Keep all signals and claims tied to a named board revision. |
+| [Community Builds](../templates/sections/community.typ) | 92–97 | [Robots](../issues/000/articles/community.typ) | Reserve a tall photograph for the lead. Pair two `maker` entries with contrasting illustrations. Distinguish public profiles, contributed reports and interviews. |
 
 ## Change a story
 
@@ -118,7 +124,7 @@ not interpret a generic block schema.
 Run `python scripts/layout_stress.py --rehearsal --json`. The [replacement](../tests/fixtures/reflow/feature.typ)
 uses the first four Cover Story pages for a different question and a landscape drawing.
 The [extension](../tests/fixtures/reflow/extension.typ) adds a paper exercise.
-Check the two independent views of X and Y on page 15 and the new spread
-on pages 18–19. Look for the lab on page 78, the listing on 80,
-the trace on 81, profiles on 100–111 and the masthead reference on 128. Preserve these results
+Check the two independent views of X and Y on page 17 and the new spread
+on pages 20–21. Look for the lab on page 80, the listing on 82,
+the trace on 83, profiles on 102–113 and the masthead reference on 130. Preserve these results
 locally and keep the regular issue inputs unchanged.

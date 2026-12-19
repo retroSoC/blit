@@ -24,7 +24,7 @@ class FeatureInputs(TestCase):
         self.assertEqual(len({a["sha256"] for a in vectors}), 38)
         self.assertTrue(all(a["path"].endswith(".svg") and "retrosoc" in a["used_in"]
                             for a in vectors))
-        self.assertEqual(planned_links(issue), [14, 4, 6, 8, 12, 14, 22, 22, 28, 40, 46, 54, 56, 58, 64, 70, 76, 82, 90, 96, 126])
+        self.assertEqual(planned_links(issue), [16, 4, 6, 8, 12, 16, 24, 24, 30, 42, 48, 56, 58, 60, 66, 72, 78, 84, 92, 98, 128])
         self.assertEqual(issue["articles"][-1]["page"], issue["expected_pages"])
 
 

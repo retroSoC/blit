@@ -1,98 +1,197 @@
 #import "../layout.typ": *
+#import "../picks.typ": get-board, board-page, see, cut
 #let a = item("briefs")
 #import ("/templates/sections/" + a.template + ".typ"): *
 #let leaf = department.with(issue.id, a)
-#let dateline(id) = {
-  let t = issue.sources.find(x=>x.id==id).date.split("-")
-  upper(datetime(year:int(t.first()),month:int(t.at(1)),day:int(t.last())).display("[day] [month repr:short] [year]"))
+#let carbon = rgb("#19191e")
+#let pop = rgb("#b7222b")
+#let mist = rgb("#f6f4ef")
+#let ash = rgb("#49474d")
+#let record(key) = issue.sources.find(s=>s.id=="brief-"+key)
+#let stamp(key) = {
+  let t=record(key).date.split("-").map(int)
+  upper(datetime(year:t.at(0),month:t.at(1),day:t.at(2)).display("[day] [month repr:short] [year]"))
 }
+#let go(k,body,tone:pop) = source("brief-"+k,text(fill:tone,weight:700,body))
+#let face(body,size:34pt) = big("Anton",size,body,color:carbon)
+#let flag(t) = subhead(t,size:12.5pt,color:pop)
+#let art(k,w) = picture("brief-"+k,width:w)
+#let credit(t) = text(size:8.4pt,fill:ash,t)
+#let when(k,topic) = {
+  rule(color:red,weight:1.55pt)
+  v(1.6mm)
+  label(stamp(k),color:pop,size:10.4pt)
+  h(1fr)
+  label(topic,color:carbon,size:10.4pt)
+}
+#let desk(kicker,headline,size:29pt) = {
+  label(kicker,color:pop,size:10.8pt)
+  h(1fr)
+  text(font:mono,size:8.5pt,fill:ash)[BLIT EDITORIAL TEAM]
+  v(2.4mm)
+  face(headline,size:size)
+}
+#let dispatch(k,topic,title,figure,cap,story,by,flip:false) = {
+  when(k,topic)
+  v(2.5mm)
+  let visual=[
+    #align(center,art(figure,52.5mm))
+    #v(1.3mm)
+    #align(center,credit(cap))
+  ]
+  let copy=[
+    #display(15.65pt,upper(title),color:carbon)
+    #v(1.65mm)
+    #set par(leading:4.35pt,spacing:4pt)
+    #story
+    #v(1.7mm)
+    #text(size:8.75pt)[#go(k,by)]
+  ]
+  if flip {
+    grid(columns:(1fr,54mm),gutter:5mm,copy,visual)
+  } else {
+    grid(columns:(54mm,1fr),gutter:5mm,visual,copy)
+  }
+}
+#let footnote(words) = {
+  v(1fr)
+  rule(color:carbon,weight:.7pt)
+  v(1.7mm)
+  credit(words)
+}
+
 #leaf[
   #bookmark(a)
-  #opener(a)
-  #v(3mm)
-  #dated(dateline("iso"),[RISC-V International   /   Standards])
-  #display(28pt,[TWO MANUALS, ONE MILESTONE])
-  #v(3mm)
-  #block(fill:rgb("#181619"),width:100%,inset:5mm)[
-    #label([RISC-V   /   ISO and IEC],color:white,size:11pt)
-    #v(4mm)
-    #pair([
-      #big("Anton",38pt,[26791-1],color:rgb("#ff6666"))
-      #v(2mm)
-      #label([Volume I   /   Unprivileged],color:white)
-    ],[
-      #big("Anton",38pt,[26791-2],color:white)
-      #v(2mm)
-      #label([Volume II   /   Privileged],color:white)
-    ])
-  ]
+  #set text(fill:carbon)
+  #desk([In Brief   /   01   Open hardware],upper(a.title))
+  #v(3.6mm)
+  #when("video",[Workshop replay   /   Zephyr])
+  #v(3.4mm)
+  #face([A PUPPY THAT RUNS ZEPHYR],size:35pt)
+  #v(3.4mm)
+  #intro([A traffic light changes. A tiny barrier moves. Somewhere between those two events, a program made a decision.],size:12.3pt)
+  #v(3.6mm)
+  #grid(columns:(100mm,33mm),gutter:3mm,
+       picture("brief-usp",width:100mm),art("bench",33mm))
+  #v(1.75mm)
+  #credit[MakerUSP, São Paulo   /   #byline("brief-usp")#h(1fr)Process sketch   /   Blit]
   #v(4mm)
+  #set par(leading:5.15pt,spacing:4.9pt)
   #pair([
-    RISC-V International reported that ISO/IEC JTC 1 had ratified the two architecture manuals as international standards. At announcement time the organization described publication of the numbered documents as the next step.
+    #flag[At the crossing]
+    If the light changes but the arm stays put, where would you look first? Start with two clues you can see. Does the signal change on cue? Does the arm move at the same point in every cycle?
 
-    What does that mean at a workbench? If an instruction in your program surprises you, you now have two very different places to look.
+    At a November workshop in São Paulo, visitors tried a miniature crossing controlled by Poodle Toy. The team at the University of São Paulo built the board around its own Puppy V2 RISC-V microcontroller. The #go("usp")[university’s report] describes seven experimental units. The photo shows that session. Look for the red lights beside the jumper wires and trace the cable to the gate.
   ],[
-    Start with Volume I for an integer operation. Turn to Volume II when the question is about a trap or a change in privilege. The exact extensions implemented by a particular chip still matter.
+    #flag[At the keyboard]
+    A separate #go("video")[workshop recording] from RISC-V Summit Europe takes you from the Puppy project to a working Zephyr application. Start with a message you can recognize on the console. Marcelo Zuffo and Laisa Costa De Biase walk through the files behind a first program, then move on to sensors and actuators.
 
-    Save the manual revision and a line of disassembly with your question. Another reader can then compare the same instruction against the same rules.
-    #v(2mm)
-    #ref("iso")
+    Try a small debugging exercise as you watch. Mark the point where the program reads an input, then the point where it asks an output to change. What could a console message at each point tell you about a stalled gate?
   ])
-  #v(4mm)
-  #pair(
-    bulletin(dateline("news-ihp-open-pdk"),"A new PDK snapshot",ref("news-ihp-open-pdk"))[
-      IHP published version 0.4.0 of its open process design kit. Its changelog separates changes to models, verification and integration.
-
-      If a layout check changes its verdict, keep a copy of both rule versions. Replaying an unchanged layout against each one can isolate the effect of the update.
-    ],
-    bulletin(dateline("ship"),"Year in review",ref("ship"))[
-      Google reported that production OpenTitan silicon was shipping in Chromebooks. A root of trust helps a device decide which software it can run.
-
-      Follow the trail from a shipping announcement to a hardware description. When the project discusses a future generation, check the name before carrying its features back to that laptop.
-    ])
   #v(1fr)
-  #rule(color:red)
-  #v(2mm)
-  #small[*At the news desk*   /   Check a standard against its issuing body, a toolkit against its tag and a shipping claim against the product announcement. Those three records answer different questions.]
+  #block(width:frame,fill:carbon,inset:(x:3.5mm,y:3mm))[
+    #label([Play the workshop   /   RISC-V International],color:white,size:10.2pt)
+    #v(2.3mm)
+    #grid(columns:(.87fr,1fr,1.22fr),gutter:2mm,..(
+      ("flow","08:05","Workflow"),("hello","10:01","Hello World"),("lab","52:10","Sensors & actuators")
+    ).map(t=>go(t.first(),[#text(font:mono,size:9pt,fill:rgb("#ff9581"),t.at(1))#h(1.4mm)#text(size:9.3pt,t.last())],tone:white)))
+  ]
 ]
 #pagebreak(weak:true)
 #leaf[
-  #display(42pt,[WHAT CHANGED?])
-  #v(3mm)
-  #intro[Three new version numbers. Three different reasons to keep the old command line with your lab notes.]
-  #v(5mm)
-  #grid(columns:(1fr,1fr,1fr),gutter:4mm,
-    ..("0.72","3.1.0rc1","0.7.1").map(n=>big("Anton",29pt,n,color:red)),
-    bulletin(dateline("news-yosys"),"Yosys",ref("news-yosys"))[
-      The new release adds a formal option to the preparation pass. It also introduces a pass for translating a particular kind of decoded multiplexer into a binary multiplexer.
+  #set text(fill:carbon)
+  #desk([In Brief   /   02   Projects and standards],[SHARING SILICON])
+  #v(4mm)
+  #dispatch("isolde",[Europe   /   Reusable IP],[Europe opens its IP toolbox],"ip",[Blit   /   Approximate totals.],[
+    What can you plug into a processor? At the close of ISOLDE, the European RISC-V consortium reported about 100 reusable IP blocks on a shared platform. Roughly 70 carried a release label.
 
-      Try reading the cell list before and after an optimization. If a familiar name vanishes, look at its inputs and outputs before declaring that the function disappeared.
-
-      A version in a release note can differ from the tool inside a complete design flow. Our layout story records the actual build.
-    ],
-    bulletin(dateline("news-librelane"),"LibreLane",ref("news-librelane"))[
-      The first release candidate for 3.1.0 includes changes to the static timing reports, including a maximum clock frequency report.
-
-      A release candidate gives you an opportunity to test a change before adopting it. Take one design, keep its clock and libraries fixed and compare the underlying path reports.
-
-      If the summaries disagree, start with the endpoints and the analysis conditions. A different report format can hide an unchanged circuit.
-    ],
-    bulletin(dateline("news-lerobot"),"LeRobot",ref("news-lerobot"))[
-      Version 0.7.1 changes tracking defaults for signed-in users. Its notes explain how to keep runs local and how to turn tracking off. Certain model integrations also require explicit consent for custom code.
-
-      Before recording a demonstration, check where logs go and what the camera can see. A dataset can include more than the arm and the part it was trying to pick up.
-
-      For our pixel project a terminal and a few bytes of memory are enough.
-    ])
+    ISOLDE also used CV-X-IF 1.0 to connect processors to 35 validated blocks. Those counts answer different questions. Before adopting a block, check its release status, the interface it expects and the tests that come with it.
+  ],[ISOLDE   /   Project report])
   #v(1fr)
-  #block(width:100%,fill:rgb("#fce9e4"),inset:4mm)[
-    #subhead([Take one claim apart],color:red)
-    #pair([
-      #strong[For a release]   /   Follow its date to the actual tag. Save the relevant change and a small input that should exercise it.
-    ],[
-      #strong[For a result]   /   Compare the mapped logic on page #page-ref("tools",offset:1) with the simulation on page #page-ref("blink",offset:3). Look for the same output.
-    ])
+  #dispatch("tape",[Community   /   Shared fabrication],[135 designs, one shuttle],"tiles",[Blit   /   Design count only.],[
+    Tiny Tapeout closed submissions for TTGF26g with 135 designs. A shuttle lets many small projects share a trip to the foundry. The closing date tells you when the design list stopped growing. A design can still be months away from a bench test when that window closes.
+
+    Open the #go("map")[project map]. Find a design you could test with a switch and an LED. What would you expect the output to do after reset?
+  ],[Tiny Tapeout   /   Shuttle register])
+  #v(1fr)
+  #dispatch("model",[RISC-V   /   Standards],[From draft to decision],"review",[Blit   /   Review milestones.],[
+    Is a frozen specification final? Consider what happens next. RISC-V International set November 25 as the deadline for public comments on version 0.9.3 of its Security Model.
+
+    The group froze that draft so reviewers could point to the same words. After reviewing comments, a committee can recommend ratification. Approval takes a separate decision. When citing a requirement, record both the version and its status.
+  ],[RISC-V International   /   Review notice])
+  #footnote[Dates mark the project report, the shuttle close and the review deadline, respectively.]
+]
+#pagebreak(weak:true)
+#leaf[
+  #set text(fill:carbon)
+  #let k1=get-board("bpi")
+  #let k3=get-board("k3")
+  #let follow(b,body) = see(b,text(size:9pt,fill:pop,weight:700)[#body  /  #board-page(b)])
+  #let plate(id,b,chip,profile,body) = [
+    #block(width:100%,height:45mm,fill:white,align(horizon+center,body))
+    #v(2mm)
+    #display(14pt,[#chip  /  #profile],color:carbon)
+    #h(1fr)#follow(b,b.name)
+    #v(1.9mm)
+    #photo-credit(id,color:ash)
   ]
+  #desk([In Brief   /   03   Embedded Linux],[ONE LINE, A DIFFERENT RISC-V TARGET],size:26.5pt)
+  #v(3.6mm)
+  #when("yocto",[Yocto Project   /   RISC-V profiles])
+  #v(3.5mm)
+  #intro([Both boards run 64-bit RISC-V code. So why would you build a Linux software package twice?],size:13pt)
+  #v(3.5mm)
+  #pair(
+    plate("pick-bpi",k1,"K1","RVA22",detail-window("pick-bpi",(.50,.16),57.4mm,41.8mm,132mm)),
+    plate("pick-com",k3,"K3","RVA23",cut("com",48mm)))
   #v(3mm)
-  #small[Reporting cutoff   /   #issue.editorial.news_as_of. These items describe the named releases and announcements.]
+  #set par(leading:4.8pt,spacing:4.45pt)
+  #pair([
+    #flag[What the compiler knows]
+    A compiler has to decide which instructions it may put in a program. Aim at a very broad target and it may leave useful instructions on the table. Assume an extension the board lacks and the program could stop at an illegal instruction.
+
+    A RISC-V profile names a set of requirements that software can count on across compatible processors. In its #go("yocto")[December update], the Yocto Project reports that OpenEmbedded-Core now has configurations for RVA20, RVA22 and RVA23.
+  ],[
+    #flag[Where the board fits]
+    The project pairs SpacemiT’s K1 with RVA22 and K3 with RVA23. Board support packages (BSPs) describe the two machines. A tuning choice tells the build system which instructions it can use for packages. The K1 and K3 tunings account for X60 and X100 cores, respectively.
+
+    Compare two builds of one small program. Keep the source and compiler fixed. Save the compiler flags and compare the disassembly of a hot loop. Can you find a difference that you could test on the matching board?
+  ])
+  #v(1fr)
+  #block(width:frame,fill:rgb("#fee6df"),inset:(x:3mm,y:2.7mm))[
+    #text(font:mono,size:11pt,weight:700,"DEFAULTTUNE = \"rva23u64\"")#h(1fr)#text(size:9pt)[#go("yocto")[Yocto   /   local.conf]]
+    #v(1.8mm)
+    #text(size:9.3pt)[The Yocto example uses a workspace with RVA23 support. Set the tune in local.conf and keep the board’s own machine definition, firmware and kernel.]
+  ]
+  #art("tune",136mm)
+  #v(1.6mm)
+  #credit[Cropped board views retain the original markings. Build sequence by Blit.]
+]
+#pagebreak(weak:true)
+#leaf[
+  #set text(fill:carbon)
+  #desk([In Brief   /   04   Tools],[TOOLS WORTH UPDATING])
+  #v(4mm)
+  #dispatch("qemu",[Emulation   /   QEMU 11.2.0],[A RISC-V board inside your PC],"virtual",[Blit   /   Two levels of support.],[
+    QEMU 11.2.0 adds a machine model for the Milk-V Duo. It also adds models of the K230 DDR controller and its physical interface (PHY). Those are two parts of a memory subsystem.
+
+    Our board guide features the Duo S. Before choosing an image, list the machines in your QEMU build. Check the model name and devices against the board the image expects.
+  ],[QEMU   /   Release notes],flip:true)
+  #v(1fr)
+  #dispatch("kicad",[PCB design   /   KiCad 10.0.9],[Check the Gerbers again],"arc",[Blit   /   Geometry check.],[
+    A curve can look convincing on screen and still let you down at fabrication time. KiCad 10.0.9 addresses an edge case in which an arc with an infinite diameter could disrupt the editor or corrupt manufacturing output.
+
+    Plot the Gerbers for a board you know. Open the files in a separate viewer. Follow one curved track between two pads and check its ends against the board design.
+  ],[KiCad   /   Fix 25650],flip:true)
+  #v(1fr)
+  #dispatch("vlt",[Simulation   /   Verilator 5.054],[Did both branches run?],"branch",[Blit   /   Teaching example.],[
+    Take this line in a clocked counter.
+    #v(1mm)
+    #code("if (en) q <= q + 1; else q <= q;")
+    #v(1mm)
+    Hold enable high and you visit the decision every cycle without once testing the hold path.
+
+    Verilator 5.054 separates #code("--coverage-branch") from #code("--coverage-line"). Check your flags, then drive enable both ways. Do you see both outcomes in the report? Check the count on each edge, too.
+  ],[Verilator   /   Release announcement],flip:true)
+  #footnote[Reporting cutoff   /   #issue.editorial.news_as_of#h(1fr)Project reports and suggested exercises.]
 ]

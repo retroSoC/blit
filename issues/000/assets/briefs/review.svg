@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="455" viewBox="0 0 560 455">
+<title>From frozen text through public review to a separate ratification decision</title>
+<rect x="0" y="0" width="560" height="455" rx="0" fill="#fee6df" stroke="none" stroke-width="0"/>
+<path d="M65 71V374" fill="none" stroke="#d93636" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M65 255V376" fill="none" stroke="#19191e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="65" cy="69" r="26" fill="#19191e" stroke="#19191e" stroke-width="2"/>
+<text x="65" y="80" font-family="Barlow" text-anchor="middle" font-weight="700" font-size="32" fill="#ffffff">1</text>
+<text x="119" y="66" font-family="Barlow" text-anchor="start" font-weight="700" font-size="34" fill="#19191e">FROZEN DRAFT</text>
+<text x="119" y="111" font-family="Barlow" text-anchor="start" font-weight="400" font-size="34" fill="#19191e">v0.9.3</text>
+<circle cx="65" cy="211" r="26" fill="#d93636" stroke="#d93636" stroke-width="2"/>
+<text x="65" y="222" font-family="Barlow" text-anchor="middle" font-weight="700" font-size="32" fill="#ffffff">2</text>
+<text x="119" y="203" font-family="Barlow" text-anchor="start" font-weight="700" font-size="34" fill="#d93636">PUBLIC REVIEW</text>
+<text x="119" y="248" font-family="Barlow" text-anchor="start" font-weight="400" font-size="34" fill="#19191e">26 Oct – 25 Nov</text>
+<circle cx="65" cy="364" r="27" fill="#fee6df" stroke="#19191e" stroke-width="4"/>
+<text x="65" y="375" font-family="Barlow" text-anchor="middle" font-weight="700" font-size="32" fill="#19191e">?</text>
+<text x="119" y="354" font-family="Barlow" text-anchor="start" font-weight="700" font-size="34" fill="#19191e">RATIFICATION</text>
+<text x="119" y="399" font-family="Barlow" text-anchor="start" font-weight="400" font-size="33" fill="#19191e">Separate decision</text>
+</svg>

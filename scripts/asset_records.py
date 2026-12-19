@@ -23,6 +23,10 @@ PROFILE_MEDIA = {
     "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/userFiles/1355904/1774166625408/38d8d896f52ba2e0cd445db14c677e5b.png":
         ("c950-architecture", "xuantie/web/c950-architecture.png"),
 }
+# The university newspaper permits this credited photograph. Pin only that file.
+USP_JPEG = "https://jornal.usp.br/wp-content/uploads/2026/12/20261207_00_placa_programacao_poodletoy_usp.jpg"
+USP_PAGE = "https://jornal.usp.br/universidade/placa-de-programacao-desenvolvida-na-usp-com-tecnologia-nacional-pode-ter-aplicacao-industrial-e-educacional/"
+USP_SHA = "c9a8fe8b2a5f8fe5f64b5c263d084ee83754ea56b43e269b99a3eee9d8399575"
 # A single approved public portrait. A profile URL can return different
 # bytes later, so the ordinary hash and no-redirect checks still apply.
 EDITOR_PHOTO = "https://avatars.githubusercontent.com/u/13957314?v=4"
@@ -73,8 +77,8 @@ def kind(asset, *, historical=False):
 
 def origin(url):
     parts = urlsplit(url)
-    require(parts.scheme == "https" and (parts.netloc in WEB_HOSTS or url in PROFILE_MEDIA or url == EDITOR_PHOTO)
-            and not parts.fragment,
+    require(parts.scheme == "https" and not parts.fragment
+            and (parts.netloc in WEB_HOSTS or url in PROFILE_MEDIA or url in (EDITOR_PHOTO, USP_JPEG)),
             f"Unsupported public asset origin: {url}")
     return parts
 
@@ -115,6 +119,13 @@ def check_download(number, asset):
     if mode == "web":
         url = asset["download_url"]
         origin(url)
+        if name == "brief-usp" or url == USP_JPEG:
+            require(name == "brief-usp" and url == USP_JPEG
+                    and asset["path"] == f"issues/{number}/assets/briefs/web/poodle-toy.jpg"
+                    and asset["source_url"] == USP_PAGE and asset["sha256"] == USP_SHA
+                    and asset.get("dimensions") == [1200, 630] and asset.get("size_bytes") == 64655
+                    and asset.get("credit_text") == "Daniela Gonçalves / USP Imagens / Jornal da USP"
+                    and asset.get("permission", "").strip(), "Check the USP workshop photograph")
         if name == "editor-yuchi" or url == EDITOR_PHOTO:
             require(name == "editor-yuchi" and url == EDITOR_PHOTO
                     and asset["path"] == f"issues/{number}/assets/people/web/yuchi-miao.jpg"

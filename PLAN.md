@@ -2,13 +2,13 @@
 
 ## M4 — Issue 000 inaugural special edition
 
-Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Espressif-128.md)
+Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/In-Brief-000.md)
 undated until the editorial desk agrees a freeze date.
 
 ### M4.1–M4.5 — Outstanding reviews and evidence
 
 - [ ] Check small labels, credits and navigation with an editor in the
-      130-page local rehearsal. Recheck spreads affected by subsequent edits.
+      132-page local rehearsal. Recheck spreads affected by subsequent edits.
 - [ ] Obtain the die identity, revision, publication scope and separate ECOS
       engineer confirmations or matching design records for PLL, RAM MACROS,
       STANDARD CELLS and PAD RING. Record the evidence before release.
@@ -40,7 +40,7 @@ undated until the editorial desk agrees a freeze date.
 
 ### M4.6 — Freeze and publication
 
-- [ ] About two weeks before release, refresh In Brief from primary sources
+- [ ] About two weeks before release, refresh [In Brief](docs/IN-BRIEF.md) from primary sources
       covering the preceding 30–60 days. Recheck links and retain at most one
       clearly marked retrospective. Agree the publication date.
 - [ ] About a week before release, resolve findings and finish technical, layout,
