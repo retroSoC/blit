@@ -5,7 +5,7 @@ import re
 from urllib.parse import urlsplit
 
 from common import check_issue, confined, digest, read_json
-from asset_records import check_download, kind, require
+from asset_records import check_download, kind, photo_windows, require
 
 
 def index(entries, kind):
@@ -54,9 +54,11 @@ def check_plan(issue, *, before_inserts=False):
     require([r["id"] for r in inserts] == ([] if before_inserts else ["spacemit", "xuantie"]),
             "Expected SpacemiT and XuanTie profiles in reading order")
     require(all(r["in_toc"] == (r["template"] not in
-                {"cover", "contents", "brand-insert", "back-cover"}) for r in rows),
+                {"cover", "contents", "brand-insert", "boards", "selector", "back-cover"}) for r in rows),
             "Check the index flags")
-    extras = {"founding", "founders", "credits", "spotlight"}
+    extras = {"founding", "founders", "credits", "spotlight", "annual-picks"}
+    if any(r["template"] in ("annual-picks", "boards", "selector") for r in rows):
+        check_annual(rows)
     sections = [r for r in rows if r["in_toc"] and r["template"] not in extras]
     if "editorial" in issue:
         check_editorial(issue)
@@ -69,6 +71,29 @@ def check_plan(issue, *, before_inserts=False):
 
 
 STAGES = ("draft", "edited", "technically-reviewed", "layout-reviewed", "approved", "frozen")
+
+
+def check_annual(rows):
+    """One index entry covers both profiles, the nine boards and the selector."""
+    tail = rows[-8:]
+    require([a["id"] for a in tail] == [
+        "community", "annual-picks", "spacemit", "xuantie", "boards", "selector", "credits", "back"
+    ], "Check the annual reading order")
+    require([a["pages"] for a in tail[1:6]] == [2, 4, 4, 12, 2], "Check annual allocations")
+    require(all(tail[i]["id"] == tail[i]["template"] for i in (1, 4, 5)), "Wrong special section")
+    lineup = tail[4]["chapters"]
+    require(len(lineup) == 9 and len({b["key"] for b in lineup}) == 9,
+            "Expect nine distinct recommendations")
+    pos = 0
+    for number, board in enumerate(lineup, 1):
+        require(board["number"] == number and board["pages"] in (1, 2) and board["offset"] == pos
+                and (board["pages"] == 1 or pos % 2 == 0), "Board crosses the wrong gutter")
+        require(all(board.get(field) for field in (
+            "brand", "chip", "photos", "community", "limit", "official", "result", "checked",
+            "grade", "history", "project", "ram", "storage", "year"
+        )), "Incomplete board evidence")
+        pos += board["pages"]
+    require(pos == tail[4]["pages"], "Guide budget mismatch")
 
 
 def check_founders(entry):
@@ -151,12 +176,22 @@ def records(number, edition, *, historical=False):
                 "Missing ECOS Team chip wall")
     ids = index(articles, "article")
     authors = index(issue["authors"], "author")
-    index(issue["sources"], "source")
-    index(credits["assets"], "asset")
+    sources = index(issue["sources"], "source")
+    assets = index(credits["assets"], "asset")
     required = {".typst-version", "fonts/manifest.json"}
     require(articles and articles[0]["page"] == 1, "First article must start on the cover")
     for name in ("main.typ", "issue.json", "credits.json"):
         required.add(file(directory / name, directory))
+    if number == "000" and not historical:
+        require("annual-picks" in ids, "Missing annual guide")
+    if "annual-picks" in ids:
+        required.add(file(directory / "picks.typ", directory))
+        boards = next(a for a in articles if a["id"] == "boards")
+        for board in boards["chapters"]:
+            require(all(board[key] in sources for key in ("official", "community", "history")),
+                    f"Missing source for {board['key']}")
+            require(all(name in assets or "pick-" + name in assets for name in board["photos"]),
+                    f"Unknown photograph for {board['key']}")
     vectors = {}
     if has_spotlight:
         chapter = directory / "articles/retrosoc"
@@ -196,7 +231,8 @@ def records(number, edition, *, historical=False):
             required.add(file(evidence, "examples"))
         if "program" in entry:
             required.add(file(entry["program"], "examples"))
-        if entry.get("in_toc") and entry["template"] not in ("founding", "founders", "credits"):
+        if entry.get("in_toc") and entry["template"] not in (
+                "founding", "founders", "credits", "annual-picks"):
             required.add(file(f"templates/sections/{entry['template']}.typ", "templates/sections"))
         if "example" in entry:
             for key in ("rtl", "testbench"):
@@ -261,6 +297,11 @@ def records(number, edition, *, historical=False):
                         and all(figure[k] == details[k] for k in ("width", "height"))
                         and all(re.fullmatch("[a-f0-9]{64}", h) for h in figure["inputs"].values()),
                         f"Check R1 source and dimensions: {name}")
+        for target, view in photo_windows(asset):
+            cached = file(target, directory_for_asset)
+            require(cached not in required and digest(cached) == view["sha256"],
+                    f"Duplicate or damaged photo window: {cached}")
+            required.add(cached)
         required.add(path)
         active.append(asset)
     require(not vectors, f"Missing release figures: {sorted(vectors)}")

@@ -5,26 +5,26 @@
 #let r1 = item("retrosoc")
 #let split = stories.position(entry => entry.id == r1.id) + 1
 #let extended = split > 4
-#let tints = (founders:rgb("#a4390a"),briefs:rgb("#b5202a"),feature:plum,spotlight:rgb("#7933a9"),classroom:sea,tools:ink,
+#let tints = (annual-picks:rgb("#304000"),founders:rgb("#a4390a"),briefs:rgb("#b5202a"),feature:plum,spotlight:rgb("#7933a9"),classroom:sea,tools:ink,
   deep-dive:rgb("#185373"),workshop:rgb("#005879"),hardware:rgb("#14774b"),community:rgb("#006349"))
 #let row(entry) = {
   let tone = tints.at(entry.template,default:black)
   rule(color:rgb("#807e82"),weight:.48pt)
-  v(1.4mm)
+  v(if entry.page>r1.page {.86mm} else {1.4mm})
   jump(entry,grid(columns:(15mm,1fr),gutter:2.5mm,
-    block(fill:if entry.template == "founders" {rgb("#ffe1cd")} else if entry.id in ("layout","retrosoc") {acid} else {rgb("#f2f2ee")},
+    block(fill:if entry.template == "founders" {rgb("#ffe1cd")} else if entry.id in ("layout","retrosoc","annual-picks") {acid} else {rgb("#f2f2ee")},
           width:15mm,inset:(y:2mm),align(center,display(20pt,page-number(entry.page),color:tone))),
     [
       #label(entry.section, size:10pt,color:tone)
-      #v(1.15mm)
-      #display(15.3pt,entry.title,color:black)#if entry.id=="ecos-team" {
+      #v(if entry.page>r1.page {.78mm} else {1.15mm})
+      #display(15.3pt,entry.title,color:black)#if entry.id in ("ecos-team","annual-picks") {
         h(1fr)
-        text(font:mono,weight:400,fill:tone,size:8.6pt,page-number(entry.page)+"–"+page-number(entry.page+entry.pages - 1))
+        text(font:mono,weight:400,fill:tone,size:8.6pt,page-number(entry.page)+"–"+page-number(if entry.id=="annual-picks" {item("credits").page - 1} else {entry.page+entry.pages - 1}))
       }
-      #v(.8mm)
+      #v(if entry.page>r1.page {.58mm} else {.8mm})
       #text(size:9.4pt,entry.deck)
     ]))
-  v(if extended and entry.page <= r1.page {1.2mm} else {1.8mm})
+  v(if entry.page>r1.page {.75mm} else {1.2mm})
 }
 #page-body([Front Matter], [Special edition],tint:black)[
   #bookmark(item("contents"))
@@ -60,19 +60,19 @@
   #v(3mm)
   #let badge = supplement.figures.first()
   #grid(columns:(1fr,1fr,1fr,1fr),gutter:2mm,
-    block(width:100%,height:30mm,fill:ink,align(horizon,picture("ecos-board",width:100%))),
-    window(badge,8.1,26.9,26.5,26.5,30mm),
-    block(width:32mm,height:30mm,fill:black,align(horizon,picture("ecos-robot",width:32mm))),
-    chip(width:30mm))
+    block(width:100%,height:26mm,fill:ink,align(center+horizon,picture("ecos-board",width:28mm))),
+    window(badge,8.1,26.9,26.5,26.5,26mm),
+    block(width:32mm,height:26mm,fill:black,align(center+horizon,picture("ecos-robot",width:28mm))),
+    chip(width:26mm))
   #v(1mm)
   #grid(columns:(1fr,1fr,1fr,1fr),gutter:2mm,
     small[© #byline("ecos-board")],
     small[#link(supplement.repository+"/blob/"+supplement.commit+"/"+badge.source,[retroSoC / ECOS Team])],
     small[© #byline("ecos-robot")],small[Blit / SKY130])
-  #v(3mm)
+  #v(1.8mm)
   #for entry in stories.slice(split) {row(entry)}
   #v(1fr)
   #rule(color:black,weight:1.5pt)
-  #v(2mm)
-  #small[*At the bench*   /   Try the LED lab first, then see how the tools turn that circuit into geometry.]
+  #v(1.3mm)
+  #small[*At the bench*   /   Try the LED lab, then trace the circuit through the tools.]
 ]

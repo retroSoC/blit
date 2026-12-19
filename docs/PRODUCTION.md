@@ -8,7 +8,8 @@ The [96-page review](reviews/Inaugural-96.md) records the accepted baseline.
 Use the [commercial profile review](reviews/Commercial-profiles-100.md)
 for the 100-page proof. The [founders review](reviews/Founders-102.md)
 covers the earlier 102-page edition. See [The Chip Wall](reviews/Chip-wall-104.md)
-for the current 104-page proof.
+for the 104-page proof and [Blit Picks](reviews/Blit-Picks-120.md)
+for the current 120-page proof.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -60,7 +61,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-104-page budget. Do not change `expected_pages` simply to pass an incomplete
+120-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -77,8 +78,8 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 Single-page PNGs use the digit count of the actual page total. This edition
-runs from `page-001.png` to `page-104.png`. Facing pairs use a minimum of
-two digits, from `02-03.png` to `102-103.png`. Folios retain their natural
+runs from `page-001.png` to `page-120.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `118-119.png`. Folios retain their natural
 two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
@@ -181,6 +182,28 @@ in a temporary base archive. Older revisions with tracked inputs,
 including the [32-page reference](https://github.com/retroSoC/blit/tree/f2844c83b951e374a01deaff90743cbfd9dfd880),
 still build with their own tools. An archive of this revision needs the
 fetch step. Preserve the old commits.
+
+### Annual guide photographs
+
+The 92 pinned public inputs include 15 new originals on the existing two web
+hosts. An optional `views` map on a photograph in `credits.json` describes
+local clips. Each record gives the coordinate width, view box, contour and
+SHA-256. The opener also stores the reference axis, nominal body dimensions,
+linked specification and placement. The original bitmap remains intact inside
+each generated SVG. These files live beside the photos in ignored `web/`
+folders. They are separate from the vector-only first-party release channel.
+
+Run `python scripts/fetch_assets.py 000 --offline` to restore missing views from
+the pinned photographs. The read-only `--check` mode requires the originals and
+all 14 views. Move aside a damaged cache entry before restoring it. When a
+source or contour changes, review the new bytes and update the corresponding
+hash. Check the visible credits at every occurrence and the license texts
+attached to the PDF.
+
+After verification, run `python scripts/picks_review.py --json` to assemble
+`review/riscv-picks-2026.pdf` and `review/picks-verification.json` under the
+selected public output. It checks the paired pages, outline, internal targets,
+external links and attached notices. The excerpt stays outside the CI package.
 
 ### Commercial profile artwork
 
@@ -329,9 +352,9 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 104 | Public control |
-| `replacement/` | 104 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 106 | R1 begins on 22. The masthead on 104 points to the waveform on 79 |
+| `baseline/` | 120 | Public control |
+| `replacement/` | 120 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 122 | R1 begins on 22. The masthead on 120 points to the waveform on 79 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
@@ -413,11 +436,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 158 required files to a fresh directory. The
+proof, then copies only the 182 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 104 pages, 51 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 120 pages, 59 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

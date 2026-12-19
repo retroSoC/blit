@@ -1,14 +1,14 @@
 # Issue 000 review session
 
-For the reader session, use only a verified public 104-page proof. Do not circulate private
+For the reader session, use only a verified public 120-page proof. Do not circulate private
 images, synthetic stress cases or comparison PDFs. Obtain permission before
 sharing a proof or contacting anyone. This form does not count as feedback.
 
-## Current 104-page proof
+## Current 120-page proof
 
-Check both covers and all 51 spreads. Compare the twelve index rows with
-04, 06, 10, 12, 20, 56, 62, 68, 74, 80, 88 and 102. Follow the six R1
-chapter links. Check all 22 bookmarks. Follow the cover story to Tool
+Check both covers and all 59 spreads. Compare the thirteen index rows with
+04, 06, 10, 12, 20, 56, 62, 68, 74, 80, 88, 94 and 118. Follow the six R1
+chapter links. Check all 33 bookmarks. Follow the cover story to Tool
 Bench on 62 and KLayout on 67.
 
 Open the founders profile on 6 and The Chip Wall on 8. Check the orange
@@ -26,12 +26,18 @@ Match a figure to its companion plate.
 Compare constraints, routes and timing evidence on 62–67. Read the failure
 on 72 beside the bench on 73. On 80–91 distinguish board markings,
 proposed wiring checks and software-only expressions.
-Follow the K3 kit and TH1520 credits. Scan the website codes on 97 and 101.
-Read pages 94–101 at fit-to-page size. Check the eight badges under the
+Follow the K3 kit and TH1520 credits. Scan the website codes on 99 and 103.
+Read pages 96–103 at fit-to-page size. Check the eight badges under the
 running heads, the package reflections, original diagram legends and
 independent disclosures. Enlarge the K3x and V100 plates and follow each
 source to page 3 of the corresponding brief. Distinguish the C950 IP
-render from the C910 example. Check the credits on 103.
+render from the C910 example. Check the credits on 119.
+
+Use the overview on 95 to visit the chips, boards and project chooser.
+Distinguish the SparkFun scale examples on 94 from the nine board profiles.
+Check that the three RP2350 boards align horizontally. Follow a board link
+from 116 and return using All Boards. Compare the profile and table values.
+Check the same navigation in the 24-page excerpt.
 The profiles have no contents rows. Check the masthead link to the waveform
 on 77 and the contribution and correction links on the back.
 
@@ -65,7 +71,7 @@ supply reader responses.
 ## Local editor session for the rehearsal
 
 Keep this separate from the public session. Use the [strict rehearsal](PRODUCTION.md#editorial-rehearsal)
-from the same checkout. Only the editor reviews the 104- and 106-page trial PDFs locally.
+from the same checkout. Only the editor reviews the 120- and 122-page trial PDFs locally.
 Do not send the rehearsal, stress cases or comparison output to readers.
 Record the outer source revision and the rehearsal PDF hash separately.
 
@@ -75,7 +81,7 @@ Record the outer source revision and the rehearsal PDF hash separately.
 - Read pages 14–17 of the expanded trial in sequence. Check that the change of view, hierarchy
   exercise and prediction table follow from the opening without a gap.
 - Check the divider listing and its step on 78, the waveform on 79 and the
-  reference back to 79 on page 104.
+  reference back to 79 on page 120.
 
 ## Disposition
 

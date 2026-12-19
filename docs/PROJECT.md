@@ -15,7 +15,7 @@
 - Design reference: the rich editorial design of Make, adapted into an original
   Blit identity and using Blit content and legally usable assets.
 - The initial eight-page prototype established the format. The expanded
-  Issue 000 has a 104-page editorial budget. Regular issues set their own page budgets.
+  Issue 000 has a 120-page editorial budget. Regular issues set their own page budgets.
 
 ## Working defaults
 
@@ -66,10 +66,10 @@ real authoring need and one deterministic conversion path.
 
 ## Editorial design proof
 
-Issue **000** is the planned inaugural special. Its [current proof](reviews/Chip-wall-104.md)
+Issue **000** is the planned inaugural special. Its [current proof](reviews/Blit-Picks-120.md)
 is under editorial review. The [page guide](../issues/000/README.md)
 lists the letter, ECOS Team profile and chip wall, eight [reporting formats](SECTIONS.md), one
-R1 Product Spotlight, two unlisted brand profiles and credits. Any
+R1 Product Spotlight, Blit Picks with its two profiles and nine boards, and credits. Any
 department can cover silicon, AI, algorithms, embedded systems or robotics.
 Choose one Cover Story per issue. Keep the production status at `prototype`
 until the issue is approved and frozen. Release packaging still excludes 000.

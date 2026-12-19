@@ -76,6 +76,27 @@ def origin(url):
     return parts
 
 
+def photo_windows(asset):
+    """Give each local clip a safe path beside its pinned photograph."""
+    views = asset.get("views", {})
+    require(isinstance(views, dict), "Expected named photo windows")
+    if not views:
+        return
+    path = Path(asset["path"])
+    require(kind(asset) == "web" and path.parent.name == "web" and
+            path.suffix in (".png", ".jpg", ".jpeg") and "dimensions" in asset,
+            "Only verified web photographs can have windows")
+    for name, view in views.items():
+        box = view.get("box")
+        require(re.fullmatch(SLUG, name) and type(view.get("basis")) is int and view["basis"] > 0
+                and isinstance(box, list) and len(box) == 4
+                and all(type(v) in (float, int) and 0 <= v <= 16384 for v in box)
+                and min(box[2:]) > 0 and re.fullmatch(r"[MmLlHhVvQqCcAaZz0-9eE., +\-]+", view.get("outline", ""))
+                and re.fullmatch("[a-f0-9]{64}", view.get("sha256", "")),
+                f"Invalid photographic window: {name}")
+        yield path.with_name(f"view-{name}.svg"), view
+
+
 def check_download(number, asset):
     """Check both permission and exact destination before any network or cache I/O."""
     mode = kind(asset)
@@ -91,6 +112,11 @@ def check_download(number, asset):
     if mode == "web":
         url = asset["download_url"]
         origin(url)
+        if "dimensions" in asset:
+            require(len(asset["dimensions"]) == 2 and all(type(i) is int and 0 < i <= 8192
+                    for i in asset["dimensions"]), f"Invalid image dimensions: {name}")
+        if "views" in asset:
+            list(photo_windows(asset))
         if url in PROFILE_MEDIA:
             require(PROFILE_MEDIA[url] == (name, "/".join(path.parts[3:]))
                     and asset.get("permission", "").strip() and asset.get("license")

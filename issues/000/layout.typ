@@ -54,6 +54,12 @@
 
 #let acid = rgb("#d9fc21")
 // The badge belongs to the body grid. Running heads and outside folios stay clear.
+#let editor-pick(large:false, light:false) = rect(
+  width:if large {55mm} else {46mm}, height:if large {9.5mm} else {8mm},
+  radius:if large {4.75mm} else {4mm}, inset:0pt, fill:acid,
+  stroke:if light { .5pt + black } else {none},
+  align(center + horizon, text(font:sans, size:if large {11.5pt} else {10pt}, weight:700,
+      fill:black, top-edge:"cap-height",bottom-edge:"baseline",[Editor Recommendation])))
 #let profile-line(index, subject, tint, light: false) = {
   grid(columns: (auto, 1fr, 46mm), column-gutter: 3mm, align: horizon,
     [
@@ -61,10 +67,7 @@
       #h(1.4mm)#label(subject, color:tint, size:10pt)
     ],
     line(length: 100%, stroke: .55pt + tint),
-    rect(width:46mm,height:8mm,radius:4mm,inset:0pt,fill:acid,
-      stroke:if light { .5pt + black } else {none},
-      align(center + horizon, text(font:sans, size:10pt, weight:700, fill:black,
-        top-edge:"cap-height",bottom-edge:"baseline",[Editor Recommendation]))))
+    editor-pick(light:light))
   v(3mm)
 }
 #let vendor-credit(id, tone) = {

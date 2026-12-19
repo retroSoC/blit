@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+"""Exercise the annual edition, photo reconstruction and physical opener scale."""
+from contextlib import chdir
+from copy import deepcopy
+from math import atan2, degrees, dist
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from asset_records import check_download, photo_windows
+from common import digest, read_json, write_json
+from fetch_assets import fetch
+from structure import check_plan
+
+
+class AnnualPicks(TestCase):
+    def setUp(self):
+        self.issue = read_json(ROOT / "issues/000/issue.json")
+        self.assets = {a["id"]: a for a in read_json(ROOT / "issues/000/credits.json")["assets"]}
+
+    def test_board_allocations_and_evidence(self):
+        check_plan(self.issue)
+        cards = self.issue["articles"][-4]["chapters"]
+        self.assertEqual([c["offset"] for c in cards], [0, 2, 3, 4, 6, 8, 9, 10, 11])
+        self.assertEqual([c["key"] for c in cards if c["pages"] == 2], ["lpi", "k3", "duo"])
+        self.assertEqual(cards[1]["chip"], "JH7110S")
+        for field, change in [("key", cards[0]["key"]), ("offset", 3), ("community", "")]:
+            broken = deepcopy(self.issue)
+            broken["articles"][-4]["chapters"][1][field] = change
+            with self.assertRaises(ValueError):
+                check_plan(broken)
+
+    def test_opener_calibration(self):
+        placed = {}
+        for asset in self.assets.values():
+            for key, view in asset.get("views", {}).items():
+                if "geometry" not in view:
+                    continue
+                geom, body = view["geometry"], view["calibration"]
+                a, b = body["axis"]
+                pitch = geom["width"] / view["box"][2]
+                self.assertAlmostEqual(dist(a, b) * pitch / body["size"][0], 1.10, places=5)
+                direction = degrees(atan2(b[1] - a[1], b[0] - a[0])) + geom["angle"]
+                self.assertAlmostEqual(direction, body["rotation"], places=5)
+                self.assertEqual(body["rotation"] % 90, 0)
+                self.assertGreaterEqual(25.4 * asset["dimensions"][0] / view["basis"] / pitch, 300)
+                placed[key] = body["rotation"] % 180
+        self.assertEqual(placed, dict(lite=90, duo=0, thing=0, pico=0, pro=0, rp=0))
+
+    def test_restore_only_from_checked_original(self):
+        record = self.assets["pick-pro"]
+        with TemporaryDirectory() as tmp, chdir(tmp), patch("fetch_assets.download") as network:
+            Path("issues/000").mkdir(parents=True)
+            write_json("issues/000/credits.json", {"assets": [record]})
+            fetch("000", offline=True, cache=ROOT)
+            path, view = next(photo_windows(record))
+            self.assertEqual(digest(path), view["sha256"])
+            path.unlink()
+            with self.assertRaisesRegex(ValueError, "Missing photographic window"):
+                fetch("000", check=True)
+            self.assertFalse(path.exists())
+            fetch("000", offline=True)
+            self.assertEqual(digest(path), view["sha256"])
+            path.write_bytes(b"Keep the damaged file")
+            with self.assertRaisesRegex(ValueError, "Checksum mismatch"):
+                fetch("000")
+            self.assertEqual(path.read_bytes(), b"Keep the damaged file")
+            network.assert_not_called()
+
+    def test_window_input_boundaries(self):
+        record = self.assets["pick-thing"]
+        window = record["views"]["thing"]
+        for name, view in [("../outside", window), ("thing", window | {"box": [1, 2, -3, 4]}),
+                           ("thing", window | {"outline": 'M0 0"/><image href="external"'}),
+                           ("thing", window | {"sha256": ""})]:
+            with self.assertRaises(ValueError):
+                check_download("000", record | {"views": {name: view}})
