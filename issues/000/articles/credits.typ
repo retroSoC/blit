@@ -27,7 +27,7 @@
   #v(3mm)
   #pair([
     #capline([Editorial responsibility])
-    #jump(founders,strong[ECOS Team]) founded Blit and wrote the founders’ spread. The Blit Editorial Team is responsible for the remaining articles, layouts and examples. AI tools assisted drafting, programming and page composition. Project credits imply no endorsement.
+    #jump(founders,strong[ECOS Team]) founded Blit and wrote the four-page profile. The Blit Editorial Team is responsible for the remaining articles, layouts and examples. AI tools assisted drafting, programming and page composition. Project credits imply no endorsement.
 
     #capline([Technical review])
     #if issue.status=="reviewed" [
@@ -92,7 +92,10 @@
     }
     #small[The Pico, Poppy and TH1520 crops retain their respective ShareAlike terms. The PDF carries the original Apache notice for the K3 carrier photo. Follow each product link for the technical source.]
     #capline([Founders gallery])
-    #small[#link(find-art("team-shuttle").source_url,strong[ECOS Team]) supplied four layouts for the founders’ spread, including an external collaboration. Rights remain with their respective owners. The Blit CC BY grant excludes these images.]
+    #small[
+      #source("ecos-official",strong[© ECOS Team])   /   #link(find-art("team-shuttle").source_url)[Four original layouts] and #link(find-art("team-mark").source_url)[17 additional layouts and the logo].
+      Four of the #founders.collections.map(c=>c.plates.len()).sum() layouts are external collaborations. All rights reserved by the respective owners. These works are excluded from Blit’s CC BY grant.
+    ]
   ])
   #v(1fr)
   #press-line([Three images, three kinds of evidence],[

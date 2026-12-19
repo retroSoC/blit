@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from common import cli, compiler, digest, parser, output_path, read_json, write_json
 from pdfcheck import inspect_pdf, toc_targets
+from publish import replace
 from structure import records, require
 from verify import verify
 
@@ -118,7 +119,7 @@ def make_review(args):
                       upstream_simulations_run=False, magazine_released=False)
         require(digest(pdf) == info["pdf_sha256"], "Proof changed during review")
         for item in [article, plates]:
-            item.replace(dest / item.name)
+            replace(item, dest / item.name)
         write_json(dest / "source-inventory.json", inventory)
         write_json(dest / "verification.json", result)
     return dict(message=f"Verified article and {len(full.pages)} source plates in {dest}", **result)

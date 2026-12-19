@@ -1,8 +1,10 @@
 # Blit 000 · Inside the Chip
 
-This [102-page editorial proof](../../docs/reviews/Founders-102.md) develops
+This [104-page editorial proof](../../docs/reviews/Chip-wall-104.md) develops
 the planned inaugural special. Publication still requires verification and
-approval. The [100-page baseline](../../docs/reviews/Commercial-profiles-100.md)
+approval. The [102-page proof](../../docs/reviews/Founders-102.md) is
+preserved at [60ebbca](https://github.com/retroSoC/blit/tree/60ebbca1d205a5884154e30e3eb3a22c6f206537).
+The [100-page baseline](../../docs/reviews/Commercial-profiles-100.md)
 is preserved at [b7f7c79](https://github.com/retroSoC/blit/tree/b7f7c7912637806e36dd22d8fd662af98587cfff).
 The [96-page proof](../../docs/reviews/Inaugural-96.md) is
 preserved at [6fd4435](https://github.com/retroSoC/blit/tree/6fd443514c68821c91510332d244d5eedcf1cf80).
@@ -30,19 +32,20 @@ Keep a single manuscript per entry.
 | 02–03 | [Contents](articles/contents.typ) | Twelve linked entries, cover story and R1 chapter guide |
 | 04–05 | [Why Blit?](articles/founding.typ) | A letter from the editors and three reading paths |
 | 06–07 | [ECOS Team](articles/ecos-team.typ) | The founders, ECOS2507 and the community shuttle |
-| 08–09 | [In Brief](articles/briefs.typ) | Six dated reports with source links |
-| 10–17 | [Cover Story](articles/layout.typ) | ECOS image, four landmarks and a separate metal-layer lesson |
-| 18–53 | [Product Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
-| 54–59 | [Classroom](articles/classroom.typ) | A* path search and a weighted two-layer exercise |
-| 60–65 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
-| 66–71 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
-| 72–77 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
-| 78–85 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
-| 86–91 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
-| 92–95 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
-| 96–99 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
-| 100–101 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
-| 102 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
+| 08–09 | [The Chip Wall](articles/ecos-team.typ) | Nine student layouts, four collaborations and eight ECC tape-outs |
+| 10–11 | [In Brief](articles/briefs.typ) | Six dated reports with source links |
+| 12–19 | [Cover Story](articles/layout.typ) | ECOS image, four landmarks and a separate metal-layer lesson |
+| 20–55 | [Product Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
+| 56–61 | [Classroom](articles/classroom.typ) | A* path search and a weighted two-layer exercise |
+| 62–67 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
+| 68–73 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
+| 74–79 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
+| 80–87 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
+| 88–93 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
+| 94–97 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
+| 98–101 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
+| 102–103 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
+| 104 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
 
 The [physical design record](../../examples/rtl-to-gds/README.md) distinguishes
 the sky130hd run from the ECOS image. Run `python examples/face/face.py --play`
@@ -55,15 +58,18 @@ sources, changes, rights and locations of artwork and data.
 
 ## Founders spread
 
-The standard fetch includes [four approved ECOS Team layouts](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2).
-Keep their credit links and the external collaboration label. All four
-retain their original rights. The presentation and report are unnecessary
-for a rebuild.
+The [original four layouts](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2)
+introduce the profile. The [next batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.3)
+adds 17 layouts and the official ECOS mark. The wall shows all 21 layouts
+at their native proportions. Keep the ordered collections in the issue
+record and all image credits in the asset register. The editor confirmed
+that ECOS2507 belongs to the ECC group as E07.
 
-After verifying the public edition, run `python scripts/team_review.py --json`.
-For an isolated build supply the same `--out-dir`. The proof's `review/`
-directory receives `ecos-team.pdf`, `06-07-300ppi.png` and
-`ecos-team-verification.json`. See the [verification record](../../docs/reviews/Founders-102.md).
+After strict verification run `python scripts/team_review.py --json`.
+For an isolated public build pass the same `--out-dir`. Find the four-page
+`ecos-team.pdf`, `06-07-300ppi.png`, `08-09-300ppi.png` and
+`ecos-team-verification.json` in the proof's `review/` directory.
+See the [verification record](../../docs/reviews/Chip-wall-104.md).
 
 ## R1 figure sources
 

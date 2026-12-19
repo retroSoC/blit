@@ -38,8 +38,8 @@ from the upper left of the unmodified image.
 
 These labels follow editorial identification. The supplied PNG alone
 cannot establish physical connectivity or confirm macro functions.
-Crop the same ECOS plate on pages 10–15. Keep the independent metal
-lesson on page 16 and the sky130hd evidence on pages 60–65 distinct.
+Crop the same ECOS plate on pages 12–17. Keep the independent metal
+lesson on page 18 and the sky130hd evidence on pages 62–67 distinct.
 
 Set the one-line headline in 64 pt Barlow Semi Condensed Black. Reduce
 the point size proportionally for longer rehearsal headlines. Link the
@@ -76,7 +76,7 @@ link the robot photograph from the colophon.
   diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair from 2–3 through 100–101. Page 102 stands alone. Read each page from top to bottom, left to
+  alone. Pair from 2–3 through 102–103. Page 104 stands alone. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
@@ -115,18 +115,23 @@ gutter, palette, fonts, type sizes, section line and outside folios.
 
 The cover's optical sizing, feature detail windows and diagram geometry stay
 local. A new picture needs a new crop decision. In the [editing rehearsal](PRODUCTION.md#editorial-rehearsal)
-the full 16:9 drawing spans the frame. Page 11 enlarges two windows from the
+the full 16:9 drawing spans the frame. Page 13 enlarges two windows from the
 same vector. Explicitly scale both dimensions in a clipped window so the
 frame cannot shrink the source image. Keep cropping away from body text.
 
 ## Founders
 
-Place ECOS Team on pages 6–7 between the founding editorial and In Brief.
-Set Anton in warm white and orange on graphite. Pair a 116 mm full layout
-with three 39 mm examples. Preserve their proportions, titles and source
-links. Keep the cyan gallery numbers separate from the original artwork.
-The PR and delivery notes for this spread must distinguish publication
-of its assets from publication of the magazine.
+The first spread pairs the 19 mm [ECOS mark](https://openecos.com/en/news/)
+with the Anton headline. Preserve the 116 mm lead and three 39 mm examples
+on pages 6–7. Link the report from ECOS2507 in the text. Composite the
+mark normally over graphite to keep its orange (#FF710D) in PDF viewers.
+The original vector file stays intact.
+
+On 8–9, fit complete plates in rows with 2 mm gutters. Keep portrait and
+landscape edges visible and set cyan locators outside the artwork. The
+printed order follows the available space. Collection order determines
+the S, C and E numbers. Connect the four leads to their wall pages, and
+link E07 back to page 6. Avoid inferring process nodes from color.
 
 ## Product Spotlight
 
@@ -151,18 +156,18 @@ Use a 0.5 pt black outline only on the silver pages. It marks an
 editorial selection. Keep the independence and sponsorship statements
 visible in `profile-foot` on every leaf.
 
-- On 92–93 and 94–95, pair black (`#080B09`) and lime (`#B5E600`)
+- On 94–95 and 96–97, pair black (`#080B09`) and lime (`#B5E600`)
   with Anton model names. Each left page pairs the package rendering
   and reflection with a product title. Preserve the full K3 carrier
   photograph and V100 count key. Use matching 140 mm white-backed
   diagram panels at right. Keep the K3x series designation.
-- On 96–99, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
+- On 98–101, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
   C950 banner spans the trim. The architecture figure is 128 mm wide.
   Place the eight-wide decode illustration and worked example on the
   following leaf. Keep the comparison and TH1520 photograph together.
 - Link every picture caption to its official source and distinguish the
   manufacturer's illustration from a measured device. Scan the QR codes
-  on 95 and 99 in both the PDF and single-page previews.
+  on 97 and 101 in both the PDF and single-page previews.
 
 ## Front and back matter
 

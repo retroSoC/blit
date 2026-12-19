@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 102,
+  "expected_pages": 104,
   "publication_date": null,
   "authors": [
     {
@@ -83,18 +83,72 @@
         "education",
         "tapeout"
       ],
-      "pages": 2,
+      "pages": 4,
       "in_toc": true,
       "author": "ecos-team",
-      "deck": "Meet the people who founded Blit and follow a chip into silicon.",
+      "deck": "Meet our founders and explore 21 chip layouts.",
       "stage": "draft",
       "technical_review": null,
-      "page": 6
+      "page": 6,
+      "chapters": [
+        {
+          "title": "Founders / ECOS Team",
+          "offset": 0
+        },
+        {
+          "title": "Founders / The Chip Wall",
+          "offset": 2
+        }
+      ],
+      "collections": [
+        {
+          "prefix": "S",
+          "title": "One Student One Chip",
+          "offset": 2,
+          "plates": [
+            "team-plate-01",
+            "team-student",
+            "team-plate-03",
+            "team-plate-04",
+            "team-plate-05",
+            "team-plate-06",
+            "team-plate-07",
+            "team-plate-08",
+            "team-plate-09"
+          ]
+        },
+        {
+          "prefix": "C",
+          "title": "External collaboration",
+          "offset": 3,
+          "plates": [
+            "team-plate-16",
+            "team-plate-17",
+            "team-collaboration",
+            "team-plate-21"
+          ]
+        },
+        {
+          "prefix": "E",
+          "title": "ECC tape-outs",
+          "offset": 3,
+          "plates": [
+            "team-plate-10",
+            "team-compiler",
+            "team-plate-12",
+            "team-plate-13",
+            "team-plate-14",
+            "team-plate-15",
+            "team-shuttle",
+            "team-plate-20"
+          ]
+        }
+      ]
     },
     {
       "id": "briefs",
       "file": "articles/briefs.typ",
-      "page": 8,
+      "page": 10,
       "pages": 2,
       "title": "Open Silicon Roundup",
       "section": "In Brief",
@@ -112,7 +166,7 @@
     {
       "id": "layout",
       "file": "articles/layout.typ",
-      "page": 10,
+      "page": 12,
       "pages": 8,
       "title": "Inside the Chip",
       "section": "Cover Story",
@@ -145,7 +199,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 18,
+      "page": 20,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -184,7 +238,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 54,
+      "page": 56,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -207,7 +261,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 60,
+      "page": 62,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -231,7 +285,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 66,
+      "page": 68,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -252,7 +306,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 72,
+      "page": 74,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -278,7 +332,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 78,
+      "page": 80,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -296,7 +350,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 86,
+      "page": 88,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -315,7 +369,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 92,
+      "page": 94,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -333,7 +387,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 96,
+      "page": 98,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -359,7 +413,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 100,
+      "page": 102,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -368,7 +422,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 102,
+      "page": 104,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -882,6 +936,17 @@
         "ecos-team"
       ],
       "accessed": "2026-12-18"
+    },
+    {
+      "id": "ecos-official",
+      "title": "ECOS Open Silicon / Official identity",
+      "org": "ECOS Team",
+      "url": "https://openecos.com/en/news/",
+      "used_in": [
+        "ecos-team",
+        "credits"
+      ],
+      "accessed": "2026-12-19"
     }
   ],
   "editorial_license": "CC-BY-4.0",
