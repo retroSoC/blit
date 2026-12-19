@@ -2952,6 +2952,201 @@
       ],
       "rights_status": "cleared",
       "sha256": "4a4ae790f4c299837ad1558eee18180e0fc94d98e50d1a74fa159381853d065e"
+    },
+    {
+      "id": "editor-yuchi",
+      "path": "issues/000/assets/people/web/yuchi-miao.jpg",
+      "title": "Yuchi Miao / GitHub avatar",
+      "creator": "Yuchi Miao",
+      "source_url": "https://github.com/maksyuki",
+      "accessed": "2026-12-19",
+      "license": "All rights reserved. Used with permission for the Blit editorial proof.",
+      "license_url": null,
+      "permission": "The editor selected this avatar and approved its use in the 122-page default review PDF and public build.",
+      "modifications": "Original square photograph with rounded corners in layout.",
+      "credit_text": "@maksyuki",
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "sha256": "6fd13c0217346ba539ae267240690530c4c22deb82db16159b32526ed224d628",
+      "size_bytes": 35790,
+      "dimensions": [
+        460,
+        460
+      ],
+      "download_url": "https://avatars.githubusercontent.com/u/13957314?v=4"
+    },
+    {
+      "id": "sample-aria-chen",
+      "path": "issues/000/assets/people/sample-aria-chen.svg",
+      "title": "Sample pixel portrait / Aria Chen",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "0dfc644bb69394fa876002ec08037e7373bc899a54c622d48e5644214b290bf1",
+      "size_bytes": 2948
+    },
+    {
+      "id": "sample-felix-wu",
+      "path": "issues/000/assets/people/sample-felix-wu.svg",
+      "title": "Sample pixel portrait / Felix Wu",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "94789bb5f5a0f83de0e8139952f40b256db3bb452d864c8a6e3063be51b1bcda",
+      "size_bytes": 3051
+    },
+    {
+      "id": "sample-nina-park",
+      "path": "issues/000/assets/people/sample-nina-park.svg",
+      "title": "Sample pixel portrait / Nina Park",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "a396d920994ce819a42a2ec16750171d505d93eaa770fa18c2cb10b97552b7ab",
+      "size_bytes": 3043
+    },
+    {
+      "id": "sample-leo-zhang",
+      "path": "issues/000/assets/people/sample-leo-zhang.svg",
+      "title": "Sample pixel portrait / Leo Zhang",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "ed2c43126459ae91c4b570eca8747cd7215a2420a600651c7cf07003ed7f02fd",
+      "size_bytes": 3169
+    },
+    {
+      "id": "sample-iris-tan",
+      "path": "issues/000/assets/people/sample-iris-tan.svg",
+      "title": "Sample pixel portrait / Iris Tan",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "2306d5c5ac2239d814320f8fe0fabfaa750b44452e76680849b8fb54efa1e276",
+      "size_bytes": 3397
+    },
+    {
+      "id": "sample-evan-liu",
+      "path": "issues/000/assets/people/sample-evan-liu.svg",
+      "title": "Sample pixel portrait / Evan Liu",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "ae60d2bfff71dce5abe75927b347d8830e2172312b71e58e04ef2ebcedbb7ec5",
+      "size_bytes": 3146
+    },
+    {
+      "id": "sample-maya-lin",
+      "path": "issues/000/assets/people/sample-maya-lin.svg",
+      "title": "Sample pixel portrait / Maya Lin",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "ef506073129c1af5977107f22c60c682af494d7ec027019daf808100742e8f9d",
+      "size_bytes": 4419
+    },
+    {
+      "id": "sample-noah-kim",
+      "path": "issues/000/assets/people/sample-noah-kim.svg",
+      "title": "Sample pixel portrait / Noah Kim",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "ba3bb51060c32ef923ad8601cc6867926bb43cbb2fde2f8fe19098f0f420a527",
+      "size_bytes": 3202
+    },
+    {
+      "id": "sample-chloe-xu",
+      "path": "issues/000/assets/people/sample-chloe-xu.svg",
+      "title": "Sample pixel portrait / Chloe Xu",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "8bd8ad00a841288a197ef5af629847bc8764fc837b0c4290bc9df94dcde5d52e",
+      "size_bytes": 3325
+    },
+    {
+      "id": "sample-ryan-gao",
+      "path": "issues/000/assets/people/sample-ryan-gao.svg",
+      "title": "Sample pixel portrait / Ryan Gao",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original AI-assisted 32 by 32 pixel illustration of a fictional profile. Rounded corners in layout.",
+      "fictional": true,
+      "used_in": [
+        "people"
+      ],
+      "rights_status": "cleared",
+      "sha256": "c765a16ffc39023feff1cc6e514a1f834a62b2588714b1ae94b5a40328f36aca",
+      "size_bytes": 2949
     }
   ]
 }

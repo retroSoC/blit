@@ -56,7 +56,7 @@ def check_plan(issue, *, before_inserts=False):
     require(all(r["in_toc"] == (r["template"] not in
                 {"cover", "contents", "brand-insert", "boards", "selector", "back-cover"}) for r in rows),
             "Check the index flags")
-    extras = {"founding", "founders", "credits", "spotlight", "annual-picks"}
+    extras = {"founding", "people", "founders", "credits", "spotlight", "annual-picks"}
     if any(r["template"] in ("annual-picks", "boards", "selector") for r in rows):
         check_annual(rows)
     sections = [r for r in rows if r["in_toc"] and r["template"] not in extras]
@@ -121,9 +121,16 @@ def check_editorial(issue):
     if team:
         entry = team[0]
         letter = by_id["founding"]
+        previous = by_id.get("people", letter)
+        if previous is not letter:
+            require(previous["template"] == "people" and previous["in_toc"]
+                    and previous["pages"] == 2 and previous["page"] == letter["page"] + letter["pages"]
+                    and previous["author"] == letter["author"]
+                    and [chapter["offset"] for chapter in previous["chapters"]] == [0, 1],
+                    "Keep both directory pages after the founding editorial")
         require(len(team) == 1 and entry["id"] == "ecos-team" and entry["template"] == "founders"
                 and entry["author"] == "ecos-team"
-                and entry["page"] == letter["page"] + letter["pages"]
+                and entry["page"] == previous["page"] + previous["pages"]
                 and by_id["briefs"]["page"] == entry["page"] + entry["pages"],
                 "Keep ECOS Team between the letter and In Brief")
         check_founders(entry)
@@ -150,6 +157,49 @@ def require_frozen(issue):
     require(set(evidence) == {"PLL", "RAM MACROS", "STANDARD CELLS", "PAD RING"}
             and all(isinstance(x, str) and x.strip() for x in evidence.values()),
             "All four die annotations need design evidence")
+
+
+def check_people(roster, issue, credits):
+    """Keep the illustrated directory separate from bylines and review evidence."""
+    staff = roster["editors"]
+    guests = roster["contributors"]
+    ids = index(staff + guests, "person")
+    require(roster["schema_version"] == 1 and staff and guests, "Incomplete directory")
+    require(ids.isdisjoint(a["id"] for a in issue["authors"]), "Use separate article bylines")
+    art = {a["id"]: a for a in credits["assets"] if "people" in a["used_in"]}
+    selected = set()
+    for group, entries in (("editor", staff), ("contributor", guests)):
+        for person in entries:
+            require(person["group"] == group and all(person.get(key) for key in
+                    ("name", "role", "organization", "publication_consent")), "Incomplete person record")
+            avatar = person["avatar"]
+            style = person["avatar_type"]
+            if issue["id"] == "000" and (issue["status"] == "reviewed"
+                                         or issue["editorial"]["stage"] == "frozen"):
+                require(not person["placeholder"] and style != "skeleton"
+                        and person["publication_consent"] == "confirmed", "Resolve contributor placeholders")
+            if style == "skeleton":
+                require(group == "editor" and avatar is None and not person["placeholder"],
+                        "A skeleton represents a real editor awaiting a portrait")
+                continue
+            require(avatar in art and avatar not in selected, "Missing or repeated portrait")
+            selected.add(avatar)
+            if person["placeholder"]:
+                require(group == "contributor" and style == "pixel" and art[avatar].get("fictional")
+                        and not person.get("github") and not person.get("pull_request"),
+                        "Never link fictional profiles to real accounts")
+            else:
+                require(not art[avatar].get("fictional") and style in ("selected", "github"),
+                        "Choose a real portrait for the named person")
+                if group == "contributor":
+                    require(style == "github" and re.fullmatch(
+                        r"https://github\.com/retroSoC/blit/pull/[1-9]\d*", person.get("pull_request") or ""),
+                        "Record the contributor's Blit pull request")
+                if style == "github":
+                    require(person.get("github") == art[avatar].get("source_url")
+                            and re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+", person.get("github") or ""),
+                            "Mismatched portrait profile")
+    require(selected == set(art), "Unused directory art")
 
 
 def records(number, edition, *, historical=False):
@@ -184,6 +234,11 @@ def records(number, edition, *, historical=False):
         required.add(file(directory / name, directory))
     if number == "000" and not historical:
         require("annual-picks" in ids, "Missing annual guide")
+        require("people" in ids, "Missing team and contributor directory")
+    if "people" in ids:
+        roster = file(directory / "people.json", directory)
+        required.add(roster)
+        check_people(read_json(roster), issue, credits)
     if "annual-picks" in ids:
         required.add(file(directory / "picks.typ", directory))
         boards = next(a for a in articles if a["id"] == "boards")

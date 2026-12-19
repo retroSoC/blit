@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 120,
+  "expected_pages": 122,
   "publication_date": null,
   "authors": [
     {
@@ -73,6 +73,34 @@
       "technical_review": null
     },
     {
+      "id": "people",
+      "template": "people",
+      "section": "People",
+      "title": "Team & Contributors",
+      "author": "editors",
+      "file": "articles/people.typ",
+      "pages": 2,
+      "topics": [
+        "Editorial",
+        "Community"
+      ],
+      "in_toc": true,
+      "stage": "draft",
+      "technical_review": null,
+      "deck": "Meet the editors and learn how to share your work.",
+      "chapters": [
+        {
+          "title": "People / Team & Contributors",
+          "offset": 0
+        },
+        {
+          "title": "People / Write for Blit",
+          "offset": 1
+        }
+      ],
+      "page": 6
+    },
+    {
       "id": "ecos-team",
       "file": "articles/ecos-team.typ",
       "section": "Founders",
@@ -89,7 +117,7 @@
       "deck": "Meet our founders and explore 21 chip layouts.",
       "stage": "draft",
       "technical_review": null,
-      "page": 6,
+      "page": 8,
       "chapters": [
         {
           "title": "Founders / ECOS Team",
@@ -148,7 +176,7 @@
     {
       "id": "briefs",
       "file": "articles/briefs.typ",
-      "page": 10,
+      "page": 12,
       "pages": 2,
       "title": "Open Silicon Roundup",
       "section": "In Brief",
@@ -166,7 +194,7 @@
     {
       "id": "layout",
       "file": "articles/layout.typ",
-      "page": 12,
+      "page": 14,
       "pages": 8,
       "title": "Inside the Chip",
       "section": "Cover Story",
@@ -199,7 +227,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 20,
+      "page": 22,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -238,7 +266,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 56,
+      "page": 58,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -261,7 +289,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 62,
+      "page": 64,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -285,7 +313,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 68,
+      "page": 70,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -306,7 +334,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 74,
+      "page": 76,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -332,7 +360,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 80,
+      "page": 82,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -350,7 +378,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 88,
+      "page": 90,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -384,12 +412,12 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and nine boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 94
+      "page": 96
     },
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 96,
+      "page": 98,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -407,7 +435,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 100,
+      "page": 102,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -725,7 +753,7 @@
           "history": "board-xiao-history"
         }
       ],
-      "page": 104
+      "page": 106
     },
     {
       "id": "selector",
@@ -743,7 +771,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 116
+      "page": 118
     },
     {
       "id": "credits",
@@ -756,7 +784,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 118,
+      "page": 120,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -765,7 +793,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 120,
+      "page": 122,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",

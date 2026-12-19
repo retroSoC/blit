@@ -9,7 +9,8 @@ Use the [commercial profile review](reviews/Commercial-profiles-100.md)
 for the 100-page proof. The [founders review](reviews/Founders-102.md)
 covers the earlier 102-page edition. See [The Chip Wall](reviews/Chip-wall-104.md)
 for the 104-page proof and [Blit Picks](reviews/Blit-Picks-120.md)
-for the current 120-page proof.
+for the 120-page proof. The [directory review](reviews/Team-Contributors-122.md)
+covers the current 122-page proof.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -61,7 +62,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-120-page budget. Do not change `expected_pages` simply to pass an incomplete
+122-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -78,8 +79,8 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 Single-page PNGs use the digit count of the actual page total. This edition
-runs from `page-001.png` to `page-120.png`. Facing pairs use a minimum of
-two digits, from `02-03.png` to `118-119.png`. Folios retain their natural
+runs from `page-001.png` to `page-122.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `120-121.png`. Folios retain their natural
 two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
@@ -113,9 +114,27 @@ Keep the ignored `first-party/` directories separate from upstream `web/`
 files. CI checks new blobs and runs a local [998 exercise](ASSETS.md#issue-998-trial).
 The optional public check needs two separately approved test releases.
 
+### Editorial directory
+
+The two-page [directory](../issues/000/people.json) follows the letter. Its
+entries do not grant article bylines or technical review credit. Keep the
+fictional profiles clearly marked and replace them before a publication freeze.
+After a verified public build, run `python scripts/people_review.py --json`
+with the same optional `--out-dir`. It writes `review/team-contributors.pdf`,
+`review/06-07-300ppi.png` and `review/people-verification.json`. Review
+the profile links and the internal jump in both the issue and the excerpt.
+
+Only the exact editor avatar URL in [the asset checks](../scripts/asset_records.py)
+is approved on the GitHub avatar host. The downloadable photograph stays
+under the ignored people cache. A changed profile picture must fail its
+original SHA-256 check. Preserve the checked copy in the issue backup and
+restore it with `--offline --cache` if the upstream image changes. Never
+silently refresh it. The two neutral silhouettes are template elements.
+The ten fictional portraits are original 32 × 32 SVG illustrations.
+
 ### Founders
 
-The profile spans 6–9 with one contents row and bookmarks at 6 and 8.
+The profile spans 8–11 with one contents row and bookmarks at 8 and 10.
 The [first four layouts](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2)
 remain pinned. The [next batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.3)
 supplies the other 17 plates and the mark. All 21 plates appear once on
@@ -164,8 +183,8 @@ to web photos and other public third-party material regardless of file format.
    captions for figures based on third-party data.
 
 The downloader accepts registered JPEG and PNG files from
-`upload.wikimedia.org` and `raw.githubusercontent.com`, plus the SpacemiT
-license notice and the specific product artwork described below.
+`upload.wikimedia.org` and `raw.githubusercontent.com`, plus the editor portrait
+listed above, the SpacemiT license notice and the specific product artwork below.
 Review any new origin or format before changing the allowlist.
 Keep the HTTPS, 16 MiB, hash and no-redirect checks.
 
@@ -185,8 +204,7 @@ fetch step. Preserve the old commits.
 
 ### Annual guide photographs
 
-The 92 pinned public inputs include 15 new originals on the existing two web
-hosts. An optional `views` map on a photograph in `credits.json` describes
+The 93 pinned public inputs include 15 additional originals for Blit Picks. An optional `views` map on a photograph in `credits.json` describes
 local clips. Each record gives the coordinate width, view box, contour and
 SHA-256. The opener also stores the reference axis, nominal body dimensions,
 linked specification and placement. The original bitmap remains intact inside
@@ -352,15 +370,15 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 120 | Public control |
-| `replacement/` | 120 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 122 | R1 begins on 22. The masthead on 120 points to the waveform on 79 |
+| `baseline/` | 122 | Public control |
+| `replacement/` | 122 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 124 | R1 begins on 24. The masthead on 122 points to the waveform on 81 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
 and preserves the last four and their art.
 The second edit adds [a paper exercise](../tests/fixtures/reflow/extension.typ).
-The verifier checks the two crossing centers on page 13 and the long prose
+The verifier checks the two crossing centers on page 15 and the long prose
 paragraphs on their assigned pages. Review clipped detail windows, titles,
 captions and endings visually. Follow the lab from the contents on page 3.
 
@@ -411,7 +429,8 @@ per inner spread, the overview and a sanitized build record.
 
 Keep 000 in prototype status during editing. A reviewed issue needs a
 publication date, a frozen desk and manuscripts, review references and
-all four ECOS design confirmations. The current release tool also blocks
+all four ECOS design confirmations. The directory must have confirmed
+credits with no fictional people or outstanding portraits. The release tool also blocks
 000 explicitly. Revisit that guard only at the authorized freeze. Keep
 the editorial and release decisions separate.
 
@@ -436,11 +455,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 182 required files to a fresh directory. The
+proof, then copies only the 185 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 120 pages, 59 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 122 pages, 60 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

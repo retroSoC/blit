@@ -74,6 +74,20 @@ for a [controlled trial](docs/CONTROLLED-MERGE.md) when authorized. Do not
 split a change just to qualify it. Use ordinary reviewed delivery when the
 required grant, independent identity or evidence is missing.
 
+## Contributing a story
+
+Send an English draft and a small example that readers can try. Tell us what
+you expected, what you saw and how to reproduce it. Cite the sources and
+permissions for each picture. Link to the photographs instead of committing
+them to Git.
+
+For a contributor profile, confirm your preferred public name, role and
+organization in the submission PR. State whether Blit may preserve and
+reproduce your GitHub avatar as it appeared at submission. The editor
+records the agreed snapshot, PR, account ID, date and checksum separately.
+If the original is unavailable, agree on a replacement with the contributor.
+Keep consent correspondence private. No automatic profile collection runs.
+
 ## Editorial quality
 
 - Write for a curious student or individual maker; explain prerequisites.
