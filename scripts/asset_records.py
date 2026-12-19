@@ -23,6 +23,9 @@ PROFILE_MEDIA = {
     "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/userFiles/1355904/1774166625408/38d8d896f52ba2e0cd445db14c677e5b.png":
         ("c950-architecture", "xuantie/web/c950-architecture.png"),
 }
+# A single approved public portrait. A profile URL can return different
+# bytes later, so the ordinary hash and no-redirect checks still apply.
+EDITOR_PHOTO = "https://avatars.githubusercontent.com/u/13957314?v=4"
 CDN = "release-assets.githubusercontent.com"
 MIB = 1024 * 1024
 FIRST_LIMIT = 64 * MIB
@@ -70,7 +73,7 @@ def kind(asset, *, historical=False):
 
 def origin(url):
     parts = urlsplit(url)
-    require(parts.scheme == "https" and (parts.netloc in WEB_HOSTS or url in PROFILE_MEDIA)
+    require(parts.scheme == "https" and (parts.netloc in WEB_HOSTS or url in PROFILE_MEDIA or url == EDITOR_PHOTO)
             and not parts.fragment,
             f"Unsupported public asset origin: {url}")
     return parts
@@ -112,6 +115,15 @@ def check_download(number, asset):
     if mode == "web":
         url = asset["download_url"]
         origin(url)
+        if name == "editor-yuchi" or url == EDITOR_PHOTO:
+            require(name == "editor-yuchi" and url == EDITOR_PHOTO
+                    and asset["path"] == f"issues/{number}/assets/people/web/yuchi-miao.jpg"
+                    and asset["source_url"] == "https://github.com/maksyuki"
+                    and asset.get("credit_text") == "@maksyuki"
+                    and asset.get("permission", "").strip() and asset.get("license")
+                    and asset.get("dimensions") == [460, 460]
+                    and type(asset.get("size_bytes")) is int and 0 < asset["size_bytes"] <= WEB_LIMIT,
+                    "Check the approved editorial portrait")
         if "dimensions" in asset:
             require(len(asset["dimensions"]) == 2 and all(type(i) is int and 0 < i <= 8192
                     for i in asset["dimensions"]), f"Invalid image dimensions: {name}")

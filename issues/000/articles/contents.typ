@@ -4,38 +4,39 @@
 #let feature = item(issue.cover_story)
 #let r1 = item("retrosoc")
 #let split = stories.position(entry => entry.id == r1.id) + 1
-#let extended = split > 4
-#let tints = (annual-picks:rgb("#304000"),founders:rgb("#a4390a"),briefs:rgb("#b5202a"),feature:plum,spotlight:rgb("#7933a9"),classroom:sea,tools:ink,
+#let compact-index = split > 5
+#let expanded = split > 4
+#let tints = (people:plum,annual-picks:rgb("#304000"),founders:rgb("#a4390a"),briefs:rgb("#b5202a"),feature:plum,spotlight:rgb("#7933a9"),classroom:sea,tools:ink,
   deep-dive:rgb("#185373"),workshop:rgb("#005879"),hardware:rgb("#14774b"),community:rgb("#006349"))
 #let row(entry) = {
   let tone = tints.at(entry.template,default:black)
   rule(color:rgb("#807e82"),weight:.48pt)
-  v(if entry.page>r1.page {.86mm} else {1.4mm})
+  v(if entry.page>r1.page {.86mm} else if compact-index {0.9mm} else {1.4mm})
   jump(entry,grid(columns:(15mm,1fr),gutter:2.5mm,
-    block(fill:if entry.template == "founders" {rgb("#ffe1cd")} else if entry.id in ("layout","retrosoc","annual-picks") {acid} else {rgb("#f2f2ee")},
+    block(fill:if entry.template == "people" {rgb("#ede6ff")} else if entry.template == "founders" {rgb("#ffe1cd")} else if entry.id in ("layout","retrosoc","annual-picks") {acid} else {rgb("#f2f2ee")},
           width:15mm,inset:(y:2mm),align(center,display(20pt,page-number(entry.page),color:tone))),
     [
       #label(entry.section, size:10pt,color:tone)
-      #v(if entry.page>r1.page {.78mm} else {1.15mm})
-      #display(15.3pt,entry.title,color:black)#if entry.id in ("ecos-team","annual-picks") {
+      #v(if entry.page>r1.page {.78mm} else if compact-index {.8mm} else {1.15mm})
+      #display(15.3pt,entry.title,color:black)#if entry.id in ("people","ecos-team","annual-picks") {
         h(1fr)
         text(font:mono,weight:400,fill:tone,size:8.6pt,page-number(entry.page)+"–"+page-number(if entry.id=="annual-picks" {item("credits").page - 1} else {entry.page+entry.pages - 1}))
       }
-      #v(if entry.page>r1.page {.58mm} else {.8mm})
+      #v(if entry.page>r1.page {.58mm} else if compact-index {.62mm} else {.8mm})
       #text(size:9.4pt,entry.deck)
     ]))
-  v(if entry.page>r1.page {.75mm} else {1.2mm})
+  v(if entry.page>r1.page {.75mm} else if compact-index {.83mm} else {1.2mm})
 }
 #page-body([Front Matter], [Special edition],tint:black)[
   #bookmark(item("contents"))
   #display(48pt,[CONTENTS],color:black)#h(1fr)#display(30pt,issue.id,color:black)
   #v(3mm)
-  #jump(feature,block(width:100%,height:if extended {48mm} else {60mm},fill:black,clip:true)[
+  #jump(feature,block(width:100%,height:if compact-index {38mm} else if expanded {48mm} else {60mm},fill:black,clip:true)[
     #point(51,-9,rotate(-12deg,picture(cover-art.die,width:101mm)))
-    #point(4,5,label(feature.section,color:acid,size:11pt))
-    #point(4,if extended {11} else {14},display(if extended {46pt} else {56pt},page-number(feature.page),color:white))
-    #point(4,if extended {26} else {33},block(width:39mm,display(if extended {15.5pt} else {17pt},feature.title,color:white)))
-    #point(4,if extended {41} else {51},label([Read the layout],color:acid))
+    #point(4,if compact-index {3.5} else {5},label(feature.section,color:acid,size:11pt))
+    #point(4,if compact-index {9} else if expanded {11} else {14},display(if compact-index {36pt} else if expanded {46pt} else {56pt},page-number(feature.page),color:white))
+    #point(4,if compact-index {21} else if expanded {26} else {33},block(width:39mm,display(if compact-index {14pt} else if expanded {15.5pt} else {17pt},feature.title,color:white)))
+    #point(4,if compact-index {32} else if expanded {41} else {51},label([Read the layout],color:acid))
   ])
   #v(1.4mm)
   #die-credit[Four details from the cover, explained inside.]

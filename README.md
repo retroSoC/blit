@@ -9,18 +9,21 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Inside the Chip** is the [120-page editorial proof](docs/reviews/Blit-Picks-120.md)
-of the inaugural special. Meet [ECOS Team](issues/000/articles/ecos-team.typ)
-on pages 6–7 and explore all 21 layouts in The Chip Wall on 8–9.
-Read the cover layout on page 12 and explore the six
-[retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 20–55.
-Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 62
-or [draw a face](examples/face/face.py) with 192 bytes on page 88.
+**Inside the Chip** is the [122-page editorial proof](docs/reviews/Team-Contributors-122.md)
+of the inaugural special. [Meet the editors and submit a story](issues/000/articles/people.typ)
+on pages 6–7. The external contributors are fictional layout examples.
+Read about [ECOS Team](issues/000/articles/ecos-team.typ) on pages 8–9 and
+explore all 21 layouts in The Chip Wall on 10–11.
+Read the cover layout on page 14 and explore the six
+[retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 22–57.
+Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 64
+or [draw a face](examples/face/face.py) with 192 bytes on page 90.
 
-[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 94–117.
+[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 96–119.
 Compare processor architectures, explore [nine boards](issues/000/articles/boards.typ)
 and [choose a first project](issues/000/articles/selector.typ).
 
+The [120-page proof](docs/reviews/Blit-Picks-120.md) introduced the annual guide.
 The [104-page proof](docs/reviews/Chip-wall-104.md) introduced the chip wall.
 The [102-page proof](docs/reviews/Founders-102.md) introduced the founders.
 The [100-page edition](docs/reviews/Commercial-profiles-100.md)
@@ -58,25 +61,26 @@ python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The first fetch verifies 92 downloads against the [issue credits](issues/000/credits.json).
+The first fetch verifies 93 downloads against the [issue credits](issues/000/credits.json).
 These include [38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
 [four cover assets](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0),
 [four ECOS Team layouts](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2),
 [17 more layouts and the ECOS logo](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.3),
 six upstream photographs, six authorized manufacturer images, the board
-image license and 15 additional sources for Blit Picks. The fetcher also
+image license, 15 sources for Blit Picks and one editor portrait. The fetcher also
 recreates 14 clipped views in the ignored caches. Subsequent builds work offline with these caches, the pinned tools
 and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 120-page public proof with attributed photography and original diagrams |
-| `pages/page-001.png` through `page-120.png` | Physical pages at 120 PPI |
+| `blit-000.pdf` | 122-page public proof with attributed photography and original diagrams |
+| `pages/page-001.png` through `page-122.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `118-119.png` | All 59 facing spreads |
+| `spreads/02-03.png` through `120-121.png` | All 60 facing spreads |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
-Run `python scripts/team_review.py --json` for the four-page founders excerpt and
+Run `python scripts/people_review.py --json` for the two-page directory and
+submission guide with a 300 ppi preview. Use `python scripts/team_review.py --json` for the four-page founders excerpt and
 two 300 ppi spreads. Use `python scripts/profile_review.py --json` to extract the eight pages
 of [commercial profiles](docs/PRODUCTION.md#commercial-profile-artwork)
 from a verified default proof. Run `python scripts/picks_review.py --json`
@@ -100,9 +104,9 @@ After setup, run this exercise to see how a longer opening moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies a 120-page control, a 120-page replacement and a
-122-page expansion. Inspect the crossing details on page 13, the extension
-on pages 16–17 and the shifted lab on pages 76–81.
+The report identifies a 122-page control, a 122-page replacement and a
+124-page expansion. Inspect the crossing details on page 15, the extension
+on pages 18–19 and the shifted lab on pages 78–83.
 
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 

@@ -19,25 +19,25 @@ from team_review import gallery
 class FoundersProof(TestCase):
     def setUp(self):
         self.issue = read_json(ROOT / "issues/000/issue.json")
-        self.team = self.issue["articles"][3]
+        self.team = next(row for row in self.issue["articles"] if row["id"] == "ecos-team")
         self.assets = {a["id"]: a for a in read_json(ROOT / "issues/000/credits.json")["assets"]
                        if "ecos-team" in a["used_in"]}
 
     def test_public_spreads_and_navigation(self):
         check_plan(self.issue)
-        self.assertEqual(self.issue["expected_pages"], 120)
+        self.assertEqual(self.issue["expected_pages"], 122)
         rows = self.issue["articles"]
-        self.assertEqual([a["id"] for a in rows[2:5]], ["founding", "ecos-team", "briefs"])
-        self.assertEqual((rows[3]["page"], rows[3]["pages"], rows[4]["page"]), (6, 4, 10))
-        self.assertEqual(sum(a["in_toc"] for a in rows), 13)
+        self.assertEqual([a["id"] for a in rows[2:6]], ["founding", "people", "ecos-team", "briefs"])
+        self.assertEqual((self.team["page"], self.team["pages"], rows[5]["page"]), (8, 4, 12))
+        self.assertEqual(sum(a["in_toc"] for a in rows), 14)
         marks = list(expected_marks(self.issue))
-        self.assertEqual(len(marks), 33)
-        self.assertEqual(marks[2:4], [("Founders / ECOS Team", 6), ("Founders / The Chip Wall", 8)])
+        self.assertEqual(len(marks), 35)
+        self.assertEqual(marks[4:6], [("Founders / ECOS Team", 8), ("Founders / The Chip Wall", 10)])
         self.assertEqual(planned_links(self.issue),
-                         [12, 4, 6, 10, 12, 20, 20, 26, 38, 44, 52, 54, 56, 62, 68, 74, 80, 88, 94, 118])
+                         [14, 4, 6, 8, 12, 14, 22, 22, 28, 40, 46, 54, 56, 58, 64, 70, 76, 82, 90, 96, 120])
         self.assertEqual(self.issue["authors"][0]["credit"], "Blit Editorial Team")
         bylines = {a["id"]: a["credit"] for a in self.issue["authors"]}
-        self.assertEqual(bylines[rows[3]["author"]], "ECOS Team")
+        self.assertEqual(bylines[self.team["author"]], "ECOS Team")
 
     def test_layout_provenance(self):
         plates = gallery(self.team)
@@ -49,7 +49,7 @@ class FoundersProof(TestCase):
             for i, number in enumerate(series, 1):
                 code = f"{prefix}{i:02}"
                 self.assertEqual(plates[code]["id"], earlier.get(code, f"team-plate-{number:02}"))
-                self.assertEqual(plates[code]["page"], 8 if prefix == "S" else 9)
+                self.assertEqual(plates[code]["page"], 10 if prefix == "S" else 11)
         self.assertEqual({p["id"] for p in plates.values()} | {"team-mark"}, set(self.assets))
         self.assertEqual(len({a["sha256"] for a in self.assets.values()}), 22)
         for name, a in self.assets.items():
@@ -77,7 +77,7 @@ class FoundersProof(TestCase):
         for fields in (dict(template="founding"), dict(author="editors"), dict(in_toc=False),
                        dict(collections=[]), dict(pages=3)):
             wrong = deepcopy(self.issue)
-            wrong["articles"][3].update(fields)
+            next(r for r in wrong["articles"] if r["id"] == "ecos-team").update(fields)
             with self.assertRaises(ValueError):
                 check_plan(wrong)
         group = self.team["collections"][-1]["plates"]
@@ -89,8 +89,8 @@ class FoundersProof(TestCase):
         for key in ("chapters", "collections"):
             self.team.pop(key)
         self.team["pages"] = 2
-        for row in self.issue["articles"][4:]:
+        for row in self.issue["articles"][5:]:
             row["page"] -= 2
         self.issue["expected_pages"] -= 2
         check_plan(self.issue)
-        self.assertEqual(len(list(expected_marks(self.issue))), 32)
+        self.assertEqual(len(list(expected_marks(self.issue))), 34)

@@ -1,45 +1,49 @@
 # Issue 000 review session
 
-For the reader session, use only a verified public 120-page proof. Do not circulate private
+For the reader session, use only a verified public 122-page proof. Do not circulate private
 images, synthetic stress cases or comparison PDFs. Obtain permission before
 sharing a proof or contacting anyone. This form does not count as feedback.
 
-## Current 120-page proof
+## Current 122-page proof
 
-Check both covers and all 59 spreads. Compare the thirteen index rows with
-04, 06, 10, 12, 20, 56, 62, 68, 74, 80, 88, 94 and 118. Follow the six R1
-chapter links. Check all 33 bookmarks. Follow the cover story to Tool
-Bench on 62 and KLayout on 67.
+Check both covers and all 60 spreads. Compare the fourteen index rows with
+04, 06, 08, 12, 14, 22, 58, 64, 70, 76, 82, 90, 96 and 120. Follow the six R1
+chapter links. Check all 35 bookmarks. Follow the cover story to Tool
+Bench on 64 and KLayout on 69.
 
-Open the founders profile on 6 and The Chip Wall on 8. Check the orange
+Check the three editors on 6, the sample notice above the ten illustrated
+profiles and the link to the submission guide on 7. Follow the GitHub
+profile, repository, contribution and correction links.
+
+Open the founders profile on 8 and The Chip Wall on 10. Check the orange
 logo in the PDF viewer as well as the page image. Follow S02, C03, E02
 and E07 to the wall. Return to ECOS2507 from E07. Check nine student
 layouts, four collaborations and eight ECC layouts. Keep this group of
 21 distinct from the 44 designs reported for ECOS2512.
 
 Check the cover header, four arrow tips and lower-right lens. Follow the
-headline to 12, the R1 teaser to 20 and the robot to 88. Record visual
-legibility separately from engineering approval. Find the roadmap on 22,
-the PIOLITE details on 37, pin 35 on 39 and the MINI architecture on 45.
+headline to 14, the R1 teaser to 22 and the robot to 90. Record visual
+legibility separately from engineering approval. Find the roadmap on 24,
+the PIOLITE details on 39, pin 35 on 41 and the MINI architecture on 47.
 Match a figure to its companion plate.
 
-Compare constraints, routes and timing evidence on 62–67. Read the failure
-on 72 beside the bench on 73. On 80–91 distinguish board markings,
+Compare constraints, routes and timing evidence on 64–69. Read the failure
+on 74 beside the bench on 75. On 82–93 distinguish board markings,
 proposed wiring checks and software-only expressions.
-Follow the K3 kit and TH1520 credits. Scan the website codes on 99 and 103.
-Read pages 96–103 at fit-to-page size. Check the eight badges under the
+Follow the K3 kit and TH1520 credits. Scan the website codes on 101 and 105.
+Read pages 98–105 at fit-to-page size. Check the eight badges under the
 running heads, the package reflections, original diagram legends and
 independent disclosures. Enlarge the K3x and V100 plates and follow each
 source to page 3 of the corresponding brief. Distinguish the C950 IP
-render from the C910 example. Check the credits on 119.
+render from the C910 example. Check the credits on 121.
 
-Use the overview on 95 to visit the chips, boards and project chooser.
-Distinguish the SparkFun scale examples on 94 from the nine board profiles.
+Use the overview on 97 to visit the chips, boards and project chooser.
+Distinguish the SparkFun scale examples on 96 from the nine board profiles.
 Check that the three RP2350 boards align horizontally. Follow a board link
-from 116 and return using All Boards. Compare the profile and table values.
+from 118 and return using All Boards. Compare the profile and table values.
 Check the same navigation in the 24-page excerpt.
 The profiles have no contents rows. Check the masthead link to the waveform
-on 77 and the contribution and correction links on the back.
+on 79 and the contribution and correction links on the back.
 
 ## Capture one observation per reviewer
 
@@ -51,8 +55,8 @@ Use a pseudonym. Separate direct observations from proposed changes.
 | --- | --- |
 | Start from the contents and navigate to a feature and the lab | Expected and actual physical page, confusion or delay |
 | Read a spread at screen width and then a single page | Column order, line length, reading distance and zoom changes |
-| Follow an illustration and its caption on pages 12–19 | Whether the reader can match the detail to the source figure |
-| Follow the listing and timing panel on pages 76–77 | Smallest unreadable label, line or symbol and zoom needed |
+| Follow an illustration and its caption on pages 14–21 | Whether the reader can match the detail to the source figure |
+| Follow the listing and timing panel on pages 78–79 | Smallest unreadable label, line or symbol and zoom needed |
 | Inspect the closing credits | Contrast, hierarchy and clarity of reuse notes |
 
 For each problem record page or spread, region, action, observed result,
@@ -71,17 +75,17 @@ supply reader responses.
 ## Local editor session for the rehearsal
 
 Keep this separate from the public session. Use the [strict rehearsal](PRODUCTION.md#editorial-rehearsal)
-from the same checkout. Only the editor reviews the 120- and 122-page trial PDFs locally.
+from the same checkout. Only the editor reviews the 122- and 124-page trial PDFs locally.
 Do not send the rehearsal, stress cases or comparison output to readers.
 Record the outer source revision and the rehearsal PDF hash separately.
 
 - Follow each contents row. Check for the two-page shift after the longer story.
-- Trace A to D on page 12. Compare X and Y on page 13 to the source picture.
+- Trace A to D on page 14. Compare X and Y on page 15 to the source picture.
   Ask the editor what evidence distinguishes a crossing from a connection.
-- Read pages 14–17 of the expanded trial in sequence. Check that the change of view, hierarchy
+- Read pages 16–19 of the expanded trial in sequence. Check that the change of view, hierarchy
   exercise and prediction table follow from the opening without a gap.
-- Check the divider listing and its step on 78, the waveform on 79 and the
-  reference back to 79 on page 120.
+- Check the divider listing and its step on 80, the waveform on 81 and the
+  reference back to 81 on page 122.
 
 ## Disposition
 

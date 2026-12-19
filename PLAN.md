@@ -2,16 +2,19 @@
 
 ## M4 — Issue 000 inaugural special edition
 
-Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Blit-Picks-120.md)
+Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Team-Contributors-122.md)
 undated until the editorial desk agrees a freeze date.
 
 ### M4.1–M4.5 — Outstanding reviews and evidence
 
 - [ ] Check small labels, credits and navigation with an editor in the
-      122-page local rehearsal. Recheck spreads affected by subsequent edits.
+      124-page local rehearsal. Recheck spreads affected by subsequent edits.
 - [ ] Obtain the die identity, revision, publication scope and separate ECOS
       engineer confirmations or matching design records for PLL, RAM MACROS,
       STANDARD CELLS and PAD RING. Record the evidence before release.
+- [ ] Replace the ten fictional contributors with confirmed submissions and
+      select the two pending editor portraits. Check names, affiliations,
+      avatar snapshots and permissions for the final publication.
 - [ ] Confirm the remaining bylines and the submission and corrections
       channels. Obtain consent for individual credits and record technical
       reviewers separately for each manuscript.
