@@ -2,13 +2,13 @@
 
 ## M4 — Issue 000 inaugural special edition
 
-Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Founders-102.md)
+Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Chip-wall-104.md)
 undated until the editorial desk agrees a freeze date.
 
 ### M4.1–M4.5 — Outstanding reviews and evidence
 
 - [ ] Check small labels, credits and navigation with an editor in the
-      104-page local rehearsal. Recheck spreads affected by subsequent edits.
+      106-page local rehearsal. Recheck spreads affected by subsequent edits.
 - [ ] Obtain the die identity, revision, publication scope and separate ECOS
       engineer confirmations or matching design records for PLL, RAM MACROS,
       STANDARD CELLS and PAD RING. Record the evidence before release.

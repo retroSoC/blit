@@ -78,7 +78,7 @@ and the download is an individual attachment under that exact tag in
 accepts a single redirect to `release-assets.githubusercontent.com`.
 Size and digest checks apply before installing any new file.
 
-Issue 000 pins 46 first-party exports across three releases. The 13
+Issue 000 pins 64 first-party exports across four releases. The 13
 third-party inputs follow the [reviewed host and path rules](PRODUCTION.md#public-third-party-assets)
 and retain the 16 MiB limit.
 
@@ -111,14 +111,17 @@ checks dimensions and caps single-frame exports at 64 megapixels. Strip
 metadata in the editorial export process. Inspect the pixels for sensitive
 content and check attribution yourself.
 
-First-party SVG is limited to passive, self-contained Typst exports.
+The general SVG validator accepts passive, self-contained Typst exports.
 Keep an explicit positive width, height and viewBox. The inspector allows
 outlined glyphs, internal references, clipping paths and gradients. The
 R1 roadmap's pinned upstream citations are navigation links only. Scripts,
 embedded images, fonts, remote resources, stylesheets, foreign objects and
 nested SVG documents fail validation. The public web allowlist is unchanged.
-Retain the upstream license and attribution references. A private proof
-does not clear files for upload or publication.
+Retain the upstream license and attribution references. One exact exception accepts the
+[original ECOS mark](https://openecos.com/res/img/web/ecos/logo.svg) by SHA-256.
+Its XML declaration, circle and inline paint remain unavailable to other inputs.
+An altered copy requires a new review. A private proof does not clear files
+for upload or publication.
 
 ```sh
 python scripts/prepare_assets.py check --issue 998 --input <batch>
@@ -214,4 +217,4 @@ temporary checkout. It must fail if either release is unavailable. It restores
 the first version into a third checkout without networking and checks the
 page pixels. The ordinary PR workflow runs the local exercise, which cannot
 substitute for anonymous hosted verification. Neither mode changes Issue 000
-or adds files to its 155-file package.
+or adds files to its 158-file package.

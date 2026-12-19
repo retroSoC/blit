@@ -17,7 +17,10 @@
     [
       #label(entry.section, size:10pt,color:tone)
       #v(1.15mm)
-      #display(15.3pt,entry.title,color:black)
+      #display(15.3pt,entry.title,color:black)#if entry.id=="ecos-team" {
+        h(1fr)
+        text(font:mono,weight:400,fill:tone,size:8.6pt,page-number(entry.page)+"–"+page-number(entry.page+entry.pages - 1))
+      }
       #v(.8mm)
       #text(size:9.4pt,entry.deck)
     ]))

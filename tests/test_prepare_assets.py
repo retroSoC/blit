@@ -10,10 +10,23 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import digest, read_json, write_json
-from prepare_assets import import_release, draft, inspect_batch, prepare, validate_stage
+from prepare_assets import import_release, draft, inspect_batch, inspect_image, prepare, validate_stage
 from archive_assets import archive
 from fetch_assets import fetch
 from PIL import Image, PngImagePlugin
+
+
+class RasterPreflight(TestCase):
+    def test_jpeg_and_animated_png(self):
+        with TemporaryDirectory() as folder:
+            first = Image.new("RGB", (12, 8), "green")
+            jpg = Path(folder).resolve() / "still.jpg"
+            first.save(jpg)
+            self.assertEqual(inspect_image(jpg)["sha256"], digest(jpg))
+            png = jpg.with_suffix(".png")
+            first.save(png, save_all=True, append_images=[Image.new("RGB", first.size, "blue")])
+            with self.assertRaisesRegex(ValueError, "single frame"):
+                inspect_image(png)
 
 
 class PublicationBatch(TestCase):

@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 
 from common import cli, digest, output_path, parser, read_json, write_json
 from spotlight_review import bookmarks
+from publish import replace
 from structure import require
 from verify import verify
 
@@ -97,7 +98,7 @@ def make_review(args):
                       core_files=len(info["outputs"]) + 1, start=start+1, end=end,
                       excerpt_bookmarks=marks, images=figures, notice_sha256=digest(credits["sp-notice"]["path"]),
                       badge_count=len(points), badge_text_origin_mm=points[0], warnings=warnings)
-        copy.replace(target / copy.name)
+        replace(copy, target / copy.name)
         write_json(target / "verification.json", report)
     return dict(message=f"Checked {len(points)} profile pages in {target}", **report)
 

@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: MIT
-"""Small, passive SVG subset for first-party Typst plate exports."""
+"""Validate passive Typst plates and one reviewed, byte-pinned ECOS mark."""
+from hashlib import sha256
 import math
 from pathlib import Path
 import re
 from xml.etree import ElementTree as ET
 
 from asset_records import FIRST_LIMIT, require
-from common import digest
+# The original ECOS icon uses an XML declaration, inline paint and a
+# circle. Those features stay outside the general plate grammar.
+ECOS_MARK_SHA256 = "77b73483ee3adcc9c5b423ecf9d946f1416a024d452a90b6b36d73da9aabe8b2"
 
 SVG = "{http://www.w3.org/2000/svg}"
 XLINK = "{http://www.w3.org/1999/xlink}href"
@@ -23,8 +26,14 @@ def inspect_svg(path):
     path = Path(path)
     size = path.stat().st_size
     require(0 < size <= FIRST_LIMIT, f"Invalid SVG size: {path}")
+    data = path.read_bytes()
+    require(len(data) == size, "SVG size changed during inspection")
+    checksum = sha256(data).hexdigest()
+    if checksum == ECOS_MARK_SHA256:
+        # Exact canvas of https://openecos.com/res/img/web/ecos/logo.svg.
+        return dict(size_bytes=size, sha256=checksum, width=550.00006, height=549.99994)
     try:
-        source = path.read_bytes().decode("utf-8")
+        source = data.decode("utf-8")
         require("<!" not in source and "<?" not in source and "\x00" not in source,
                 "SVG declarations and embedded content are forbidden")
         root = ET.fromstring(source)
@@ -67,4 +76,4 @@ def inspect_svg(path):
                 else:
                     require(re.fullmatch(r"none|transparent|#[0-9a-fA-F]{3,8}", value), "Invalid SVG paint")
     require(refs <= ids, "Unresolved SVG fragment")
-    return dict(size_bytes=size, sha256=digest(path), width=dims[0], height=dims[1])
+    return dict(size_bytes=size, sha256=checksum, width=dims[0], height=dims[1])

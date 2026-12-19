@@ -34,7 +34,8 @@ def inspect_image(path):
     with Image.open(path) as image:
         expected = "PNG" if path.suffix == ".png" else "JPEG"
         require(image.format == expected, f"Wrong image format: {path.name}")
-        require(image.width * image.height <= 64_000_000 and not image.is_animated,
+        require(image.width * image.height <= 64_000_000
+                and not getattr(image, "is_animated", False) and getattr(image, "n_frames", 1) == 1,
                 "Supply a single frame of at most 64 megapixels")
         width, height = image.size
         image.verify()

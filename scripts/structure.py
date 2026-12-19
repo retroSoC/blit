@@ -71,6 +71,21 @@ def check_plan(issue, *, before_inserts=False):
 STAGES = ("draft", "edited", "technically-reviewed", "layout-reviewed", "approved", "frozen")
 
 
+def check_founders(entry):
+    """Retain the earlier spread when comparing against a historical proof."""
+    if "collections" not in entry:
+        require(entry["pages"] == 2 and "chapters" not in entry, "Missing founders wall")
+        return
+    groups = entry["collections"]
+    require(entry["pages"] == 4 and [c["offset"] for c in entry["chapters"]] == [0, 2],
+            "Expected the founders profile and chip wall on consecutive spreads")
+    require([(g["prefix"], g["offset"], len(g["plates"])) for g in groups]
+            == [("S", 2, 9), ("C", 3, 4), ("E", 3, 8)], "Invalid founders collections")
+    names = [name for group in groups for name in group["plates"]]
+    require(len(set(names)) == len(names), "Repeated founders plate")
+    require(groups[2]["plates"][6] == "team-shuttle", "ECOS2507 belongs to the ECC collection")
+
+
 def check_editorial(issue):
     desk = issue["editorial"]
     require(desk["stage"] in STAGES, "Invalid desk stage")
@@ -82,10 +97,11 @@ def check_editorial(issue):
         entry = team[0]
         letter = by_id["founding"]
         require(len(team) == 1 and entry["id"] == "ecos-team" and entry["template"] == "founders"
-                and entry["author"] == "ecos-team" and entry["pages"] == 2
+                and entry["author"] == "ecos-team"
                 and entry["page"] == letter["page"] + letter["pages"]
-                and by_id["briefs"]["page"] == entry["page"] + 2,
-                "Place one ECOS Team spread between the letter and In Brief")
+                and by_id["briefs"]["page"] == entry["page"] + entry["pages"],
+                "Keep ECOS Team between the letter and In Brief")
+        check_founders(entry)
     lead = by_id[issue["cover_story"]]
     feature = by_id["retrosoc"]
     require(feature["page"] == lead["page"] + lead["pages"], "Keep R1 after the cover story")
@@ -131,8 +147,8 @@ def records(number, edition, *, historical=False):
         check_plan(issue, before_inserts=before_inserts)
     articles = issue["articles"]
     if number == "000" and not historical:
-        require(any(a.get("template") == "founders" for a in articles),
-                "Missing ECOS Team founders spread")
+        require(any(a["template"] == "founders" and "collections" in a for a in articles),
+                "Missing ECOS Team chip wall")
     ids = index(articles, "article")
     authors = index(issue["authors"], "author")
     index(issue["sources"], "source")
@@ -156,6 +172,17 @@ def records(number, edition, *, historical=False):
             required.add(file(chapter / part, chapter))
         index(spec["figures"], "R1 figure")
         vectors = {"retrosoc-" + f["id"]: f for f in spec["figures"]}
+    founders = next((a for a in articles if a.get("template") == "founders"), None)
+    if founders and "collections" in founders:
+        from svg_asset import ECOS_MARK_SHA256
+        gallery = {a["id"]: a for a in credits["assets"] if founders["id"] in a["used_in"]}
+        plates = {name for group in founders["collections"] for name in group["plates"]}
+        require(set(gallery) == plates | {"team-mark"} and "team-mark" not in plates
+                and gallery["team-mark"]["sha256"] == ECOS_MARK_SHA256
+                and len({a["sha256"] for a in gallery.values()}) == len(gallery)
+                and all(kind(a) == "release" and a["creator"] == "ECOS Team"
+                        and "credits" in a["used_in"] for a in gallery.values()),
+                "Check founders release pins and attribution")
     previous = 0
     for entry in articles:
         page = entry["page"]
