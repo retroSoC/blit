@@ -78,8 +78,9 @@ and the download is an individual attachment under that exact tag in
 accepts a single redirect to `release-assets.githubusercontent.com`.
 Size and digest checks apply before installing any new file.
 
-Issue 000 needs no new metadata. Its upstream downloads retain their
-original two-host list, direct HTTPS requirement and 16 MiB cap.
+Issue 000 pins 46 first-party exports across three releases. The 13
+third-party inputs follow the [reviewed host and path rules](PRODUCTION.md#public-third-party-assets)
+and retain the 16 MiB limit.
 
 ## Review and prepare a batch
 
@@ -213,4 +214,4 @@ temporary checkout. It must fail if either release is unavailable. It restores
 the first version into a third checkout without networking and checks the
 page pixels. The ordinary PR workflow runs the local exercise, which cannot
 substitute for anonymous hosted verification. Neither mode changes Issue 000
-or adds files to its 152-file package.
+or adds files to its 155-file package.

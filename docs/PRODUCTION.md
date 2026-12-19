@@ -6,7 +6,8 @@ and the [36-page insert review](reviews/Profiles-36.md) for prior editions.
 The [R1 review](reviews/2026-12-18-retrosoc.md) covers the earlier 72-page proof.
 The [96-page review](reviews/Inaugural-96.md) records the accepted baseline.
 Use the [commercial profile review](reviews/Commercial-profiles-100.md)
-for the 100-page proof.
+for the 100-page proof. The [founders review](reviews/Founders-102.md)
+covers the current 102-page edition.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -58,7 +59,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-100-page budget. Do not change `expected_pages` simply to pass an incomplete
+102-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -75,8 +76,8 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 Single-page PNGs use the digit count of the actual page total. This edition
-runs from `page-001.png` to `page-100.png`. Facing pairs use a minimum of
-two digits, from `02-03.png` to `98-99.png`. Folios retain their natural
+runs from `page-001.png` to `page-102.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `100-101.png`. Folios retain their natural
 two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
@@ -89,7 +90,7 @@ back managed files and reports exit 3 with the requested directory and
 a complete alternative under `runs/`. Read the reported path or rerun
 after closing the viewer. Never use an old proof to validate a new run.
 
-The default Issue 000 build reads all four ECOS images and the 38 R1
+The default Issue 000 build reads four ECOS cover images, four ECOS Team layouts and 38 R1
 vectors from the first-party caches. Keep the editable robot drawing on
 the cover and the original photograph in the Community Builds feature.
 The board and pixel greeting also appear in the editorial material. The
@@ -108,6 +109,16 @@ The same fetch command accepts pinned blit-assets records. Use
 Keep the ignored `first-party/` directories separate from upstream `web/`
 files. CI checks new blobs and runs a local [998 exercise](ASSETS.md#issue-998-trial).
 The optional public check needs two separately approved test releases.
+
+### Founders
+
+The founders spread starts on page 6. The default public build needs only
+pinned assets. The [four layout files](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2)
+come from a separate immutable batch. Run `python scripts/team_review.py --json`
+after strict verification. Use the builder's `--out-dir` for a named run.
+The tool checks credits, native dimensions, text, links and the bookmark
+before exporting the two-page PDF and 300 ppi preview. The separate review
+files stay out of the CI package.
 
 ### R1 Product Spotlight
 
@@ -309,15 +320,15 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 100 | Public control |
-| `replacement/` | 100 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 102 | R1 begins on 18. The masthead on 100 points to the waveform on 75 |
+| `baseline/` | 102 | Public control |
+| `replacement/` | 102 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 104 | R1 begins on 20. The masthead on 102 points to the waveform on 77 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
 and preserves the last four and their art.
 The second edit adds [a paper exercise](../tests/fixtures/reflow/extension.typ).
-The verifier checks the two crossing centers on page 9 and the long prose
+The verifier checks the two crossing centers on page 11 and the long prose
 paragraphs on their assigned pages. Review clipped detail windows, titles,
 captions and endings visually. Follow the lab from the contents on page 3.
 
@@ -393,11 +404,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 152 required files to a fresh directory. The
+proof, then copies only the 155 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 100 pages, 49 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 102 pages, 50 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

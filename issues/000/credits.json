@@ -1658,6 +1658,110 @@
         762,
         660
       ]
+    },
+    {
+      "id": "team-shuttle",
+      "used_in": [
+        "ecos-team",
+        "credits"
+      ],
+      "title": "Purple and gold layout shown with the ECOS2507 test shuttle",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "All rights reserved by the respective rights holders. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2",
+      "accessed": "2026-12-19",
+      "modifications": "ECC tape-outs. Unmodified PNG. Proportional placement in the founders spread.",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 471348,
+      "sha256": "db693d99573bdecfdda1ccf64432beb6d528763b2a0caeacbd3370b8d0a7acec",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.2",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.2/team-shuttle-db693d99573bdecf.png",
+      "path": "issues/000/assets/founders/first-party/team-shuttle-db693d99573bdecf.png",
+      "pixel_width": 1119,
+      "pixel_height": 1118
+    },
+    {
+      "id": "team-student",
+      "used_in": [
+        "ecos-team",
+        "credits"
+      ],
+      "title": "Student project with colored design regions",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "All rights reserved by the respective rights holders. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2",
+      "accessed": "2026-12-19",
+      "modifications": "One Student One Chip. Unmodified PNG. Proportional placement in the founders spread.",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 1386462,
+      "sha256": "d0c8f6dbcbd3d65fcb65b1ce36482968a3682c3c0317f253cfadfbb46165d8d4",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.2",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.2/team-student-d0c8f6dbcbd3d65f.png",
+      "path": "issues/000/assets/founders/first-party/team-student-d0c8f6dbcbd3d65f.png",
+      "pixel_width": 1134,
+      "pixel_height": 1134
+    },
+    {
+      "id": "team-collaboration",
+      "used_in": [
+        "ecos-team",
+        "credits"
+      ],
+      "title": "External collaboration layout with orange and red regions",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "All rights reserved by the respective rights holders. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2",
+      "accessed": "2026-12-19",
+      "modifications": "External collaboration. Unmodified PNG. Proportional placement in the founders spread.",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 1653359,
+      "sha256": "d9e71ef0a5730c76ec206e60f3e59887d8fc3d14c3795f14a12059203080e7e6",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.2",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.2/team-collaboration-d9e71ef0a5730c76.png",
+      "path": "issues/000/assets/founders/first-party/team-collaboration-d9e71ef0a5730c76.png",
+      "pixel_width": 1134,
+      "pixel_height": 1134
+    },
+    {
+      "id": "team-compiler",
+      "used_in": [
+        "ecos-team",
+        "credits"
+      ],
+      "title": "ECC layout with aligned blocks and a green perimeter",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "All rights reserved by the respective rights holders. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2",
+      "accessed": "2026-12-19",
+      "modifications": "ECC tape-outs. Unmodified PNG. Proportional placement in the founders spread.",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 1551176,
+      "sha256": "af5e734e34a7811e0391a7a1b63219b965a3a367f3dd35ad5093ff316f309da0",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.2",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.2/team-compiler-af5e734e34a7811e.png",
+      "path": "issues/000/assets/founders/first-party/team-compiler-af5e734e34a7811e.png",
+      "pixel_width": 1597,
+      "pixel_height": 1591
     }
   ]
 }

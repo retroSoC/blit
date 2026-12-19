@@ -56,7 +56,7 @@ def check_plan(issue, *, before_inserts=False):
     require(all(r["in_toc"] == (r["template"] not in
                 {"cover", "contents", "brand-insert", "back-cover"}) for r in rows),
             "Check the index flags")
-    extras = {"founding", "credits", "spotlight"}
+    extras = {"founding", "founders", "credits", "spotlight"}
     sections = [r for r in rows if r["in_toc"] and r["template"] not in extras]
     if "editorial" in issue:
         check_editorial(issue)
@@ -77,6 +77,15 @@ def check_editorial(issue):
     by_id = {a["id"]: a for a in issue["articles"]}
     for name, template in (("retrosoc", "spotlight"), ("founding", "founding"), ("credits", "credits")):
         require(by_id.get(name, {}).get("template") == template, f"Missing {name}")
+    team = [r for r in issue["articles"] if r["template"] == "founders" or r["id"] == "ecos-team"]
+    if team:
+        entry = team[0]
+        letter = by_id["founding"]
+        require(len(team) == 1 and entry["id"] == "ecos-team" and entry["template"] == "founders"
+                and entry["author"] == "ecos-team" and entry["pages"] == 2
+                and entry["page"] == letter["page"] + letter["pages"]
+                and by_id["briefs"]["page"] == entry["page"] + 2,
+                "Place one ECOS Team spread between the letter and In Brief")
     lead = by_id[issue["cover_story"]]
     feature = by_id["retrosoc"]
     require(feature["page"] == lead["page"] + lead["pages"], "Keep R1 after the cover story")
@@ -121,6 +130,9 @@ def records(number, edition, *, historical=False):
     if "cover_story" in issue or (number == "000" and not legacy):
         check_plan(issue, before_inserts=before_inserts)
     articles = issue["articles"]
+    if number == "000" and not historical:
+        require(any(a.get("template") == "founders" for a in articles),
+                "Missing ECOS Team founders spread")
     ids = index(articles, "article")
     authors = index(issue["authors"], "author")
     index(issue["sources"], "source")
@@ -157,7 +169,7 @@ def records(number, edition, *, historical=False):
             required.add(file(evidence, "examples"))
         if "program" in entry:
             required.add(file(entry["program"], "examples"))
-        if entry.get("in_toc") and entry["template"] not in ("founding", "credits"):
+        if entry.get("in_toc") and entry["template"] not in ("founding", "founders", "credits"):
             required.add(file(f"templates/sections/{entry['template']}.typ", "templates/sections"))
         if "example" in entry:
             for key in ("rtl", "testbench"):

@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 100,
+  "expected_pages": 102,
   "publication_date": null,
   "authors": [
     {
@@ -15,6 +15,11 @@
       "credit": "Blit Editorial Team",
       "role": "Editorial collective",
       "review": "Technical review pending"
+    },
+    {
+      "id": "ecos-team",
+      "credit": "ECOS Team",
+      "role": "Founders of Blit and authors of the team profile"
     }
   ],
   "articles": [
@@ -68,9 +73,28 @@
       "technical_review": null
     },
     {
+      "id": "ecos-team",
+      "file": "articles/ecos-team.typ",
+      "section": "Founders",
+      "template": "founders",
+      "title": "ECOS Team",
+      "topics": [
+        "open silicon",
+        "education",
+        "tapeout"
+      ],
+      "pages": 2,
+      "in_toc": true,
+      "author": "ecos-team",
+      "deck": "Meet the people who founded Blit and follow a chip into silicon.",
+      "stage": "draft",
+      "technical_review": null,
+      "page": 6
+    },
+    {
       "id": "briefs",
       "file": "articles/briefs.typ",
-      "page": 6,
+      "page": 8,
       "pages": 2,
       "title": "Open Silicon Roundup",
       "section": "In Brief",
@@ -88,7 +112,7 @@
     {
       "id": "layout",
       "file": "articles/layout.typ",
-      "page": 8,
+      "page": 10,
       "pages": 8,
       "title": "Inside the Chip",
       "section": "Cover Story",
@@ -121,7 +145,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 16,
+      "page": 18,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -160,7 +184,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 52,
+      "page": 54,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -183,7 +207,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 58,
+      "page": 60,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -207,7 +231,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 64,
+      "page": 66,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -228,7 +252,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 70,
+      "page": 72,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -254,7 +278,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 76,
+      "page": 78,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -272,7 +296,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 84,
+      "page": 86,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -291,7 +315,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 90,
+      "page": 92,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -309,7 +333,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 94,
+      "page": 96,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -335,7 +359,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 98,
+      "page": 100,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -344,7 +368,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 100,
+      "page": 102,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -786,6 +810,76 @@
       "url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/1ee90fe7a1193170f59c69f67efd7c32da777b1f/flow/platforms/sky130hd",
       "used_in": [
         "tools"
+      ],
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ecos-talk",
+      "title": "ECOS: An RTL-to-Chip Design Solution with Open-Source EDA, IP, and PDKs",
+      "org": "Biwei Xie",
+      "url": "https://speakerdeck.com/takasumasakazu/ecos-ysyx-shenzhen-meetup-20261111-english-v1-dot-0",
+      "used_in": [
+        "ecos-team"
+      ],
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ecos-home",
+      "title": "ECOS Open Silicon",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects",
+      "used_in": [
+        "ecos-team"
+      ],
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ecos-ecc",
+      "title": "ECOS Chip Compiler",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecc",
+      "used_in": [
+        "ecos-team"
+      ],
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ecos-ieda",
+      "title": "iEDA",
+      "org": "iEDA Project",
+      "url": "https://ieda.oscc.cc/en/",
+      "used_in": [
+        "ecos-team"
+      ],
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ecos-retro",
+      "title": "retroSoC",
+      "org": "retroSoC",
+      "url": "https://github.com/retroSoC/retroSoC",
+      "used_in": [
+        "ecos-team"
+      ],
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ecos-pdk",
+      "title": "ICsprout55 PDK",
+      "org": "ICsprout55",
+      "url": "https://github.com/openecos-projects/icsprout55-pdk",
+      "used_in": [
+        "ecos-team"
+      ],
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "ecos-osoc",
+      "title": "One Student One Chip",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.org/en/",
+      "used_in": [
+        "ecos-team"
       ],
       "accessed": "2026-12-18"
     }

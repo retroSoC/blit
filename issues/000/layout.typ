@@ -16,6 +16,7 @@
 
 
 #let stories = issue.articles.filter(x => x.at("in_toc", default: false))
+#let founders = item("ecos-team")
 #let find-art(id) = credit.find(a => a.id == id)
 #let supplement = {
   let spec = json("articles/retrosoc/spotlight.json")
@@ -23,7 +24,7 @@
   spec.chapters = item("retrosoc").chapters
   spec
 }
-// The two editions differ only in where they read the original die image.
+// Only the optional local proof substitutes the original cover image.
 #let cover-art = (die: if proof { "private-die" } else { "ecos-chip-layout" })
 #let robot-credit(body) = link(find-art("robot-outline").reference_url, body)
 #let cover-owner = find-art(cover-art.die).credit_text

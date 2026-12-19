@@ -2,17 +2,17 @@
 
 ## M4 — Issue 000 inaugural special edition
 
-Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Commercial-profiles-100.md)
+Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Founders-102.md)
 undated until the editorial desk agrees a freeze date.
 
 ### M4.1–M4.5 — Outstanding reviews and evidence
 
 - [ ] Check small labels, credits and navigation with an editor in the
-      102-page local rehearsal. Recheck spreads affected by subsequent edits.
+      104-page local rehearsal. Recheck spreads affected by subsequent edits.
 - [ ] Obtain the die identity, revision, publication scope and separate ECOS
       engineer confirmations or matching design records for PLL, RAM MACROS,
       STANDARD CELLS and PAD RING. Record the evidence before release.
-- [ ] Confirm the founding account, collective byline, submission and corrections
+- [ ] Confirm the remaining bylines and the submission and corrections
       channels. Obtain consent for individual credits and record technical
       reviewers separately for each manuscript.
 - [ ] Request board revision, reverse view, schematic, interface and power
