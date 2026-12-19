@@ -3,6 +3,12 @@
 First prepared 2026-12-15. Updated for the 2026-12-19 proof. These references support implementation and licensing
 decisions; they do not indicate that the magazine has been built or published.
 
+## Editorial reporting
+
+Start with the [In Brief watchlist and workflow](IN-BRIEF.md). The
+[December selection record](reviews/In-Brief-000.md) separates discovery
+posts, primary reporting and image permissions for the four-page news section.
+
 ## Typst
 
 - Open-source CLI and current stable download:

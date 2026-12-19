@@ -25,7 +25,7 @@ class FoundersProof(TestCase):
 
     def test_public_spreads_and_navigation(self):
         check_plan(self.issue)
-        self.assertEqual(self.issue["expected_pages"], 128)
+        self.assertEqual(self.issue["expected_pages"], 130)
         rows = self.issue["articles"]
         self.assertEqual([a["id"] for a in rows[2:6]], ["founding", "people", "ecos-team", "briefs"])
         self.assertEqual((self.team["page"], self.team["pages"], rows[5]["page"]), (8, 4, 12))
@@ -34,7 +34,7 @@ class FoundersProof(TestCase):
         self.assertEqual(len(marks), 37)
         self.assertEqual(marks[4:6], [("Founders / ECOS Team", 8), ("Founders / The Chip Wall", 10)])
         self.assertEqual(planned_links(self.issue),
-                         [14, 4, 6, 8, 12, 14, 22, 22, 28, 40, 46, 54, 56, 58, 64, 70, 76, 82, 90, 96, 126])
+                         [16, 4, 6, 8, 12, 16, 24, 24, 30, 42, 48, 56, 58, 60, 66, 72, 78, 84, 92, 98, 128])
         self.assertEqual(self.issue["authors"][0]["credit"], "Blit Editorial Team")
         bylines = {a["id"]: a["credit"] for a in self.issue["authors"]}
         self.assertEqual(bylines[self.team["author"]], "ECOS Team")

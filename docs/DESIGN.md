@@ -38,8 +38,8 @@ from the upper left of the unmodified image.
 
 These labels follow editorial identification. The supplied PNG alone
 cannot establish physical connectivity or confirm macro functions.
-Crop the same ECOS plate on pages 14–19. Keep the independent metal
-lesson on page 20 and the sky130hd evidence on pages 64–69 distinct.
+Crop the same ECOS plate on pages 16–21. Keep the independent metal
+lesson on page 22 and the sky130hd evidence on pages 66–71 distinct.
 
 Set the one-line headline in 64 pt Barlow Semi Condensed Black. Reduce
 the point size proportionally for longer rehearsal headlines. Link the
@@ -76,7 +76,7 @@ link the robot photograph from the colophon.
   diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair from 2–3 through 126–127. Page 128 stands alone. Read each page from top to bottom, left to
+  alone. Pair from 2–3 through 128–129. Page 130 stands alone. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
@@ -89,7 +89,7 @@ title, rhythm and hierarchy even when the section label is covered.
 
 | Department | Display and color | Structure |
 | --- | --- | --- |
-| In Brief | Compressed Barlow, red rules | One lead, two side stories and three news columns |
+| In Brief | Compressed Barlow, red rules | Two illustrated leads and six shorter reports across two spreads |
 | Cover Story | Anton, black, lime and cyan | Full layout facing a crop, then a landmark per page |
 | Classroom | Kodchasan Bold, teal and orange | Chapter number, dots, map sequence and exercise |
 | Tool Bench | Bungee, charcoal and yellow | Routed geometry, bright station bars and file labels |
@@ -115,7 +115,7 @@ gutter, palette, fonts, type sizes, section line and outside folios.
 
 The cover's optical sizing, feature detail windows and diagram geometry stay
 local. A new picture needs a new crop decision. In the [editing rehearsal](PRODUCTION.md#editorial-rehearsal)
-the full 16:9 drawing spans the frame. Page 15 enlarges two windows from the
+the full 16:9 drawing spans the frame. Page 17 enlarges two windows from the
 same vector. Explicitly scale both dimensions in a clipped window so the
 frame cannot shrink the source image. Keep cropping away from body text.
 
@@ -153,10 +153,20 @@ scale. Set their explanatory columns toward the gutter. Use purple for
 embedded systems and gold for professional concepts. Preserve all source
 marks, qualification notes, linked credits and the original proportions.
 
+## In Brief
+
+Pages 12 and 14 lead with a practical question. Keep the complete university
+photograph at 100 mm and pair it with the three-step diagram. On 14 align the
+two board details and keep the configuration line selectable with straight
+quotes. The red folios jump to the actual board stories. Pages 13 and 15
+use three dated rows with the illustrated column on opposite sides.
+Keep the source links, illustration labels and cutoff readable at page size.
+See the [news desk guide](IN-BRIEF.md) for reporting and credit checks.
+
 ## Blit Picks 2026
 
 Give the annual guide one index row and 15 bookmarks. Keep all eight regular
-departments. On page 96 the 55 × 9.5 mm recommendation badge starts at
+departments. On page 98 the 55 × 9.5 mm recommendation badge starts at
 (12 mm, 17 mm). Keep the lettering, the upper margin and the photo credits clear.
 Use the photographed edges to align five boards and the RP2350A on horizontal
 and vertical axes. Calibrate the PCB or package body to 1.10×. Include ports
@@ -164,7 +174,7 @@ in the 5 ± 0.3 mm gaps. Correct camera roll with rotation alone. Keep the
 smallest effective density at or above 300 ppi.
 
 Put the three RP2350 boards together. The two SparkFun photographs illustrate
-scale only. Retain the badge on pages 98–123 and omit it on the guide and
+scale only. Retain the badge on pages 100–125 and omit it on the guide and
 selector leaves. Give each board its own palette. Read the specifications,
 project prompts and comparison rows from the same chapter records.
 
@@ -180,23 +190,23 @@ Use a 0.5 pt black outline on light pages. It marks an
 editorial selection. Keep the independence and sponsorship statements
 visible in `profile-foot` on every leaf.
 
-- On 98–99 and 100–101, pair black (`#080B09`) and lime (`#B5E600`)
+- On 100–101 and 102–103, pair black (`#080B09`) and lime (`#B5E600`)
   with Anton model names. Each left page pairs the package rendering
   and reflection with a product title. Preserve the full K3 carrier
   photograph and V100 count key. Use matching 140 mm white-backed
   diagram panels at right. Keep the K3x series designation.
-- On 102–105, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
+- On 104–107, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
   C950 banner spans the trim. The architecture figure is 128 mm wide.
   Place the eight-wide decode illustration and worked example on the
   following leaf. Keep the comparison and TH1520 photograph together.
-- On 106–109, place the Espressif evaluation boards against charcoal and
+- On 108–111, place the Espressif evaluation boards against charcoal and
   red. Pair each board with a warm white explanation of a data path.
   Keep module and package labels distinct. Identify the simplified
   illustrations as Blit artwork. Carry the red into the ESP-Mosaico
-  spread on 122–123. Keep the board revision and feedback together.
+  spread on 124–125. Keep the board revision and feedback together.
 - Link every picture caption to its official source and distinguish the
   manufacturer's illustration from a measured device. Scan the QR codes
-  on 101, 105 and 109 in both the PDF and single-page previews.
+  on 103, 107 and 111 in both the PDF and single-page previews.
 
 ## Front and back matter
 

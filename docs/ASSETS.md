@@ -78,7 +78,7 @@ and the download is an individual attachment under that exact tag in
 accepts a single redirect to `release-assets.githubusercontent.com`.
 Size and digest checks apply before installing any new file.
 
-Issue 000 pins 64 first-party exports across four releases. The 13
+Issue 000 pins 64 first-party exports across four releases. The 36
 third-party inputs follow the [reviewed host and path rules](PRODUCTION.md#public-third-party-assets)
 and retain the 16 MiB limit.
 
@@ -217,4 +217,4 @@ temporary checkout. It must fail if either release is unavailable. It restores
 the first version into a third checkout without networking and checks the
 page pixels. The ordinary PR workflow runs the local exercise, which cannot
 substitute for anonymous hosted verification. Neither mode changes Issue 000
-or adds files to its 194-file package.
+or adds files to its 197-file package.

@@ -373,7 +373,8 @@
       "credit_text": "SpacemiT docs-ros",
       "used_in": [
         "spacemit",
-        "credits"
+        "credits",
+        "briefs"
       ],
       "rights_status": "cleared",
       "repository_and_pdf": true,
@@ -2489,7 +2490,8 @@
       "modifications": "Full view or proportional detail. No redrawing.",
       "credit_text": "SpacemiT",
       "used_in": [
-        "boards"
+        "boards",
+        "briefs"
       ],
       "rights_status": "cleared",
       "repository_and_pdf": true,
@@ -2499,7 +2501,9 @@
       "dimensions": [
         1660,
         767
-      ]
+      ],
+      "pixel_width": 1660,
+      "pixel_height": 767
     },
     {
       "id": "pick-k-poweron",
@@ -2701,7 +2705,8 @@
       "modifications": "Editorial contour mask or proportional detail, rotation and placement. Native pixels retained.",
       "credit_text": "SpacemiT",
       "used_in": [
-        "boards"
+        "boards",
+        "briefs"
       ],
       "rights_status": "cleared",
       "repository_and_pdf": true,
@@ -3370,6 +3375,151 @@
       ],
       "rights_status": "cleared",
       "sha256": "2b4ce770e3a930de57f14c4de558ab389e2bfad0f5a406e336f81e5caf23c1a5"
+    },
+    {
+      "id": "brief-usp",
+      "title": "Poodle Toy prototype at the MakerUSP traffic light and gate exercise",
+      "creator": "Daniela Gonçalves",
+      "credit_text": "Daniela Gonçalves / USP Imagens / Jornal da USP",
+      "path": "issues/000/assets/briefs/web/poodle-toy.jpg",
+      "used_in": [
+        "briefs"
+      ],
+      "license": "Reproduction with attribution",
+      "permission": "The usage notice beneath the article allows reproduction with credit to the publication, photographer and USP Imagens.",
+      "source_url": "https://jornal.usp.br/universidade/placa-de-programacao-desenvolvida-na-usp-com-tecnologia-nacional-pode-ter-aplicacao-industrial-e-educacional/",
+      "license_url": "https://jornal.usp.br/universidade/placa-de-programacao-desenvolvida-na-usp-com-tecnologia-nacional-pode-ter-aplicacao-industrial-e-educacional/",
+      "accessed": "2026-12-19",
+      "download_url": "https://jornal.usp.br/wp-content/uploads/2026/12/20261207_00_placa_programacao_poodletoy_usp.jpg",
+      "sha256": "c9a8fe8b2a5f8fe5f64b5c263d084ee83754ea56b43e269b99a3eee9d8399575",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "size_bytes": 64655,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Complete photograph, proportional scaling only. Original colors and framing."
+    },
+    {
+      "id": "brief-bench",
+      "title": "A teaching sequence for moving firmware from a build to a working gate",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "path": "issues/000/assets/briefs/bench.svg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "9959b37d073a385ee3089e18bf312c18820ab202ed734341af834a603e844929",
+      "used_in": [
+        "briefs"
+      ],
+      "rights_status": "cleared",
+      "modifications": "Original explanatory vector illustration based on the linked editorial sources."
+    },
+    {
+      "id": "brief-ip",
+      "title": "ISOLDE inventory and one example of a processor extension path",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "path": "issues/000/assets/briefs/ip.svg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "7b7c829f030842c7fb05b4c5ad32612fc822497749400a63689728029784c4a6",
+      "used_in": [
+        "briefs"
+      ],
+      "rights_status": "cleared",
+      "modifications": "Original explanatory vector illustration based on the linked editorial sources."
+    },
+    {
+      "id": "brief-tiles",
+      "title": "135 submissions counted as equal marks, not die area",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "path": "issues/000/assets/briefs/tiles.svg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "ceb78f92e6bd010e579231833749ade9d5b086914cee34e3c571f3b252620845",
+      "used_in": [
+        "briefs"
+      ],
+      "rights_status": "cleared",
+      "modifications": "Original explanatory vector illustration based on the linked editorial sources."
+    },
+    {
+      "id": "brief-review",
+      "title": "From frozen text through public review to a separate ratification decision",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "path": "issues/000/assets/briefs/review.svg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "dbc7c0adf2e10ad9a8f7eba21b3d55a4b9cb0940760d618a6b9ca55a79f48c65",
+      "used_in": [
+        "briefs"
+      ],
+      "rights_status": "cleared",
+      "modifications": "Original explanatory vector illustration based on the linked editorial sources."
+    },
+    {
+      "id": "brief-tune",
+      "title": "A Yocto machine and tune feed a package build that must be tested",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "path": "issues/000/assets/briefs/tune.svg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "c95d27755a7c53c38b2efdd7521254eacdf9763ee6bc7ee68173c879034657f3",
+      "used_in": [
+        "briefs"
+      ],
+      "rights_status": "cleared",
+      "modifications": "Original explanatory vector illustration based on the linked editorial sources."
+    },
+    {
+      "id": "brief-virtual",
+      "title": "Two kinds of QEMU support, a machine and individual peripheral models",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "path": "issues/000/assets/briefs/virtual.svg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "6c4d902ecca9e9c1c79c63157ca9e955d9090930d78812a25b1d9bdd2bb3f88f",
+      "used_in": [
+        "briefs"
+      ],
+      "rights_status": "cleared",
+      "modifications": "Original explanatory vector illustration based on the linked editorial sources."
+    },
+    {
+      "id": "brief-arc",
+      "title": "Review a curved PCB trace against the plotted fabrication geometry",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "path": "issues/000/assets/briefs/arc.svg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "e88835aadab79f8fd1efc0a83b64aab686e2cedee130a3e7ade851f4b6654553",
+      "used_in": [
+        "briefs"
+      ],
+      "rights_status": "cleared",
+      "modifications": "Original explanatory vector illustration based on the linked editorial sources."
+    },
+    {
+      "id": "brief-branch",
+      "title": "Branch coverage illustrated with an enable decision",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit",
+      "path": "issues/000/assets/briefs/branch.svg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "3729f145c4e5b20c4e31d7ac18438d21383ddb946ae0f6cf34af6dfc052bdf97",
+      "used_in": [
+        "briefs"
+      ],
+      "rights_status": "cleared",
+      "modifications": "Original explanatory vector illustration based on the linked editorial sources."
     }
   ]
 }

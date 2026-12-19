@@ -1,8 +1,10 @@
 # Blit 000 · Inside the Chip
 
-This [128-page editorial proof](../../docs/reviews/Espressif-128.md) develops
+This [130-page editorial proof](../../docs/reviews/In-Brief-000.md) develops
 the planned inaugural special. Publication still requires verification and
-approval. The [122-page proof](../../docs/reviews/Team-Contributors-122.md)
+approval. The [128-page proof](../../docs/reviews/Espressif-128.md) remains at
+[2d6c9a8](https://github.com/retroSoC/blit/tree/2d6c9a8e1b6c4b3856cf1bbc319168c0d762084c).
+The [122-page proof](../../docs/reviews/Team-Contributors-122.md)
 remains at [a566e71](https://github.com/retroSoC/blit/tree/a566e7165ae16d1389c21d94f35687d12aad63d6).
 The [120-page proof](../../docs/reviews/Blit-Picks-120.md) remains at
 [ce0071e](https://github.com/retroSoC/blit/tree/ce0071ec002abecc71292096d5703a3ca58039cd).
@@ -40,24 +42,24 @@ Keep a single manuscript per entry.
 | 06–07 | [Team & Contributors](articles/people.typ) | Editor portraits, fictional layout samples and an English submission guide |
 | 08–09 | [ECOS Team](articles/ecos-team.typ) | The founders, ECOS2507 and the community shuttle |
 | 10–11 | [The Chip Wall](articles/ecos-team.typ) | Nine student layouts, four collaborations and eight ECC tape-outs |
-| 12–13 | [In Brief](articles/briefs.typ) | Six dated reports with source links |
-| 14–21 | [Cover Story](articles/layout.typ) | ECOS image, four landmarks and a separate metal-layer lesson |
-| 22–57 | [Product Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
-| 58–63 | [Classroom](articles/classroom.typ) | A* path search and a weighted two-layer exercise |
-| 64–69 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
-| 70–75 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
-| 76–81 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
-| 82–89 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
-| 90–95 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
-| 96–97 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
-| 98–101 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
-| 102–105 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
-| 106–109 | [Espressif](articles/espressif.typ) | ESP32-P4 imaging and ESP32-S31 radio and peripheral paths |
-| 110–121 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
-| 122–123 | [ESP-Mosaico](articles/esp-mosaico.typ) | Board tour and a three-gesture BMI270 project |
-| 124–125 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
-| 126–127 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
-| 128 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
+| 12–15 | [In Brief](articles/briefs.typ) | Puppy and Yocto features, six dispatches and eight illustrations |
+| 16–23 | [Cover Story](articles/layout.typ) | ECOS image, four landmarks and a separate metal-layer lesson |
+| 24–59 | [Product Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
+| 60–65 | [Classroom](articles/classroom.typ) | A* path search and a weighted two-layer exercise |
+| 66–71 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
+| 72–77 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
+| 78–83 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
+| 84–91 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
+| 92–97 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
+| 98–99 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
+| 100–103 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
+| 104–107 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
+| 108–111 | [Espressif](articles/espressif.typ) | ESP32-P4 imaging and ESP32-S31 radio and peripheral paths |
+| 112–123 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
+| 124–125 | [ESP-Mosaico](articles/esp-mosaico.typ) | Board tour and a three-gesture BMI270 project |
+| 126–127 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
+| 128–129 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
+| 130 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
 
 The [physical design record](../../examples/rtl-to-gds/README.md) distinguishes
 the sky130hd run from the ECOS image. Run `python examples/face/face.py --play`
@@ -102,11 +104,19 @@ upstream license, notices and applicable third-party terms. After a
 verified default build, run `python scripts/spotlight_review.py --json`
 to extract the article and a full-size figure companion for inspection.
 
+## In Brief
+
+The [news desk handbook](../../docs/IN-BRIEF.md) gives the reporting workflow.
+The [selection record](../../docs/reviews/In-Brief-000.md) tracks 30 leads,
+including LinkedIn and X discovery links. Pages 12–15 cite the underlying
+sources. Run `python scripts/briefs_review.py --json` after verification for
+the four-page handout, photo credits and working board references.
+
 ## Blit Picks 2026
 
 The guide has one contents entry. Its [shared layouts](picks.typ) use the
 board chapter data in [issue.json](issue.json). The two SparkFun products
-on page 96 illustrate scale only. The recommendation list has ten boards, including four two-page tours.
+on page 98 illustrate scale only. The recommendation list has ten boards, including four two-page tours.
 Keep official product claims separate from dated community test results.
 See the [photo workflow](../../docs/PRODUCTION.md#annual-guide-photographs).
 

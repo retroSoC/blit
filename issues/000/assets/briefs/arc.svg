@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="455" viewBox="0 0 560 455">
+<title>Review a curved PCB trace against the plotted fabrication geometry</title>
+<rect x="0" y="0" width="560" height="455" rx="0" fill="#f6f4ef" stroke="none" stroke-width="0"/>
+<path d="M28 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M140 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M168 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M196 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M224 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M252 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M280 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M308 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M336 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M364 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M392 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M420 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M448 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M476 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M504 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M532 82v270" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 86h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 114h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 142h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 170h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 198h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 226h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 254h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 282h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 310h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 338h528" fill="none" stroke="#dedbd6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="50" font-family="Barlow" text-anchor="start" font-weight="700" font-size="35" fill="#19191e">PCB</text>
+<text x="534" y="50" font-family="Barlow" text-anchor="end" font-weight="700" font-size="35" fill="#19191e">GERBER</text>
+<path d="M55 284V205a79 79 0 0 1 79-79h71" fill="none" stroke="#275775" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55" cy="290" r="25" fill="#ffffff" stroke="#275775" stroke-width="13"/>
+<circle cx="55" cy="290" r="9" fill="#19191e" stroke="#19191e" stroke-width="0"/>
+<circle cx="208" cy="126" r="25" fill="#ffffff" stroke="#275775" stroke-width="13"/>
+<circle cx="208" cy="126" r="9" fill="#19191e" stroke="#19191e" stroke-width="0"/>
+<path d="M365 284V205a79 79 0 0 1 79-79h71" fill="none" stroke="#275775" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="365" cy="290" r="25" fill="#ffffff" stroke="#275775" stroke-width="13"/>
+<circle cx="365" cy="290" r="9" fill="#19191e" stroke="#19191e" stroke-width="0"/>
+<circle cx="518" cy="126" r="25" fill="#ffffff" stroke="#275775" stroke-width="13"/>
+<circle cx="518" cy="126" r="9" fill="#19191e" stroke="#19191e" stroke-width="0"/>
+<path d="M237 218h81m-11 -11l11 11 -11 11" fill="none" stroke="#d93636" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="397" cy="174" r="66" fill="none" stroke="#d93636" stroke-width="8"/>
+<path d="M442 220l61 69" fill="none" stroke="#d93636" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="280" y="422" font-family="Barlow" text-anchor="middle" font-weight="700" font-size="32" fill="#19191e">CHECK THE CURVE</text>
+</svg>

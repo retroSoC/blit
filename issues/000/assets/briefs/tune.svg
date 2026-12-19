@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="205" viewBox="0 0 1360 205">
+<title>A Yocto machine and tune feed a package build that must be tested</title>
+<rect x="0" y="0" width="1360" height="205" rx="0" fill="#19191e" stroke="none" stroke-width="0"/>
+<text x="26" y="52" font-family="Barlow" text-anchor="start" font-weight="700" font-size="33" fill="#f79d79">BOARD</text>
+<text x="26" y="111" font-family="Barlow" text-anchor="start" font-weight="700" font-size="35" fill="#ffffff">Pick a matching</text>
+<text x="26" y="154" font-family="Barlow" text-anchor="start" font-weight="400" font-size="35" fill="#ffffff">machine and BSP.</text>
+<path d="M279 43h45m-11 -11l11 11 -11 11" fill="none" stroke="#f79d79" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="366" y="52" font-family="Barlow" text-anchor="start" font-weight="700" font-size="33" fill="#f79d79">TUNE</text>
+<text x="366" y="111" font-family="Barlow" text-anchor="start" font-weight="700" font-size="35" fill="#ffffff">Check the profile</text>
+<text x="366" y="154" font-family="Barlow" text-anchor="start" font-weight="400" font-size="35" fill="#ffffff">and extensions.</text>
+<path d="M619 43h45m-11 -11l11 11 -11 11" fill="none" stroke="#f79d79" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="706" y="52" font-family="Barlow" text-anchor="start" font-weight="700" font-size="33" fill="#f79d79">PACKAGES</text>
+<text x="706" y="111" font-family="Barlow" text-anchor="start" font-weight="700" font-size="35" fill="#ffffff">Build the image</text>
+<text x="706" y="154" font-family="Barlow" text-anchor="start" font-weight="400" font-size="35" fill="#ffffff">for that target.</text>
+<path d="M959 43h45m-11 -11l11 11 -11 11" fill="none" stroke="#f79d79" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1046" y="52" font-family="Barlow" text-anchor="start" font-weight="700" font-size="33" fill="#f79d79">TEST</text>
+<text x="1046" y="111" font-family="Barlow" text-anchor="start" font-weight="700" font-size="35" fill="#ffffff">Boot and run a</text>
+<text x="1046" y="154" font-family="Barlow" text-anchor="start" font-weight="400" font-size="35" fill="#ffffff">known workload.</text>
+</svg>

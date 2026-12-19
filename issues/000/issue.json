@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 128,
+  "expected_pages": 130,
   "publication_date": null,
   "authors": [
     {
@@ -177,24 +177,26 @@
       "id": "briefs",
       "file": "articles/briefs.typ",
       "page": 12,
-      "pages": 2,
+      "pages": 4,
       "title": "Open Silicon Roundup",
       "section": "In Brief",
       "template": "briefs",
       "topics": [
         "news",
-        "standards"
+        "RISC-V",
+        "embedded",
+        "EDA"
       ],
       "in_toc": true,
       "author": "editors",
-      "deck": "Six dated dispatches from silicon to robot software.",
+      "deck": "Eight dispatches from a working gate to a Linux build.",
       "stage": "draft",
       "technical_review": null
     },
     {
       "id": "layout",
       "file": "articles/layout.typ",
-      "page": 14,
+      "page": 16,
       "pages": 8,
       "title": "Inside the Chip",
       "section": "Cover Story",
@@ -227,7 +229,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 22,
+      "page": 24,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -266,7 +268,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 58,
+      "page": 60,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -289,7 +291,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 64,
+      "page": 66,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -313,7 +315,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 70,
+      "page": 72,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -334,7 +336,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 76,
+      "page": 78,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -360,7 +362,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 82,
+      "page": 84,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -378,7 +380,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 90,
+      "page": 92,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -412,7 +414,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 96,
+      "page": 98,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -422,7 +424,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 98,
+      "page": 100,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -440,7 +442,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 102,
+      "page": 104,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -458,7 +460,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 106,
+      "page": 108,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -810,7 +812,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 110
+      "page": 112
     },
     {
       "id": "selector",
@@ -828,7 +830,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 124
+      "page": 126
     },
     {
       "id": "credits",
@@ -841,7 +843,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 126,
+      "page": 128,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -850,7 +852,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 128,
+      "page": 130,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -928,28 +930,6 @@
         "layout"
       ],
       "accessed": "2026-12-16"
-    },
-    {
-      "id": "ship",
-      "title": "Production silicon",
-      "org": "Google Open Source",
-      "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html",
-      "used_in": [
-        "briefs"
-      ],
-      "accessed": "2026-12-16",
-      "date": "2026-03-04"
-    },
-    {
-      "id": "iso",
-      "title": "ISA standards",
-      "org": "RISC-V International",
-      "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/",
-      "used_in": [
-        "briefs"
-      ],
-      "accessed": "2026-12-16",
-      "date": "2026-12-11"
     },
     {
       "id": "iv13",
@@ -1230,50 +1210,6 @@
       "used_in": [
         "xuantie"
       ]
-    },
-    {
-      "id": "news-yosys",
-      "title": "yosys v0.72",
-      "org": "YosysHQ",
-      "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.72",
-      "used_in": [
-        "briefs"
-      ],
-      "accessed": "2026-12-18",
-      "date": "2026-12-15"
-    },
-    {
-      "id": "news-lerobot",
-      "title": "lerobot v0.7.1",
-      "org": "huggingface",
-      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
-      "used_in": [
-        "briefs"
-      ],
-      "accessed": "2026-12-18",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "news-ihp-open-pdk",
-      "title": "IHP-Open-PDK v.0.4.0",
-      "org": "IHP-GmbH",
-      "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/releases/tag/v.0.4.0",
-      "used_in": [
-        "briefs"
-      ],
-      "accessed": "2026-12-18",
-      "date": "2026-11-19"
-    },
-    {
-      "id": "news-librelane",
-      "title": "librelane 3.1.0rc1",
-      "org": "librelane",
-      "url": "https://github.com/librelane/librelane/releases/tag/3.1.0rc1",
-      "used_in": [
-        "briefs"
-      ],
-      "accessed": "2026-12-18",
-      "date": "2026-12-07"
     },
     {
       "id": "orfs",
@@ -1888,6 +1824,149 @@
       "used_in": [
         "boards"
       ]
+    },
+    {
+      "id": "brief-video",
+      "title": "Puppy and Zephyr workshop recording",
+      "org": "RISC-V International",
+      "url": "https://www.youtube.com/watch?v=Sud_Ap4_adA",
+      "date": "2026-12-16",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-usp",
+      "title": "Poodle Toy at MakerUSP",
+      "org": "Jornal da USP",
+      "url": "https://jornal.usp.br/universidade/placa-de-programacao-desenvolvida-na-usp-com-tecnologia-nacional-pode-ter-aplicacao-industrial-e-educacional/",
+      "date": "2026-12-14",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-flow",
+      "title": "Zephyr workflow",
+      "org": "RISC-V International",
+      "url": "https://www.youtube.com/watch?v=Sud_Ap4_adA&t=485s",
+      "date": "2026-12-16",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-hello",
+      "title": "Hello World",
+      "org": "RISC-V International",
+      "url": "https://www.youtube.com/watch?v=Sud_Ap4_adA&t=601s",
+      "date": "2026-12-16",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-lab",
+      "title": "Sensors and actuators",
+      "org": "RISC-V International",
+      "url": "https://www.youtube.com/watch?v=Sud_Ap4_adA&t=3130s",
+      "date": "2026-12-16",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-isolde",
+      "title": "End-of-project report",
+      "org": "ISOLDE",
+      "url": "https://www.isolde-project.eu/isolde-project-concludes-delivering-massive-leap-european-open-source-risc-v-technology-and-semicond",
+      "date": "2026-12-14",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-tape",
+      "title": "TTGF26g submission deadline",
+      "org": "Tiny Tapeout",
+      "url": "https://tinytapeout.com/chips/",
+      "date": "2026-12-11",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-map",
+      "title": "TTGF26g project map",
+      "org": "Tiny Tapeout",
+      "url": "https://tinytapeout.com/chips/ttgf26g/",
+      "date": "2026-12-11",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-model",
+      "title": "RISC-V Security Model v0.9.3 review deadline",
+      "org": "RISC-V International",
+      "url": "https://lists.riscv.org/g/tech-announce/topic/public_review_for_the_risc_v/121898660",
+      "date": "2026-11-25",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-yocto",
+      "title": "RISE and the Yocto Project",
+      "org": "Yocto Project",
+      "url": "https://www.yoctoproject.org/blog/2026/12/16/rise-and-yocto-rva23-and-beyond/",
+      "date": "2026-12-16",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-qemu",
+      "title": "QEMU 11.2.0 release",
+      "org": "QEMU",
+      "url": "https://www.qemu.org/2026/12/18/qemu-11-2-0/",
+      "date": "2026-12-18",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-kicad",
+      "title": "KiCad 10.0.9 release",
+      "org": "KiCad",
+      "url": "https://www.kicad.org/blog/2026/12/KiCad-10.0.9-Release/",
+      "date": "2026-12-12",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
+    },
+    {
+      "id": "brief-vlt",
+      "title": "Verilator 5.054 announcement",
+      "org": "Verilator",
+      "url": "https://github.com/verilator/verilator-announce/issues/86",
+      "date": "2026-11-01",
+      "accessed": "2026-12-19",
+      "used_in": [
+        "briefs"
+      ]
     }
   ],
   "editorial_license": "CC-BY-4.0",
@@ -1896,7 +1975,7 @@
   "editorial": {
     "stage": "draft",
     "planning_window": "2027-Q1",
-    "news_as_of": "2026-12-18",
+    "news_as_of": "2026-12-19",
     "corrections": "https://github.com/retroSoC/blit/issues",
     "contribute": "https://github.com/retroSoC/blit/blob/main/CONTRIBUTING.md",
     "cover_verification": {

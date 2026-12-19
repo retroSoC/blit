@@ -47,6 +47,11 @@ class AnnualPicks(TestCase):
     def test_previous_nine_board_guide(self):
         # The comparison tool applies the current validator to the 122-page base.
         rows = self.issue["articles"]
+        # Recreate the 128-page guide before testing the nine-board predecessor.
+        briefs = next(a for a in rows if a["id"] == "briefs")
+        briefs["pages"] -= 2
+        for a in rows[rows.index(briefs)+1:]:
+            a["page"] -= 2
         rows[-8].pop("profiles")
         self.assertEqual(rows.pop(-5)["id"], "espressif")
         boards = rows[-4]
