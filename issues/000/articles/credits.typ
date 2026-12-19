@@ -17,13 +17,17 @@
     #label([Inaugural special   /   #issue.brand #issue.id],color:black,size:11pt)
     #v(1.8mm)
     #display(23pt,editorial,color:black)
+    #if proof [
+      #v(1mm)
+      #label([Local preview   /   Not for distribution], color:black, size:9pt)
+    ]
     #v(1.4mm)
     #text(size:10.5pt)[Open Silicon Monthly   /   English   /   Free PDF   /   #issue.expected_pages pages]
   ]
   #v(3mm)
   #pair([
     #capline([Editorial responsibility])
-    The collective byline covers the reporting, teaching text, layouts and examples in this edition. AI tools assisted drafting, programming and page composition. Project credits identify the sources of artwork and technical records. They imply no endorsement.
+    #jump(founders,strong[ECOS Team]) founded Blit and wrote the founders’ spread. The Blit Editorial Team is responsible for the remaining articles, layouts and examples. AI tools assisted drafting, programming and page composition. Project credits imply no endorsement.
 
     #capline([Technical review])
     #if issue.status=="reviewed" [
@@ -87,6 +91,8 @@
       v(2.1mm)
     }
     #small[The Pico, Poppy and TH1520 crops retain their respective ShareAlike terms. The PDF carries the original Apache notice for the K3 carrier photo. Follow each product link for the technical source.]
+    #capline([Founders gallery])
+    #small[#link(find-art("team-shuttle").source_url,strong[ECOS Team]) supplied four layouts for the founders’ spread, including an external collaboration. Rights remain with their respective owners. The Blit CC BY grant excludes these images.]
   ])
   #v(1fr)
   #press-line([Three images, three kinds of evidence],[

@@ -1,6 +1,6 @@
 # Sources and verification scope
 
-First prepared 2026-12-15. Updated for the 2026-12-18 proof. These references support implementation and licensing
+First prepared 2026-12-15. Updated for the 2026-12-19 proof. These references support implementation and licensing
 decisions; they do not indicate that the magazine has been built or published.
 
 ## Typst
@@ -70,5 +70,5 @@ covers permission boundaries. For repository-local workflows see the
   No reference magazine or extracted photograph is part of these sources.
 - [EDA reproduction](../examples/rtl-to-gds/README.md) documents the exact
   flow, sources and constraints behind the measured divider geometry.
-- [Editorial proof record](reviews/Commercial-profiles-100.md) distinguishes local
+- [Editorial proof record](reviews/Founders-102.md) distinguishes local
   verification from outstanding technical approval.
