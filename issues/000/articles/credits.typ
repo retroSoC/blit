@@ -40,7 +40,7 @@
   ],[
     #capline([Software and evidence])
     #link(issue.repository,strong[github.com/retroSoC/blit]) \
-    Source   /   #code("c6cc57d + local edit") \
+    Source   /   #code(rev) \
     Typeset with Typst #read("/.typst-version").trim().
 
     #code[examples/pathfinding/] holds the two search exercises. #code[examples/blink/] contains the divider and failure probe. For the hardware flow see #code[examples/rtl-to-gds/]. The face demo runs from #code[examples/face/].

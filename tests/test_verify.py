@@ -174,8 +174,11 @@ class Integration(unittest.TestCase):
         records = {a["id"]: a for a in assets}
         # Check repeated crops too. One mention in the colophon is insufficient.
         cover = ["ecos-chip-layout", "ecos-board", "ecos-robot", "ecos-pixel-art"]
-        inputs = json.loads((self.repo / "build/000/isolated/build-info.json").read_text(
-            encoding="utf-8"))["inputs"]
+        build = json.loads((self.repo / "build/000/isolated/build-info.json").read_text(encoding="utf-8"))
+        inputs = build["inputs"]
+        revision = next(arg.removeprefix("revision=") for arg in build["commands"][0]["argv"]
+                        if arg.startswith("revision="))
+        self.assertIn(f"Source / {revision}", " ".join(pdf.pages[-3].extract_text().split()))
         team = ["team-shuttle", "team-student", "team-collaboration", "team-compiler"]
         articles = json.loads((root / "issue.json").read_text(encoding="utf-8"))["articles"]
         groups = next(row for row in articles if row["id"] == "ecos-team")["collections"]
