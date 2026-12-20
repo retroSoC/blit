@@ -31,7 +31,7 @@ def render_spread(folder, start, info):
     require(result.returncode == 0 and not result.stderr, result.stderr)
     path = folder / f"{start:02}-{start+1:02}-300ppi.png"
     with Image.open(folder / f"team-{start}.png") as left, Image.open(folder / f"team-{start+1}.png") as right:
-        require(left.size == right.size, "Mismatched founders leaves")
+        require(left.size == right.size, "Mismatched facing pages")
         pair = Image.new("RGB", (2 * left.width, left.height))
         pair.paste(left)
         pair.paste(right, (left.width, 0))

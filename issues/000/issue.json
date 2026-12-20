@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 132,
+  "expected_pages": 148,
   "publication_date": null,
   "authors": [
     {
@@ -176,7 +176,7 @@
     {
       "id": "briefs",
       "file": "articles/briefs.typ",
-      "page": 12,
+      "page": 14,
       "pages": 4,
       "title": "Open Silicon Roundup",
       "section": "In Brief",
@@ -191,12 +191,20 @@
       "author": "editors",
       "deck": "Eight dispatches from a working gate to a Linux build.",
       "stage": "draft",
-      "technical_review": null
+      "technical_review": null,
+      "opener": {
+        "file": "articles/openers/briefs.typ",
+        "pages": 2,
+        "note": "Each mark stands for one design submitted to Tiny Tapeout. They all get the same space on this page, whatever their size on silicon. We like to imagine the workbenches they came from and the experiments they will make possible.",
+        "art": [
+          "brief-tiles"
+        ]
+      }
     },
     {
       "id": "layout",
       "file": "articles/layout.typ",
-      "page": 16,
+      "page": 20,
       "pages": 8,
       "title": "Inside the Chip",
       "section": "Cover Story",
@@ -211,7 +219,15 @@
       "break_after": 1,
       "stage": "draft",
       "technical_review": null,
-      "hero": "Inside the Chip"
+      "hero": "Inside the Chip",
+      "opener": {
+        "file": "articles/openers/cover-story.typ",
+        "pages": 2,
+        "note": "Let your eyes follow the edge of the die. Pause where the rhythm changes. Long before we know what each block does, a break in a pattern gives us a place to start looking.",
+        "art": [
+          "ecos-chip-layout"
+        ]
+      }
     },
     {
       "id": "ics55",
@@ -224,7 +240,7 @@
       "author": "editors",
       "in_toc": true,
       "pages": 2,
-      "page": 24,
+      "page": 28,
       "topics": [
         "Open silicon",
         "PDK",
@@ -249,7 +265,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 26,
+      "page": 30,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -289,7 +305,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 62,
+      "page": 68,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -307,12 +323,20 @@
       "technical_review": null,
       "evidence": [
         "examples/pathfinding/layers.py"
-      ]
+      ],
+      "opener": {
+        "file": "articles/openers/classroom.typ",
+        "pages": 2,
+        "note": "A wall makes a poor guide to the shortest path. For a few steps, the best route takes you farther from the goal. We love this little map for the moment when walking away becomes the way forward.",
+        "art": [
+          "search"
+        ]
+      }
     },
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 68,
+      "page": 76,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -331,12 +355,21 @@
         "examples/rtl-to-gds/capture.py",
         "examples/rtl-to-gds/config.mk",
         "examples/rtl-to-gds/clock.sdc"
-      ]
+      ],
+      "opener": {
+        "file": "articles/openers/tool-bench.typ",
+        "pages": 2,
+        "note": "We wrote a counter to blink a light. The tools turned it into a network of cells, wires and vias. Look closely at the fine gold paths between those broad pink stripes. How many turns can you follow?",
+        "art": [
+          "flow-run",
+          "flow-view"
+        ]
+      }
     },
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 74,
+      "page": 84,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -352,12 +385,20 @@
       "break_after": 4,
       "stage": "draft",
       "technical_review": null,
-      "program": "examples/blink/probe.py"
+      "program": "examples/blink/probe.py",
+      "opener": {
+        "file": "articles/openers/deep-dive.typ",
+        "pages": 2,
+        "note": "Both counters compile. On the fourth rising edge after reset, the test expects the LED to turn on. It stays off. That single missed beat gives us a place to start debugging.",
+        "art": [
+          "bench"
+        ]
+      }
     },
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 80,
+      "page": 92,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -378,12 +419,20 @@
       "trace_offset": 3,
       "break_after": 3,
       "stage": "draft",
-      "technical_review": null
+      "technical_review": null,
+      "opener": {
+        "file": "articles/openers/workshop.typ",
+        "pages": 2,
+        "note": "Hold a red LED up to the light. You can almost see the whole device through its shell. The part we want you to build is invisible. It lives in the time between one flash and the next.",
+        "art": [
+          "diode"
+        ]
+      }
     },
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 86,
+      "page": 100,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -396,12 +445,20 @@
       "deck": "Read board markings, then compare an original Pico.",
       "break_after": 3,
       "stage": "draft",
-      "technical_review": null
+      "technical_review": null,
+      "opener": {
+        "file": "articles/openers/hardware-tour.typ",
+        "pages": 2,
+        "note": "Before we plug anything in, we read the board. A few letters in white ink give us names to look up, questions for the designer and a way to tell someone else exactly where to look.",
+        "art": [
+          "ecos-board"
+        ]
+      }
     },
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 94,
+      "page": 110,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -415,7 +472,15 @@
       "break_after": 2,
       "stage": "draft",
       "technical_review": null,
-      "program": "examples/face/face.py"
+      "program": "examples/face/face.py",
+      "opener": {
+        "file": "articles/openers/community.typ",
+        "pages": 2,
+        "note": "Take away a handful of pixels and a face blinks. Put them back a moment later and the little machine seems to have noticed you. We built these expressions in software so you can play with the timing yourself.",
+        "art": [
+          "faces"
+        ]
+      }
     },
     {
       "id": "annual-picks",
@@ -435,7 +500,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 100,
+      "page": 116,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -445,7 +510,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 102,
+      "page": 118,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -463,7 +528,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 106,
+      "page": 122,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -481,7 +546,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 110,
+      "page": 126,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -833,7 +898,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 114
+      "page": 130
     },
     {
       "id": "selector",
@@ -851,7 +916,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 128
+      "page": 144
     },
     {
       "id": "credits",
@@ -864,7 +929,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 130,
+      "page": 146,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -873,7 +938,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 132,
+      "page": 148,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",

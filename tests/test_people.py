@@ -40,7 +40,7 @@ class Directory(TestCase):
     def test_roster_and_order(self):
         check_people(self.roster, self.issue, self.credits)
         check_plan(self.issue)
-        self.assertEqual([r["page"] for r in self.issue["articles"][2:6]], [4, 6, 8, 12])
+        self.assertEqual([r["page"] for r in self.issue["articles"][2:6]], [4, 6, 8, 14])
         staff = self.roster["editors"]
         self.assertEqual([p["name"] for p in staff], ["Yuchi Miao", "Yuyang Miao", "Hao Li"])
         self.assertEqual([p["avatar_type"] for p in staff], ["github", "skeleton", "skeleton"])

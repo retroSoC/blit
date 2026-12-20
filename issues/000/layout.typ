@@ -28,7 +28,11 @@
 #let cover-art = (die: if proof { "private-die" } else { "ecos-chip-layout" })
 #let robot-credit(body) = link(find-art("robot-outline").reference_url, body)
 #let cover-owner = find-art(cover-art.die).credit_text
-#let cover-credit(body) = if proof { body } else { link(find-art(cover-art.die).source_url, body) }
+#let cover-credit(body) = {
+  let asset = find-art(cover-art.die)
+  let origin = if proof {asset.at("reference_url", default:none)} else {asset.source_url}
+  if origin == none {body} else {link(origin,body)}
+}
 #let picture(id, ..options) = {
   let art = find-art(id)
   image("/" + art.path, alt: art.title, ..options)

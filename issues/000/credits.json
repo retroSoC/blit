@@ -13,7 +13,15 @@
       "credit_text": "Blit geometric masthead",
       "used_in": [
         "cover",
-        "back"
+        "back",
+        "briefs",
+        "layout",
+        "classroom",
+        "tools",
+        "agent-harness",
+        "blink",
+        "hardware",
+        "community"
       ],
       "rights_status": "cleared"
     },
@@ -99,7 +107,8 @@
       "sha256": "8ca50b2cdb8a276fbea63913a7091e157ba2db33d011c80525de0694548f03d1",
       "size_bytes": 8518181,
       "pixel_width": 1796,
-      "pixel_height": 1788
+      "pixel_height": 1788,
+      "reference_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0"
     },
     {
       "id": "led",
@@ -252,7 +261,7 @@
       "accessed": "2026-12-16",
       "license": "Public domain",
       "license_url": null,
-      "modifications": "Original JPEG retained. Scaled and cropped in the layout. Crops retain the source terms.",
+      "modifications": "Original JPEG retained. Scaled and cropped in the layout. Crops retain the source terms. The Workshop opener shows the original frame at proportional size.",
       "credit_text": "Evan-Amos",
       "used_in": [
         "blink",
@@ -451,7 +460,7 @@
       ],
       "license": "All rights reserved. Used by Blit with permission.",
       "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
-      "modifications": "Full layout, lens and editorial callouts on the cover, contents crop and proportional article details.",
+      "modifications": "Full layout, lens and editorial callouts on the cover, contents crop and proportional article details. Five full-color vertical details in the Cover Story opener.",
       "accessed": "2026-12-17",
       "rights_status": "cleared",
       "repository_and_pdf": true,
@@ -1382,7 +1391,7 @@
       ],
       "license": "All rights reserved. Used by Blit with permission.",
       "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0",
-      "modifications": "Full board and Typst detail windows. Original file unchanged.",
+      "modifications": "Full board and Typst detail windows. Original file unchanged. The Hardware Tour opener labels visible features outside the full photograph.",
       "accessed": "2026-12-17",
       "rights_status": "cleared",
       "repository_and_pdf": true,
@@ -1433,7 +1442,7 @@
       "credit_text": "ECOS-inspired software faces, packed monochrome",
       "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original teaching data derived from the example run.",
+      "modifications": "Original teaching data derived from the example run. Opener colors the existing bits and preserves the recorded timeline.",
       "used_in": [
         "community"
       ],
