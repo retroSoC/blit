@@ -7,7 +7,7 @@
 #for (i,f) in spec.figures.enumerate() {
   if i > 0 {pagebreak()}
   let url = spec.repository + "/blob/" + spec.commit + "/"
-  label([Blit   /   Product Spotlight   +   Original plates],size:12pt)
+  label([Blit   /   #item("retrosoc").section   +   Original plates],size:12pt)
   h(1fr)
   display(18pt,[Fig. #page-number(i+1)],color:plum)
   v(3mm)

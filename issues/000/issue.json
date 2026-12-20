@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 130,
+  "expected_pages": 132,
   "publication_date": null,
   "authors": [
     {
@@ -214,9 +214,29 @@
       "hero": "Inside the Chip"
     },
     {
+      "id": "ics55",
+      "file": "articles/ics55.typ",
+      "template": "spotlight",
+      "title": "ICsprout 55nm Open Source PDK",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "deck": "From process rules to reusable libraries.",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 2,
+      "page": 24,
+      "topics": [
+        "Open silicon",
+        "PDK",
+        "Design libraries"
+      ],
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
       "id": "retrosoc",
       "file": "articles/retrosoc/main.typ",
-      "section": "Product Spotlight",
+      "section": "Project Spotlight",
       "template": "spotlight",
       "title": "The retroSoC R1 Family",
       "deck": "Six designs, two working profiles and a watch with a pin shortage.",
@@ -229,7 +249,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 24,
+      "page": 26,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -263,12 +283,13 @@
           "title": "Start building with retroSoC",
           "label": "Start"
         }
-      ]
+      ],
+      "toc_group": "projects"
     },
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 60,
+      "page": 62,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -291,7 +312,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 66,
+      "page": 68,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -315,7 +336,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 72,
+      "page": 74,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -336,7 +357,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 78,
+      "page": 80,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -362,7 +383,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 84,
+      "page": 86,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -380,7 +401,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 92,
+      "page": 94,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -414,7 +435,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 98,
+      "page": 100,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -424,7 +445,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 100,
+      "page": 102,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -442,7 +463,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 104,
+      "page": 106,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -460,7 +481,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 108,
+      "page": 110,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -812,7 +833,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 112
+      "page": 114
     },
     {
       "id": "selector",
@@ -830,7 +851,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 126
+      "page": 128
     },
     {
       "id": "credits",
@@ -843,7 +864,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 128,
+      "page": 130,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -852,7 +873,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 130,
+      "page": 132,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -1287,7 +1308,8 @@
       "org": "ICsprout55",
       "url": "https://github.com/openecos-projects/icsprout55-pdk",
       "used_in": [
-        "ecos-team"
+        "ecos-team",
+        "ics55"
       ],
       "accessed": "2026-12-18"
     },
@@ -1966,6 +1988,47 @@
       "accessed": "2026-12-19",
       "used_in": [
         "briefs"
+      ]
+    },
+    {
+      "id": "ics55-post",
+      "title": "Original project overview",
+      "url": "https://www.linkedin.com/posts/myyerrol_opensource-asic-pdk-ugcPost-7530589402763431936-t1bq/",
+      "org": "Yuyang Miao / ECOS Team",
+      "accessed": "2026-12-20",
+      "used_in": [
+        "ics55",
+        "credits"
+      ]
+    },
+    {
+      "id": "ics55-release",
+      "title": "Official ICS55 releases",
+      "url": "https://github.com/openecos-projects/icsprout55-pdk/releases",
+      "org": "ECOS Team",
+      "accessed": "2026-12-20",
+      "used_in": [
+        "ics55"
+      ]
+    },
+    {
+      "id": "ics55-readme",
+      "title": "Official version and preview status",
+      "url": "https://github.com/openecos-projects/icsprout55-pdk/blob/e288cdc06ddb5ee1c9ee5f438be47dafe7455940/README.md",
+      "org": "ECOS Team",
+      "accessed": "2026-12-20",
+      "used_in": [
+        "ics55"
+      ]
+    },
+    {
+      "id": "ics55-version",
+      "title": "ICS55 version identifier",
+      "url": "https://github.com/openecos-projects/icsprout55-pdk/blob/e288cdc06ddb5ee1c9ee5f438be47dafe7455940/VERSION",
+      "org": "ECOS Team",
+      "accessed": "2026-12-20",
+      "used_in": [
+        "ics55"
       ]
     }
   ],

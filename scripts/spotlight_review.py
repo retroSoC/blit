@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
-"""Verify the public R1 proof, then extract the article and full-size source plates."""
+"""Check both Project Spotlight articles and extract the stories and original R1 plates."""
+from hashlib import sha256
 from pathlib import Path
 import re
 import subprocess
@@ -27,6 +28,26 @@ def bookmarks(reader):
     return dict(entries(reader.outline))
 
 
+def check_pdk(reader, issue, assets, *, start=None):
+    """Bind each approved JPEG stream and its printed credit to the original post."""
+    kit = next(row for row in issue["articles"] if row["id"] == "ics55")
+    post = next(s["url"] for s in issue["sources"] if s["id"] == "ics55-post")
+    for n, key in enumerate(("ics55-hero", "ics55-overview"), start or kit["page"]):
+        asset = assets[key]
+        page = reader.pages[n-1]
+        pictures = [obj.get_object() for obj in page["/Resources"]["/XObject"].values()
+                    if obj.get_object()["/Subtype"] == "/Image"]
+        require(len(pictures) == 1, f"Expected one original on page {n}")
+        image = pictures[0]
+        require(image["/Filter"] == "/DCTDecode"
+                and (image["/Width"], image["/Height"]) == (asset["pixel_width"], asset["pixel_height"])
+                and sha256(image.get_data()).hexdigest() == asset["sha256"],
+                f"Changed ICsprout image on page {n}")
+        links = [a.get_object().get("/A", {}).get("/URI") for a in page["/Annots"]]
+        require(post in links and asset["credit_text"] in " ".join(page.extract_text().split()),
+                f"Missing ICsprout source or credit on page {n}")
+
+
 def make_review(args):
     from pypdf import PdfReader, PdfWriter
 
@@ -44,10 +65,12 @@ def make_review(args):
         for key in ("title", "creator", "sha256", "size_bytes", "license", "license_url",
                     "release_tag", "download_url", "path"):
             item[key] = release[key]
-    row = next(a for a in issue["articles"] if a["template"] == "spotlight")
+    row = next(a for a in issue["articles"] if a["id"] == "retrosoc")
     start, count = row["page"], row["pages"]
     pdf = out / "blit-000.pdf"
     original = PdfReader(pdf, strict=True)
+    check_pdk(original, issue, by_id)
+    kit = next(a for a in issue["articles"] if a["id"] == "ics55")
     vector_pages(original, start, count)
     nav = {k: v for k, v in bookmarks(original).items() if start <= v < start + count}
     require(nav == {c["title"]: start+c["offset"] for c in row["chapters"]},
@@ -103,6 +126,23 @@ def make_review(args):
                      for link in a["links"]]
             require(links == b["links"], "Extracted link or destination changed")
 
+        # The combined excerpt starts at the PDK and retains the six R1 bookmarks.
+        handouts = {}
+        for name, stop, title in (("ics55-pdk.pdf", start, kit["title"]),
+                                  ("project-spotlight.pdf", start + count, kit["section"])):
+            first = kit["page"]
+            path = work / name
+            writer = PdfWriter()
+            writer.append(original, pages=(first-1, stop-1))
+            writer.add_metadata({"/Title": title, "/Subject": "Blit editorial proof"})
+            writer.write(str(path))
+            expected = {k: v-first+1 for k, v in bookmarks(original).items() if first <= v < stop}
+            doc = PdfReader(path, strict=True)
+            require(len(doc.pages) == stop-first and bookmarks(doc) == expected,
+                    f"Check Project Spotlight excerpt {name}")
+            check_pdk(doc, issue, by_id, start=1)
+            handouts[name] = digest(path)
+
         words = sum(len(re.findall(r"[A-Za-z0-9]+(?:[’-][A-Za-z]+)*",
                         p["text"].split("MONTHLY", 1)[-1].split(spec["credit"], 1)[0]))
                     for p in chapter)
@@ -114,11 +154,12 @@ def make_review(args):
                       contents=toc_targets(pages), bookmarks=nav, figures=len(full.pages),
                       approximate_words_including_headings_and_commands=words,
                       pdf_sha256=info["pdf_sha256"], article_sha256=digest(article),
+                      project_excerpts=handouts,
                       plates_sha256=digest(plates), upstream=spec["commit"],
                       raster_images_in_article=0, raster_images_in_companion=0,
                       upstream_simulations_run=False, magazine_released=False)
         require(digest(pdf) == info["pdf_sha256"], "Proof changed during review")
-        for item in [article, plates]:
+        for item in [article, plates, *(work / name for name in handouts)]:
             replace(item, dest / item.name)
         write_json(dest / "source-inventory.json", inventory)
         write_json(dest / "verification.json", result)

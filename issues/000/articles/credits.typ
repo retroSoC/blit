@@ -70,7 +70,9 @@
     #ecos("board")[Development board], #ecos("robot")[robot photograph] and #ecos("pixel-art")[pixel artwork] © ECOS.
     #robot-credit[Robot line art by Blit after a photo © ECOS.] All rights reserved. Used with permission. These assets are excluded from the Blit CC BY grant.
 
-    #capline([The R1 plates])
+    #capline([Project Spotlight])
+    #small[#source("ics55-post",strong(item("ics55").title))   /   Original images © Yuyang Miao / ECOS Team. Used in full with permission. Text adapted by Blit Editorial Team.]
+    #v(2.5mm)
     #let root = supplement.repository+"/blob/"+supplement.commit+"/"
     #link(supplement.repository,strong(supplement.credit)) supplied the original drawings. The #supplement.figures.len() plates retain the upstream #link(root+"LICENSE")[license], #link(root+"NOTICE")[notice] and #link(root+"ATTRIBUTIONS.md")[attributions]. Blit has enlarged details proportionally. Figure numbers in the article link to the original drawing sources.
 

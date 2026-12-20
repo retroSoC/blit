@@ -38,10 +38,10 @@ class Briefs(TestCase):
         check_plan(self.issue)
         news = next(a for a in self.issue["articles"] if a["id"] == "briefs")
         self.assertEqual((news["page"], news["pages"]), (12, 4))
-        self.assertEqual(set(board_guides(self.issue)), {115, 116})
+        self.assertEqual(set(board_guides(self.issue)), {117, 118})
         boards = next(a for a in self.issue["articles"] if a["id"] == "boards")
         boards["page"] += 2
-        self.assertEqual(set(board_guides(self.issue)), {117, 118})
+        self.assertEqual(set(board_guides(self.issue)), {119, 120})
 
     def test_datelines_and_credits(self):
         news = [s for s in self.issue["sources"] if "briefs" in s["used_in"]]

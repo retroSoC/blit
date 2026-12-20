@@ -139,7 +139,11 @@ def check_navigation(issue, pages):
         if not row["in_toc"]:
             continue
         number = f"{row['page']:02}"
-        label = compact(row["section"] + row["title"])
+        group = row.get("toc_group")
+        if group:
+            require(compact(index).count(compact(row["section"])) == 1,
+                    "Expected a single heading for the project group")
+        label = compact(row["title"] if group else row["section"] + row["title"])
         require(any(compact(s).startswith(number + label) for s in re.split(r"(?m)(?=^\d)", index)),
                 f"Contents label for {row['id']} should be {number}")
     lab = next(r for r in rows if "example" in r)

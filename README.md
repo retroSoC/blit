@@ -9,25 +9,27 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Inside the Chip** is the [130-page editorial proof](docs/reviews/In-Brief-000.md)
+**Inside the Chip** is the [132-page editorial proof](docs/reviews/Project-Spotlight-132.md)
 of the inaugural special. [Meet the editors and submit a story](issues/000/articles/people.typ)
 on pages 6–7. The external contributors are fictional layout examples.
 Read about [ECOS Team](issues/000/articles/ecos-team.typ) on pages 8–9 and
 explore all 21 layouts in The Chip Wall on 10–11.
 [In Brief](issues/000/articles/briefs.typ) pairs eight new stories with original illustrations on pages 12–15.
-Read the cover layout on page 16 and explore the six
-[retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 24–59.
-Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 66
-or [draw a face](examples/face/face.py) with 192 bytes on page 92.
+Read the cover layout on page 16. Open Project Spotlight with the
+[ICsprout 55nm Open Source PDK](issues/000/articles/ics55.typ) on pages 24–25, then explore six
+[retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 26–61.
+Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 68
+or [draw a face](examples/face/face.py) with 192 bytes on page 94.
 
-[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 98–127.
+[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 100–129.
 Compare processor architectures, explore [ten boards](issues/000/articles/boards.typ)
 and [choose a first project](issues/000/articles/selector.typ).
 
 Follow [Espressif](issues/000/articles/espressif.typ) from the ESP32-P4 camera path
-to the ESP32-S31 radio on pages 108–111. Try a [motion project](issues/000/articles/esp-mosaico.typ)
-with the ESP-Mosaico kit on pages 124–125.
+to the ESP32-S31 radio on pages 110–113. Try a [motion project](issues/000/articles/esp-mosaico.typ)
+with the ESP-Mosaico kit on pages 126–127.
 
+The [130-page proof](docs/reviews/In-Brief-000.md) expanded the illustrated news section.
 The [128-page proof](docs/reviews/Espressif-128.md) introduced Espressif and the tenth board.
 The [122-page proof](docs/reviews/Team-Contributors-122.md) introduced the editorial directory.
 The [120-page proof](docs/reviews/Blit-Picks-120.md) introduced the annual guide.
@@ -68,11 +70,12 @@ python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The first fetch verifies 100 downloads against the [issue credits](issues/000/credits.json).
+The first fetch verifies 102 downloads against the [issue credits](issues/000/credits.json).
 These include [38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
 [four cover assets](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0),
 [four ECOS Team layouts](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2),
 [17 more layouts and the ECOS logo](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.3),
+[two ICsprout originals](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4),
 seven upstream photographs, six authorized manufacturer images, the board
 image license, 15 sources for Blit Picks and one editor portrait. The fetcher also
 recreates 14 clipped views in the ignored caches. Subsequent builds work offline with these caches, the pinned tools
@@ -80,12 +83,13 @@ and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 130-page public proof with attributed photography and original diagrams |
-| `pages/page-001.png` through `page-130.png` | Physical pages at 120 PPI |
+| `blit-000.pdf` | 132-page public proof with attributed photography and original diagrams |
+| `pages/page-001.png` through `page-132.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `128-129.png` | All 64 facing spreads |
+| `spreads/02-03.png` through `130-131.png` | All 65 facing spreads |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
+Run `python scripts/spotlight_review.py --json` for the PDK, R1 and combined excerpts and the 38 original plates.
 See the [news desk guide](docs/IN-BRIEF.md) for the LinkedIn and X watchlist.
 Run `python scripts/briefs_review.py --json` for the illustrated four-page news PDF with source links and photo notices.
 Run `python scripts/people_review.py --json` for the two-page directory and
@@ -113,9 +117,9 @@ After setup, run this exercise to see how a longer opening moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies a 130-page control, a 130-page replacement and a
-132-page expansion. Inspect the crossing details on page 17, the extension
-on pages 20–21 and the shifted lab on pages 80–85.
+The report identifies a 132-page control, a 132-page replacement and a
+134-page expansion. Inspect the crossing details on page 17, the extension
+on pages 20–21 and the shifted lab on pages 82–87.
 
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 
