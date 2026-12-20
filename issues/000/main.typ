@@ -4,5 +4,9 @@
 #show: publication.with(issue.language)
 #for (i, entry) in issue.articles.enumerate() {
   if i > 0 { pagebreak(weak: true) }
+  if "opener" in entry {
+    include entry.opener.file
+    pagebreak(weak: true)
+  }
   include entry.file
 }

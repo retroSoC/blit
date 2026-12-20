@@ -13,7 +13,7 @@ selection](reviews/In-Brief-000.md) records the eight stories and the leads held
 ## Project Spotlight
 
 The indexed [R1 manuscript](../issues/000/articles/retrosoc/main.typ)
-occupies pages 26–61, following the [ICsprout PDK](../issues/000/articles/ics55.typ) on 24–25. It is a special
+occupies pages 30–65, following the [ICsprout PDK](../issues/000/articles/ics55.typ) on 28–29. It is a special
 feature outside the eight recurring departments. Its [template](../templates/sections/spotlight.typ)
 provides the page treatment and proportional crops. The article owns
 its selectors, panel boundaries and complete figure references.
@@ -22,20 +22,20 @@ Maintain the original planning conditions when enlarging a detail. The
 
 ## Working examples
 
-Page ranges are for the expanded Issue 000. The opening spread of each
-longer story establishes the question. Later spreads test it.
-Two-page departments close on their opening spread.
+The eight regular departments pair a single-title poster with an illustrated
+editorial note. The article starts on the next left page. Its title and start
+remain the source for the cover, main index, chapter links and cross-references.
 
-| Treatment | Pages | Manuscript | What to carry into another topic |
-| --- | --- | --- | --- |
-| [In Brief](../templates/sections/briefs.typ) | 12–15 | [Roundup](../issues/000/articles/briefs.typ) | Pair one illustrated feature with three dispatches on each spread. Label every date, link to the primary record and identify teaching diagrams. |
-| [Cover Story](../templates/sections/feature.typ) | 16–23 | [Inside the Chip](../issues/000/articles/layout.typ) | Pair an Anton headline with a close photograph. Give the facing page to a complete object. Return to the same image with enlarged regions and explicitly distinguish observed features from proposed functions. |
-| [Classroom](../templates/sections/classroom.typ) | 62–67 | [A*](../issues/000/articles/classroom.typ) | Give the lesson a number, a goal and prerequisites. Follow the initial picture with a worked example, a series of frames and an exercise. Use `lesson` for continuation headings and `task` for prompts. |
-| [Tool Bench](../templates/sections/tools.typ) | 68–73 | [From RTL to GDS](../issues/000/articles/tools.typ) | A dark overview establishes the stages. On light pages use `tool` to pair a tool with a file, then `takeaway` for the result or caveat. Distinguish local output from upstream instructions. |
-| [Deep Dive](../templates/sections/deep-dive.typ) | 74–79 | [Verification harness](../issues/000/articles/deep-dive.typ) | Start with a question and a system diagram on navy. Use `chapter` for the argument, `band` for a definition or reproduction note. Show a failure and the limit of the evidence. |
-| [Workshop](../templates/sections/workshop.typ) | 80–85 | [LED lab](../issues/000/articles/blink.typ) | Put the object and `kit` on the first page. Use `instruction` for ordered steps and lettered captions for nearby images. Keep the listing with its step. End with observations and troubleshooting. |
-| [Hardware Tour](../templates/sections/hardware.typ) | 86–93 | [ECOS and Pico](../issues/000/articles/hardware.typ) | Show the full product before a numbered `key`. Use `heading` above the internal map and interface guide. Keep all signals and claims tied to a named board revision. |
-| [Community Builds](../templates/sections/community.typ) | 94–99 | [Robots](../issues/000/articles/community.typ) | Reserve a tall photograph for the lead. Pair two `maker` entries with contrasting illustrations. Distinguish public profiles, contributed reports and interviews. |
+| Treatment | Opening | Story | Manuscript | What to carry into another topic |
+| --- | --- | --- | --- | --- |
+| [In Brief](../templates/sections/briefs.typ) | 12–13 | 14–17 | [Roundup](../issues/000/articles/briefs.typ) | Pair one illustrated feature with three dispatches on each spread. Label every date, link to the primary record and identify teaching diagrams. |
+| [Cover Story](../templates/sections/feature.typ) | 18–19 | 20–27 | [Inside the Chip](../issues/000/articles/layout.typ) | Pair an Anton headline with a close photograph. Give the facing page to a complete object. Return to the same image with enlarged regions and explicitly distinguish observed features from proposed functions. |
+| [Classroom](../templates/sections/classroom.typ) | 66–67 | 68–73 | [A*](../issues/000/articles/classroom.typ) | Give the lesson a number, a goal and prerequisites. Follow the initial picture with a worked example, a series of frames and an exercise. Use `lesson` for continuation headings and `task` for prompts. |
+| [Tool Bench](../templates/sections/tools.typ) | 74–75 | 76–81 | [From RTL to GDS](../issues/000/articles/tools.typ) | A dark overview establishes the stages. On light pages use `tool` to pair a tool with a file, then `takeaway` for the result or caveat. Distinguish local output from upstream instructions. |
+| [Deep Dive](../templates/sections/deep-dive.typ) | 82–83 | 84–89 | [Verification harness](../issues/000/articles/deep-dive.typ) | Start with a question and a system diagram on navy. Use `chapter` for the argument, `band` for a definition or reproduction note. Show a failure and the limit of the evidence. |
+| [Workshop](../templates/sections/workshop.typ) | 90–91 | 92–97 | [LED lab](../issues/000/articles/blink.typ) | Put the object and `kit` on the first page. Use `instruction` for ordered steps and lettered captions for nearby images. Keep the listing with its step. End with observations and troubleshooting. |
+| [Hardware Tour](../templates/sections/hardware.typ) | 98–99 | 100–107 | [ECOS and Pico](../issues/000/articles/hardware.typ) | Show the full product before a numbered `key`. Use `heading` above the internal map and interface guide. Keep all signals and claims tied to a named board revision. |
+| [Community Builds](../templates/sections/community.typ) | 108–109 | 110–115 | [Robots](../issues/000/articles/community.typ) | Reserve a tall photograph for the lead. Pair two `maker` entries with contrasting illustrations. Distinguish public profiles, contributed reports and interviews. |
 
 ## Change a story
 
@@ -46,7 +46,10 @@ Two-page departments close on their opening spread.
    path to the only manuscript. Record the [editorial state](PRODUCTION.md#editorial-records)
    and the supporting evidence as review proceeds. An entry with `in_toc` set to true gets a
    numbered, linked row. The cover story also receives a hero link.
-2. Set `page` to the physical start and `pages` to the full allocation.
+2. Set `page` to the body start and `pages` to the body length. A regular
+   department has a separate `opener` object with `pages` set to 2, a unique
+   Typst `file`, a 30–50 word English `note` and the `art` credit IDs. Count the
+   pair immediately before the article. Keep both special features independent.
    Plan contiguous even/odd pairs between the two-page index and the
    closing credits. Insert a complete pair and advance all later starts
    by two for a longer edit. Update `expected_pages` to the reviewed total.
@@ -124,7 +127,7 @@ not interpret a generic block schema.
 Run `python scripts/layout_stress.py --rehearsal --json`. The [replacement](../tests/fixtures/reflow/feature.typ)
 uses the first four Cover Story pages for a different question and a landscape drawing.
 The [extension](../tests/fixtures/reflow/extension.typ) adds a paper exercise.
-Check the two independent views of X and Y on page 17 and the new spread
-on pages 20–21. Look for the lab on page 82, the listing on 84,
-the trace on 85, profiles on 104–115 and the masthead reference on 132. Preserve these results
+Check the two independent views of X and Y on page 21 and the new spread
+on pages 24–25. Look for the lab on page 94, the listing on 96,
+the trace on 97, profiles on 120–131 and the masthead reference on 148. Preserve these results
 locally and keep the regular issue inputs unchanged.

@@ -24,7 +24,18 @@ def file(path, directory):
 def check_plan(issue, *, before_inserts=False):
     cursor = 1
     rows = issue["articles"]
+    openers = set()
     for row in rows:
+        if "opener" in row:
+            pair = row["opener"]
+            require(isinstance(pair, dict) and pair.get("pages") == 2 and cursor % 2 == 0
+                    and isinstance(pair.get("note"), str) and 30 <= len(pair["note"].split()) <= 50
+                    and isinstance(pair.get("file"), str) and pair["file"].endswith(".typ")
+                    and pair["file"] not in openers and isinstance(pair.get("art"), list)
+                    and pair["art"] and all(isinstance(k, str) for k in pair["art"]),
+                    f"Check opener for {row['id']}")
+            openers.add(pair["file"])
+            cursor += pair["pages"]
         require(type(row["pages"]) is int and row["pages"] > 0 and row["page"] == cursor,
                 f"Invalid allocation for {row['id']}, expected start {cursor}")
         require(isinstance(row["topics"], list) and row["topics"] and
@@ -68,6 +79,9 @@ def check_plan(issue, *, before_inserts=False):
     if "editorial" in issue:
         check_editorial(issue)
     kinds = {"briefs", "feature", "classroom", "tools", "deep-dive", "workshop", "hardware", "community"}
+    if openers:
+        require(len(openers) == len(kinds) and all("opener" in row for row in sections),
+                "Provide one opener for every recurring department")
     require(len(sections) == 8 and {r["template"] for r in sections} == kinds,
             "Expected the eight distinct Issue 000 sections")
     feature = next(r for r in sections if r["template"] == "feature")
@@ -143,7 +157,8 @@ def check_editorial(issue):
         require(len(team) == 1 and entry["id"] == "ecos-team" and entry["template"] == "founders"
                 and entry["author"] == "ecos-team"
                 and entry["page"] == previous["page"] + previous["pages"]
-                and by_id["briefs"]["page"] == entry["page"] + entry["pages"],
+                and by_id["briefs"]["page"] == entry["page"] + entry["pages"]
+                + by_id["briefs"].get("opener", {}).get("pages", 0),
                 "Keep ECOS Team between the letter and In Brief")
         check_founders(entry)
     lead = by_id[issue["cover_story"]]
@@ -260,6 +275,7 @@ def records(number, edition, *, historical=False):
         require({"annual-picks", "espressif"} <= ids, "Missing annual guide or Espressif profile")
         require("people" in ids, "Missing team and contributor directory")
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
+        require(any("opener" in a for a in articles), "Missing section openers")
     if "people" in ids:
         roster = file(directory / "people.json", directory)
         required.add(roster)
@@ -300,6 +316,7 @@ def records(number, edition, *, historical=False):
                 and all(kind(a) == "release" and a["creator"] == "ECOS Team"
                         and "credits" in a["used_in"] for a in gallery.values()),
                 "Check founders release pins and attribution")
+    credited = {a["id"]: a["used_in"] for a in credits["assets"]}
     previous = 0
     for entry in articles:
         page = entry["page"]
@@ -309,6 +326,15 @@ def records(number, edition, *, historical=False):
         article = file(directory / entry["file"], directory / "articles")
         require(article not in required, f"Duplicate article file: {article}")
         required.add(article)
+        if "opener" in entry:
+            folder = directory / "articles/openers"
+            design = file(directory / entry["opener"]["file"], folder)
+            shared = file(folder / "common.typ", folder)
+            require(design != shared and design not in required, "Duplicate opener input")
+            required.update((design, shared))
+            for name in ["wordmark", *entry["opener"]["art"]]:
+                require(entry["id"] in credited.get(name, []),
+                    f"Check opener asset {name}")
         for evidence in entry.get("evidence", []):
             required.add(file(evidence, "examples"))
         if "program" in entry:

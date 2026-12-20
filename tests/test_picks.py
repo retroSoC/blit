@@ -47,6 +47,14 @@ class AnnualPicks(TestCase):
     def test_previous_nine_board_guide(self):
         # The comparison tool applies the current validator to the 122-page base.
         rows = self.issue["articles"]
+        # Reconstruct and check the last guide before the eight opening pairs.
+        shift = 0
+        for row in rows:
+            shift += row.pop("opener", {}).get("pages", 0)
+            row["page"] -= shift
+        self.issue["expected_pages"] -= shift
+        self.assertEqual(self.issue["expected_pages"], 132)
+        check_plan(self.issue)
         # Undo the PDK insert and expanded news before the nine-board predecessor.
         kit = next(a for a in rows if a["id"] == "ics55")
         for a in rows[rows.index(kit)+1:]:

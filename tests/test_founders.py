@@ -25,16 +25,16 @@ class FoundersProof(TestCase):
 
     def test_public_spreads_and_navigation(self):
         check_plan(self.issue)
-        self.assertEqual(self.issue["expected_pages"], 132)
+        self.assertEqual(self.issue["expected_pages"], 148)
         rows = self.issue["articles"]
         self.assertEqual([a["id"] for a in rows[2:6]], ["founding", "people", "ecos-team", "briefs"])
-        self.assertEqual((self.team["page"], self.team["pages"], rows[5]["page"]), (8, 4, 12))
+        self.assertEqual((self.team["page"], self.team["pages"], rows[5]["page"]), (8, 4, 14))
         self.assertEqual(len({a.get("toc_group", a["id"]) for a in rows if a["in_toc"]}), 14)
         marks = list(expected_marks(self.issue))
-        self.assertEqual(len(marks), 38)
+        self.assertEqual(len(marks), 46)
         self.assertEqual(marks[4:6], [("Founders / ECOS Team", 8), ("Founders / The Chip Wall", 10)])
         self.assertEqual(planned_links(self.issue),
-                         [16, 4, 6, 8, 12, 16, 24, 26, 26, 32, 44, 50, 58, 60, 62, 68, 74, 80, 86, 94, 100, 130])
+                         [20, 4, 6, 8, 14, 20, 28, 30, 30, 36, 48, 54, 62, 64, 68, 76, 84, 92, 100, 110, 116, 146])
         self.assertEqual(self.issue["authors"][0]["credit"], "Blit Editorial Team")
         bylines = {a["id"]: a["credit"] for a in self.issue["authors"]}
         self.assertEqual(bylines[self.team["author"]], "ECOS Team")

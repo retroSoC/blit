@@ -37,18 +37,19 @@ class Briefs(TestCase):
     def test_issue_budget_and_board_targets(self):
         check_plan(self.issue)
         news = next(a for a in self.issue["articles"] if a["id"] == "briefs")
-        self.assertEqual((news["page"], news["pages"]), (12, 4))
-        self.assertEqual(set(board_guides(self.issue)), {117, 118})
+        self.assertEqual((news["page"], news["pages"]), (14, 4))
+        self.assertEqual(set(board_guides(self.issue)), {133, 134})
         boards = next(a for a in self.issue["articles"] if a["id"] == "boards")
         boards["page"] += 2
-        self.assertEqual(set(board_guides(self.issue)), {119, 120})
+        self.assertEqual(set(board_guides(self.issue)), {135, 136})
 
     def test_datelines_and_credits(self):
         news = [s for s in self.issue["sources"] if "briefs" in s["used_in"]]
         self.assertEqual(len(news), 13)
         self.assertTrue(all(s["date"] <= self.issue["editorial"]["news_as_of"] for s in news))
         self.assertTrue(all(s["id"].startswith("brief-") for s in news))
-        art = [r for r in self.assets if "briefs" in r["used_in"] and r["path"].endswith(".svg")]
+        art = [r for r in self.assets if "briefs" in r["used_in"] and r["path"].startswith("issues/000/assets/briefs/")
+               and r["path"].endswith(".svg")]
         self.assertEqual(len(art), 8)
         for record in [self.photo, *art]:
             self.assertEqual(record["sha256"], digest(ROOT / record["path"]))

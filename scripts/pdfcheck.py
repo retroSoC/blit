@@ -92,7 +92,9 @@ def listing_widths(source, root=Path(".")):
 def article_starts(issue, texts):
     """Find story titles after the cover and linked index, including displaced starts."""
     pages = [compact(text) for text in texts]
-    return [min((n for n, page in enumerate(pages[3:], 4) if compact(row["title"]) in page),
+    # The poster repeats the title. Only the story has a regular running footer.
+    return [min((n for n, page in enumerate(pages[3:], 4) if compact(row["title"]) in page
+                 and ("opener" not in row or "opensiliconmonthly" in page)),
                 key=lambda n: abs(n-row["page"]), default=None) for row in issue["articles"][2:]]
 
 
@@ -121,6 +123,8 @@ def planned_links(issue, actual=None):
 
 def expected_marks(issue):
     for row in issue["articles"][1:]:
+        if "opener" in row:
+            yield row["section"] + " / Section opener", row["page"] - row["opener"]["pages"]
         if "chapters" in row:
             for chapter in row["chapters"]:
                 yield chapter["title"], row["page"] + chapter["offset"]
@@ -132,6 +136,20 @@ def check_navigation(issue, pages):
     errors = start_errors(issue, [p["text"] for p in pages])
     require(not errors, "Article starts: " + ", ".join(errors))
     rows = issue["articles"]
+    for row in rows:
+        if "opener" not in row:
+            continue
+        n = row["page"]
+        left, right = pages[n - 3:n - 1]
+        headline = compact(left["text"])
+        require(headline.count(compact(row["title"])) == 1 and re.search(rf"(?<!\d){n:02}(?!\d)", left["text"]),
+                f"Missing opener entry for {row['id']}")
+        links = [item["page"] for item in left["links"] if "page" in item]
+        require(len(links) >= 2 and set(links) == {n}, f"Opener should link to page {n}")
+        require(headline.endswith(f"{n-2:02}") and compact(right["text"]).endswith(f"{n-1:02}"),
+                f"Wrong opener folios before page {n}")
+        require(compact(row["opener"]["note"]) in compact(right["text"]),
+                f"Incomplete editor's note before page {n}")
     targets = toc_targets(pages)
     require(targets == planned_links(issue), f"Wrong contents destinations: {targets}")
     index = "\n".join(p["text"] for p in pages[1:3])
