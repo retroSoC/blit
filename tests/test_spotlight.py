@@ -13,9 +13,43 @@ from common import read_json
 from fetch_assets import install
 from pdfcheck import planned_links
 from prepare_assets import inspect_image
+from structure import check_plan
 
 
 class FeatureInputs(TestCase):
+    def test_approved_ics55_originals(self):
+        assets = read_json("issues/000/credits.json")["assets"]
+        pair = {a["id"]: a for a in assets if "ics55" in a["used_in"]}
+        self.assertEqual(set(pair), {"ics55-hero", "ics55-overview"})
+        for key, asset in pair.items():
+            with self.subTest(name=key):
+                check_download("000", asset)
+                self.assertEqual(asset["release_tag"], "issue-000-assets-v1.0.4")
+                self.assertEqual(asset["creator"], "Yuyang Miao / ECOS Team")
+                self.assertEqual(asset["credit_text"], asset["creator"])
+                self.assertIn("credits", asset["used_in"])
+                props = inspect_image(Path(asset["path"]).resolve())
+                self.assertEqual(props["sha256"], asset["sha256"])
+                self.assertEqual((props["width"], props["height"]),
+                                 (asset["pixel_width"], asset["pixel_height"]))
+
+    def test_project_pair(self):
+        issue = read_json("issues/000/issue.json")
+        rows = issue["articles"]
+        projects = [a for a in rows if a.get("toc_group") == "projects"]
+        self.assertEqual([(p["id"], p["page"], p["pages"]) for p in projects],
+                         [("ics55", 24, 2), ("retrosoc", 26, 36)])
+        self.assertEqual(projects[0]["title"], "ICsprout 55nm Open Source PDK")
+        check_plan(issue)
+        for row, key, value in [(projects[0], "toc_group", "extra"),
+                                (projects[1], "section", "Product Spotlight"),
+                                (projects[1], "in_toc", False)]:
+            old = row[key]
+            row[key] = value
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                check_plan(issue)
+            row[key] = old
+
     def test_approved_release_is_bound_to_the_spotlight(self):
         issue = read_json("issues/000/issue.json")
         assets = read_json("issues/000/credits.json")["assets"]
@@ -24,7 +58,7 @@ class FeatureInputs(TestCase):
         self.assertEqual(len({a["sha256"] for a in vectors}), 38)
         self.assertTrue(all(a["path"].endswith(".svg") and "retrosoc" in a["used_in"]
                             for a in vectors))
-        self.assertEqual(planned_links(issue), [16, 4, 6, 8, 12, 16, 24, 24, 30, 42, 48, 56, 58, 60, 66, 72, 78, 84, 92, 98, 128])
+        self.assertEqual(planned_links(issue), [16, 4, 6, 8, 12, 16, 24, 26, 26, 32, 44, 50, 58, 60, 62, 68, 74, 80, 86, 94, 100, 130])
         self.assertEqual(issue["articles"][-1]["page"], issue["expected_pages"])
 
 

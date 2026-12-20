@@ -20,7 +20,7 @@ class Delivery(unittest.TestCase):
         os.chdir(temp.name)
         self.out = Path("build/000")
         self.target = self.out / "delivery/run"
-        self.info = dict(issue="000", edition="public", pages=130, expected_pages=130, revision="b"*40,
+        self.info = dict(issue="000", edition="public", pages=132, expected_pages=132, revision="b"*40,
                          dirty=False, typst="0.15.1", python="3.13", typst_sha256="hash",
                          pypdf="6", pillow="12", timestamp=0, timestamp_source="commit",
                          commands=["private path"], fonts=[], warnings=[], pdf_sha256="test", outputs={})
@@ -39,7 +39,7 @@ class Delivery(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 stage("000", self.out, self.target)
         allowed = set(names("000", self.info["pages"])) | {"build-info.json"}
-        self.assertEqual(len(allowed), 197)
+        self.assertEqual(len(allowed), 200)
         self.assertEqual(allowed, {p.relative_to(self.target).as_posix()
                                    for p in self.target.rglob("*") if p.is_file()})
         self.assertNotIn("private", (self.target / "build-info.json").read_text())

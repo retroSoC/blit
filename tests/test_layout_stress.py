@@ -43,8 +43,8 @@ class ReflowTests(unittest.TestCase):
         pages = [dict(text="", links=[], outside=[]) for _ in range(issue["expected_pages"])]
         for article in issue["articles"]:
             pages[article["page"] - 1]["text"] = article["title"]
-        pages[1]["links"] = [dict(page=i) for i in (16, 4, 6, 8, 12, 16, 24, 24, 30, 42, 48, 56, 58)]
-        pages[2]["links"] = [dict(page=i) for i in (60, 66, 72, 78, 84, 92, 98, 128)]
+        pages[1]["links"] = [dict(page=i) for i in (16, 4, 6, 8, 12, 16, 24, 26, 26, 32, 44, 50, 58, 60)]
+        pages[2]["links"] = [dict(page=i) for i in (62, 68, 74, 80, 86, 94, 100, 130)]
         self.assertFalse(analyze(issue, dict(pages=pages), [])["flags"])
         pages[15]["text"], pages[16]["text"] = "", pages[15]["text"]
         flags = analyze(issue, dict(pages=pages), ["MISSING"])["flags"]
@@ -55,9 +55,9 @@ class ReflowTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             dest = Path(tmp) / "proof"
             info = run_case("rehearsal", dest, compiler()[0])
-            self.assertEqual(info["pages"], 132)
-            self.assertEqual(info["article_starts"], [4, 6, 8, 12, 16, 26, 62, 68, 74, 80, 86, 94, 100, 102, 106, 110, 114, 128, 130, 132])
-            self.assertEqual(info["destinations"], [16, 4, 6, 8, 12, 16, 26, 26, 32, 44, 50, 58, 60, 62, 68, 74, 80, 86, 94, 100, 130])
+            self.assertEqual(info["pages"], 134)
+            self.assertEqual(info["article_starts"], [4, 6, 8, 12, 16, 26, 28, 64, 70, 76, 82, 88, 96, 102, 104, 108, 112, 116, 130, 132, 134])
+            self.assertEqual(info["destinations"], [16, 4, 6, 8, 12, 16, 26, 28, 28, 34, 46, 52, 60, 62, 64, 70, 76, 82, 88, 96, 102, 132])
             self.assertGreater(info["checked_paragraphs"], 0)
             with Image.open(dest / "pages/page-017.png") as png:
                 image = png.convert("RGB")
@@ -73,11 +73,16 @@ class ReflowTests(unittest.TestCase):
             issue = json.loads((ROOT / "issues/000/issue.json").read_text(encoding="utf-8"))
             pages = inspect_pdf(dest / "blit-000.pdf")["pages"]
             check_navigation(issue, pages)
-            pages[2]["text"] = pages[2]["text"].replace("92\nCOMMUNITY", "092\nCOMMUNITY")
+            index = pages[1]["text"]
+            pages[1]["text"] = index.replace("PROJECT SPOTLIGHT", "")
+            with self.assertRaisesRegex(ValueError, "single heading"):
+                check_navigation(issue, pages)
+            pages[1]["text"] = index
+            pages[2]["text"] = pages[2]["text"].replace("94\nCOMMUNITY", "094\nCOMMUNITY")
             with self.assertRaisesRegex(ValueError, "Contents label for community"):
                 check_navigation(issue, pages)
-            pages[2]["text"] = pages[2]["text"].replace("092\nCOMMUNITY", "92\nCOMMUNITY")
-            pages[-3]["text"] = pages[-3]["text"].replace("page 81", "page 83")
+            pages[2]["text"] = pages[2]["text"].replace("094\nCOMMUNITY", "94\nCOMMUNITY")
+            pages[-3]["text"] = pages[-3]["text"].replace("page 83", "page 85")
             with self.assertRaisesRegex(ValueError, "Closing lab reference"):
                 check_navigation(issue, pages)
 

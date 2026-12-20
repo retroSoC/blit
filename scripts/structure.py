@@ -148,7 +148,19 @@ def check_editorial(issue):
         check_founders(entry)
     lead = by_id[issue["cover_story"]]
     feature = by_id["retrosoc"]
-    require(feature["page"] == lead["page"] + lead["pages"], "Keep R1 after the cover story")
+    # Earlier editions put R1 directly after the cover story.
+    projects = [row for row in issue["articles"] if "toc_group" in row]
+    following = lead["page"] + lead["pages"]
+    if "ics55" in by_id:
+        kit = by_id["ics55"]
+        require(projects == [kit, feature] and kit["page"] == following and kit["pages"] == 2
+                and all(a["section"] == "Project Spotlight" and a["template"] == "spotlight"
+                        and a["toc_group"] == "projects" and a["in_toc"] for a in projects),
+                "Keep the two Project Spotlight stories together after the cover story")
+        following += kit["pages"]
+    else:
+        require(not projects, "Missing ICsprout story in Project Spotlight")
+    require(feature["page"] == following, "Check the R1 start")
     offsets = [c["offset"] for c in feature["chapters"]]
     require(offsets == sorted(set(offsets)) and offsets[0] == 0 and offsets[-1] < feature["pages"]
             and all(n % 2 == 0 for n in offsets), "Invalid R1 chapter targets")
@@ -224,7 +236,7 @@ def records(number, edition, *, historical=False):
     require(type(count) is int and count > 0, "Invalid expected page count")
     legacy = historical and count == 8 and "cover_story" not in issue
     before_inserts = historical and count == 32
-    has_spotlight = any(row.get("template") == "spotlight" for row in issue["articles"])
+    has_spotlight = any(row.get("id") == "retrosoc" for row in issue["articles"])
     if number == "000" and not legacy:
         prior = historical and "editorial" not in issue
         require((prior or (has_spotlight and "editorial" in issue)) and
@@ -247,6 +259,7 @@ def records(number, edition, *, historical=False):
     if number == "000" and not historical:
         require({"annual-picks", "espressif"} <= ids, "Missing annual guide or Espressif profile")
         require("people" in ids, "Missing team and contributor directory")
+        require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
     if "people" in ids:
         roster = file(directory / "people.json", directory)
         required.add(roster)
@@ -267,7 +280,7 @@ def records(number, edition, *, historical=False):
         path = file(chapter / "spotlight.json", chapter)
         required.add(path)
         spec = read_json(path)
-        entry = next(row for row in articles if row["template"] == "spotlight")
+        entry = next(row for row in articles if row["id"] == "retrosoc")
         require(spec["schema_version"] == 1 and len(spec["figures"]) == 38
                 and re.fullmatch("[a-f0-9]{40}", spec["commit"])
                 and spec["repository"] == "https://github.com/retroSoC/retroSoC"

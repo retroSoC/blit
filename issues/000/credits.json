@@ -3520,6 +3520,58 @@
       ],
       "rights_status": "cleared",
       "modifications": "Original explanatory vector illustration based on the linked editorial sources."
+    },
+    {
+      "id": "ics55-hero",
+      "title": "ICsprout 55nm Open Source PDK / Wafer",
+      "used_in": [
+        "ics55",
+        "credits"
+      ],
+      "creator": "Yuyang Miao / ECOS Team",
+      "credit_text": "Yuyang Miao / ECOS Team",
+      "license": "All rights reserved. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4",
+      "modifications": "None. The complete original JPEG is displayed at its native aspect ratio.",
+      "accessed": "2026-12-20",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 143249,
+      "sha256": "86c2bf0d88f6963071d5a0c8aeb6e9d3efff867f35d1fbc667e33d80fea81ba7",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.4",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.4/ics55-hero-86c2bf0d88f69630.jpg",
+      "path": "issues/000/assets/ics55/first-party/ics55-hero-86c2bf0d88f69630.jpg",
+      "pixel_width": 1642,
+      "pixel_height": 1536
+    },
+    {
+      "id": "ics55-overview",
+      "title": "ICsprout 55nm Open Source PDK / Technology overview",
+      "used_in": [
+        "ics55",
+        "credits"
+      ],
+      "creator": "Yuyang Miao / ECOS Team",
+      "credit_text": "Yuyang Miao / ECOS Team",
+      "license": "All rights reserved. Used by Blit with permission.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4",
+      "modifications": "None. The complete original JPEG is displayed at its native aspect ratio.",
+      "accessed": "2026-12-20",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 212873,
+      "sha256": "11d2dbfd4b6162b745d1c1c8c92ecafe548435d6eb9078b4b8dda13189652473",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.4",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.4/ics55-overview-11d2dbfd4b6162b7.jpg",
+      "path": "issues/000/assets/ics55/first-party/ics55-overview-11d2dbfd4b6162b7.jpg",
+      "pixel_width": 1785,
+      "pixel_height": 1536
     }
   ]
 }

@@ -12,7 +12,8 @@ for the 104-page proof and [Blit Picks](reviews/Blit-Picks-120.md)
 for the 120-page proof. The [directory review](reviews/Team-Contributors-122.md)
 covers the 122-page proof. The [Espressif review](reviews/Espressif-128.md)
 records the 128-page proof. See the [In Brief selection](reviews/In-Brief-000.md)
-for the 130-page editorial proof.
+for the 130-page editorial proof. The [Project Spotlight record](reviews/Project-Spotlight-132.md)
+covers the current 132-page proof.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -64,7 +65,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-130-page budget. Do not change `expected_pages` simply to pass an incomplete
+132-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -81,8 +82,8 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 Single-page PNGs use the digit count of the actual page total. This edition
-runs from `page-001.png` to `page-130.png`. Facing pairs use a minimum of
-two digits, from `02-03.png` to `128-129.png`. Folios retain their natural
+runs from `page-001.png` to `page-132.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `130-131.png`. Folios retain their natural
 two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
@@ -151,7 +152,14 @@ native image data, logo colors, internal links and sources. It writes
 filename to its SHA-256 and lists the 21 unique plate codes and use sites.
 These local files stay outside the CI package.
 
-### R1 Product Spotlight
+### Project Spotlight
+
+The [ICsprout article](../issues/000/articles/ics55.typ) on pages 24–25 and
+R1 on pages 26–61 share the `projects` contents group. Keep each entry
+clickable and anchor all six chapter offsets at the start of R1.
+Both JPEGs come from the [approved batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4).
+Keep the complete files in the first-party cache. Their visible credits
+point to the original post. Preserve the images in full, including all type.
 
 The default public build includes the 36-page [R1 article](../issues/000/articles/retrosoc/main.typ).
 The [figure index](../issues/000/articles/retrosoc/spotlight.json) records
@@ -161,9 +169,10 @@ Use the ordinary fetch command. A clean checkout requires no earlier local
 proof or retroSoC source checkout.
 
 After the strict build run `python scripts/spotlight_review.py --json`.
-It checks the chapter bookmarks, figure links, page credits and absence
-of raster artwork in the chapter and plates. It writes the excerpt, full
-plate companion and two JSON records under `build/000/review/`. Regenerate
+It checks the embedded PDK image bytes and credit links, R1 chapter bookmarks,
+figure sources and the absence of raster images throughout R1. Find
+`ics55-pdk.pdf`, `project-spotlight.pdf`, `retrosoc-feature.pdf`,
+`retrosoc-plates.pdf` and two JSON records under `build/000/review/`. Regenerate
 them after rebuilding. These optional files are outside the CI allowlist.
 See [technical review](reviews/2026-12-18-retrosoc.md).
 
@@ -218,12 +227,12 @@ Pass the same `--out-dir` as the build when reviewing a separate proof.
 The tool writes `review/in-brief.pdf` and `review/in-brief-verification.json`.
 The four-page PDF keeps the printed issue folios, news bookmark, chapter
 timestamps, credits and Apache notice. The two board references open the
-manufacturer guides in the excerpt. In the full issue they jump to 115 and
-116. These local extracts stay outside the CI review package.
+manufacturer guides in the excerpt. In the full issue they jump to 117 and
+118. These local extracts stay outside the CI review package.
 
 ### Annual guide photographs
 
-The 100 pinned public inputs include 15 annual photographs, six Espressif board images and the In Brief workshop photograph. An optional `views` map on a photograph in `credits.json` describes
+The 102 pinned public inputs include 15 annual photographs, six Espressif board images and the In Brief workshop photograph. An optional `views` map on a photograph in `credits.json` describes
 local clips. Each record gives the coordinate width, view box, contour and
 SHA-256. The opener also stores the reference axis, nominal body dimensions,
 linked specification and placement. The original bitmap remains intact inside
@@ -267,7 +276,7 @@ The six Espressif board images use the existing GitHub download path.
 Their [documentation license](https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing)
 covers the photographs and diagrams. Keep the originals in the ignored
 web cache and retain CC BY-SA 4.0 on crops. Keep the linked attribution
-beside each use, including both details on page 125. The two data paths
+beside each use, including both details on page 127. The two data paths
 and three gesture prompts are original Blit vector artwork.
 
 After a strict public build run `python scripts/profile_review.py --json`.
@@ -396,9 +405,9 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 130 | Public control |
-| `replacement/` | 130 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 132 | R1 begins on 26. The masthead on 130 points to the waveform on 83 |
+| `baseline/` | 132 | Public control |
+| `replacement/` | 132 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 134 | ICsprout begins on 26 and R1 on 28. The masthead on 132 points to the waveform on 85 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
@@ -488,11 +497,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 197 required files to a fresh directory. The
+proof, then copies only the 200 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 130 pages, 64 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 132 pages, 65 spreads, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass
