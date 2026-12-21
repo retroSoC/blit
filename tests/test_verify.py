@@ -236,6 +236,16 @@ class Integration(unittest.TestCase):
         self.assertEqual(portraits[0]["/Filter"], "/DCTDecode")
         self.assertEqual(portraits[0].get_data(), (self.repo / records["editor-yuchi"]["path"]).read_bytes())
         self.assertIn("We founded Blit", pdf.pages[7].extract_text())
+        for n, initials in ((6, "YM"), (6, "HL"), (42, "YM"), (114, "HL"), (124, "HL")):
+            self.assertIn(initials, pdf.pages[n-1].extract_text().split())
+        for n in (42, 43):
+            self.assertIn("By Yuyang Miao", pdf.pages[n-1].extract_text())
+        for n in (34, 44, 82, 90, 98, 106):
+            page = pdf.pages[n-1]
+            photos = [x.get_object() for x in page["/Resources"]["/XObject"].values()
+                      if x.get_object().get("/Filter") == "/DCTDecode" and x.get_object().get("/Width") == 460]
+            self.assertEqual(len(photos), 1)
+            self.assertEqual(photos[0].get_data(), portraits[0].get_data())
         self.assertIn("External collaboration", pdf.pages[8].extract_text())
         self.assertIn("ECOS Team founded Blit", " ".join(pdf.pages[-3].extract_text().split()))
         self.assertNotIn("local preview", pdf.pages[-3].extract_text().lower())
@@ -305,7 +315,15 @@ class Integration(unittest.TestCase):
                 page = pdf.pages[n-1]
                 self.assertIn(f"Fig. {i:02}", page.extract_text())
                 self.assertIn(uri, [a.get_object().get("/A", {}).get("/URI") for a in page["/Annots"]])
-        from spotlight_review import bookmarks, check_pdk
+        from spotlight_review import bookmarks, check_pdk, vector_pages
+        avatar = records["editor-yuchi"]
+        vector_pages(pdf, r1, 36, author_photo=avatar)
+        with self.assertRaisesRegex(ValueError, "Unexpected PDF image"):
+            vector_pages(pdf, r1, 36)
+        with self.assertRaisesRegex(ValueError, "approved JPEG"):
+            vector_pages(pdf, r1, 36, author_photo=avatar | {"sha256": "0"*64})
+        with self.assertRaisesRegex(ValueError, "inside the R1 byline"):
+            vector_pages(pdf, 6, 1, author_photo=avatar)
         check_pdk(pdf, plan, records)
         self.assertEqual(bookmarks(pdf)["Project Spotlight / ICsprout 55nm Open Source PDK"], 42)
         self.assertNotIn("world", pdf.pages[41].extract_text().lower())

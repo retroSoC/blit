@@ -41,6 +41,8 @@
     #v(2mm)
     We used the #source("orfs",strong[OpenROAD flow]) with the #source("orfs-platform",strong[sky130hd platform]). All images in this story come from one run. The square is our digital block, separate from the ECOS chip.
   ])
+  #v(1fr)
+  #author-bio(a)
 ]
 #pagebreak(weak:true)
 #leaf[

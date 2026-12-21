@@ -239,7 +239,7 @@
         "layout"
       ],
       "in_toc": true,
-      "author": "editors",
+      "author": "yuchi-miao",
       "deck": "Find the four regions on the ECOS cover and test a crossing.",
       "break_after": 1,
       "stage": "draft",
@@ -262,7 +262,7 @@
       "section": "Project Spotlight",
       "toc_group": "projects",
       "deck": "From process rules to reusable libraries.",
-      "author": "editors",
+      "author": "yuyang-miao",
       "in_toc": true,
       "pages": 2,
       "page": 42,
@@ -281,7 +281,7 @@
       "template": "spotlight",
       "title": "The retroSoC R1 Family",
       "deck": "Six designs, two working profiles and a watch with a pin shortage.",
-      "author": "editors",
+      "author": "yuchi-miao",
       "in_toc": true,
       "pages": 36,
       "topics": [
@@ -340,7 +340,7 @@
         "Python"
       ],
       "in_toc": true,
-      "author": "editors",
+      "author": "yuchi-miao",
       "deck": "Start with a rover and finish with a two-layer routing puzzle.",
       "program": "examples/pathfinding/astar.py",
       "break_after": 2,
@@ -370,7 +370,7 @@
         "open EDA"
       ],
       "in_toc": true,
-      "author": "editors",
+      "author": "yuchi-miao",
       "deck": "Take a single counter from logic to layout.",
       "break_after": 2,
       "stage": "draft",
@@ -405,7 +405,7 @@
         "harness"
       ],
       "in_toc": true,
-      "author": "editors",
+      "author": "yuchi-miao",
       "deck": "Make one wrong edit and find the first bad edge.",
       "break_after": 4,
       "stage": "draft",
@@ -433,7 +433,7 @@
         "Verilog"
       ],
       "in_toc": true,
-      "author": "editors",
+      "author": "yuchi-miao",
       "deck": "Divide a clock, run a testbench and read your first timing trace.",
       "example": {
         "rtl": "examples/blink/blink.v",
@@ -466,7 +466,7 @@
         "embedded"
       ],
       "in_toc": true,
-      "author": "editors",
+      "author": "hao-li",
       "deck": "Read board markings, then compare an original Pico.",
       "break_after": 3,
       "stage": "draft",
@@ -492,7 +492,7 @@
         "robotics"
       ],
       "in_toc": true,
-      "author": "editors",
+      "author": "hao-li",
       "deck": "Program a smile and explore three other robot projects.",
       "break_after": 2,
       "stage": "draft",

@@ -10,7 +10,7 @@
 #leaf[
   #bookmark(a)
   #opener(a)
-  #intro[A clock can tick millions of times before you see a light change. Build a divider and watch it slow down, one simulated edge at a time.]
+  #intro[A clock can tick millions of times between flashes. Watch a divider at work, one simulated edge at a time.]
   #v(3mm)
   #pair([
     #picture("diode",width:100%,height:85mm,fit:"cover")
@@ -33,6 +33,8 @@
   ],[
     Suppose a clock runs at 12 MHz. For one blink per second, set #code[HALF] to 6,000,000. To see the same counting rule in a short simulation, start with four. You can trace every change on paper.
   ])
+  #v(1fr)
+  #author-bio(a)
 ]
 #pagebreak(weak:true)
 #leaf[

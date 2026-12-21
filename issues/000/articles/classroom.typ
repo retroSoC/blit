@@ -10,24 +10,26 @@
   #label([Lesson 01     /     Graph search],color:teal,size:12pt)
   #v(3mm)
   #opener(a)
-  #intro[A rover at S needs a route to G. A wall blocks the direct path. How much of the map must it explore before it can be sure of a shortest route?]
+  #intro[A wall blocks the rover’s route from S to G. How much of the map must it explore to find a shortest path?]
   #v(4mm)
   #maze(0,unit:13.6)
   #caption("A   /   The floor plan",color:teal)[Dark squares are walls. A step goes north, south, east or west. Each move costs one. Count columns from zero at the left and rows from zero at the top.]
   #v(4mm)
   #pair([
     #subhead([Pack a pencil],color:teal)
-    Draw the route by hand first. Start at the left edge and move straight toward the goal. After three moves the wall stops you. Do you go up to look for a gap, turn back, or go down?
+    Draw a route east from the left edge. Three moves bring you to the wall. Go up, down or back?
 
-    We can see both ends of the wall. A search procedure gets a much narrower view. It asks which squares it can reach from one particular square.
+    You can see both ends. The search can only ask which neighbors it can reach from its current square.
   ],[
     #subhead([Today’s goal],color:teal)
-    By the end of this lesson you will have a way to rank the next squares, a method for recovering a path and a way to test its cost.
+    Rank the next squares, recover a route and check its cost.
 
-    You need coordinates and addition. To replay the experiment, use Python 3.11 or newer. Everything else comes with the language.
+    You’ll need coordinates, addition and Python 3.11 or later. The example uses only the standard library.
   ])
+  #v(1fr)
+  #author-bio(a)
 ]
-#pagebreak(weak: true)
+#pagebreak(weak:true)
 #leaf[
   #lesson([The cost of a guess])
   #pair([

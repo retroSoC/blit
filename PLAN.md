@@ -23,6 +23,8 @@ to locate the stories after the fourteen-page insertion.
       contributors, including an empty guest list. Check names, affiliations
       and permissions for all editors and contributors. Use initials only
       with the person's consent when a portrait is missing.
+- [ ] Obtain final publication consent for each editor’s name, biography and
+      portrait or initials. Revisit the nine article credits before freeze.
 - [ ] Confirm the remaining bylines and the submission and corrections
       channels. Obtain consent for individual credits and record technical
       reviewers separately for each manuscript.

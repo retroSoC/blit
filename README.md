@@ -95,6 +95,7 @@ and the bundled fonts. The build exports the following files under `build/000/`.
 | `spreads/02-03.png` through `160-161.png` | All 80 facing spreads |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
+Run `python scripts/author_review.py --json` to inspect the [nine signed openings](docs/reviews/Article-authors-162.md) and their 300 ppi previews.
 Run `python scripts/milestones_review.py --json` for the 14-page timeline and stories, the 18-page founders reader and seven 300 ppi spreads.
 Run `python scripts/openers_review.py --json` for the 16-page opening sample and eight 300 ppi spreads.
 Run `python scripts/spotlight_review.py --json` for the PDK, R1 and combined excerpts and the 38 original plates.

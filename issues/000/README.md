@@ -98,10 +98,12 @@ after strict verification for a 16-page sample, an overview and all eight
 ## Editorial team and submissions
 
 The [directory data](people.json) supplies names, roles, organizations and
-portrait references. The ten external profiles illustrate the layout and
+portrait references. The [author review](../../docs/reviews/Article-authors-162.md)
+records the nine article credits and proof boundaries. The ten external profiles illustrate the layout and
 carry no bylines. Read the [portrait workflow](../../docs/PRODUCTION.md#editorial-directory)
 before replacing the sample entries. Use `python scripts/people_review.py --json`
-for the two-page excerpt and a 300 ppi spread.
+for the two-page excerpt and a 300 ppi spread. Use `python scripts/author_review.py --json`
+for the nine article openings, a visual index and author profiles.
 
 ## Founders
 

@@ -13,9 +13,35 @@ from structure import records, require
 from verify import verify
 
 
-def vector_pages(reader, start, count):
+def vector_pages(reader, start, count, *, author_photo=None):
+    """For R1 only, bind the writer portrait to the first article leaf and its own box."""
     for i in range(start - 1, start - 1 + count):
-        require(not reader.pages[i].images.keys(), f"Unexpected PDF image on page {i+1}")
+        page = reader.pages[i]
+        if not author_photo or i != start - 1:
+            require(not page.images.keys(), f"Unexpected PDF image on page {i+1}")
+            continue
+        keys = list(page.images.keys())
+        require(len(keys) == 1 and isinstance(keys[0], str), "Expected only the R1 author portrait")
+        name = keys[0]
+        photo = page["/Resources"]["/XObject"][name]
+        require(photo["/Filter"] == "/DCTDecode" and (photo["/Width"], photo["/Height"]) == (460, 460)
+                and sha256(photo.get_data()).hexdigest() == author_photo["sha256"],
+                "R1 portrait differs from the approved JPEG")
+        ops = page.get_contents().operations
+        draws = [n for n, (args, op) in enumerate(ops) if op == b"Do" and args[0] == name]
+        require(len(draws) == 1 and draws[0] >= 3, "Unexpected repeated R1 portrait")
+        n = draws[0]
+        matrix, step = ops[n-1]
+        tag, mark = ops[n-3]
+        require(step == b"cm" and mark == b"BDC" and tag[1].get("/Alt") == author_photo["title"],
+                "Expected the tagged author avatar in the byline")
+        a, b, c, d, x, y = [float(v)*25.4/72 for v in matrix]
+        require(abs(a - 15) < .02 and abs(d - 15) < .02 and b == c == 0 and abs(x - 19) < .02 and 25 < y < 27,
+                "Portrait must stay inside the R1 byline")
+        links = [v.get_object() for v in page["/Annots"]
+                 if v.get_object().get("/A", {}).get("/URI") == author_photo["source_url"]]
+        require(len(links) == 3 and author_photo["credit_text"] in page.extract_text(),
+                "Missing GitHub portrait, name or credit link")
 
 
 def bookmarks(reader):
@@ -71,7 +97,10 @@ def make_review(args):
     original = PdfReader(pdf, strict=True)
     check_pdk(original, issue, by_id)
     kit = next(a for a in issue["articles"] if a["id"] == "ics55")
-    vector_pages(original, start, count)
+    editors = read_json("issues/000/people.json")["editors"]
+    writer_profile = next((p for p in editors if p["id"] == row["author"]), None)
+    avatar = by_id[writer_profile["avatar"]] if writer_profile and writer_profile.get("avatar") else None
+    vector_pages(original, start, count, author_photo=avatar)
     nav = {k: v for k, v in bookmarks(original).items() if start <= v < start + count}
     require(nav == {c["title"]: start+c["offset"] for c in row["chapters"]},
             f"Check R1 chapter bookmarks: {nav}")
@@ -120,7 +149,7 @@ def make_review(args):
         require(len(excerpt.pages) == count and
                 bookmarks(excerpt) == {title: n-start+1 for title, n in nav.items()},
                 "Extracted pages or bookmarks changed")
-        vector_pages(excerpt, 1, count)
+        vector_pages(excerpt, 1, count, author_photo=avatar)
         proof = inspect_pdf(article)["pages"]
         for a, b in zip(chapter, proof):
             require(a["text"] == b["text"], "Article text changed during extraction")
@@ -143,6 +172,8 @@ def make_review(args):
             require(len(doc.pages) == stop-first and bookmarks(doc) == expected,
                     f"Check Project Spotlight excerpt {name}")
             check_pdk(doc, issue, by_id, start=1)
+            if stop > start:
+                vector_pages(doc, kit["pages"] + 1, count, author_photo=avatar)
             handouts[name] = digest(path)
 
         words = sum(len(re.findall(r"[A-Za-z0-9]+(?:[’-][A-Za-z]+)*",
@@ -158,7 +189,8 @@ def make_review(args):
                       pdf_sha256=info["pdf_sha256"], article_sha256=digest(article),
                       project_excerpts=handouts,
                       plates_sha256=digest(plates), upstream=spec["commit"],
-                      raster_images_in_article=0, raster_images_in_companion=0,
+                      raster_images_in_article=int(avatar is not None), raster_technical_figures=0,
+                      raster_images_in_companion=0,
                       upstream_simulations_run=False, magazine_released=False)
         require(digest(pdf) == info["pdf_sha256"], "Proof changed during review")
         for item in [article, plates, *(work / name for name in handouts)]:

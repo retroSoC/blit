@@ -5,19 +5,19 @@
   #chapter-mark(0)[#deck([The retroSoC \ R1 Family],size:56pt,color:white)]
   #v(4mm)
   #display(16.7pt,[From Embedded Control to Professional Computing],color:orchid)
-  #v(1fr)
+  #v(11mm)
   #grid(columns:(1fr,1fr),gutter:4mm,portrait(0,66mm),portrait(1,66mm))
   #note[Two design portraits from the R1 chart. Both products are in development.]
-  #v(1fr)
+  #v(10mm)
   #text(size:9pt,fill:orchid,weight:700)[#tag(7)[TINY]  #h(3mm) #tag(19)[QFN64] #h(3mm) #tag(25)[MINI] #h(3mm) #tag(33)[FUTURE DESIGNS] #h(3mm) #tag(35)[BUILD]]
   #v(3.4mm)
   #set text(size:10pt)
   #pair([
     #signpost([One wrist, two jobs],color:orchid)
-    A watch has to wake the display as soon as you press a button. Now give it a camera. While the screen lights up, a stream of pixels needs somewhere to go. Who moves them? Where do they wait? Can the button still interrupt the transfer?
+    A watch wakes its display as the camera starts sending pixels. Can a button still interrupt the transfer?
   ],[
     #signpost([Follow a frame],color:orchid)
-    Start with TINY, where one processor runs the firmware. Follow the job through a pixel engine, a memory controller and a handful of pins. Then move to MINI. A second processor can boot Linux, and suddenly the first question is who gets to start it.
+    Start with TINY and trace one frame from its pins to memory. Then ask what changes when MINI adds a second processor.
   ])
 ]
 #sheet-r(2,[Field guide   /   Six members],reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 product data]))[
@@ -34,6 +34,8 @@
     #signpost([Professional Compute],color:brass)
     Gold marks three concept designs. PRO balances general computation and graphics. MAX asks what happens when parallel work dominates. ULTRA adds a harder question about memory. A drawing of a processor can start a design conversation long before anyone can run its software.
   ])
+  #v(4mm)
+  #text(size:9.5pt)[*Trace the handoff.* On TINY one processor runs the firmware. Who moves the pixels and where do they wait? On MINI a second processor can boot Linux. Which side starts it?]
 ]
 #sheet-r(3,[Development history],reading:("publications/datasheets/tiny/r1-roadmap.json",[Roadmap   /   26 Nov 2026]))[
   #deck[The road to R1]

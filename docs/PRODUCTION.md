@@ -121,7 +121,8 @@ The optional public check needs two separately approved test releases.
 ### Editorial directory
 
 The two-page [directory](../issues/000/people.json) follows the letter. Its
-entries do not grant article bylines or technical review credit. Keep the
+entries hold the personal bylines for nine articles. Each article selects
+an editor by ID. Directory membership alone grants no technical review credit. Keep the
 fictional profiles clearly marked and replace them before a publication freeze.
 After a verified public build, run `python scripts/people_review.py --json`
 with the same optional `--out-dir`. It writes `review/team-contributors.pdf`,
@@ -133,8 +134,24 @@ is approved on the GitHub avatar host. The downloadable photograph stays
 under the ignored people cache. A changed profile picture must fail its
 original SHA-256 check. Preserve the checked copy in the issue backup and
 restore it with `--offline --cache` if the upstream image changes. Never
-silently refresh it. The two neutral silhouettes are template elements.
+silently refresh it. Six article openings use the same verified JPEG as
+the directory. Link the portrait, name and visible handle. Keep the other
+two editors’ initials unlinked. Their use for final publication requires
+each editor’s approval.
 The ten fictional portraits are original 32 × 32 SVG illustrations.
+
+A signed article uses its `author` field to select an editor from
+`people.json`. The editor’s `bylines` map keys each introduction by story ID.
+Count the name, role and organization in the 38–45 words for a first appearance
+or 20–30 for a later one. Keep the approval state separate from the byline.
+The ten sample contributors cannot sign articles.
+
+Run `python scripts/author_review.py --json` after strict verification. It
+uses Poppler and accepts the same optional `--out-dir`. Under `review/` it
+writes `article-authors.pdf`, `authors-overview.png`, `author-profiles.json`,
+`author-verification.json` and the directory and nine openings at 300 ppi.
+The sample keeps external sources and printed issue folios. Follow article
+links to other pages in the full issue. These extras stay outside the CI package.
 
 ### Founders
 
@@ -195,7 +212,10 @@ proof or retroSoC source checkout.
 
 After the strict build run `python scripts/spotlight_review.py --json`.
 It checks the embedded PDK image bytes and credit links, R1 chapter bookmarks,
-figure sources and the absence of raster images throughout R1. Find
+figure sources and every R1 page for raster images. Only the pinned 460 × 460
+JPEG can appear in the first leaf’s author strip. Verify its digest, size,
+placement and links. All technical figures, the other 35 leaves and the
+38 separate plates remain vector-only. Find
 `ics55-pdk.pdf`, `project-spotlight.pdf`, `retrosoc-feature.pdf`,
 `retrosoc-plates.pdf` and two JSON records under `build/000/review/`. Regenerate
 them after rebuilding. These optional files are outside the CI allowlist.

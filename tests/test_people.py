@@ -43,11 +43,45 @@ class Directory(TestCase):
         self.assertEqual([r["page"] for r in self.issue["articles"][2:7]], [4, 6, 8, 12, 28])
         staff = self.roster["editors"]
         self.assertEqual([p["name"] for p in staff], ["Yuchi Miao", "Yuyang Miao", "Hao Li"])
-        self.assertEqual([p["avatar_type"] for p in staff], ["github", "skeleton", "skeleton"])
+        self.assertEqual([p["avatar_type"] for p in staff], ["github", "initials", "initials"])
         self.assertEqual(len(self.roster["contributors"]), 10)
         self.issue["articles"][3]["chapters"][1]["offset"] = 2
         with self.assertRaisesRegex(ValueError, "directory pages"):
             check_plan(self.issue)
+
+    def test_personal_bylines(self):
+        check_people(self.roster, self.issue, self.credits)
+        self.assertTrue(all(p["publication_consent"] == "proof-only" for p in self.roster["editors"]))
+        for editor, stories in zip(self.roster["editors"], [
+            ["layout", "retrosoc", "classroom", "tools", "agent-harness", "blink"],
+            ["ics55"], ["hardware", "community"]
+        ]):
+            signed = [a["id"] for a in self.issue["articles"] if a["author"] == editor["id"]]
+            self.assertEqual(signed, stories)
+            self.assertEqual([editor["bylines"][s]["format"] for s in signed],
+                             ["full"] + ["short"] * (len(signed)-1))
+        for writer in ("editors", "hao-li", self.roster["contributors"][0]["id"]):
+            wrong = deepcopy(self.issue)
+            next(row for row in wrong["articles"] if row["id"] == "layout")["author"] = writer
+            with self.subTest(writer=writer), self.assertRaises(ValueError):
+                check_people(self.roster, wrong, self.credits)
+
+    def test_author_consent_and_source_scope(self):
+        for change in (dict(initials="HL"), dict(github="https://github.com/example")):
+            wrong = deepcopy(self.roster)
+            wrong["editors"][1].update(change)
+            with self.assertRaisesRegex(ValueError, "initials"):
+                check_people(wrong, self.issue, self.credits)
+        frozen = deepcopy(self.issue)
+        frozen["editorial"]["stage"] = "frozen"
+        staff = deepcopy(self.roster)
+        for editor in staff["editors"]:
+            editor["publication_consent"] = "confirmed"
+        with self.assertRaisesRegex(ValueError, "Confirm initials"):
+            check_people(staff, frozen, self.credits)
+        self.assets["editor-yuchi"]["used_in"].remove("tools")
+        with self.assertRaisesRegex(ValueError, "portrait use"):
+            check_people(self.roster, self.issue, self.credits)
 
     def test_samples_stay_fictional(self):
         for patch_data in [dict(github="https://github.com/example"), dict(pull_request="test"),

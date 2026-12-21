@@ -28,6 +28,8 @@
 
     An agent needs a way to receive that observation in a form it can act on. The surrounding program that prepares the files, runs the checks and collects the evidence is its harness.
   ])
+  #v(1fr)
+  #author-bio(a)
 ]
 #pagebreak(weak:true)
 #leaf[

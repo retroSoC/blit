@@ -24,27 +24,25 @@
   #display(52pt,[A FACE IN PIXELS],color:white)
   #v(3mm)
   #intro[The little machine on our cover has a face made of light. How few marks does it take to change its expression?]
-  #v(5mm)
+  #v(3.4mm)
   #block(height:94mm)[
     #place(top+left,dx:-9mm,block(width:154mm,fill:rgb("#cee5de"),inset:(y:2mm),picture("ecos-robot",width:154mm)))
   ]
   #robot-line
-  #v(5mm)
+  #v(3.4mm)
   #pair([
     #label([The face in the photograph],color:clover,size:11pt)
     #v(2mm)
-    Cover the two eyes with your thumb. Does the tiny mouth still look happy? Then hide the mouth and look at the angled strokes above the cheeks. Which detail did most of the work?
-
-    This is a useful starting point for a robot interface. You can change the impression of a machine before you move a single joint.
+    Hide the eyes. Does the mouth still look happy? Now cover the mouth. A few strokes change the expression without moving a joint.
   ],[
     #label([Our build],color:clover,size:11pt)
     #v(2mm)
-    We drew a different face on a small grid and wrote a program to play three expressions. You can reproduce the experiment with a terminal. No cable, display driver or robot is required.
-
-    The ECOS photograph inspired the exercise. The graphics below come from our software and have not been loaded on the photographed device.
+    The ECOS photo inspired these three expressions. Run our grid animation in a terminal. We haven’t loaded these frames onto the robot.
   ])
+  #v(3.1mm)
+  #grid(columns:(1fr,1fr,1fr),gutter:2mm,..("happy","blink","curious").map(k=>align(center,face(k,38mm))))
   #v(1fr)
-  #grid(columns:(1fr,1fr,1fr),gutter:2mm,..("happy","blink","curious").map(k=>face(k,42mm)))
+  #author-bio(a)
 ]
 #pagebreak(weak:true)
 #leaf[
@@ -56,7 +54,7 @@
     [
       #label([At the front],color:clover,size:12pt)
       #v(2mm)
-      The display sits on a board with holes near the corners. The face occupies only part of the dark window. A bezel, a mounting screw or a ribbon cable can steal the space a drawing program treats as available.
+      Look for the angled strokes above the cheeks. How much of the dark window does the face use? The display board has holes near its corners. A bezel, a mounting screw or a ribbon cable can steal the space a drawing program treats as available.
 
       The photograph gives us a viewing angle. The actual pixel count, controller and initialization sequence need the module record.
     ],

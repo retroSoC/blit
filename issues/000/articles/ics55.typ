@@ -6,7 +6,7 @@
 #let ash = rgb("#555158")
 #let paper = rgb("#faf9f4")
 #let rose = rgb("#ffe6e1")
-#let leaf = page-body.with(kit.section, "By Blit Editorial Team", fill:paper, tint:cherry)
+#let leaf = page-body.with(kit.section, "By " + author-of(kit).name, fill:paper, tint:cherry)
 #let link-to(id, words) = source(id,text(weight:700,fill:cherry,words))
 #let head(left, right:none) = {
   rule(color:tomato,weight:2pt)
@@ -35,11 +35,6 @@
   ]
 }
 #let sub(t) = subhead(t,size:12pt,color:cherry)
-#let spec(name,value) = [
-  #text(font:mono,size:8.3pt,fill:ash,name)
-  #v(1.35mm)
-  #display(14pt,value,color:coal)
-]
 #let comparison() = {
   let rows = (
     ("LIBRARY", "EARLIER   /   v1", "UPDATED   /   v2"),
@@ -69,25 +64,23 @@
   #v(3.8mm)
   #pair([
     #sub[What is a PDK?]
-    Look back at the metal tracks on the previous spread. How far apart can two of them sit? How much space does a logic gate need? A *process design kit* (PDK) gives the tools a common description of the process behind those shapes.
+    How far apart can metal tracks sit? How much room does an inverter need? A *process design kit* (PDK) gives tools the rules and data for one process.
 
-    Take an inverter. Verilog describes what it does. Liberty tells a timing tool how long it takes. LEF shows the router where to find the pins. GDS holds the detailed shapes. All four views need to describe the same cell.
+    Verilog describes the inverter’s logic. Liberty supplies timing. LEF locates pins and GDS records detailed shapes. All four views describe the same cell.
   ],[
     #sub[The ICS55 story]
-    ICsprout and Zhejiang University’s College of Integrated Circuits developed this 55 nm kit. The ECOS Team maintains it. The October 2025 release paired I/O and standard-cell libraries with a technology LEF for routing.
-
-    The first files included CDL circuit netlists, LEF, Liberty and Verilog for the ECOS ChipCompiler flow. ECOS later added GDS and PDF manuals. In September 2026, ICsprout and its partners completed new I/O and standard-cell libraries.
+    ICsprout and Zhejiang University’s College of Integrated Circuits developed this kit. ECOS maintains it. The October 2025 release brought I/O and standard cells, technology LEF, CDL, Liberty and Verilog to ECOS ChipCompiler. GDS files and PDF manuals followed.
   ])
   #v(1fr)
-  #rule(color:tomato,weight:1.4pt)
-  #v(2.3mm)
-  #label([Process at a glance   /   ICS55LLULP],color:cherry,size:10pt)
-  #h(1fr)#text(size:8.5pt,fill:ash)[Low leakage, ultra-low power]
-  #v(2.3mm)
-  #grid(columns:(1fr,1fr,1.1fr),gutter:3mm,
-        spec([PROCESS],[55 nm CMOS]),spec([VARIANT],[ICS55LLULPA]),spec([CORE / I/O],[1.2 V / 2.5 V]))
-  #v(2mm)
-  #small[*1P6M*   /   One polysilicon layer and six copper layers, five thin and one thick.]
+  #rule(color:tomato,weight:1.2pt)
+  #v(1.7mm)
+  #block(width:frame)[
+    #display(10pt,[ICS55LLULP   /   55 nm CMOS],color:cherry,weight:700)
+    #h(1fr)#text(size:9.2pt,weight:600)[ICS55LLULPA   /   Core 1.2 V   /   I/O 2.5 V]
+    #v(1.2mm)
+    #text(size:8.7pt,fill:ash)[Low leakage, ultra-low power    /    *1P6M*    One polysilicon layer, six copper layers (five thin, one thick).]
+  ]
+  #author-bio(kit)
 ]
 #pagebreak(weak:true)
 #leaf[
@@ -102,7 +95,7 @@
   #v(2.6mm)
   #comparison()
   #v(2.5mm)
-  #text(size:9.4pt)[At the same routing pitch, a 9-track cell is taller than a 7-track cell. The overview lists both I/O voltages. Choose pads for your library generation.]
+  #text(size:9.4pt)[ICsprout and its partners completed new I/O and standard-cell libraries in September 2026. At equal routing pitch, a 9-track cell is taller. Choose the pad voltage for your library generation.]
   #v(3.9mm)
   #pair([
     #sub[The author’s adaptation]
