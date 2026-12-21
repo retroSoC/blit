@@ -175,6 +175,21 @@ def check_navigation(issue, pages):
             f"Missing timing chart on page {target}")
 
 
+def check_cover(issue, page):
+    cover = issue["articles"][0]
+    # Archived issues predate explicit teaser records and include the R1 link.
+    ids = cover.get("teasers", [issue["cover_story"], "retrosoc", "community"])
+    starts = {a["id"]: a["page"] for a in issue["articles"]}
+    targets = {a["page"] for a in page["links"] if "page" in a}
+    require(targets == {starts[key] for key in ids}, f"Check cover destinations {targets}")
+    if "layout_caption" in cover:
+        lines = [" ".join(line.split()) for line in page["text"].splitlines()]
+        require("© ECOS / " + cover["layout_caption"] in lines, "Check single-line ECOS credit")
+        require("retrosoc" not in compact(page["text"]) and "full layout" not in page["text"].lower(),
+                "Remove the old cover copy")
+        require(f'{issue["expected_pages"]} PAGES' in lines, "Check the cover page count")
+
+
 def check_pdf(path, issue):
     doc = inspect_pdf(path)
     pages = doc["pages"]
@@ -187,10 +202,7 @@ def check_pdf(path, issue):
         if "editorial" in issue:
             expected = list(expected_marks(issue))
             require(doc["bookmarks"] == expected, f"Check PDF outline: {doc['bookmarks']}")
-            targets = {a["page"] for a in pages[0]["links"] if "page" in a}
-            cover = {a["page"] for a in issue["articles"]
-                     if a["id"] in (issue["cover_story"], "retrosoc", "community")}
-            require(targets == cover, f"Check cover destinations {targets}")
+            check_cover(issue, pages[0])
     for i, page in enumerate(pages, start=1):
         require(page["fonts"] and page["text"].strip() and "\ufffd" not in page["text"],
                 f"Missing text or fonts on page {i}")

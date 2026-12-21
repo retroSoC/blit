@@ -66,7 +66,8 @@ real authoring need and one deterministic conversion path.
 
 ## Editorial design proof
 
-Issue **000** is the planned inaugural special. Its [current proof](reviews/Section-Openers-148.md)
+Issue **000** is the planned inaugural special. The preparation target is early February 2027.
+The publication date remains open. Its [current proof](reviews/Section-Openers-148.md)
 is under editorial review. The [page guide](../issues/000/README.md)
 lists the letter, editorial directory, submission guide, ECOS Team profile and chip wall, eight [departments with dedicated opening pairs](SECTIONS.md), one
 Project Spotlight with ICsprout and retroSoC R1, Blit Picks with its three profiles and ten boards, and credits. Any

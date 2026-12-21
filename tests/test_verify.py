@@ -202,12 +202,18 @@ class Integration(unittest.TestCase):
         self.assertIn("OPEN SILICON MONTHLY INAUGURAL ISSUE · SPECIAL EDITION ISSUE 000",
                       " ".join(text.split()))
         self.assertIn("INSIDE THE CHIP", text.splitlines())
-        for phrase in ("PLL", "RAM MACROS", "STANDARD CELLS", "PAD RING", "© ECOS / Full layout",
-                       "How to read a chip layout / 20", "The retroSoC R1 Family / 30", "148 PAGES"):
+        self.assertIn("© ECOS / First tapeout with ECOS open source EDA", text.splitlines())
+        self.assertNotIn("Full layout", text)
+        self.assertNotIn("retrosoc", text.lower())
+        for phrase in ("PLL", "RAM MACROS", "STANDARD CELLS", "PAD RING",
+                       "How to read a chip layout / 20", "148 PAGES"):
             self.assertIn(phrase, " ".join(text.split()))
         links = [a.get_object() for a in pdf.pages[0]["/Annots"]]
         starts = {pdf.get_page_number(a["/Dest"][0].get_object()) + 1 for a in links if "/Dest" in a}
-        self.assertEqual(starts, {20, 30, 110})
+        self.assertEqual(starts, {20, 110})
+        self.assertTrue(all(float(a["/Rect"][1]) > 40 for a in links))
+        self.assertEqual([a["/A"]["/URI"] for a in links if "/A" in a],
+                         [records["ecos-chip-layout"]["source_url"]])
         self.assertIn(records["robot-outline"]["reference_url"],
                       [a.get_object().get("/A", {}).get("/URI") for a in pdf.pages[-2]["/Annots"]])
         self.assertIn("Robot line art by Blit", pdf.pages[-2].extract_text())

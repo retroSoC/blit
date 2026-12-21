@@ -87,6 +87,11 @@ def check_plan(issue, *, before_inserts=False):
     feature = next(r for r in sections if r["template"] == "feature")
     require(feature["id"] == issue["cover_story"] and feature["title"] == rows[0]["title"],
             "Cover story and cover headline disagree")
+    cover = rows[0]
+    if "teasers" in cover or "layout_caption" in cover:
+        require(cover.get("teasers") == [feature["id"], "community"]
+                and isinstance(cover.get("layout_caption"), str) and cover["layout_caption"].strip(),
+                "Check the cover caption and both story targets")
 
 
 STAGES = ("draft", "edited", "technically-reviewed", "layout-reviewed", "approved", "frozen")
@@ -196,6 +201,10 @@ def require_frozen(issue):
     require(set(evidence) == {"PLL", "RAM MACROS", "STANDARD CELLS", "PAD RING"}
             and all(isinstance(x, str) and x.strip() for x in evidence.values()),
             "All four die annotations need design evidence")
+    if "layout_caption" in issue["articles"][0]:
+        record = desk.get("tapeout_evidence")
+        require(isinstance(record, str) and record.strip(),
+                "The first tapeout claim needs a matching ECOS confirmation record")
 
 
 def check_people(roster, issue, credits):
@@ -276,6 +285,7 @@ def records(number, edition, *, historical=False):
         require("people" in ids, "Missing team and contributor directory")
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
         require(any("opener" in a for a in articles), "Missing section openers")
+        require("layout_caption" in articles[0], "Missing cover layout caption")
     if "people" in ids:
         roster = file(directory / "people.json", directory)
         required.add(roster)

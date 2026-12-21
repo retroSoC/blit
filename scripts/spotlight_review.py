@@ -7,7 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from common import cli, compiler, digest, parser, output_path, read_json, write_json
-from pdfcheck import inspect_pdf, toc_targets
+from pdfcheck import inspect_pdf, planned_links, toc_targets
 from publish import replace
 from structure import records, require
 from verify import verify
@@ -76,7 +76,9 @@ def make_review(args):
     require(nav == {c["title"]: start+c["offset"] for c in row["chapters"]},
             f"Check R1 chapter bookmarks: {nav}")
     pages = inspect_pdf(pdf)["pages"]
-    require(start in [item.get("page") for item in pages[0]["links"]], "Missing cover jump")
+    require(row["in_toc"] and toc_targets(pages) == planned_links(issue)
+            and toc_targets(pages).count(start) == 2,
+            "Check the R1 story and Family chapter links in the contents")
     chapter = pages[start-1:start-1+count]
     require(all(not p["outside"] and spec["credit"] in p["text"] for p in chapter),
             "Missing page credit or misplaced text in R1")

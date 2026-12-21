@@ -4,9 +4,8 @@
 #let lime = rgb("#D9FC21")
 #let aqua = rgb("#00E5E5")
 #let paper = rgb("#FAF9F4")
-#let feature = item(issue.cover_story)
-#let story = item("retrosoc")
-#let robots = item("community")
+#let cover = item("cover")
+#let (feature, robots) = cover.teasers.map(item)
 #let die-w = 117
 #let die-h = die-w * 1788 / 1796
 #let die-x = (168 - die-w) / 2
@@ -63,7 +62,7 @@
     picture(cover-art.die,width:die-w*zoom*1mm,height:die-h*zoom*1mm,fit:"contain"))
 ])
 #at(104.5,103.5,circle(radius:lens/2,stroke:.9mm+lime))
-#at(6.2,157.4,index-type(10.5pt,cover-credit[© #cover-owner  /  Full layout]))
+#at(6.2,157.4,index-type(10.5pt,cover-credit[© #cover-owner  /  #cover.layout_caption]))
 
 // Let rehearsal headlines choose a smaller natural type size without distorting glyphs.
 #at(5.4,164.5,context {
@@ -83,7 +82,7 @@
   #v(1.6mm)
   #text(size:15.5pt)[A face in pixels]
 ]))
-#at(6.2,241.7,box(width:155.6mm)[
-  #jump(story,text(size:12.6pt,tracking:.25pt)[#story.title #h(3.8mm) / #h(3.5mm) #index-type(12pt,page-number(story.page))])
+// Preserve the original count baseline (244.8115 mm) without the taller teaser.
+#at(6.2,242.029,box(width:155.6mm)[
   #h(1fr)#index-type(11.3pt,[#issue.expected_pages PAGES],tracking:.96pt)
 ])
