@@ -37,6 +37,10 @@
         "blink": {
           "format": "short",
           "text": "He shows how to turn clock ticks into a visible blink."
+        },
+        "physical-design": {
+          "format": "short",
+          "text": "He invites readers to explore chip layouts through the streets of a miniature city."
         }
       }
     },

@@ -26,10 +26,23 @@ def check_plan(issue, *, before_inserts=False):
     cursor = 1
     rows = issue["articles"]
     openers = set()
-    for row in rows:
+    shift = 0
+    for index_in_issue, row in enumerate(rows):
+        if "prelude" in row:
+            plate = row["prelude"]
+            require(not shift and row["id"] == "classroom" and row["template"] == "classroom" and
+                    index_in_issue > 0 and rows[index_in_issue - 1]["id"] == "physical-design"
+                    and "opener" not in row and cursor % 2 == 0
+                    and isinstance(plate, dict) and type(plate.get("pages")) is int and plate["pages"] == 1
+                    and plate.get("file") == "articles/openers/astar-plate.typ"
+                    and plate.get("art") == ["search"] and plate.get("title") == "A* route map"
+                    and 30 <= len(plate.get("note", "").split()) <= 50,
+                    "Expected a single A* route map immediately before the lesson")
+            cursor += plate["pages"]
+            shift = plate["pages"]
         if "opener" in row:
             pair = row["opener"]
-            require(isinstance(pair, dict) and pair.get("pages") == 2 and cursor % 2 == 0
+            require(isinstance(pair, dict) and pair.get("pages") == 2 and (cursor - shift) % 2 == 0
                     and isinstance(pair.get("note"), str) and 30 <= len(pair["note"].split()) <= 50
                     and isinstance(pair.get("file"), str) and pair["file"].endswith(".typ")
                     and pair["file"] not in openers and isinstance(pair.get("art"), list)
@@ -43,10 +56,10 @@ def check_plan(issue, *, before_inserts=False):
                 all(isinstance(t, str) and t.strip() for t in row["topics"]), "Missing topic")
         require(type(row["in_toc"]) is bool, "Invalid contents flag")
         if row["template"] == "brand-insert":
-            require(not row["in_toc"] and cursor % 2 == 0 and row["pages"] % 2 == 0,
+            require(not row["in_toc"] and (cursor - shift) % 2 == 0 and row["pages"] % 2 == 0,
                     f"Expected an unlisted brand spread: {row['id']}")
         elif row["in_toc"]:
-            require(cursor % 2 == 0 and row["pages"] % 2 == 0, f"Unpaired spread: {row['id']}")
+            require((cursor - shift) % 2 == 0 and row["pages"] % 2 == 0, f"Unpaired spread: {row['id']}")
         if "break_after" in row:
             require(type(row["break_after"]) is int and 0 < row["break_after"] < len(row["title"].split()),
                     f"Invalid title split for {row['id']}")
@@ -60,8 +73,9 @@ def check_plan(issue, *, before_inserts=False):
             rows[1]["template"] == "contents" and rows[1]["pages"] == 2 and
             rows[-1]["template"] == "back-cover" and rows[-1]["pages"] == 1,
             "Check both covers and the facing index")
+    # Covers are singles. All body budgets exclude the optional lead-in leaf.
     for row in rows[1:-1]:
-        require(row["page"] % 2 == 0 and row["pages"] % 2 == 0, f"Unpaired spread: {row['id']}")
+        require(row["pages"] % 2 == 0, f"Unpaired spread: {row['id']}")
     inserts = [r for r in rows if r["template"] == "brand-insert"]
     annual = next((r for r in rows if r["id"] == "annual-picks"), {})
     # Older guides predate the Espressif profile and explicit profile order.
@@ -80,11 +94,20 @@ def check_plan(issue, *, before_inserts=False):
     if "editorial" in issue:
         check_editorial(issue)
     kinds = {"briefs", "feature", "classroom", "tools", "deep-dive", "workshop", "hardware", "community"}
+    require({r["template"] for r in sections} == kinds, "Expected the eight distinct Issue 000 sections")
+    for kind in kinds:
+        group = [a for a in sections if a["template"] == kind]
+        first = group[0]
+        require(rows[rows.index(first):rows.index(first)+len(group)] == group,
+                "Keep a department's articles together")
+        if len(group) > 1:
+            require(all(a["section"] == first["section"] and a.get("toc_group") == kind for a in group),
+                    "Use a common section name and contents group")
+        if openers:
+            require([a for a in group if "opener" in a] == [first],
+                    "Only the first story may carry the department opener")
     if openers:
-        require(len(openers) == len(kinds) and all("opener" in row for row in sections),
-                "Provide one opener for every recurring department")
-    require(len(sections) == 8 and {r["template"] for r in sections} == kinds,
-            "Expected the eight distinct Issue 000 sections")
+        require(len(openers) == len(kinds), "Provide one opener for every recurring department")
     feature = next(r for r in sections if r["template"] == "feature")
     require(feature["id"] == issue["cover_story"] and feature["title"] == rows[0]["title"],
             "Cover story and cover headline disagree")
@@ -214,8 +237,7 @@ def check_editorial(issue):
     lead = by_id[issue["cover_story"]]
     feature = by_id["retrosoc"]
     # Earlier editions put R1 directly after the cover story.
-    projects = [row for row in issue["articles"] if "toc_group" in row
-                and row["id"] not in ("ecos-team", "ecos-milestones")]
+    projects = [row for row in issue["articles"] if row.get("toc_group") == "projects"]
     following = lead["page"] + lead["pages"]
     if "ics55" in by_id:
         kit = by_id["ics55"]
@@ -263,6 +285,10 @@ def check_people(roster, issue, credits):
     by_id = {p["id"]: p for p in staff}
     articles = issue["articles"]
     for row in articles:
+        if "byline_offset" in row:
+            offset = row["byline_offset"]
+            require(row["author"] in by_id and type(offset) is int and 0 <= offset < row["pages"],
+                    "The author introduction must be inside the signed article")
         if row["author"] in ids:
             require(row["author"] in by_id and row["id"] in by_id[row["author"]].get("bylines", {}),
                     "Only registered editors can have a personal byline")
@@ -362,6 +388,28 @@ def records(number, edition, *, historical=False):
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
         require(any("opener" in a for a in articles), "Missing section openers")
         require("layout_caption" in articles[0], "Missing cover layout caption")
+    if number == "000" and not historical:
+        require("physical-design" in ids, "Missing physical design series preview")
+    if "physical-design" in ids:
+        illustration = next((a for a in credits["assets"] if a["id"] == "city-illustration"), {})
+        require(illustration.get("storage") == "github-release" and kind(illustration) == "release"
+                and illustration["used_in"] == ["physical-design", "credits"],
+                "The city illustration needs a pinned release and both credits")
+        path = file(directory / "course-outline.json", directory)
+        required.add(path)
+        course = read_json(path)
+        group = [row for row in articles if row["template"] == "classroom"]
+        require([r["id"] for r in group] == ["physical-design", "classroom"] and
+                group[0]["title"] == course["series"] and group[0]["pages"] == 4 and
+                group[0].get("byline_offset") == 1 and group[0]["author"] == "yuchi-miao"
+                and "prelude" in group[1],
+                "Check the Classroom preview and algorithm lesson order")
+        stops = course["stops"]
+        require([s["leaf"] for s in stops] == [2, 2, 2, 3, 3] and
+                len({s["landmark"] for s in stops}) == len({s["title"] for s in stops}) == 5 and
+                all(0 < s["y"] < 210 and s["route"] and s["question"] for s in stops) and
+                [(s["leaf"], s["y"]) for s in stops] == sorted({(s["leaf"], s["y"]) for s in stops}),
+                "Check the five distinct stops in the course map")
     if "ecos-milestones" in ids:
         timeline = file(directory / "milestones.json", directory)
         required.add(timeline)
@@ -376,8 +424,9 @@ def records(number, edition, *, historical=False):
         authors.update(staff_ids)
         if number == "000" and not historical:
             named = {row["id"] for row in articles if row["author"] in staff_ids}
-            require(named == {"layout", "ics55", "retrosoc", "classroom", "tools", "agent-harness",
-                              "blink", "hardware", "community"}, "Check the nine signed article openings")
+            expected = {"layout", "ics55", "retrosoc", "classroom", "tools", "agent-harness",
+                        "blink", "hardware", "community"}
+            require(named == expected | ({"physical-design"} & ids), "Check the signed articles")
     if "annual-picks" in ids:
         required.add(file(directory / "picks.typ", directory))
         boards = next(a for a in articles if a["id"] == "boards")
@@ -424,6 +473,11 @@ def records(number, edition, *, historical=False):
         article = file(directory / entry["file"], directory / "articles")
         require(article not in required, f"Duplicate article file: {article}")
         required.add(article)
+        if "prelude" in entry:
+            folder = directory / "articles/openers"
+            plate = file(directory / entry["prelude"]["file"], folder)
+            require(plate not in required and entry["id"] in credited["search"], "Check A* map source")
+            required.add(plate)
         if "opener" in entry:
             folder = directory / "articles/openers"
             design = file(directory / entry["opener"]["file"], folder)

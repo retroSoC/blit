@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#set page(width:198mm,height:277mm,margin:(x:10mm,y:10mm),fill:rgb("#F4F4EF"))
+#set page(width:198mm,height:305mm,margin:(x:10mm,y:10mm),fill:rgb("#F4F4EF"))
 #set text(font:"Barlow",size:10pt,fill:rgb("#191A20"),top-edge:"cap-height",bottom-edge:"baseline")
 #set par(spacing:0pt,leading:4pt)
 #let data = json("bands.json")
@@ -11,7 +11,7 @@
   #text(weight:900,stretch:87.5%,size:26pt)[ARTICLE AUTHORS]
   #h(1fr)#text(fill:rgb("#D9FC21"),weight:700)[BLIT   /   ISSUE 000]
   #v(2.5mm)
-  #mono[#data.len() OPENING PAGES    /    #data.map(d=>d.author).dedup().len() AUTHORS] #h(1fr)#mono[BYLINE REVIEW]
+  #mono[#data.len() SIGNED ARTICLES    /    #data.map(d=>d.author).dedup().len() AUTHORS] #h(1fr)#mono[BYLINE REVIEW]
 ]
 #v(5mm)
 #for (i,record) in data.enumerate() {

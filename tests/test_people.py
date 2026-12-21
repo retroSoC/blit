@@ -53,7 +53,7 @@ class Directory(TestCase):
         check_people(self.roster, self.issue, self.credits)
         self.assertTrue(all(p["publication_consent"] == "proof-only" for p in self.roster["editors"]))
         for editor, stories in zip(self.roster["editors"], [
-            ["layout", "retrosoc", "classroom", "tools", "agent-harness", "blink"],
+            ["layout", "retrosoc", "physical-design", "classroom", "tools", "agent-harness", "blink"],
             ["ics55"], ["hardware", "community"]
         ]):
             signed = [a["id"] for a in self.issue["articles"] if a["author"] == editor["id"]]

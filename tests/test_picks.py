@@ -47,6 +47,23 @@ class AnnualPicks(TestCase):
     def test_previous_nine_board_guide(self):
         # The comparison tool applies the current validator to the 122-page base.
         rows = self.issue["articles"]
+        # Rebuild the single-article, 162-page predecessor.
+        series = next(a for a in rows if a["id"] == "physical-design")
+        lesson = rows[rows.index(series)+1]
+        plate = lesson.pop("prelude")
+        for row in rows[rows.index(lesson):]:
+            row["page"] -= plate["pages"]
+        self.issue["expected_pages"] -= plate["pages"]
+        self.assertEqual(self.issue["expected_pages"], 166)
+        check_plan(self.issue)
+        lesson["opener"] = series["opener"]
+        lesson.pop("toc_group")
+        for row in rows[rows.index(series)+1:]:
+            row["page"] -= series["pages"]
+        rows.remove(series)
+        self.issue["expected_pages"] -= series["pages"]
+        self.assertEqual(self.issue["expected_pages"], 162)
+        check_plan(self.issue)
         # Keep the 148-page edition comparable before undoing earlier inserts.
         history = next(a for a in rows if a["id"] == "ecos-milestones")
         next(a for a in rows if a["id"] == "ecos-team").pop("toc_group")

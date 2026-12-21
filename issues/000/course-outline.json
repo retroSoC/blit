@@ -1,0 +1,103 @@
+{
+  "series": "Building a City in Miniature",
+  "subtitle": "Notes on Fully Open-Source Chip Physical Design",
+  "underground": "Every Chip Has a City Inside.",
+  "intro": [
+    "The morning tram is due. Outside the bakery, someone has parked a bicycle where the queue usually forms. The driver can see the stop, but a delivery van still needs to cross the tracks. Look through the glass again. Where would you make room?",
+    "A chip gives us a similar puzzle. We know which pieces need to talk to one another. Where they sit changes how far their signals travel, how crowded the paths become and how easily power can reach them. Physical design is where those choices meet.",
+    "We’ll follow one design across the series. Read the drawings or keep a notebook and try the changes yourself. Both routes start with a prediction. What do you expect to move? What should stay put?",
+    "Each time we return, we’ll put two pieces of evidence side by side. A feature on a layout might explain a line in a report. A waveform might overturn our first guess. We’ll record the conditions so you can check our reasoning."
+  ],
+  "stops": [
+    {
+      "landmark": "Market",
+      "title": "Foundations of Digital Design",
+      "question": "What sets the pace of a chip?",
+      "copy": "We’ll start with a whole layout, then zoom in on the switches that make up a logic gate. As we pull back, we’ll follow a signal through a system, ask when it needs to arrive and explore how a design takes physical form.",
+      "route": [
+        "Layout and tools",
+        "Devices and logic",
+        "Systems and timing",
+        "Physical implementation"
+      ],
+      "color": "#006861",
+      "leaf": 2,
+      "y": 31
+    },
+    {
+      "landmark": "Station",
+      "title": "Building an Integrated System",
+      "question": "How do separate blocks become a working whole?",
+      "copy": "The station brings several lines together. Our design will need a plan for those meeting points, too. We’ll follow a processor block as it joins a larger system and see where a change in one part affects the rest.",
+      "route": [
+        "On-chip buses",
+        "System specs",
+        "Verification and optimization",
+        "Integration",
+        "Automation"
+      ],
+      "color": "#B54826",
+      "leaf": 2,
+      "y": 94
+    },
+    {
+      "landmark": "Atelier",
+      "title": "The Art of Custom Design",
+      "question": "When does a circuit need its own layout?",
+      "copy": "We’ll sketch a circuit, then turn its shapes into a layout. Why might two devices that ought to behave alike tell different stories once we place them side by side? We’ll revisit the drawing after simulation to look for clues.",
+      "route": [
+        "Custom circuits",
+        "Simulation",
+        "Matching",
+        "Physical checks",
+        "Parametric cells",
+        "AI tools"
+      ],
+      "color": "#6C4B83",
+      "leaf": 2,
+      "y": 157
+    },
+    {
+      "landmark": "Tower",
+      "title": "Beyond the Digital Core",
+      "question": "Can a city keep time without wasting power?",
+      "copy": "We’ll visit the places where digital and analog circuits meet. A clock that reaches its destinations, a quiet block that can wake up and a system that keeps working under stress all call for different kinds of evidence.",
+      "route": [
+        "Clock networks",
+        "Low-power design",
+        "Reliability and system security"
+      ],
+      "color": "#915816",
+      "leaf": 3,
+      "y": 31
+    },
+    {
+      "landmark": "Bridge",
+      "title": "Algorithms Behind the Layout",
+      "question": "Which paths are still open after the blocks move?",
+      "copy": "A new bridge can change the best route across town. We’ll look at how a design tool represents space and weighs the choices that shape a chip, from the positions of the largest blocks to the paths of individual connections.",
+      "route": [
+        "Spatial data",
+        "Macro planning",
+        "Cell placement",
+        "Clock and timing",
+        "Routing"
+      ],
+      "color": "#265C8B",
+      "leaf": 3,
+      "y": 90
+    }
+  ],
+  "references": [
+    "Open-Source EDA Tools",
+    "Open Process Design Kits",
+    "Design File Formats"
+  ],
+  "loop": [
+    "Predict",
+    "Observe",
+    "Change",
+    "Verify"
+  ],
+  "aside": "We’ll use open-source tools so you can follow each decision from the first sketch to the finished layout. For now, all you need is curiosity and a little digital logic."
+}

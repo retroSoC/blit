@@ -14,7 +14,8 @@ covers the 122-page proof. The [Espressif review](reviews/Espressif-128.md)
 records the 128-page proof. See the [In Brief selection](reviews/In-Brief-000.md)
 for the 130-page editorial proof. The [Project Spotlight record](reviews/Project-Spotlight-132.md)
 covers the 132-page proof. See [Section openings](reviews/Section-Openers-148.md) for the 148-page edition.
-The [milestone insert](reviews/ECOS-Milestones-162.md) brings the current edition to 162 pages.
+The [milestone insert](reviews/ECOS-Milestones-162.md) records the 162-page edition.
+The [Classroom series](reviews/Classroom-167.md) brings the issue to 167 pages.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -66,7 +67,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-162-page budget. Do not change `expected_pages` simply to pass an incomplete
+167-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -83,8 +84,8 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 Single-page PNGs use the digit count of the actual page total. This edition
-runs from `page-001.png` to `page-162.png`. Facing pairs use a minimum of
-two digits, from `02-03.png` to `160-161.png`. Folios retain their natural
+runs from `page-001.png` to `page-167.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `166-167.png`. Folios retain their natural
 two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
@@ -121,7 +122,7 @@ The optional public check needs two separately approved test releases.
 ### Editorial directory
 
 The two-page [directory](../issues/000/people.json) follows the letter. Its
-entries hold the personal bylines for nine articles. Each article selects
+entries hold the personal bylines for ten articles. Each article selects
 an editor by ID. Directory membership alone grants no technical review credit. Keep the
 fictional profiles clearly marked and replace them before a publication freeze.
 After a verified public build, run `python scripts/people_review.py --json`
@@ -134,7 +135,7 @@ is approved on the GitHub avatar host. The downloadable photograph stays
 under the ignored people cache. A changed profile picture must fail its
 original SHA-256 check. Preserve the checked copy in the issue backup and
 restore it with `--offline --cache` if the upstream image changes. Never
-silently refresh it. Six article openings use the same verified JPEG as
+silently refresh it. Seven profiles use the same verified JPEG as
 the directory. Link the portrait, name and visible handle. Keep the other
 two editors’ initials unlinked. Their use for final publication requires
 each editor’s approval.
@@ -149,9 +150,21 @@ The ten sample contributors cannot sign articles.
 Run `python scripts/author_review.py --json` after strict verification. It
 uses Poppler and accepts the same optional `--out-dir`. Under `review/` it
 writes `article-authors.pdf`, `authors-overview.png`, `author-profiles.json`,
-`author-verification.json` and the directory and nine openings at 300 ppi.
+`author-verification.json` and the directory and ten profiles at 300 ppi.
 The sample keeps external sources and printed issue folios. Follow article
 links to other pages in the full issue. These extras stay outside the CI package.
+
+### Classroom readers
+
+After strict verification run `python -B scripts/classroom_review.py --json`.
+The optional `--out-dir` selects the verified build. Under `review/` the tool
+writes `building-a-city-in-miniature.pdf`, `astar-map-and-lesson.pdf` and
+`classroom-complete.pdf` with local destinations. It also writes `blit-000-facing.pdf`
+and a verification record. Open the latter PDF in single-page mode.
+Its 85 sheets preserve all 167 original page streams, links, bookmarks and notices.
+The covers and the route map appear individually. The default PDF and PNG
+previews use consecutive physical numbering, so ordinary two-up viewers
+pair the map with the first lesson page. Use the facing reader for layout review.
 
 ### Founders
 
@@ -272,12 +285,12 @@ Pass the same `--out-dir` as the build when reviewing a separate proof.
 The tool writes `review/in-brief.pdf` and `review/in-brief-verification.json`.
 The four-page PDF keeps the printed issue folios, news bookmark, chapter
 timestamps, credits and Apache notice. The two board references open the
-manufacturer guides in the excerpt. In the full issue they jump to 147 and
-148. These local extracts stay outside the CI review package.
+manufacturer guides in the excerpt. In the full issue they jump to 152 and
+153. These local extracts stay outside the CI review package.
 
 ### Annual guide photographs
 
-The 127 pinned public inputs include 15 annual photographs, six Espressif board images and the In Brief workshop photograph. An optional `views` map on a photograph in `credits.json` describes
+The 128 pinned public inputs include 15 annual photographs, six Espressif board images and the In Brief workshop photograph. An optional `views` map on a photograph in `credits.json` describes
 local clips. Each record gives the coordinate width, view box, contour and
 SHA-256. The opener also stores the reference axis, nominal body dimensions,
 linked specification and placement. The original bitmap remains intact inside
@@ -321,7 +334,7 @@ The six Espressif board images use the existing GitHub download path.
 Their [documentation license](https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing)
 covers the photographs and diagrams. Keep the originals in the ignored
 web cache and retain CC BY-SA 4.0 on crops. Keep the linked attribution
-beside each use, including both details on page 157. The two data paths
+beside each use, including both details on page 162. The two data paths
 and three gesture prompts are original Blit vector artwork.
 
 After a strict public build run `python scripts/profile_review.py --json`.
@@ -450,9 +463,9 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 162 | Public control |
-| `replacement/` | 162 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 164 | ICsprout begins on 44 and R1 on 46. The masthead on 162 points to the waveform on 111 |
+| `baseline/` | 167 | Public control |
+| `replacement/` | 167 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 169 | ICsprout begins on 44 and R1 on 46. The masthead on 167 points to the waveform on 116 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
@@ -542,11 +555,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 245 required files to a fresh directory. The
+proof, then copies only the 253 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 162 pages, 80 spreads, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 167 pages, 83 physical pairs, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

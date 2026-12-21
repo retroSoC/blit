@@ -15,7 +15,7 @@
 - Design reference: the rich editorial design of Make, adapted into an original
   Blit identity and using Blit content and legally usable assets.
 - The initial eight-page prototype established the format. The expanded
-  Issue 000 has a 162-page editorial budget. Regular issues set their own page budgets.
+  Issue 000 has a 167-page editorial budget. Regular issues set their own page budgets.
 
 ## Working defaults
 
@@ -23,7 +23,7 @@ These are reversible starting decisions, not facts about a finished magazine.
 
 - Use English throughout Issue 000, including the masthead, captions and credits.
 - Portrait pages at 168 × 252 mm for the prototype. See [DESIGN.md](DESIGN.md).
-- PDF page 1 is the cover. Interior spreads use even/odd pairs, such as 4–5.
+- PDF page 1 is the cover. Issue 000 pairs pages 2–85 and 87–166 around the standalone map on 86.
 - A small number of well-chosen, redistributable fonts.
 - Native Typst layout first; add a pinned package only for an observed need.
 - Plain JSON metadata and credit records; no database.
@@ -67,7 +67,7 @@ real authoring need and one deterministic conversion path.
 ## Editorial design proof
 
 Issue **000** is the planned inaugural special. The preparation target is early February 2027.
-The publication date remains open. Its [current proof](reviews/ECOS-Milestones-162.md)
+The publication date remains open. Its [current proof](reviews/Classroom-167.md)
 is under editorial review. The [page guide](../issues/000/README.md)
 lists the letter, editorial directory, submission guide, ECOS Team profile, chip wall and milestones, eight [departments with dedicated opening pairs](SECTIONS.md), one
 Project Spotlight with ICsprout and retroSoC R1, Blit Picks with its three profiles and ten boards, and credits. Any

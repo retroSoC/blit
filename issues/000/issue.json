@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 162,
+  "expected_pages": 167,
   "publication_date": null,
   "authors": [
     {
@@ -328,9 +328,37 @@
       "toc_group": "projects"
     },
     {
+      "id": "physical-design",
+      "file": "articles/physical-design.typ",
+      "page": 82,
+      "pages": 4,
+      "title": "Building a City in Miniature",
+      "section": "Classroom",
+      "template": "classroom",
+      "topics": [
+        "physical design",
+        "interactive series"
+      ],
+      "in_toc": true,
+      "toc_group": "classroom",
+      "author": "yuchi-miao",
+      "byline_offset": 1,
+      "deck": "Explore the five districts of our new physical design series.",
+      "stage": "draft",
+      "technical_review": null,
+      "opener": {
+        "file": "articles/openers/classroom.typ",
+        "pages": 2,
+        "note": "Draw a bridge across the river and a baker can reach the market before the first tram arrives. In this Classroom, we get to make two choices. Where should the bridge go? Which way should we walk once it opens?",
+        "art": [
+          "city-map"
+        ]
+      }
+    },
+    {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 82,
+      "page": 87,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -349,9 +377,11 @@
       "evidence": [
         "examples/pathfinding/layers.py"
       ],
-      "opener": {
-        "file": "articles/openers/classroom.typ",
-        "pages": 2,
+      "toc_group": "classroom",
+      "prelude": {
+        "file": "articles/openers/astar-plate.typ",
+        "pages": 1,
+        "title": "A* route map",
         "note": "A wall makes a poor guide to the shortest path. For a few steps, the best route takes you farther from the goal. We love this little map for the moment when walking away becomes the way forward.",
         "art": [
           "search"
@@ -361,7 +391,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 90,
+      "page": 95,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -394,7 +424,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 98,
+      "page": 103,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -423,7 +453,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 106,
+      "page": 111,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -457,7 +487,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 114,
+      "page": 119,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -483,7 +513,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 124,
+      "page": 129,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -525,7 +555,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 130,
+      "page": 135,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -535,7 +565,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 132,
+      "page": 137,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -553,7 +583,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 136,
+      "page": 141,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -571,7 +601,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 140,
+      "page": 145,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -923,7 +953,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 144
+      "page": 149
     },
     {
       "id": "selector",
@@ -941,7 +971,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 158
+      "page": 163
     },
     {
       "id": "credits",
@@ -954,7 +984,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 160,
+      "page": 165,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -963,7 +993,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 162,
+      "page": 167,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",

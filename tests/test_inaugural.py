@@ -62,16 +62,17 @@ class Inaugural(TestCase):
         r1 = rows["retrosoc"]["page"]
         self.assertEqual(planned_links(issue).count(r1), 2)
         self.assertEqual(dict(expected_marks(issue))[rows["retrosoc"]["title"]], r1)
-        page = dict(text="© ECOS / " + cover["layout_caption"] + "\n162 PAGES",
+        pages = str(issue["expected_pages"])
+        page = dict(text="© ECOS / " + cover["layout_caption"] + "\n" + pages + " PAGES",
                     links=[dict(page=rows[name]["page"]) for name in cover["teasers"]])
         check_cover(issue, page)
         for wrong in ("Full layout", "First tapeout\nwith ECOS open source EDA"):
             with self.assertRaisesRegex(ValueError, "single-line"):
-                check_cover(issue, {**page, "text": "© ECOS / " + wrong + "\n162 PAGES"})
+                check_cover(issue, {**page, "text": "© ECOS / " + wrong + "\n" + pages + " PAGES"})
         with self.assertRaisesRegex(ValueError, "old cover"):
             check_cover(issue, {**page, "text": page["text"] + "\nThe retroSoC R1 Family / 44"})
         with self.assertRaisesRegex(ValueError, "page count"):
-            check_cover(issue, {**page, "text": page["text"].replace("162", "164")})
+            check_cover(issue, {**page, "text": page["text"].replace(pages, str(int(pages) + 2))})
         page["links"].append(dict(page=r1))
         with self.assertRaisesRegex(ValueError, "destinations"):
             check_cover(issue, page)
@@ -80,7 +81,7 @@ class Inaugural(TestCase):
         cover.pop("teasers")
         cover.pop("layout_caption")
         issue["editorial"].pop("tapeout_evidence")
-        page["text"] = "© ECOS / Full layout\nThe retroSoC R1 Family / 44 162 PAGES"
+        page["text"] = "© ECOS / Full layout\nThe retroSoC R1 Family / 44 " + pages + " PAGES"
         check_plan(issue)
         check_cover(issue, page)
         page["links"].pop()

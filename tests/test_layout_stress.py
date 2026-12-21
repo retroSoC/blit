@@ -46,7 +46,7 @@ class ReflowTests(unittest.TestCase):
             if "opener" in article:
                 pages[article["page"] - 3]["text"] = article["title"]
         pages[1]["links"] = [dict(page=i) for i in (34, 4, 6, 8, 12, 28, 34, 42, 44, 44, 50, 62, 68, 76, 78)]
-        pages[2]["links"] = [dict(page=i) for i in (82, 90, 98, 106, 114, 124, 130, 160)]
+        pages[2]["links"] = [dict(page=i) for i in (82, 87, 95, 103, 111, 119, 129, 135, 165)]
         self.assertFalse(analyze(issue, dict(pages=pages), [])["flags"])
         pages[33]["text"], pages[34]["text"] = "", pages[33]["text"]
         flags = analyze(issue, dict(pages=pages), ["MISSING"])["flags"]
@@ -57,9 +57,9 @@ class ReflowTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             dest = Path(tmp) / "proof"
             info = run_case("rehearsal", dest, compiler()[0])
-            self.assertEqual(info["pages"], 164)
-            self.assertEqual(info["article_starts"], [4, 6, 8, 12, 28, 34, 44, 46, 84, 92, 100, 108, 116, 126, 132, 134, 138, 142, 146, 160, 162, 164])
-            self.assertEqual(info["destinations"], [34, 4, 6, 8, 12, 28, 34, 44, 46, 46, 52, 64, 70, 78, 80, 84, 92, 100, 108, 116, 126, 132, 162])
+            self.assertEqual(info["pages"], 169)
+            self.assertEqual(info["article_starts"], [4, 6, 8, 12, 28, 34, 44, 46, 84, 89, 97, 105, 113, 121, 131, 137, 139, 143, 147, 151, 165, 167, 169])
+            self.assertEqual(info["destinations"], [34, 4, 6, 8, 12, 28, 34, 44, 46, 46, 52, 64, 70, 78, 80, 84, 89, 97, 105, 113, 121, 131, 137, 167])
             self.assertGreater(info["checked_paragraphs"], 0)
             with Image.open(dest / "pages/page-035.png") as png:
                 image = png.convert("RGB")
@@ -90,11 +90,11 @@ class ReflowTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "single heading"):
                 check_navigation(issue, pages)
             pages[1]["text"] = index
-            pages[2]["text"] = pages[2]["text"].replace("124\nCOMMUNITY", "0124\nCOMMUNITY")
+            pages[2]["text"] = pages[2]["text"].replace("129\nCOMMUNITY", "0129\nCOMMUNITY")
             with self.assertRaisesRegex(ValueError, "Contents label for community"):
                 check_navigation(issue, pages)
-            pages[2]["text"] = pages[2]["text"].replace("0124\nCOMMUNITY", "124\nCOMMUNITY")
-            pages[-3]["text"] = pages[-3]["text"].replace("page 109", "page 111")
+            pages[2]["text"] = pages[2]["text"].replace("0129\nCOMMUNITY", "129\nCOMMUNITY")
+            pages[-3]["text"] = pages[-3]["text"].replace("page 114", "page 116")
             with self.assertRaisesRegex(ValueError, "Closing lab reference"):
                 check_navigation(issue, pages)
 

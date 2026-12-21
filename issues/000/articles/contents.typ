@@ -30,7 +30,7 @@
 #let row(entry) = {
   let tone = tints.at(entry.template,default:black)
   rule(color:rgb("#807e82"),weight:.48pt)
-  v(if entry.page>r1.page {.86mm} else if compact-index {0.5mm} else {1.4mm})
+  v(if entry.page>r1.page {.68mm} else if compact-index {0.5mm} else {1.4mm})
   if entry.id == "ecos-team" {
     let next = item("ecos-milestones")
     grid(columns:(1fr,33mm),gutter:1mm,
@@ -55,15 +55,15 @@
           width:15mm,inset:(y:2mm),align(center,display(20pt,page-number(entry.page),color:tone))),
     [
       #label(entry.section, size:10pt,color:tone)
-      #v(if entry.page>r1.page {.78mm} else if compact-index {.8mm} else {1.15mm})
+      #v(if entry.page>r1.page {.66mm} else if compact-index {.8mm} else {1.15mm})
       #display(15.3pt,entry.title,color:black)#if entry.id in ("people","ecos-team","annual-picks") {
         h(1fr)
         text(font:mono,weight:400,fill:tone,size:8.6pt,page-number(entry.page)+"–"+page-number(if entry.id=="annual-picks" {item("credits").page - 1} else {entry.page+entry.pages - 1}))
       }
-      #v(if entry.page>r1.page {.58mm} else if compact-index {.62mm} else {.8mm})
+      #v(if entry.page>r1.page {.49mm} else if compact-index {.62mm} else {.8mm})
       #text(size:9.4pt,entry.deck)
     ]))
-  v(if entry.page>r1.page {.75mm} else if compact-index {.5mm} else {1.2mm})
+  v(if entry.page>r1.page {.54mm} else if compact-index {.5mm} else {1.2mm})
 }
 #page-body([Front Matter], [Special edition],tint:black)[
   #bookmark(item("contents"))
@@ -98,7 +98,7 @@
 #pagebreak(weak:true)
 #page-body([Front Matter], [From silicon to the bench],tint:black)[
   #display(28pt,[BUILD THE CIRCUIT],color:black)
-  #v(3mm)
+  #v(2.5mm)
   #let badge = supplement.figures.first()
   #grid(columns:(1fr,1fr,1fr,1fr),gutter:2mm,
     block(width:100%,height:26mm,fill:ink,align(center+horizon,picture("ecos-board",width:28mm))),
@@ -110,8 +110,26 @@
     small[© #byline("ecos-board")],
     small[#link(supplement.repository+"/blob/"+supplement.commit+"/"+badge.source,[retroSoC / ECOS Team])],
     small[© #byline("ecos-robot")],small[Blit / SKY130])
-  #v(1.8mm)
-  #for entry in stories.slice(split) {row(entry)}
+  #v(1.15mm)
+  #let tail = stories.slice(split)
+  #let school = tail.filter(s => s.at("toc_group",default:none) == "classroom")
+  #for entry in tail {
+    if entry in school {
+      if entry == school.first() {
+        rule(color:rgb("#807e82"),weight:.48pt)
+        v(1.25mm)
+        label(entry.section,color:sea,size:10pt)
+        v(1.05mm)
+        for story in school {
+          jump(story, grid(columns:(15mm,1fr),gutter:2.5mm,align:horizon,
+            block(fill:rgb("#dcf5ed"),width:15mm,inset:(y:.9mm),
+              align(center,display(15pt,page-number(story.page),color:sea))),
+            display(15pt,story.title,color:black)))
+          v(.95mm)
+        }
+      }
+    } else {row(entry)}
+  }
   #v(1fr)
   #rule(color:black,weight:1.5pt)
   #v(1.3mm)

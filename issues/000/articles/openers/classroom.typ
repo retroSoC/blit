@@ -1,81 +1,61 @@
 // Original editorial design by Blit. SPDX-License-Identifier: CC-BY-4.0
 #import "common.typ": *
-#let a = item("classroom")
-#let map = json("../../assets/classroom/search.json")
-#let pine = rgb("#004b47")
+#import "../../assets/classroom/city-map.typ": atlas, landmark, needle
+#let a = item("physical-design")
+#let stops = json("../../course-outline.json").stops
+#let group = stories.filter(r => r.at("toc_group",default:none) == a.template)
+#let pine = rgb("#004945")
+#let chalk = rgb("#fffbed")
 #let mint = rgb("#dff8ec")
-#let chalk = rgb("#f1fff1")
-#let hot = rgb("#ff6426")
-#let cel = rgb("#a5e2cb")
-#let inked = rgb("#112d35")
-#let route(x,y,r,tag) = {
-  disc(x,y,r,hot)
-  on(x - r,y - 2.55,r*2,align(center,big("Kodchasan",20pt,tag,color:inked,weight:700)))
+#let hot = rgb("#ff702c")
+#let spot(x,y,n,w) = {
+  disc(x,y,w*.56,pine)
+  disc(x,y,w*.53,chalk)
+  point(x - w/2,y - w*.48,landmark(stops.at(n), w*1mm))
+}
+#let stop-sign(x,y,n,w) = {
+  let s = stops.at(n)
+  on(x - w/2,y,w,block(width:100%,fill:pine,inset:(y:1.25mm),
+    align(center,tt(upper(s.landmark),chalk,size:8.5pt,weight:700,track:.09em))))
 }
 #poster(a,mint,pine)[
-  #for x in range(0,169,step:12) { seg(x,0,x,252,rgb("#b8e9d5"),thick:.2mm) }
-  #for y in range(0,253,step:12) { seg(0,y,168,y,rgb("#b8e9d5"),thick:.2mm) }
-  #on(74,12,82,align(right,tt([GRAPH SEARCH    /    LESSON 01],pine,size:9pt)))
-  #rect-at(0,25,168,39,pine)
-  #point(12,32,tt([ALGORITHMS],cel,track:.12em,weight:700))
-  #point(11.4,43,jump(a,fit(103,"Kodchasan",a.title,chalk,weight:700)))
-  #disc(139,44,15.6,hot)
-  #on(123.6,40.2,31,align(center,jump(a,big("Kodchasan",32pt,num(a),color:inked,weight:700))))
-  #point(0,48,block(width:168mm)[
-  #for i in range(5) {
-    for j in range(6) {
-      if i+j < 5 {disc(132+i*6,39 - j*3.6,.97,pine)}
-    }
+  #point(0,0,atlas(0))
+  #rect-at(0,0,168,60,mint)
+  #on(55,12,100,align(right,tt([CITY PLAN    /    INTERACTIVE SERIES],pine,weight:700)))
+  #seg(12,20,155,20,pine)
+  #point(11,26,fit(145,"Kodchasan","CLASSROOM",pine,weight:700,track:-.06em))
+  #rect-at(12,51,143,1.15,hot)
+  #spot(42,90,0,27)
+  #stop-sign(42,102,0,22)
+  #spot(91,132,1,29)
+  #stop-sign(91,145,1,24)
+  #rect-at(0,169,168,83,pine)
+  #rect-at(0,169,168,2.2,hot)
+  #point(12,179,tt([TWO STOPS   /   SELECT A STORY],mint,size:9pt,weight:700,track:.09em))
+  #for (j,s) in group.enumerate() {
+    let y = 199+24*j
+    seg(12,y - 11.5,155,y - 11.5,rgb("#72ad9d"),thick:.22mm)
+    point(12,y - 8,link((page:s.page,x:0pt,y:0pt),
+      circle(radius:8mm,fill:hot,inset:0pt,align(center+horizon,display(19pt,num(s),color:pine)))))
+    point(34,y - 6.9,tt(if j==0 {"SERIES PREVIEW"} else {"GRAPH SEARCH    /    LESSON 01"},rgb("#ace3ca"),size:8.4pt,weight:700))
+    point(33.5,y - 1.2,jump(s,fit(120,"Kodchasan",s.title,chalk,weight:700,limit:21pt)))
   }
-  #point(0,0,line(start:(18mm,45mm),end:(18mm,90mm),stroke:(paint:hot,thickness:1.6mm)))
-  #seg(18,90,150,90,hot,thick:1.6mm)
-  #seg(150,90,150,138,hot,thick:1.6mm)
-  #seg(150,138,78,138,hot,thick:1.6mm)
-  #seg(78,138,78,162,hot,thick:1.6mm)
-  #seg(78,162,126,162,hot,thick:1.6mm)
-  #for (x,y) in ((18,90),(150,90),(150,138),(78,138),(78,162)) {disc(x,y,.8,hot)}
-  #route(18,45,9,[S])
-  #route(126,162,9,[G])
-  #point(31,51,fit(122,"Kodchasan",[CLASS],pine,weight:700,track:-.055em))
-  #point(10,98,fit(125,"Kodchasan",[ROOM],inked,weight:700,track:-.06em))
-  #for i in range(4) {
-    rect-at(13+i*12,145,10,10,pine)
-    rect-at(13+i*12,157,10,10,pine)
-  }
-  ])
+  #rect-at(0,234,168,18,mint)
 ]
 #pagebreak(weak:true)
-// Rotate the original 10 by 7 map rigidly by a quarter turn.
-#let step = 17.6
-#let xy(p) = (31.2+p.last()*step,174 - p.first()*step)
-#plate(a,pine,chalk)[
-  #let explored = map.steps.map(it => it.cell)
-  #for i in range(10) {
-    for j in range(7) {
-      let (x,y) = xy((i,j))
-      let wall = (i,j) in map.walls
-      let shown = (i,j) in explored
-      rect-at(x - 8.5,y - 8.5,17,17,if wall {inked} else if shown {cel} else {mint})
-      if wall {
-        for k in range(4) {seg(x - 5,y - 2.6+k*2.5,x+5,y - 5+k*2.5,pine,thick:.66mm)}
-      } else if shown {disc(x,y,1,pine)}
-    }
-  }
-  #for (i,p) in map.path.enumerate() {
-    let (x,y) = xy(p)
-    if i>0 {
-      let (xx,yy) = xy(map.path.at(i - 1))
-      seg(xx,yy,x,y,hot,thick:2.5mm)
-    }
-    disc(x,y,1.25,hot)
-  }
-  #for (p,n) in ((map.path.first(),"S"),(map.path.last(),"G")) {
-    let (x,y)=xy(p)
-    route(x,y,7.4,n)
-  }
-  #point(7,30,rotate(-90deg,reflow:true,tt([GOAL],cel,size:9pt,track:.16em)))
-  #point(7,159,rotate(-90deg,reflow:true,tt([START],cel,size:9pt,track:.16em)))
-  #point(156,65,rotate(90deg,reflow:true,tt([#map.cost STEPS     /     A\*],chalk,size:11pt)))
-  #point(21.8,192,copy(a,125,chalk,s:14pt,leading:6.6pt))
-  #point(21,238,tt([BLIT   /   A\* SEARCH    +    #map.steps.len() VISITS],cel,size:8.3pt))
+#plate(a,mint,pine)[
+  #point(0,0,atlas(1))
+  #spot(47,38,2,26)
+  #stop-sign(47,50,2,24)
+  #spot(45,122,3,32)
+  #stop-sign(45,137,3,20)
+  #spot(125,86,4,29)
+  #stop-sign(125,99,4,22)
+  #point(140,13,needle)
+  #rect-at(0,169,168,65,pine)
+  #rect-at(0,169,168,2.2,hot)
+  #point(14,179,tt([FROM THE EDITORS],mint,size:9pt,weight:700,track:.09em))
+  #seg(14,187.5,155,187.5,rgb("#72ad9d"),thick:.22mm)
+  #point(14,194,copy(a,140,chalk,s:14.5pt,leading:6.55pt))
+  #point(14,238,tt([BLIT    /    AN IMAGINARY CITY],pine,size:8.5pt,weight:700))
 ]
