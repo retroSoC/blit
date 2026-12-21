@@ -38,8 +38,8 @@ from the upper left of the unmodified image.
 
 These labels follow editorial identification. The supplied PNG alone
 cannot establish physical connectivity or confirm macro functions.
-Crop the same ECOS plate on pages 20–25. Keep the independent metal
-lesson on page 26 and the sky130hd evidence on pages 76–81 distinct.
+Crop the same ECOS plate on pages 34–39. Keep the independent metal
+lesson on page 40 and the sky130hd evidence on pages 90–95 distinct.
 
 Set the one-line headline in 64 pt Barlow Semi Condensed Black. Reduce
 the point size proportionally for longer rehearsal headlines. Link the
@@ -85,7 +85,7 @@ from `teasers`. The R1 family is reached through the contents and outline.
   diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair from 2–3 through 146–147. Page 148 stands alone. Read each page from top to bottom, left to
+  alone. Pair from 2–3 through 160–161. Page 162 stands alone. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
@@ -134,7 +134,7 @@ gutter, palette, fonts, type sizes, section line and outside folios.
 
 The cover's optical sizing, feature detail windows and diagram geometry stay
 local. A new picture needs a new crop decision. In the [editing rehearsal](PRODUCTION.md#editorial-rehearsal)
-the full 16:9 drawing spans the frame. Page 21 enlarges two windows from the
+the full 16:9 drawing spans the frame. Page 35 enlarges two windows from the
 same vector. Explicitly scale both dimensions in a clipped window so the
 frame cannot shrink the source image. Keep cropping away from body text.
 
@@ -161,14 +161,27 @@ printed order follows the available space. Collection order determines
 the S, C and E numbers. Connect the four leads to their wall pages, and
 link E07 back to page 8. Avoid inferring process nodes from color.
 
+### The milestone notebook
+
+After the graphite gallery, switch to warm paper and an orange pen for
+12–25. Page 12 uses five alternating runs with 2, 2, 3, 3 and 3 linked dates.
+Leave enough space between every photo source and its neighboring dates.
+Keep the first two rows in 2025 and the final three in 2026.
+
+On each story page keep the date, progress mark, headline, deck and
+handwritten line clear of the photographs. Use full frames for certificates
+and diagrams. Retain the source names on the Shenzhen images. Use the
+two vector sketches for the video reports and keep their captions visible.
+Keep the last event explicitly labeled as a preview.
+
 ## Project Spotlight
 
 Use a single group heading and separate clickable entries for the PDK and R1.
-On 28–29, center the two complete original images at the same 107.5 mm height.
+On 42–43, center the two complete original images at the same 107.5 mm height.
 Keep the original priority claim and all artwork visible. Use a warm white field
 and align the red heading rules. Put the linked credits and editorial notes
 below the images. Keep the author’s port separate from the upstream preview.
-Close on the two version notes. R1 begins on 30.
+Close on the two version notes. R1 begins on 44.
 
 Keep the Cover Story hero in the contents. List Project Spotlight once
 after the Cover Story. Keep the fourteen contents groups
@@ -181,10 +194,10 @@ marks, qualification notes, linked credits and the original proportions.
 
 ## In Brief
 
-Pages 14 and 16 lead with a practical question. Keep the complete university
-photograph at 100 mm and pair it with the three-step diagram. On 16 align the
+Pages 28 and 30 lead with a practical question. Keep the complete university
+photograph at 100 mm and pair it with the three-step diagram. On 30 align the
 two board details and keep the configuration line selectable with straight
-quotes. The red folios jump to the actual board stories. Pages 15 and 17
+quotes. The red folios jump to the actual board stories. Pages 29 and 31
 use three dated rows with the illustrated column on opposite sides.
 Keep the source links, illustration labels and cutoff readable at page size.
 See the [news desk guide](IN-BRIEF.md) for reporting and credit checks.
@@ -192,7 +205,7 @@ See the [news desk guide](IN-BRIEF.md) for reporting and credit checks.
 ## Blit Picks 2026
 
 Give the annual guide one index row and 15 bookmarks. Keep all eight regular
-departments. On page 116 the 55 × 9.5 mm recommendation badge starts at
+departments. On page 130 the 55 × 9.5 mm recommendation badge starts at
 (12 mm, 17 mm). Keep the lettering, the upper margin and the photo credits clear.
 Use the photographed edges to align five boards and the RP2350A on horizontal
 and vertical axes. Calibrate the PCB or package body to 1.10×. Include ports
@@ -200,7 +213,7 @@ in the 5 ± 0.3 mm gaps. Correct camera roll with rotation alone. Keep the
 smallest effective density at or above 300 ppi.
 
 Put the three RP2350 boards together. The two SparkFun photographs illustrate
-scale only. Retain the badge on pages 118–143 and omit it on the guide and
+scale only. Retain the badge on pages 132–157 and omit it on the guide and
 selector leaves. Give each board its own palette. Read the specifications,
 project prompts and comparison rows from the same chapter records.
 
@@ -216,23 +229,23 @@ Use a 0.5 pt black outline on light pages. It marks an
 editorial selection. Keep the independence and sponsorship statements
 visible in `profile-foot` on every leaf.
 
-- On 118–119 and 120–121, pair black (`#080B09`) and lime (`#B5E600`)
+- On 132–133 and 134–135, pair black (`#080B09`) and lime (`#B5E600`)
   with Anton model names. Each left page pairs the package rendering
   and reflection with a product title. Preserve the full K3 carrier
   photograph and V100 count key. Use matching 140 mm white-backed
   diagram panels at right. Keep the K3x series designation.
-- On 122–125, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
+- On 136–139, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
   C950 banner spans the trim. The architecture figure is 128 mm wide.
   Place the eight-wide decode illustration and worked example on the
   following leaf. Keep the comparison and TH1520 photograph together.
-- On 126–129, place the Espressif evaluation boards against charcoal and
+- On 140–143, place the Espressif evaluation boards against charcoal and
   red. Pair each board with a warm white explanation of a data path.
   Keep module and package labels distinct. Identify the simplified
   illustrations as Blit artwork. Carry the red into the ESP-Mosaico
-  spread on 142–143. Keep the board revision and feedback together.
+  spread on 156–157. Keep the board revision and feedback together.
 - Link every picture caption to its official source and distinguish the
   manufacturer's illustration from a measured device. Scan the QR codes
-  on 121, 125 and 129 in both the PDF and single-page previews.
+  on 135, 139 and 143 in both the PDF and single-page previews.
 
 ## Front and back matter
 

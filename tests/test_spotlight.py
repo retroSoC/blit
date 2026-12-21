@@ -38,7 +38,7 @@ class FeatureInputs(TestCase):
         rows = issue["articles"]
         projects = [a for a in rows if a.get("toc_group") == "projects"]
         self.assertEqual([(p["id"], p["page"], p["pages"]) for p in projects],
-                         [("ics55", 28, 2), ("retrosoc", 30, 36)])
+                         [("ics55", 42, 2), ("retrosoc", 44, 36)])
         self.assertEqual(projects[0]["title"], "ICsprout 55nm Open Source PDK")
         check_plan(issue)
         for row, key, value in [(projects[0], "toc_group", "extra"),
@@ -58,7 +58,7 @@ class FeatureInputs(TestCase):
         self.assertEqual(len({a["sha256"] for a in vectors}), 38)
         self.assertTrue(all(a["path"].endswith(".svg") and "retrosoc" in a["used_in"]
                             for a in vectors))
-        self.assertEqual(planned_links(issue), [20, 4, 6, 8, 14, 20, 28, 30, 30, 36, 48, 54, 62, 64, 68, 76, 84, 92, 100, 110, 116, 146])
+        self.assertEqual(planned_links(issue), [34, 4, 6, 8, 12, 28, 34, 42, 44, 44, 50, 62, 68, 76, 78, 82, 90, 98, 106, 114, 124, 130, 160])
         self.assertEqual(issue["articles"][-1]["page"], issue["expected_pages"])
 
 

@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import digest, read_json, write_json
 from prepare_assets import import_release, draft, inspect_batch, inspect_image, prepare, validate_stage
 from archive_assets import archive
-from fetch_assets import fetch
+from fetch_assets import fetch, make_window
 from PIL import Image, PngImagePlugin
 
 
@@ -82,6 +82,27 @@ class PublicationBatch(TestCase):
             fetch("998", cache=saved, offline=True)
             network.assert_not_called()
         self.assertEqual(digest(path), records["assets"][0]["sha256"])
+
+    def test_archive_rebuilds_photo_windows_offline(self):
+        from hashlib import sha256
+
+        photo = self.credits.parent / "assets/demo/web/sample.png"
+        photo.parent.mkdir(parents=True)
+        photo.write_bytes((self.folder / "left.png").read_bytes())
+        view = dict(basis=72, box=[0, 0, 12, 12], outline="M0 0 L12 0 L12 12 Z")
+        record = dict(id="sample", path=photo.as_posix(), sha256=digest(photo),
+                      rights_status="cleared", repository_and_pdf=True,
+                      source_url="https://commons.wikimedia.org/wiki/File:Sample.png",
+                      download_url="https://upload.wikimedia.org/test/sample.png",
+                      dimensions=[72, 43], views={"clip": view})
+        view["sha256"] = sha256(make_window(photo, record, view)).hexdigest()
+        write_json(self.credits, dict(schema_version=1, assets=[record]))
+        saved = self.root / "backup"
+        with patch("fetch_assets.download") as network:
+            fetch("998", offline=True)
+            self.assertEqual(archive("998", saved)["files"], 1)
+            network.assert_not_called()
+        self.assertEqual(digest(saved / photo.with_name("view-clip.svg")), view["sha256"])
 
     def test_metadata_format_and_unreviewed_fields(self):
         for key, bad in (("rights_status", "pending"), ("file", "../left.png"),

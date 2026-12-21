@@ -47,6 +47,15 @@ class AnnualPicks(TestCase):
     def test_previous_nine_board_guide(self):
         # The comparison tool applies the current validator to the 122-page base.
         rows = self.issue["articles"]
+        # Keep the 148-page edition comparable before undoing earlier inserts.
+        history = next(a for a in rows if a["id"] == "ecos-milestones")
+        next(a for a in rows if a["id"] == "ecos-team").pop("toc_group")
+        for row in rows[rows.index(history)+1:]:
+            row["page"] -= history["pages"]
+        rows.remove(history)
+        self.issue["expected_pages"] -= history["pages"]
+        self.assertEqual(self.issue["expected_pages"], 148)
+        check_plan(self.issue)
         # Reconstruct and check the last guide before the eight opening pairs.
         shift = 0
         for row in rows:

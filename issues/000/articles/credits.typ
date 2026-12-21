@@ -27,7 +27,7 @@
   #v(3mm)
   #pair([
     #capline([Editorial responsibility])
-    #jump(founders,strong[ECOS Team]) founded Blit and wrote the four-page profile. The Blit Editorial Team is responsible for the remaining articles, layouts and examples. AI tools assisted drafting, programming and page composition. Project credits imply no endorsement.
+    #jump(founders,strong[ECOS Team]) founded Blit. Its profile and #jump(item("ecos-milestones"),strong[Milestones]) draw on the team’s work and reports. Blit Editorial Team edited the stories, layouts and examples with AI assistance. Project credits imply no endorsement.
 
     #capline([Technical review])
     #if issue.status=="reviewed" [
@@ -96,7 +96,7 @@
     #capline([Founders gallery])
     #small[
       #source("ecos-official",strong[© ECOS Team])   /   #link(find-art("team-shuttle").source_url)[Four original layouts] and #link(find-art("team-mark").source_url)[17 additional layouts and the logo].
-      Four of the #founders.collections.map(c=>c.plates.len()).sum() layouts are external collaborations. All rights reserved by the respective owners. These works are excluded from Blit’s CC BY grant.
+      Four of the 21 layouts involve partners. #source("ecos-archive",strong[Milestones]) uses #link(find-art("mile-20250901-05").source_url)[ECOS] material with permission. Original credits include Outerfab and MaxClerkwell. Owners retain rights outside Blit’s CC BY grant.
     ]
     #capline([Blit Picks 2026])
     #small[#jump(item("annual-picks"),strong[Guide credits]) and the attached Picks notices cover photos and crops. #link(find-art("ep-p4").rights_reference)[Espressif board images] retain #link(find-art("ep-p4").license_url)[CC BY-SA 4.0]. Blit drew the data paths.]

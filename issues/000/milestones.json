@@ -1,0 +1,234 @@
+{
+  "title": "ECOS Team Milestones",
+  "deck": "From our first announcement to a growing open silicon community.",
+  "founding_date": "2025-09-01",
+  "date_basis": "ECOS English news publication dates",
+  "archive_as_of": "2026-12-21",
+  "rows": [
+    2,
+    2,
+    3,
+    3,
+    3
+  ],
+  "events": [
+    {
+      "offset": 1,
+      "date": "2025-09-01",
+      "title": "The Beginning of ECOS",
+      "short": "Team founded",
+      "tag": "110 nm   /   StarrySky C1",
+      "kind": "report",
+      "author": "Yuyang Miao",
+      "style": "lab",
+      "source": "https://openecos.com/en/news/20250901_chip_bringup_and_tapeout/",
+      "video": null,
+      "images": [
+        "mile-20250901-05",
+        "mile-20250901-03"
+      ],
+      "sticker": "mile-20250901-03"
+    },
+    {
+      "offset": 2,
+      "date": "2025-10-20",
+      "title": "Opening the 55 nm Process",
+      "short": "An open PDK",
+      "tag": "ICsprout   /   Process kit",
+      "kind": "release",
+      "author": "Yuyang Miao",
+      "style": "lab",
+      "source": "https://openecos.com/en/news/20251020_icsprout55_pdk_release/",
+      "video": null,
+      "images": [
+        "mile-20251020-icsprout"
+      ],
+      "sticker": null
+    },
+    {
+      "offset": 3,
+      "date": "2025-11-08",
+      "title": "A Platform for Future Chip Designers",
+      "short": "Wanxin",
+      "tag": "Wuzhen   /   China",
+      "kind": "launch",
+      "author": "Lida Xu",
+      "style": "field",
+      "source": "https://openecos.com/en/news/20251108_wanxin_platform_launch/",
+      "video": null,
+      "images": [
+        "mile-20251108-01",
+        "mile-20251108-02"
+      ],
+      "sticker": null
+    },
+    {
+      "offset": 4,
+      "date": "2025-12-01",
+      "title": "Six Hours at EDAthon",
+      "short": "EDAthon",
+      "tag": "Hong Kong   /   HKUST",
+      "kind": "report",
+      "author": "Yuyang Miao",
+      "style": "field",
+      "source": "https://openecos.com/en/news/20251201_edathon_2025/",
+      "video": null,
+      "images": [
+        "mile-20251201-01",
+        "mile-20251201-02"
+      ],
+      "sticker": "mile-20251201-01"
+    },
+    {
+      "offset": 5,
+      "date": "2026-01-20",
+      "title": "Our First International Bootcamp",
+      "short": "Astana",
+      "tag": "Astana   /   Kazakhstan",
+      "kind": "report",
+      "author": "Xiaoke Su",
+      "style": "field",
+      "source": "https://openecos.com/en/news/20260120_osoc_bootcamp/",
+      "video": null,
+      "images": [
+        "mile-20260120-05",
+        "mile-20260120-08"
+      ],
+      "sticker": null
+    },
+    {
+      "offset": 6,
+      "date": "2026-02-27",
+      "title": "Taking Open Silicon to Zurich",
+      "short": "Zurich",
+      "tag": "Zurich   /   Switzerland",
+      "kind": "report",
+      "author": "Haotian Yang",
+      "style": "field",
+      "source": "https://openecos.com/en/news/20260227_efcl_winter_school_2026/",
+      "video": null,
+      "images": [
+        "mile-20260227-07",
+        "mile-20260227-08",
+        "mile-20260227-12"
+      ],
+      "sticker": "mile-20260227-08"
+    },
+    {
+      "offset": 7,
+      "date": "2026-03-11",
+      "title": "One Student, One Chip",
+      "short": "Chip education",
+      "tag": "One Student One Chip   /   Education",
+      "kind": "report",
+      "author": "OSCPU",
+      "style": "lesson",
+      "source": "https://openecos.com/en/news/20260311_osoc_two_sessions/",
+      "video": "https://openecos.com/en/res/img/web/news/20260311/01.mp4",
+      "images": [],
+      "sticker": null
+    },
+    {
+      "offset": 8,
+      "date": "2026-04-01",
+      "title": "Inside the Xiong’an Classroom",
+      "short": "Xiong’an",
+      "tag": "Xiong’an   /   China",
+      "kind": "report",
+      "author": "Xuanjun Chen",
+      "style": "lesson",
+      "source": "https://openecos.com/en/news/20260401_osoc_xiongan_base/",
+      "video": "https://openecos.com/en/res/img/web/news/20260401/01.mp4",
+      "images": [],
+      "sticker": null
+    },
+    {
+      "offset": 9,
+      "date": "2026-04-03",
+      "title": "Across Borders, Down to Silicon",
+      "short": "Lahore",
+      "tag": "Lahore   /   Pakistan",
+      "kind": "report",
+      "author": "Xiaoke Su",
+      "style": "field",
+      "source": "https://openecos.com/en/news/20260403_osoc_pss_2026/",
+      "video": null,
+      "images": [
+        "mile-20260403-03",
+        "mile-20260403-04"
+      ],
+      "sticker": "mile-20260403-03"
+    },
+    {
+      "offset": 10,
+      "date": "2026-09-22",
+      "title": "When the Chips Came Back",
+      "short": "55 nm results",
+      "tag": "ICsprout   /   Bring-up",
+      "kind": "report",
+      "author": "Yuyang Miao",
+      "style": "lab",
+      "source": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results/",
+      "video": null,
+      "images": [
+        "mile-20260922-03-b",
+        "mile-20260922-01-b",
+        "mile-20260922-02-a"
+      ],
+      "sticker": "mile-20260922-03-b"
+    },
+    {
+      "offset": 11,
+      "date": "2026-09-26",
+      "title": "Meeting the Makers",
+      "short": "JLC Spark",
+      "tag": "Shenzhen   /   China",
+      "kind": "report",
+      "author": "Yuyang Miao",
+      "style": "field",
+      "source": "https://openecos.com/en/news/20260926_jlc_spark_conference_highlights/",
+      "video": null,
+      "images": [
+        "mile-20260926-04",
+        "mile-20260926-03",
+        "mile-20260926-02"
+      ],
+      "sticker": null
+    },
+    {
+      "offset": 12,
+      "date": "2026-12-09",
+      "title": "Open Silicon Meets Shenzhen",
+      "short": "Shenzhen meetup",
+      "tag": "Chaihuo Maker Space   /   Shenzhen",
+      "kind": "report",
+      "author": "Yuyang Miao",
+      "style": "field",
+      "source": "https://openecos.com/en/news/20261209_szoss_2026/",
+      "video": null,
+      "images": [
+        "mile-20261209-04",
+        "mile-20261209-07",
+        "mile-20261209-08"
+      ],
+      "sticker": "mile-20261209-07"
+    },
+    {
+      "offset": 13,
+      "date": "2026-12-12",
+      "title": "Our First Maker Faire Shenzhen",
+      "short": "Maker Faire",
+      "tag": "Shenzhen   /   Booth I10",
+      "kind": "preview",
+      "author": "Yuyang Miao",
+      "style": "field",
+      "source": "https://openecos.com/en/news/20261212_mfsz_2026_preview/",
+      "video": null,
+      "images": [
+        "mile-20261212-02",
+        "mile-20261212-05"
+      ],
+      "sticker": null
+    }
+  ]
+}

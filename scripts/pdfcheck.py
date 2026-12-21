@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: MIT
 """Read the actual PDF. The same observations feed verification and comparison."""
+from datetime import date
+from itertools import combinations
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
+from common import read_json
 from structure import english, require
 
 
@@ -158,10 +161,16 @@ def check_navigation(issue, pages):
             continue
         number = f"{row['page']:02}"
         group = row.get("toc_group")
+        if row["id"] == "ecos-milestones":
+            first = next(r for r in rows if r["id"] == "ecos-team")
+            span = f'{first["page"]:02}–{row["page"] + row["pages"] - 1:02}'
+            require(span in index and compact(index).count("milestones/" + number) == 1,
+                    "Check the founders range and milestone shortcut")
+            continue
         if group:
-            require(compact(index).count(compact(row["section"])) == 1,
-                    "Expected a single heading for the project group")
-        label = compact(row["title"] if group else row["section"] + row["title"])
+            require(sum(compact(line) == compact(row["section"]) for line in index.splitlines()) == 1,
+                    f"Expected a single heading for the {group} group")
+        label = compact(row["title"] if group == "projects" else row["section"] + row["title"])
         require(any(compact(s).startswith(number + label) for s in re.split(r"(?m)(?=^\d)", index)),
                 f"Contents label for {row['id']} should be {number}")
     lab = next(r for r in rows if "example" in r)
@@ -173,6 +182,48 @@ def check_navigation(issue, pages):
     chart = compact(pages[target - 1]["text"])
     require("edgerstcountled" in re.sub(r"[0-9]", "", chart),
             f"Missing timing chart on page {target}")
+
+
+def check_timeline(story, data, pages, assets):
+    """Check the printed index, destinations and visible credits against the dated posts."""
+    start = story["page"]
+    events = data["events"]
+    timeline = pages[start - 1]
+    text = compact(timeline["text"])
+    links = timeline["links"]
+    targets = [s["page"] for s in links if "page" in s]
+    require(targets == list(range(start + 1, start + story["pages"])), "Check timeline links")
+    for a, b in combinations([s["rect"] for s in links], 2):
+        require(min(a[2], b[2]) <= max(a[0], b[0]) or min(a[3], b[3]) <= max(a[1], b[1]),
+                "Overlapping timeline links")
+    urls = [s["url"] for s in links if "url" in s]
+    for event in events:
+        number = start + event["offset"]
+        page = pages[number - 1]
+        words = compact(page["text"])
+        site = [s["url"] for s in page["links"] if "url" in s]
+        day = date.fromisoformat(event["date"])
+        month = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()[day.month - 1]
+        posted = f"{day.day:02} {month} {day.year}"
+        require(compact(posted + event["short"] + str(number)) in text,
+                f"Check printed timeline entry {number}")
+        require(all(compact(value) in words for value in (
+            posted, event["title"], event["author"], "Back to the timeline",
+            f'{event["offset"]:02}/{len(events)}'
+        )) and event["source"] in site, f"Check milestone story {number}")
+        require([s["page"] for s in page["links"] if "page" in s] == [start],
+                f"Check timeline return on page {number}")
+        if event["kind"] == "preview":
+            require("PREVIEW" in page["text"], "Label the Maker Faire preview")
+        if event["video"]:
+            require(event["video"] in site and "blitteachingsketch" in words, "Missing lesson credit")
+        for key in event["images"]:
+            asset = assets[key]
+            require(asset["source_url"] in site and compact(asset["credit_text"]) in words,
+                    f"Check image credit for {key}")
+            if key == event["sticker"]:
+                require(urls.count(event["source"]) == 2 and asset["source_url"] in urls
+                        and compact(asset["credit_text"]) in text, f"Check sticker credit for {key}")
 
 
 def check_cover(issue, page):
@@ -203,6 +254,11 @@ def check_pdf(path, issue):
             expected = list(expected_marks(issue))
             require(doc["bookmarks"] == expected, f"Check PDF outline: {doc['bookmarks']}")
             check_cover(issue, pages[0])
+            story = next((r for r in issue["articles"] if r["id"] == "ecos-milestones"), None)
+            if story:
+                folder = Path("issues") / issue["id"]
+                art = read_json(folder / "credits.json")["assets"]
+                check_timeline(story, read_json(folder / "milestones.json"), pages, {a["id"]: a for a in art})
     for i, page in enumerate(pages, start=1):
         require(page["fonts"] and page["text"].strip() and "\ufffd" not in page["text"],
                 f"Missing text or fonts on page {i}")
