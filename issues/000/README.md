@@ -40,7 +40,7 @@ Keep a single manuscript per entry.
 
 | Pages | Manuscript | Editorial focus |
 | --- | --- | --- |
-| 01 | [Cover](articles/cover.typ) | Annotated ECOS layout, robot line art and three linked stories |
+| 01 | [Cover](articles/cover.typ) | Linked ECOS layout credit, Cover Story and robot entry |
 | 02–03 | [Contents](articles/contents.typ) | Fourteen groups, fifteen linked articles and the R1 chapter guide |
 | 04–05 | [Why Blit?](articles/founding.typ) | A letter from the editors and three reading paths |
 | 06–07 | [Team & Contributors](articles/people.typ) | Editor portraits, fictional layout samples and an English submission guide |
@@ -178,8 +178,8 @@ The [ECOS release](https://github.com/retroSoC/blit-assets/releases/tag/issue-00
 die image, board, robot photograph and pixel artwork. Each occurrence links
 to the source. The [robot drawing](assets/cover/robot-outline.svg) is a study
 after the ECOS photograph. ECOS retains its rights. All four assets and the
-adaptation are excluded from the general Blit CC BY grant. The cover labels
-await engineering confirmation. Keep that distinction in any revised copy.
+adaptation are excluded from the general Blit CC BY grant. The four cover labels and the first tapeout claim
+await [ECOS confirmation](../../docs/reviews/Issue-000-M5.md). Keep that distinction in any revised copy.
 
 For the optional local source proof, use the supplied layout PNG registered
 in [credits.json](credits.json) at `references/private/000/ecos/ecos-die.png`.

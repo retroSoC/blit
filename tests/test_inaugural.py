@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from common import digest, read_json
 from structure import check_plan, require_frozen
+from pdfcheck import check_cover, planned_links, expected_marks
 
 ISSUE = ROOT / "issues/000"
 
@@ -53,6 +54,39 @@ class Inaugural(TestCase):
         self.assertEqual(len(data["layers"]), 6)
         self.assertTrue(all(layer["path"].startswith("M") for layer in data["layers"]))
 
+    def test_cover_links_and_historical_teasers(self):
+        issue = read_json(ISSUE / "issue.json")
+        cover = issue["articles"][0]
+        rows = {row["id"]: row for row in issue["articles"]}
+        self.assertEqual(cover["teasers"], ["layout", "community"])
+        r1 = rows["retrosoc"]["page"]
+        self.assertEqual(planned_links(issue).count(r1), 2)
+        self.assertEqual(dict(expected_marks(issue))[rows["retrosoc"]["title"]], r1)
+        page = dict(text="© ECOS / " + cover["layout_caption"] + "\n148 PAGES",
+                    links=[dict(page=rows[name]["page"]) for name in cover["teasers"]])
+        check_cover(issue, page)
+        for wrong in ("Full layout", "First tapeout\nwith ECOS open source EDA"):
+            with self.assertRaisesRegex(ValueError, "single-line"):
+                check_cover(issue, {**page, "text": "© ECOS / " + wrong + "\n148 PAGES"})
+        with self.assertRaisesRegex(ValueError, "old cover"):
+            check_cover(issue, {**page, "text": page["text"] + "\nThe retroSoC R1 Family / 30"})
+        with self.assertRaisesRegex(ValueError, "page count"):
+            check_cover(issue, {**page, "text": page["text"].replace("148", "150")})
+        page["links"].append(dict(page=r1))
+        with self.assertRaisesRegex(ValueError, "destinations"):
+            check_cover(issue, page)
+
+        # The pre-M5 cover still had the R1 teaser and the shorter credit.
+        cover.pop("teasers")
+        cover.pop("layout_caption")
+        issue["editorial"].pop("tapeout_evidence")
+        page["text"] = "© ECOS / Full layout\nThe retroSoC R1 Family / 30 148 PAGES"
+        check_plan(issue)
+        check_cover(issue, page)
+        page["links"].pop()
+        with self.assertRaisesRegex(ValueError, "destinations"):
+            check_cover(issue, page)
+
     def test_unverified_edition_is_blocked(self):
         record = read_json(ISSUE / "issue.json")
         with self.assertRaises(ValueError):
@@ -64,3 +98,11 @@ class Inaugural(TestCase):
             row.update(stage="frozen", technical_review="test-only")
         with self.assertRaisesRegex(ValueError, "die annotations"):
             check_plan(record)
+        desk = record["editorial"]
+        desk["cover_verification"] = dict.fromkeys(desk["cover_verification"], "test-only")
+        for value in (None, "   "):
+            desk["tapeout_evidence"] = value
+            with self.assertRaisesRegex(ValueError, "first tapeout"):
+                check_plan(record)
+        desk["tapeout_evidence"] = "test-only"
+        require_frozen(record)

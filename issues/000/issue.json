@@ -31,6 +31,11 @@
       "title": "Inside the Chip",
       "section": "Cover",
       "template": "cover",
+      "layout_caption": "First tapeout with ECOS open source EDA",
+      "teasers": [
+        "layout",
+        "community"
+      ],
       "topics": [
         "silicon"
       ],
@@ -2102,10 +2107,11 @@
   "cover_story": "layout",
   "editorial": {
     "stage": "draft",
-    "planning_window": "2027-Q1",
+    "planning_window": "early February 2027",
     "news_as_of": "2026-12-19",
     "corrections": "https://github.com/retroSoC/blit/issues",
     "contribute": "https://github.com/retroSoC/blit/blob/main/CONTRIBUTING.md",
+    "tapeout_evidence": null,
     "cover_verification": {
       "PLL": null,
       "RAM MACROS": null,

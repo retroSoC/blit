@@ -1,20 +1,25 @@
 # Blit — pending work
 
-## M4 — Issue 000 inaugural special edition
+## M5 — Issue 000 inaugural special edition
 
-Target early 2027. February is a planning window. Keep the [current proof](docs/reviews/Section-Openers-148.md)
-undated until the editorial desk agrees a freeze date.
+Prepare for early February 2027. Leave the publication date unset until
+the publisher confirms it. Use the [second editorial review](docs/reviews/Issue-000-M5.md)
+for the verification queue and deferred photo work.
 
-### M4.1–M4.5 — Outstanding reviews and evidence
+### M5.2–M5.5 — Outstanding reviews and evidence
 
 - [ ] Check small labels, credits and navigation with an editor in the
       150-page local rehearsal. Recheck spreads affected by subsequent edits.
+- [ ] Obtain an ECOS record for the first tapeout caption. Match the project,
+      revision, process, PDK, run, date, result and tool stages to the cover
+      layout and identify exactly what was first. Record the evidence link.
 - [ ] Obtain the die identity, revision, publication scope and separate ECOS
       engineer confirmations or matching design records for PLL, RAM MACROS,
       STANDARD CELLS and PAD RING. Record the evidence before release.
-- [ ] Replace the ten fictional contributors with confirmed submissions and
-      select the two pending editor portraits. Check names, affiliations,
-      avatar snapshots and permissions for the final publication.
+- [ ] Remove all sample profiles before freeze. Fit the directory to confirmed
+      contributors, including an empty guest list. Check names, affiliations
+      and permissions for all editors and contributors. Use initials only
+      with the person's consent when a portrait is missing.
 - [ ] Confirm the remaining bylines and the submission and corrections
       channels. Obtain consent for individual credits and record technical
       reviewers separately for each manuscript.
@@ -38,7 +43,7 @@ undated until the editorial desk agrees a freeze date.
       Seek cleared project photos for SO-101 and Reachy Mini or retain the
       labeled concepts.
 
-### M4.6 — Freeze and publication
+### M5.6 — Freeze and publication
 
 - [ ] About two weeks before release, refresh [In Brief](docs/IN-BRIEF.md) from primary sources
       covering the preceding 30–60 days. Recheck links and retain at most one

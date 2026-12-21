@@ -46,9 +46,18 @@ the point size proportionally for longer rehearsal headlines. Link the
 headline and deck to the Cover Story. Tint the original 352 × 114
 wordmark on the front cover only, keeping its 91.83 × 29.74 mm canvas. Place
 the 42.5 mm white ECOS robot drawing on the right. Link both robot and
-caption to Community Builds. Use the issue record for the bottom R1
-reference and page count. Keep the full layout credit visible and
-link the robot photograph from the colophon.
+caption to Community Builds. Keep the ECOS photograph link in the colophon.
+
+Set the linked credit **© ECOS / First tapeout with ECOS open source EDA**
+on one line in white IBM Plex Mono at 10.5 pt. Start at (6.2, 157.4) mm.
+Use the cover record’s `layout_caption` and the original asset URL. The
+wording is for editorial review. Keep the [evidence checklist](reviews/Issue-000-M5.md)
+open until ECOS confirms the die, run and scope of the claim.
+
+Leave the lower left black and free of links. The only copy in the bottom
+row is the right-aligned page count from `issue.expected_pages`, with an
+11.3 pt mono baseline at 244.8115 mm. The two article destinations come
+from `teasers`. The R1 family is reached through the contents and outline.
 
 | Color | Use |
 | --- | --- |
@@ -161,8 +170,8 @@ and align the red heading rules. Put the linked credits and editorial notes
 below the images. Keep the author’s port separate from the upstream preview.
 Close on the two version notes. R1 begins on 30.
 
-Keep the Cover Story hero in the contents and the R1 teaser at the foot
-of the cover. List the spotlight once, directly after the Cover Story. Keep the fourteen contents groups
+Keep the Cover Story hero in the contents. List Project Spotlight once
+after the Cover Story. Keep the fourteen contents groups
 separate from the six R1 chapter links. Follow the first R1 spread with
 alternating architecture, application and selection spreads. On the
 four specification spreads, keep the original three-model panels at equal

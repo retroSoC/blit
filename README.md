@@ -105,7 +105,7 @@ for the 30-page guide with remapped links, bookmarks and license notices.
 For a partial layout run `python scripts/build.py 000 --draft`. Only the
 page-count mismatch becomes a warning. Finish with the strict command.
 
-The editorial desk targets early 2027. Issue 000 still has draft status,
+The editorial desk is preparing for early February 2027. Issue 000 still has draft status,
 pending technical review and no publication date. Release packaging remains
 disabled. The cover uses the ECOS layout and a drawing after the robot photo.
 

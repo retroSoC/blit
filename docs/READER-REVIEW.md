@@ -34,8 +34,11 @@ the board references on page 16. Check the date of the review deadline
 and distinguish a board model from controller support.
 
 Check the cover header, four arrow tips and lower-right lens. Follow the
-headline to 20, the R1 teaser to 30 and the robot to 110. Record visual
-legibility separately from engineering approval. Find the roadmap on 32,
+headline to 20 and the robot to 110. Check the single-line ECOS caption and
+its source. Verify the black lower left has no remaining link or text and
+the page count is aligned at right. Open R1 on 30 from both the contents
+entry and the Family chapter link. Test the outline separately.
+Record visual legibility separately from engineering approval. Find the roadmap on 32,
 the PIOLITE details on 47, pin 35 on 49 and the MINI architecture on 55.
 Match a figure to its companion plate.
 
