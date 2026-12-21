@@ -22,6 +22,13 @@ Check the three editors on 6, the sample notice above the ten illustrated
 profiles and the link to the submission guide on 7. Follow the GitHub
 profile, repository, contribution and correction links.
 
+Compare the directory portraits with the signed openings on 34, 42, 44,
+82, 90, 98, 106, 114 and 124. The longer introductions belong on 34, 42
+and 114. Check YM and HL for centering and follow all three portrait-related
+links on Yuchi Miao’s openings. Check the PDK byline and keep the R1 source
+line separate from the author strip. Find all three writers on 160 and the
+PDK attribution on 161.
+
 Open the founders profile on 8 and The Chip Wall on 10. Check the orange
 logo in the PDF viewer as well as the page image. Follow S02, C03, E02
 and E07 to the wall. Return to ECOS2507 from E07. Check nine student

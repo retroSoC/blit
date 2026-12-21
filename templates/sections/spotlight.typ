@@ -28,13 +28,14 @@
   show heading: it => body
   heading(level:level, outlined:true,bookmarked:true,title)
 }
-#let leaf(id, section, name, body, paper, accent, dark, sources, note) = {
+#let leaf(id, section, name, body, paper, accent, dark, sources, note, byline:none) = {
   pagebreak(weak:true)
   sheet(id,section,name,fill:paper,dark:dark,tint:accent)[
     #set text(fill:if dark {white} else {charcoal},hyphenate:false)
     #set par(leading:5pt,spacing:6pt)
     #body
     #v(1fr)
+    #if byline != none {byline; v(2.1mm)}
     #block(width:100%,breakable:false,above:1.6mm)[
       #text(size:8.3pt,fill:accent,weight:700)[#sources#h(1fr)#note]
     ]

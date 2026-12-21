@@ -31,7 +31,8 @@
     }
   ] else { doc("README.md",[retroSoC / ECOS Team]) }
   leaf(issue.id, head.section, name, body, paper, accent, dark, sources,
-    if reading != none {doc(reading.first(),reading.last())} else {[R1  /  #page-number(n)]})
+    if reading != none {doc(reading.first(),reading.last())} else {[R1  /  #page-number(n)]},
+    byline:if n == 1 {author-bio(head)})
 }
 #let chart(n, id, title, words, pro:false) = {
   let color = if pro {brass} else {violet}

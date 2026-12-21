@@ -14,21 +14,23 @@
   #set text(fill:white)
   #big("Bungee",32pt,[MEET THE ECOS],color:acid)
   #v(2mm)
-  #big("Bungee",33pt,[DEVELOPMENT BOARD],color:white)
-  #v(4mm)
-  #intro[Begin with the writing on the board. What does the designer tell you before you even open a manual?]
-  #v(5mm)
+  #big("Bungee",29pt,[DEVELOPMENT BOARD],color:white)
+  #v(3mm)
+  #intro[What can you learn from the writing on a board?]
+  #v(3.2mm)
   #picture("ecos-board",width:136mm)
-  #credit-line[Component side as supplied. Use the four mounting holes to orient the details that follow.]
+  #credit-line[Component side. Use the four mounting holes to orient each detail.]
   #pair([
     #label([The first five minutes],color:acid)
     #v(2mm)
-    Keep the board unpowered. Find the ECOS marking, a row of switches and a connector you recognize. Write down the small identifiers beside them. Those are useful search terms when you get a schematic.
+    Keep the board unpowered. Find the ECOS marking, the switches and a familiar connector. Note the identifiers beside them.
   ],[
     #label([Scope],color:acid)
     #v(2mm)
-    We have one face of this board. The photographs support an inspection exercise. They leave its exact revision, routing, electrical ratings and firmware behavior to be verified.
+    This is a visual inspection of one side of the board. The markings give you terms to look up in a schematic.
   ])
+  #v(1fr)
+  #author-bio(a)
 ]
 #pagebreak(weak:true)
 #leaf[
@@ -56,7 +58,7 @@
   ])
   #v(1fr)
   #panel([Keep an evidence column],fill:rgb("#e1f3e8"))[
-    *Visible*   /   A printed identifier and location.   *To establish*   /   The part number, net names and pad mapping on that exact board.
+    *Visible*   /   A printed identifier and location.   *To establish*   /   Part number, nets and pad mapping. Confirm the board revision, routing, electrical ratings and firmware behavior before use.
   ]
 ]
 #pagebreak(weak:true)

@@ -2976,11 +2976,17 @@
       "accessed": "2026-12-19",
       "license": "All rights reserved. Used with permission for the Blit editorial proof.",
       "license_url": null,
-      "permission": "The editor selected this avatar and approved its use in the 122-page default review PDF and public build.",
+      "permission": "The editor approved the pinned GitHub portrait for the Issue 000 directory and six signed articles in the default review PDF and public build. Final publication requires separate consent.",
       "modifications": "Original square photograph with rounded corners in layout.",
       "credit_text": "@maksyuki",
       "used_in": [
-        "people"
+        "people",
+        "layout",
+        "retrosoc",
+        "classroom",
+        "tools",
+        "agent-harness",
+        "blink"
       ],
       "rights_status": "cleared",
       "repository_and_pdf": true,

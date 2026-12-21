@@ -12,7 +12,33 @@
       "github": "https://github.com/maksyuki",
       "pull_request": null,
       "placeholder": false,
-      "publication_consent": "proof-only"
+      "publication_consent": "proof-only",
+      "bylines": {
+        "layout": {
+          "format": "full",
+          "text": "He writes the retroSoC R1 TINY and MINI manuals. Here he shows how to read a chip layout and spot the clues that call for a closer look."
+        },
+        "retrosoc": {
+          "format": "short",
+          "text": "He tracks a frame from input to memory in two retroSoC designs."
+        },
+        "classroom": {
+          "format": "short",
+          "text": "He uses a rover and a wall to show how A* picks its next move."
+        },
+        "tools": {
+          "format": "short",
+          "text": "He traces a single LED divider from Verilog to a routed layout."
+        },
+        "agent-harness": {
+          "format": "short",
+          "text": "He introduces a one-cycle error to show how a testbench can catch it."
+        },
+        "blink": {
+          "format": "short",
+          "text": "He shows how to turn clock ticks into a visible blink."
+        }
+      }
     },
     {
       "id": "yuyang-miao",
@@ -21,11 +47,20 @@
       "organization": "Institute of Computing Technology, CAS",
       "group": "editor",
       "avatar": null,
-      "avatar_type": "skeleton",
+      "avatar_type": "initials",
       "github": null,
       "pull_request": null,
       "placeholder": false,
-      "publication_consent": "proof-only"
+      "publication_consent": "proof-only",
+      "initials": "YM",
+      "avatar_color": "#51368A",
+      "initials_approved": false,
+      "bylines": {
+        "ics55": {
+          "format": "full",
+          "text": "He wrote the original overview of the ICsprout 55 nm PDK. His adaptation explores how open design tools can use standard cells, memory blocks and a phase-locked loop in one design."
+        }
+      }
     },
     {
       "id": "hao-li",
@@ -34,11 +69,24 @@
       "organization": "Institute of Computing Technology, CAS",
       "group": "editor",
       "avatar": null,
-      "avatar_type": "skeleton",
+      "avatar_type": "initials",
       "github": null,
       "pull_request": null,
       "placeholder": false,
-      "publication_consent": "proof-only"
+      "publication_consent": "proof-only",
+      "initials": "HL",
+      "avatar_color": "#006461",
+      "initials_approved": false,
+      "bylines": {
+        "hardware": {
+          "format": "full",
+          "text": "He invites readers to explore the ECOS development board. He shows how to read component markings and decide which questions about a connection need a schematic to answer."
+        },
+        "community": {
+          "format": "short",
+          "text": "He explores how a handful of pixels can give a desktop robot a personality."
+        }
+      }
     }
   ],
   "contributors": [

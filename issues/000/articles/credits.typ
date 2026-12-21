@@ -27,7 +27,15 @@
   #v(3mm)
   #pair([
     #capline([Editorial responsibility])
-    #jump(founders,strong[ECOS Team]) founded Blit. Its profile and #jump(item("ecos-milestones"),strong[Milestones]) draw on the team’s work and reports. Blit Editorial Team edited the stories, layouts and examples with AI assistance. Project credits imply no endorsement.
+    #jump(founders,strong[ECOS Team]) founded Blit and contributed its profile and #jump(item("ecos-milestones"),strong[Milestones]).
+
+    #v(2mm)
+    #jump(item("people"),label([Article authors],color:plum,size:10pt))
+    #v(1.25mm)
+    #staff.filter(p => "bylines" in p).map(p => p.name).join(", ",last:" and ").
+    #v(2mm)
+
+    Blit Editorial Team edited and adapted the articles. AI tools assisted writing, design and programming. Project credits imply no endorsement.
 
     #capline([Technical review])
     #if issue.status=="reviewed" [
@@ -71,7 +79,7 @@
     #robot-credit[Robot line art by Blit after a photo © ECOS.] All rights reserved. Used with permission. These assets are excluded from the Blit CC BY grant.
 
     #capline([Project Spotlight])
-    #small[#source("ics55-post",strong(item("ics55").title))   /   Original images © Yuyang Miao / ECOS Team. Used in full with permission. Text adapted by Blit Editorial Team.]
+    #small[#source("ics55-post",strong(item("ics55").title))   /   Original images © Yuyang Miao / ECOS Team. Used in full with permission. Article by #author-of(item("ics55")).name. Adapted for Blit by the editorial team.]
     #v(2.5mm)
     #let root = supplement.repository+"/blob/"+supplement.commit+"/"
     #link(supplement.repository,strong(supplement.credit)) supplied the original drawings. The #supplement.figures.len() plates retain the upstream #link(root+"LICENSE")[license], #link(root+"NOTICE")[notice] and #link(root+"ATTRIBUTIONS.md")[attributions]. Blit has enlarged details proportionally. Figure numbers in the article link to the original drawing sources.

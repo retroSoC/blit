@@ -5,9 +5,12 @@
 #let if-linked(url, body) = if url == none { body } else { link(url, body) }
 #let directory-avatar(person, picture, size) = {
   let empty = person.avatar_type == "skeleton"
+  let letters = person.avatar_type == "initials"
   block(width:size, height:size, radius:size * 0.135, clip:true,
-        above:0pt, below:0pt, breakable:false, fill:if empty {rgb("#e4e4e7")} else {none})[
-    #if empty {
+        above:0pt, below:0pt, breakable:false, fill:if letters {rgb(person.avatar_color)} else if empty {rgb("#e4e4e7")} else {none})[
+    #if letters {
+      align(center+horizon,display(size*.52,person.initials,color:rgb("#FAF9F4")))
+    } else if empty {
       let tone = rgb("#babac4")
       place(top + center, dy:size * 0.18, circle(radius:size * 0.17, fill:tone))
       place(top + center, dy:size * 0.585, ellipse(width:size * 0.74, height:size * 0.64, fill:tone))

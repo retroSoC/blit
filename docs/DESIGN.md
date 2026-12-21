@@ -142,10 +142,22 @@ frame cannot shrink the source image. Keep cropping away from body text.
 
 On page 6 use the warm paper ground, black Anton headline and lime section
 rules. Center each rounded square, name, role and affiliation in one column.
-Use three 30 mm portraits above two rows of five 19.5 mm portraits. Keep
-neutral skeletons for missing staff photographs. Never omit the sample
+Use three 30 mm portraits above two rows of five 19.5 mm portraits. Use the
+pinned portrait for Yuchi Miao and centered YM and HL monograms for
+the other two editors. Match these across the opening pages. Never omit the sample
 notice while fictional profiles appear. On page 7 use white and lime on
 deep purple with three numbered steps and linked contribution resources.
+
+### Signed article openings
+
+Use [the byline component](../templates/sections/author.typ) on the first
+body page of each signed story. A fine rule introduces the 136 mm strip.
+Use the section colors, a rounded portrait on the left, an uppercase name,
+the full role and institution and a short article-specific introduction.
+Set the first appearance at 24–27 mm high and later appearances at 18–21 mm.
+Leave the running footer clear. R1 keeps its linked source row below the
+author. Keep the PDK plates at 107.5 mm high and the ECOS board at 136 mm
+wide. Use the adjacent page for supporting explanations when needed.
 
 ## Founders
 
@@ -252,6 +264,6 @@ visible in `profile-foot` on every leaf.
 Use the same black and lime on the contents opener, the founding spread,
 the masthead and the closing page. Keep a short reading path alongside the
 complete index. Link the R1 chapter names to their actual starts. The
-editorial spread and the credits carry the collective byline. Credits
-identify pending reviews, rights and reproduction material. Leave the final
+founding spread retains the collective byline. The credits distinguish
+individual authors, editorial work, pending technical review and reuse terms. Leave the final
 page for a short invitation, ECOS pixel art and contribution links.

@@ -254,12 +254,33 @@ def require_frozen(issue):
 
 
 def check_people(roster, issue, credits):
-    """Keep the illustrated directory separate from bylines and review evidence."""
+    """Only real editors may author articles. Guest placeholders stay in the directory."""
     staff = roster["editors"]
     guests = roster["contributors"]
     ids = index(staff + guests, "person")
     require(roster["schema_version"] == 1 and staff and guests, "Incomplete directory")
-    require(ids.isdisjoint(a["id"] for a in issue["authors"]), "Use separate article bylines")
+    require(ids.isdisjoint(a["id"] for a in issue["authors"]), "Collectives and people need distinct IDs")
+    by_id = {p["id"]: p for p in staff}
+    articles = issue["articles"]
+    for row in articles:
+        if row["author"] in ids:
+            require(row["author"] in by_id and row["id"] in by_id[row["author"]].get("bylines", {}),
+                    "Only registered editors can have a personal byline")
+    for p in staff:
+        stories = [a["id"] for a in articles if a["author"] == p["id"]]
+        bios = p.get("bylines", {})
+        require(set(bios) == set(stories), "Check article assignments against editor profiles")
+        for n, key in enumerate(stories):
+            bio = bios[key]
+            require(bio["format"] == ("short" if n else "full"), "Use a full introduction only once")
+            words = sum(len(item.split()) for item in (p["name"], p["role"], p["organization"], bio["text"]))
+            require((20 <= words <= 30) if n else (38 <= words <= 45), "Check introduction length")
+        if bios:
+            require(p["avatar_type"] in ("selected", "github", "initials"),
+                    "Named authors need a portrait or initials")
+        if p.get("avatar") and bios:
+            uses = next((set(a["used_in"]) for a in credits["assets"] if a["id"] == p["avatar"]), set())
+            require(uses == set(stories) | {"people"}, "Check every portrait use")
     art = {a["id"]: a for a in credits["assets"] if "people" in a["used_in"]}
     selected = set()
     for group, entries in (("editor", staff), ("contributor", guests)):
@@ -272,6 +293,14 @@ def check_people(roster, issue, credits):
                                          or issue["editorial"]["stage"] == "frozen"):
                 require(not person["placeholder"] and style != "skeleton"
                         and person["publication_consent"] == "confirmed", "Resolve contributor placeholders")
+            if style == "initials":
+                require(group == "editor" and avatar is None and not person["placeholder"]
+                        and not person.get("github") and re.fullmatch("#[A-F0-9]{6}", person["avatar_color"])
+                        and person["initials"] == "".join(s[0] for s in person["name"].split()).upper(),
+                        "Use the editor's own initials without an account link")
+                if issue["id"] == "000" and (issue["status"] == "reviewed" or issue["editorial"]["stage"] == "frozen"):
+                    require(person.get("initials_approved") is True, "Confirm initials before publication")
+                continue
             if style == "skeleton":
                 require(group == "editor" and avatar is None and not person["placeholder"],
                         "A skeleton represents a real editor awaiting a portrait")
@@ -341,7 +370,14 @@ def records(number, edition, *, historical=False):
     if "people" in ids:
         roster = file(directory / "people.json", directory)
         required.add(roster)
-        check_people(read_json(roster), issue, credits)
+        people = read_json(roster)
+        check_people(people, issue, credits)
+        staff_ids = {p["id"] for p in people["editors"] if not p["placeholder"]}
+        authors.update(staff_ids)
+        if number == "000" and not historical:
+            named = {row["id"] for row in articles if row["author"] in staff_ids}
+            require(named == {"layout", "ics55", "retrosoc", "classroom", "tools", "agent-harness",
+                              "blink", "hardware", "community"}, "Check the nine signed article openings")
     if "annual-picks" in ids:
         required.add(file(directory / "picks.typ", directory))
         boards = next(a for a in articles if a["id"] == "boards")

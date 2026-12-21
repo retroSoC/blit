@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: MIT
 #import "/templates/components.typ": *
+#import "/templates/sections/author.typ": author-strip
 #let issue = json("issue.json")
 #let edition = sys.inputs.at("edition", default: "public")
 #let proof = edition == "private"
 #let item(id) = issue.articles.find(a => a.id == id)
+#let staff = json("people.json").editors
+#let author-of(story) = staff.find(person => person.id == story.author)
 #let credit = json("credits.json").assets.filter(a => a.at("edition", default: edition) == edition)
 #let source(id, words) = link(issue.sources.find(s => s.id == id).url, words)
 #let page-body = sheet.with(issue.id)
@@ -37,6 +40,7 @@
   let art = find-art(id)
   image("/" + art.path, alt: art.title, ..options)
 }
+#let author-bio(story) = author-strip(story,author-of(story),picture,find-art)
 #let cite(id, body) = source(id, text(fill: sea, weight: 700, body))
 // Compact, linked attributions for the small crops. Full notices are in the masthead.
 #let byline(id) = {

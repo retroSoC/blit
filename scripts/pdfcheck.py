@@ -226,6 +226,29 @@ def check_timeline(story, data, pages, assets):
                         and compact(asset["credit_text"]) in text, f"Check sticker credit for {key}")
 
 
+def check_bylines(issue, pages, people, assets):
+    """Read actual author text and source links from the assigned opening leaf."""
+    for editor in people["editors"]:
+        for key, bio in editor.get("bylines", {}).items():
+            row = next(article for article in issue["articles"] if article["id"] == key)
+            # The disposable reflow exercise substitutes a synthetic cover story.
+            if issue.get("status") == "rehearsal" and key == issue["cover_story"]:
+                continue
+            start = row["page"]
+            page = pages[start - 1]
+            text = compact(page["text"])
+            require(row["author"] == editor["id"] and editor["name"].upper() in page["text"]
+                    and all(compact(value) in text for value in (editor["role"], editor["organization"], bio["text"])),
+                    f"Missing or incorrect author introduction on page {start}")
+            if editor["avatar_type"] == "initials":
+                require(editor["initials"] in page["text"].split(), f"Missing initials on page {start}")
+            elif editor["avatar_type"] == "github":
+                asset = assets[editor["avatar"]]
+                urls = [link.get("url") for link in page["links"]]
+                require(asset["credit_text"] in page["text"] and urls.count(asset["source_url"]) == 3,
+                        f"Check the portrait, name and GitHub credit on page {start}")
+
+
 def check_cover(issue, page):
     cover = issue["articles"][0]
     # Archived issues predate explicit teaser records and include the R1 link.
@@ -254,11 +277,14 @@ def check_pdf(path, issue):
             expected = list(expected_marks(issue))
             require(doc["bookmarks"] == expected, f"Check PDF outline: {doc['bookmarks']}")
             check_cover(issue, pages[0])
-            story = next((r for r in issue["articles"] if r["id"] == "ecos-milestones"), None)
-            if story:
+            rows = {r["id"]: r for r in issue["articles"]}
+            if "people" in rows or "ecos-milestones" in rows:
                 folder = Path("issues") / issue["id"]
-                art = read_json(folder / "credits.json")["assets"]
-                check_timeline(story, read_json(folder / "milestones.json"), pages, {a["id"]: a for a in art})
+                art = {a["id"]: a for a in read_json(folder / "credits.json")["assets"]}
+                if "ecos-milestones" in rows:
+                    check_timeline(rows["ecos-milestones"], read_json(folder / "milestones.json"), pages, art)
+                if "people" in rows:
+                    check_bylines(issue, pages, read_json(folder / "people.json"), art)
     for i, page in enumerate(pages, start=1):
         require(page["fonts"] and page["text"].strip() and "\ufffd" not in page["text"],
                 f"Missing text or fonts on page {i}")

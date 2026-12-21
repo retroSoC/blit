@@ -32,23 +32,27 @@
   #bookmark(a)
   #set text(fill:white)
   #let (first, second) = title-parts(a, a.break_after)
-  #big("Anton",57pt,first,color:white)
+  #big("Anton",55pt,first,color:white)
   #v(.4mm)
-  #big("Anton",57pt,second,color:acid)
-  #v(4mm)
+  #big("Anton",55pt,second,color:acid)
+  #v(2.6mm)
   #intro[Put a finger on a single rectangle. What would convince you that it holds a bit of memory?]
-  #v(4mm)
+  #v(2.6mm)
   #block(height:97mm)[#place(top+left,dx:-16mm,crop(.06,.036,168,97,254))]
-  #observe[An enlargement from the upper edge of the cover image. The arrows on the next pages return to this same design.]
+  #v(1.7mm)
+  #die-credit[Upper edge of the cover image. Follow the same layout on the next pages.]
+  #v(2.6mm)
   #pair([
     #label([Start with an observation],color:acid)
     #v(2mm)
-    There are stripes. Some run the width of a large rectangular block. Others break into shorter bands. You can compare their spacing without knowing the name of a single circuit.
+    Some stripes span a rectangular block. Others break into short bands. Compare their spacing before trying to name a circuit.
   ],[
     #label([Then make a prediction],color:acid)
     #v(2mm)
-    If two blocks are instances of one design, their boundaries should match after a possible rotation or reflection. What would you look for in a second view to test your prediction?
+    Two copies of a block should have matching outlines, even if one is rotated or reflected. How would you test that in another view?
   ])
+  #v(1fr)
+  #author-bio(a)
 ]
 #pagebreak(weak:true)
 #leaf[
