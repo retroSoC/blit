@@ -8,5 +8,9 @@
     include entry.opener.file
     pagebreak(weak: true)
   }
+  if "prelude" in entry {
+    include entry.prelude.file
+    pagebreak(weak: true)
+  }
   include entry.file
 }

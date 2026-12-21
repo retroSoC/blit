@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Export the signed article openings and a contact sheet of the printed bylines."""
+"""Export the signed article profiles and a contact sheet of the printed bylines."""
 from pathlib import Path
 import shutil
 import subprocess
@@ -70,7 +70,8 @@ def make_review(args):
     require(not warnings, "Resolve warnings before extracting bylines")
     issue = read_json("issues/000/issue.json")
     authors = {p["id"]: p for p in read_json("issues/000/people.json")["editors"]}
-    rows = [a for a in issue["articles"] if a["author"] in authors]
+    rows = [dict(a, page=a["page"] + a.get("byline_offset", 0))
+            for a in issue["articles"] if a["author"] in authors]
     directory = next(a for a in issue["articles"] if a["id"] == "people")
     tool = shutil.which("pdftoppm")
     require(tool, "Install Poppler to render the bylines")
@@ -110,7 +111,7 @@ def make_review(args):
             replace(path, dest / path.name)
         write_json(dest / "author-profiles.json", dict(issue="000", profiles=data))
         write_json(dest / "author-verification.json", report)
-    return dict(message=f"Verified {len(rows)} signed openings in {dest}", **report)
+    return dict(message=f"Verified {len(rows)} signed profiles in {dest}", **report)
 
 
 if __name__ == "__main__":

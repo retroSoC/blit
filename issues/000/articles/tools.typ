@@ -121,7 +121,7 @@
     ])
   ])
   #v(1fr)
-  #strip([Compare scales],[The classroom routing exercise starts on page #page-ref("classroom",offset:4).],fill:carbon)
+  #strip([Compare scales],[The classroom routing exercise starts on page #link((page:page-of(item("classroom"),offset:4),x:0pt,y:0pt),page-ref("classroom",offset:4)).],fill:carbon)
 ]
 #pagebreak(weak:true)
 #leaf[

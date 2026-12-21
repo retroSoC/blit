@@ -97,7 +97,8 @@ def article_starts(issue, texts):
     pages = [compact(text) for text in texts]
     # The poster repeats the title. Only the story has a regular running footer.
     return [min((n for n, page in enumerate(pages[3:], 4) if compact(row["title"]) in page
-                 and ("opener" not in row or "opensiliconmonthly" in page)),
+                 and (("opener" not in row and row.get("toc_group") != "classroom")
+                      or "opensiliconmonthly" in page)),
                 key=lambda n: abs(n-row["page"]), default=None) for row in issue["articles"][2:]]
 
 
@@ -128,6 +129,8 @@ def expected_marks(issue):
     for row in issue["articles"][1:]:
         if "opener" in row:
             yield row["section"] + " / Section opener", row["page"] - row["opener"]["pages"]
+        if "prelude" in row:
+            yield row["section"] + " / " + row["prelude"]["title"], row["page"] - 1
         if "chapters" in row:
             for chapter in row["chapters"]:
                 yield chapter["title"], row["page"] + chapter["offset"]
@@ -145,10 +148,14 @@ def check_navigation(issue, pages):
         n = row["page"]
         left, right = pages[n - 3:n - 1]
         headline = compact(left["text"])
-        require(headline.count(compact(row["title"])) == 1 and re.search(rf"(?<!\d){n:02}(?!\d)", left["text"]),
-                f"Missing opener entry for {row['id']}")
+        group = [story for story in rows if story["template"] == row["template"]]
         links = [item["page"] for item in left["links"] if "page" in item]
-        require(len(links) >= 2 and set(links) == {n}, f"Opener should link to page {n}")
+        for story in group:
+            start = story["page"]
+            require(headline.count(compact(story["title"])) == 1 and
+                    re.search(rf"(?<![0-9]){start:02}(?![0-9])", left["text"]) and links.count(start) >= 2,
+                    f"Opener should link to page {start} via the number and title of {story['id']}")
+        require(set(links) == {a["page"] for a in group}, "Check poster destinations")
         require(headline.endswith(f"{n-2:02}") and compact(right["text"]).endswith(f"{n-1:02}"),
                 f"Wrong opener folios before page {n}")
         require(compact(row["opener"]["note"]) in compact(right["text"]),
@@ -170,9 +177,30 @@ def check_navigation(issue, pages):
         if group:
             require(sum(compact(line) == compact(row["section"]) for line in index.splitlines()) == 1,
                     f"Expected a single heading for the {group} group")
-        label = compact(row["title"] if group == "projects" else row["section"] + row["title"])
+        label = compact(row["title"] if group in ("projects", "classroom") else row["section"] + row["title"])
         require(any(compact(s).startswith(number + label) for s in re.split(r"(?m)(?=^\d)", index)),
                 f"Contents label for {row['id']} should be {number}")
+    series = next((r for r in rows if r["id"] == "physical-design"), None)
+    if series:
+        first = series["page"]
+        intro, guide, east, west = pages[first-1:first+3]
+        targets = lambda page: [link["page"] for link in page["links"] if "page" in link]
+        require("byyuchimiao" in compact(intro["text"]) and "ai" in compact(intro["text"]) and
+                sorted(targets(guide)) == [first+2] * 3 + [first+3] * 2 and
+                targets(east) == [first+1] * 3 and sorted(targets(west)) == [first+1, first+1, first+4],
+                "Check preview byline, city stops, map returns and the next lesson")
+    for lesson in rows:
+        if "prelude" not in lesson:
+            continue
+        folio = lesson["page"] - 1
+        page = pages[folio-1]
+        trace = read_json(Path("issues") / issue["id"] / "assets/classroom/search.json")
+        marked = compact(page["text"])
+        require(trace["cost"] == len(trace["path"])-1 == 17 and len(trace["steps"]) == 46
+                and compact(lesson["prelude"]["note"]) in marked
+                and all(fragment in marked for fragment in ("start", "goal", "17steps/a*", "46visits"))
+                and marked.endswith(str(folio)) and [x["page"] for x in page["links"] if "page" in x] == [folio+1],
+                "Check the restored A* plate, trace, folio and lesson link")
     lab = next(r for r in rows if "example" in r)
     target = lab["page"] + lab["trace_offset"]
     directory = next((r for r in rows if r["id"] == "credits"), None)
@@ -226,6 +254,35 @@ def check_timeline(story, data, pages, assets):
                         and compact(asset["credit_text"]) in text, f"Check sticker credit for {key}")
 
 
+def check_course(story, course, pages):
+    """Check live map coordinates, editorial copy and return paths in the rendered PDF."""
+    start = story["page"]
+    cover, tour, left, right = pages[start-1:start+3]
+    require(compact(course["subtitle"]) in compact(cover["text"]) and
+            "ai-assistedillustrationbyblit" in compact(cover["text"]), "Check the title leaf")
+    require(all(compact(p) in compact(tour["text"]) for p in [*course["intro"], course["aside"]]),
+            "Missing text in the miniature city introduction")
+    guide = sorted((a for a in tour["links"] if "page" in a), key=lambda a: a["rect"][0])
+    require(len(guide) == len(course["stops"]) == 5, "All five landmarks must be clickable")
+    for stop, link in zip(course["stops"], guide):
+        body = pages[start+stop["leaf"]-1]
+        region = compact(body["text"])
+        # Typst includes a short lead-in above the target point in a PDF XYZ destination.
+        top = (body["size"][1] - float(link["position"][2])) * 25.4 / 72
+        require(stop["landmark"] in tour["text"] and link["page"] == start+stop["leaf"]
+                and 0 <= stop["y"]+18-top <= 8 and
+                all(compact(field) in region for field in
+                    (stop["title"], stop["question"], stop["copy"], *stop["route"])),
+                "Map target or article mismatch for " + stop["landmark"])
+    for p in (left, right):
+        for link in p["links"]:
+            if link.get("page") == start + 1:
+                top = (tour["size"][1] - float(link["position"][2])) * 25.4 / 72
+                require(135 <= top <= 144, "Return link must reveal the map heading")
+    require(all(compact(field) in compact(right["text"]) for field in [*course["loop"], *course["references"]]),
+            "Check the reference desk and learning cycle")
+
+
 def check_bylines(issue, pages, people, assets):
     """Read actual author text and source links from the assigned opening leaf."""
     for editor in people["editors"]:
@@ -234,8 +291,11 @@ def check_bylines(issue, pages, people, assets):
             # The disposable reflow exercise substitutes a synthetic cover story.
             if issue.get("status") == "rehearsal" and key == issue["cover_story"]:
                 continue
-            start = row["page"]
+            start = row["page"] + row.get("byline_offset", 0)
             page = pages[start - 1]
+            matches = [n for n in range(row["page"], row["page"] + row["pages"])
+                       if compact(bio["text"]) in compact(pages[n - 1]["text"])]
+            require(matches == [start], f"Misplaced or repeated bio for {key}")
             text = compact(page["text"])
             require(row["author"] == editor["id"] and editor["name"].upper() in page["text"]
                     and all(compact(value) in text for value in (editor["role"], editor["organization"], bio["text"])),
@@ -278,6 +338,15 @@ def check_pdf(path, issue):
             require(doc["bookmarks"] == expected, f"Check PDF outline: {doc['bookmarks']}")
             check_cover(issue, pages[0])
             rows = {r["id"]: r for r in issue["articles"]}
+            if "physical-design" in rows:
+                series = rows["physical-design"]
+                directory = Path("issues") / issue["id"]
+                check_course(series, read_json(directory / "course-outline.json"), pages)
+                city = next(a for a in read_json(directory / "credits.json")["assets"]
+                            if a["id"] == "city-illustration")
+                for key in city["used_in"]:
+                    urls = [link.get("url") for link in pages[rows[key]["page"] - 1]["links"]]
+                    require(city["source_url"] in urls, "Missing link to the city artwork")
             if "people" in rows or "ecos-milestones" in rows:
                 folder = Path("issues") / issue["id"]
                 art = {a["id"]: a for a in read_json(folder / "credits.json")["assets"]}

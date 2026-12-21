@@ -8,6 +8,7 @@
   layout:        ("#202320", "#D9FC21", "#FAF9F4"),
   ics55:         ("#FBE7E3", "#AD292F", "#302329"),
   retrosoc:      ("#2B2234", "#D7ACFF", "#FAF9F4"),
+  physical-design: ("#E3F1E8", "#006461", "#203F43"),
   classroom:     ("#D7F0E8", "#006461", "#12332F"),
   tools:         ("#17191B", "#FFCC29", "#FAF9F4"),
   agent-harness: ("#0C203C", "#45DFE8", "#FAF9F4"),

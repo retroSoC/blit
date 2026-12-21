@@ -107,7 +107,7 @@ def analyze(issue, doc, markers):
     actual = {row["id"]: pos for row, pos in zip(issue["articles"][2:], starts) if row["in_toc"]}
     if destinations != planned_links(issue, actual):
         flags.append("contents-targets")
-    if any(i and i % 2 for i in starts):
+    if any(i and (i - r["page"]) % 2 for i, r in zip(starts, issue["articles"][2:])):
         flags.append("spread-parity")
     if "ENDCAPTION" in markers and not any("endcaption" in text and "limitr" in text for text in texts):
         flags.append("caption-detached")

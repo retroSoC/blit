@@ -31,7 +31,7 @@
 #let page-number(n) = if n < 10 { "0" + str(n) } else { str(n) }
 #let folio(issue-id, section, name, dark: false, tint: none) = context {
   let page = counter(page).get().first()
-  let even = calc.even(page)
+  let even = calc.even(page - counter("standalone-plate").get().first())
   let color = if dark { white } else { ink }
   let accent = if tint != none { tint } else if dark { gold } else { plum }
   let mark = rect(fill: accent, width: 3.2mm, height: 3.2mm)

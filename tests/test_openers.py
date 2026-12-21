@@ -21,10 +21,10 @@ class Openings(TestCase):
     def test_only_the_eight_departments(self):
         check_plan(self.issue)
         self.assertEqual([a["id"] for a in self.openings],
-                         ["briefs", "layout", "classroom", "tools", "agent-harness",
+                         ["briefs", "layout", "physical-design", "tools", "agent-harness",
                           "blink", "hardware", "community"])
         starts = [r["page"] - r["opener"]["pages"] for r in self.openings]
-        self.assertEqual(starts, [26, 32, 80, 88, 96, 104, 112, 122])
+        self.assertEqual(starts, [26, 32, 80, 93, 101, 109, 117, 127])
         links = planned_links(self.issue)
         self.assertFalse(set(starts).intersection(links))
         marks = dict(expected_marks(self.issue))
