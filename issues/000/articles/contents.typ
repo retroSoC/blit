@@ -31,6 +31,25 @@
   let tone = tints.at(entry.template,default:black)
   rule(color:rgb("#807e82"),weight:.48pt)
   v(if entry.page>r1.page {.86mm} else if compact-index {0.5mm} else {1.4mm})
+  if entry.id == "ecos-team" {
+    let next = item("ecos-milestones")
+    grid(columns:(1fr,33mm),gutter:1mm,
+      jump(entry,grid(columns:(15mm,1fr),gutter:2.5mm,
+        block(fill:rgb("#ffe1cd"),width:15mm,inset:(y:2mm),align(center,display(20pt,page-number(entry.page),color:tone))),
+        [#label(entry.section,size:10pt,color:tone)
+         #v(.8mm)
+         #display(15.3pt,entry.title,color:black)
+         #v(.62mm)
+         #text(size:9.4pt,entry.deck)]
+      )),
+      align(right,[
+        #text(font:mono,size:8.6pt,fill:tone)[#page-number(entry.page)–#page-number(next.page+next.pages - 1)]
+        #v(1.8mm)
+        #link((page:next.page,x:0pt,y:0pt),box(fill:rgb("#ffe1cd"),inset:(x:1.75mm,y:1.24mm),text(size:10pt,weight:700,fill:tone)[Milestones / #next.page]))
+      ]))
+    v(.5mm)
+    return
+  }
   jump(entry,grid(columns:(15mm,1fr),gutter:2.5mm,
     block(fill:if entry.template == "people" {rgb("#ede6ff")} else if entry.template == "founders" {rgb("#ffe1cd")} else if entry.id in ("layout","retrosoc","annual-picks") {acid} else {rgb("#f2f2ee")},
           width:15mm,inset:(y:2mm),align(center,display(20pt,page-number(entry.page),color:tone))),
@@ -60,7 +79,7 @@
   #v(1.4mm)
   #die-credit[Four details from the cover, explained inside.]
   #v(3mm)
-  #let front = stories.slice(0,split)
+  #let front = stories.slice(0,split).filter(r => r.id != "ecos-milestones")
   #for entry in front.filter(x => x.at("toc_group",default:none) != "projects") {row(entry)}
   #project-group(front.filter(x => x.at("toc_group",default:none) == "projects"))
   #v(1fr)

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Validate the v1 issue records and reconcile them with Typst's actual inputs."""
+from datetime import date
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -72,7 +73,7 @@ def check_plan(issue, *, before_inserts=False):
     require(all(r["in_toc"] == (r["template"] not in
                 {"cover", "contents", "brand-insert", "boards", "selector", "back-cover"}) for r in rows),
             "Check the index flags")
-    extras = {"founding", "people", "founders", "credits", "spotlight", "annual-picks"}
+    extras = {"founding", "people", "founders", "milestones", "credits", "spotlight", "annual-picks"}
     if any(r["template"] in ("annual-picks", "boards", "selector") for r in rows):
         check_annual(rows, order)
     sections = [r for r in rows if r["in_toc"] and r["template"] not in extras]
@@ -142,6 +143,41 @@ def check_founders(entry):
     require(groups[2]["plates"][6] == "team-shuttle", "ECOS2507 belongs to the ECC collection")
 
 
+def check_milestones(article, data, artwork):
+    events = data["events"]
+    require(article["title"] == data["title"] and article["deck"] == data["deck"]
+            and len(events) + 1 == article["pages"] and data["rows"] == [2, 2, 3, 3, 3]
+            and sum(data["rows"]) == len(events), "Check milestone page budget and timeline rows")
+    dates = [date.fromisoformat(e["date"]) for e in events]
+    require(dates == sorted(set(dates)) and dates[0].isoformat() == data["founding_date"] == "2025-09-01"
+            and dates[-1] <= date.fromisoformat(data["archive_as_of"]), "Check milestone publication order")
+    ids = [key for e in events for key in e["images"]]
+    by_id = {a["id"]: a for a in artwork if article["id"] in a["used_in"]}
+    require(set(ids) == set(by_id) and len(set(ids)) == len(ids) == 25
+            and sum(bool(e["sticker"]) for e in events) == 6, "Check milestone photographs")
+    for n, e in enumerate(events, 1):
+        stamp = e["date"].replace("-", "")
+        require(e["offset"] == n and all(e[k].strip() for k in ("title", "short", "author", "tag"))
+                and re.fullmatch(f"https://openecos[.]com/en/news/{stamp}_[a-z0-9_]+/", e["source"])
+                and (e["kind"] == "preview") == (n == len(events)), "Check milestone date, source and type")
+        if e["video"]:
+            require(not e["images"] and e["style"] == "lesson"
+                    and e["video"] == f"https://openecos.com/en/res/img/web/news/{stamp}/01.mp4",
+                    "Keep the original video link and teaching sketch together")
+        else:
+            require(1 <= len(e["images"]) <= 3 and e["style"] in ("lab", "field"),
+                    "Check milestone story images")
+        require(e["sticker"] is None or e["sticker"] in e["images"], "Unknown timeline sticker")
+        for key in e["images"]:
+            art = by_id[key]
+            require(kind(art) == "release" and art["reference_url"] == e["source"]
+                    and art["creator"] == art["credit_text"] and "credits" in art["used_in"]
+                    and art["original_url"].startswith("https://openecos.com/en/res/img/")
+                    and re.fullmatch("[a-f0-9]{64}", art["original_sha256"])
+                    and min(art["pixel_width"], art["pixel_height"]) > 0,
+                    f"Check milestone provenance for {key}")
+
+
 def check_editorial(issue):
     desk = issue["editorial"]
     require(desk["stage"] in STAGES, "Invalid desk stage")
@@ -151,6 +187,15 @@ def check_editorial(issue):
     team = [r for r in issue["articles"] if r["template"] == "founders" or r["id"] == "ecos-team"]
     if team:
         entry = team[0]
+        following = entry["page"] + entry["pages"]
+        story = by_id.get("ecos-milestones")
+        if story:
+            require(story["template"] == "milestones" and story["author"] == "ecos-team"
+                    and story["page"] == following and story["pages"] == 14
+                    and entry["section"] == story["section"] == "Founders"
+                    and entry.get("toc_group") == story.get("toc_group") == "founders",
+                    "Keep the milestones together after the chip wall")
+            following += story["pages"]
         letter = by_id["founding"]
         previous = by_id.get("people", letter)
         if previous is not letter:
@@ -162,14 +207,15 @@ def check_editorial(issue):
         require(len(team) == 1 and entry["id"] == "ecos-team" and entry["template"] == "founders"
                 and entry["author"] == "ecos-team"
                 and entry["page"] == previous["page"] + previous["pages"]
-                and by_id["briefs"]["page"] == entry["page"] + entry["pages"]
+                and by_id["briefs"]["page"] == following
                 + by_id["briefs"].get("opener", {}).get("pages", 0),
                 "Keep ECOS Team between the letter and In Brief")
         check_founders(entry)
     lead = by_id[issue["cover_story"]]
     feature = by_id["retrosoc"]
     # Earlier editions put R1 directly after the cover story.
-    projects = [row for row in issue["articles"] if "toc_group" in row]
+    projects = [row for row in issue["articles"] if "toc_group" in row
+                and row["id"] not in ("ecos-team", "ecos-milestones")]
     following = lead["page"] + lead["pages"]
     if "ics55" in by_id:
         kit = by_id["ics55"]
@@ -282,10 +328,16 @@ def records(number, edition, *, historical=False):
         required.add(file(directory / name, directory))
     if number == "000" and not historical:
         require({"annual-picks", "espressif"} <= ids, "Missing annual guide or Espressif profile")
+        require("ecos-milestones" in ids, "Missing ECOS milestones")
         require("people" in ids, "Missing team and contributor directory")
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
         require(any("opener" in a for a in articles), "Missing section openers")
         require("layout_caption" in articles[0], "Missing cover layout caption")
+    if "ecos-milestones" in ids:
+        timeline = file(directory / "milestones.json", directory)
+        required.add(timeline)
+        story = next(row for row in articles if row["id"] == "ecos-milestones")
+        check_milestones(story, read_json(timeline), credits["assets"])
     if "people" in ids:
         roster = file(directory / "people.json", directory)
         required.add(roster)

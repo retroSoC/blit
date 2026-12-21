@@ -32,6 +32,8 @@ def archive(number, output):
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(record["path"], dest)
         with chdir(partial):
+            # Recreate pinned photo windows from the archived bytes before checking the set.
+            fetch(number, offline=True)
             fetch(number, check=True)
         partial.rename(output)
     return dict(message=f"Archived {len(assets)} downloads. Preserve the receipt separately.",

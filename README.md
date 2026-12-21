@@ -9,28 +9,30 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Inside the Chip** is the [148-page editorial proof](docs/reviews/Section-Openers-148.md)
+**Inside the Chip** is the [162-page editorial proof](docs/reviews/ECOS-Milestones-162.md)
 of the inaugural special. [Meet the editors and submit a story](issues/000/articles/people.typ)
 on pages 6–7. The external contributors are fictional layout examples.
 Read about [ECOS Team](issues/000/articles/ecos-team.typ) on pages 8–9 and
-explore all 21 layouts in The Chip Wall on 10–11.
+explore all 21 layouts in The Chip Wall on 10–11. Open the illustrated timeline
+on page 12 to follow thirteen stories in [ECOS Team Milestones](issues/000/articles/ecos-milestones.typ) through page 25.
 Each regular department opens with a [poster and a visual essay](issues/000/articles/openers).
 Use the eight opener bookmarks to browse them. The main contents take you directly to each story.
-[In Brief](issues/000/articles/briefs.typ) pairs eight new stories with original illustrations on pages 14–17.
-Read the cover layout on page 20. Open Project Spotlight with the
-[ICsprout 55nm Open Source PDK](issues/000/articles/ics55.typ) on pages 28–29, then explore six
-[retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 30–65.
-Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 76
-or [draw a face](examples/face/face.py) with 192 bytes on page 110.
+[In Brief](issues/000/articles/briefs.typ) pairs eight new stories with original illustrations on pages 28–31.
+Read the cover layout on page 34. Open Project Spotlight with the
+[ICsprout 55nm Open Source PDK](issues/000/articles/ics55.typ) on pages 42–43, then explore six
+[retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 44–79.
+Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 90
+or [draw a face](examples/face/face.py) with 192 bytes on page 124.
 
-[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 116–145.
+[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 130–159.
 Compare processor architectures, explore [ten boards](issues/000/articles/boards.typ)
 and [choose a first project](issues/000/articles/selector.typ).
 
 Follow [Espressif](issues/000/articles/espressif.typ) from the ESP32-P4 camera path
-to the ESP32-S31 radio on pages 126–129. Try a [motion project](issues/000/articles/esp-mosaico.typ)
-with the ESP-Mosaico kit on pages 142–143.
+to the ESP32-S31 radio on pages 140–143. Try a [motion project](issues/000/articles/esp-mosaico.typ)
+with the ESP-Mosaico kit on pages 156–157.
 
+The [148-page proof](docs/reviews/Section-Openers-148.md) introduced the eight opening pairs.
 The [132-page proof](docs/reviews/Project-Spotlight-132.md) introduced the two-story Project Spotlight.
 The [130-page proof](docs/reviews/In-Brief-000.md) expanded the illustrated news section.
 The [128-page proof](docs/reviews/Espressif-128.md) introduced Espressif and the tenth board.
@@ -73,8 +75,9 @@ python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The first fetch verifies 102 downloads against the [issue credits](issues/000/credits.json).
-These include [38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
+The first fetch verifies 127 downloads against the [issue credits](issues/000/credits.json).
+These include [25 ECOS milestone images](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.5),
+[38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
 [four cover assets](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0),
 [four ECOS Team layouts](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2),
 [17 more layouts and the ECOS logo](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.3),
@@ -86,12 +89,13 @@ and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 148-page public proof with attributed photography and original diagrams |
-| `pages/page-001.png` through `page-148.png` | Physical pages at 120 PPI |
+| `blit-000.pdf` | 162-page public proof with attributed photography and original diagrams |
+| `pages/page-001.png` through `page-162.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `146-147.png` | All 73 facing spreads |
+| `spreads/02-03.png` through `160-161.png` | All 80 facing spreads |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
+Run `python scripts/milestones_review.py --json` for the 14-page timeline and stories, the 18-page founders reader and seven 300 ppi spreads.
 Run `python scripts/openers_review.py --json` for the 16-page opening sample and eight 300 ppi spreads.
 Run `python scripts/spotlight_review.py --json` for the PDK, R1 and combined excerpts and the 38 original plates.
 See the [news desk guide](docs/IN-BRIEF.md) for the LinkedIn and X watchlist.
@@ -121,9 +125,9 @@ After setup, run this exercise to see how a longer opening moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies a 148-page control, a 148-page replacement and a
-150-page expansion. Inspect the crossing details on page 21, the extension
-on pages 24–25 and the shifted lab on pages 94–99.
+The report identifies a 162-page control, a 162-page replacement and a
+164-page expansion. Inspect the crossing details on page 35, the extension
+on pages 38–39 and the shifted lab on pages 108–113.
 
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 

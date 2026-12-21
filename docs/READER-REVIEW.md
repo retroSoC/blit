@@ -1,18 +1,18 @@
 # Issue 000 review session
 
-For the reader session, use only a verified public 148-page proof. Do not circulate private
+For the reader session, use only a verified public 162-page proof. Do not circulate private
 images, synthetic stress cases or comparison PDFs. Obtain permission before
 sharing a proof or contacting anyone. This form does not count as feedback.
 
-## Current 148-page proof
+## Current 162-page proof
 
-Check both covers and all 73 spreads. Check the fourteen contents groups and their
-fifteen article targets on 04, 06, 08, 14, 20, 28, 30, 68, 76, 84, 92, 100, 110,
-116 and 146. Under Project Spotlight, check the two complete ICsprout images
-and their linked credits. Follow all six R1 chapter links. Check all 46
-bookmarks. Follow the cover story to Tool Bench on 76 and KLayout on 81.
+Check both covers and all 80 spreads. Check the fourteen contents groups and their
+sixteen article targets on 04, 06, 08, 12, 28, 34, 42, 44, 82, 90, 98, 106, 114, 124,
+130 and 160. Under Project Spotlight, check the two complete ICsprout images
+and their linked credits. Follow all six R1 chapter links. Check all 47
+bookmarks. Follow the cover story to Tool Bench on 90 and KLayout on 95.
 
-Visit the eight opener bookmarks on 12, 18, 66, 74, 82, 90, 98 and 108.
+Visit the eight opener bookmarks on 26, 32, 80, 88, 96, 104, 112 and 122.
 In the full issue, try the title and page number separately. Both should
 land on the article two pages later. Compare the eight pairs side by side
 and record any that are difficult to identify without their names.
@@ -28,39 +28,45 @@ and E07 to the wall. Return to ECOS2507 from E07. Check nine student
 layouts, four collaborations and eight ECC layouts. Keep this group of
 21 distinct from the 44 designs reported for ECOS2512.
 
-Read the two news spreads on 14–17. Distinguish the pictured Brazilian
+Follow Milestones from the same row on page 2. Match the thirteen dates on
+page 12 to the linked posts and stories on 13–25. Compare the six photo
+links with the date targets. Each story returns to the timeline. Check
+the two video links on 19–20 and the PREVIEW label on 25. Keep the fourth
+110 nm tapeout distinct from the open 55 nm shuttle and the cover claim.
+
+Read the two news spreads on 28–31. Distinguish the pictured Brazilian
 workshop from the European recording. Try the three chapter links and
-the board references on page 16. Check the date of the review deadline
+the board references on page 30. Check the date of the review deadline
 and distinguish a board model from controller support.
 
 Check the cover header, four arrow tips and lower-right lens. Follow the
-headline to 20 and the robot to 110. Check the single-line ECOS caption and
+headline to 34 and the robot to 124. Check the single-line ECOS caption and
 its source. Verify the black lower left has no remaining link or text and
-the page count is aligned at right. Open R1 on 30 from both the contents
+the page count is aligned at right. Open R1 on 44 from both the contents
 entry and the Family chapter link. Test the outline separately.
-Record visual legibility separately from engineering approval. Find the roadmap on 32,
-the PIOLITE details on 47, pin 35 on 49 and the MINI architecture on 55.
+Record visual legibility separately from engineering approval. Find the roadmap on 46,
+the PIOLITE details on 61, pin 35 on 63 and the MINI architecture on 69.
 Match a figure to its companion plate.
 
-Compare constraints, routes and timing evidence on 76–81. Read the failure
-on 88 beside the bench on 89. On 100–113 distinguish board markings,
+Compare constraints, routes and timing evidence on 90–95. Read the failure
+on 102 beside the bench on 103. On 114–127 distinguish board markings,
 proposed wiring checks and software-only expressions.
-Follow the K3 kit and TH1520 credits. Scan the website codes on 121, 125 and 129.
-Read pages 118–129 at fit-to-page size. Check the twelve badges under the
+Follow the K3 kit and TH1520 credits. Scan the website codes on 135, 139 and 143.
+Read pages 132–143 at fit-to-page size. Check the twelve badges under the
 running heads, the package reflections, original diagram legends and
 independent disclosures. Enlarge the K3x and V100 plates and follow each
 source to page 3 of the corresponding brief. Distinguish the C950 IP
 render from the C910 example. Compare the P4 companion radio with the S31 integrated
-radio. Find the shielded module and the S31 package. Check the credits on 147.
+radio. Find the shielded module and the S31 package. Check the credits on 161.
 
-Use the overview on 117 to visit the chips, boards and project chooser.
-Distinguish the SparkFun scale examples on 116 from the ten board profiles.
+Use the overview on 131 to visit the chips, boards and project chooser.
+Distinguish the SparkFun scale examples on 130 from the ten board profiles.
 Check that the three RP2350 boards align horizontally. Follow a board link
-from 144 and return using All Boards. Compare the profile and table values.
-Check the same navigation in the 30-page excerpt. On 142–143 follow the
+from 158 and return using All Boards. Compare the profile and table values.
+Check the same navigation in the 30-page excerpt. On 156–157 follow the
 BMI270 example and check which revision supports the orange status LED.
 The profiles have no contents rows. Check the masthead link to the waveform
-on 95 and the contribution and correction links on the back.
+on 109 and the contribution and correction links on the back.
 
 ## Capture one observation per reviewer
 
@@ -72,8 +78,8 @@ Use a pseudonym. Separate direct observations from proposed changes.
 | --- | --- |
 | Start from the contents and navigate to a feature and the lab | Expected and actual physical page, confusion or delay |
 | Read a spread at screen width and then a single page | Column order, line length, reading distance and zoom changes |
-| Follow an illustration and its caption on pages 20–27 | Whether the reader can match the detail to the source figure |
-| Follow the listing and timing panel on pages 94–95 | Smallest unreadable label, line or symbol and zoom needed |
+| Follow an illustration and its caption on pages 34–41 | Whether the reader can match the detail to the source figure |
+| Follow the listing and timing panel on pages 108–109 | Smallest unreadable label, line or symbol and zoom needed |
 | Inspect the closing credits | Contrast, hierarchy and clarity of reuse notes |
 
 For each problem record page or spread, region, action, observed result,
@@ -92,17 +98,17 @@ supply reader responses.
 ## Local editor session for the rehearsal
 
 Keep this separate from the public session. Use the [strict rehearsal](PRODUCTION.md#editorial-rehearsal)
-from the same checkout. Only the editor reviews the 148- and 150-page trial PDFs locally.
+from the same checkout. Only the editor reviews the 162- and 164-page trial PDFs locally.
 Do not send the rehearsal, stress cases or comparison output to readers.
 Record the outer source revision and the rehearsal PDF hash separately.
 
 - Follow each contents row. Check for the two-page shift after the longer story.
-- Trace A to D on page 20. Compare X and Y on page 21 to the source picture.
+- Trace A to D on page 34. Compare X and Y on page 35 to the source picture.
   Ask the editor what evidence distinguishes a crossing from a connection.
-- Read pages 22–25 of the expanded trial in sequence. Check that the change of view, hierarchy
+- Read pages 36–39 of the expanded trial in sequence. Check that the change of view, hierarchy
   exercise and prediction table follow from the opening without a gap.
-- Check the divider listing and its step on 96, the waveform on 97 and the
-  reference back to 97 on page 148.
+- Check the divider listing and its step on 110, the waveform on 111 and the
+  reference back to 111 on page 162.
 
 ## Disposition
 

@@ -1,8 +1,10 @@
 # Blit 000 · Inside the Chip
 
-This [148-page editorial proof](../../docs/reviews/Section-Openers-148.md) develops
+This [162-page editorial proof](../../docs/reviews/ECOS-Milestones-162.md) develops
 the planned inaugural special. Publication still requires verification and
-approval. The [132-page proof](../../docs/reviews/Project-Spotlight-132.md) remains at
+approval. The previous [148-page cover proof](../../docs/reviews/Issue-000-M5.md)
+remains at [6ac3f26](https://github.com/retroSoC/blit/tree/6ac3f265da47d7edfb7ed069ee1e778bfe6002e0).
+The [132-page proof](../../docs/reviews/Project-Spotlight-132.md) remains at
 [ad18de4](https://github.com/retroSoC/blit/tree/ad18de46d655e73a767e4b7e22722b3438bc88dc).
 The [130-page proof](../../docs/reviews/In-Brief-000.md) remains at
 [dffd49f](https://github.com/retroSoC/blit/tree/dffd49f35e1c31515868049738ee1d4eea77005b).
@@ -41,38 +43,39 @@ Keep a single manuscript per entry.
 | Pages | Manuscript | Editorial focus |
 | --- | --- | --- |
 | 01 | [Cover](articles/cover.typ) | Linked ECOS layout credit, Cover Story and robot entry |
-| 02–03 | [Contents](articles/contents.typ) | Fourteen groups, fifteen linked articles and the R1 chapter guide |
+| 02–03 | [Contents](articles/contents.typ) | Fourteen groups, sixteen linked articles and the R1 chapter guide |
 | 04–05 | [Why Blit?](articles/founding.typ) | A letter from the editors and three reading paths |
 | 06–07 | [Team & Contributors](articles/people.typ) | Editor portraits, fictional layout samples and an English submission guide |
 | 08–09 | [ECOS Team](articles/ecos-team.typ) | The founders, ECOS2507 and the community shuttle |
 | 10–11 | [The Chip Wall](articles/ecos-team.typ) | Nine student layouts, four collaborations and eight ECC tape-outs |
-| 12–13 | [In Brief opening](articles/openers/briefs.typ) | Poster and editorial note |
-| 14–17 | [In Brief](articles/briefs.typ) | Puppy and Yocto features, six dispatches and eight illustrations |
-| 18–19 | [Cover Story opening](articles/openers/cover-story.typ) | Poster and editorial note |
-| 20–27 | [Cover Story](articles/layout.typ) | ECOS image, four landmarks and a separate metal-layer lesson |
-| 28–29 | [Project Spotlight](articles/ics55.typ) | ICsprout 55nm Open Source PDK and library generations |
-| 30–65 | [Project Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
-| 66–67 | [Classroom opening](articles/openers/classroom.typ) | Poster and editorial note |
-| 68–73 | [Classroom](articles/classroom.typ) | A* path search and a weighted two-layer exercise |
-| 74–75 | [Tool Bench opening](articles/openers/tool-bench.typ) | Poster and editorial note |
-| 76–81 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
-| 82–83 | [Deep Dive opening](articles/openers/deep-dive.typ) | Poster and editorial note |
-| 84–89 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
-| 90–91 | [Workshop opening](articles/openers/workshop.typ) | Poster and editorial note |
-| 92–97 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
-| 98–99 | [Hardware Tour opening](articles/openers/hardware-tour.typ) | Poster and editorial note |
-| 100–107 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
-| 108–109 | [Community Builds opening](articles/openers/community.typ) | Poster and editorial note |
-| 110–115 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
-| 116–117 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
-| 118–121 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
-| 122–125 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
-| 126–129 | [Espressif](articles/espressif.typ) | ESP32-P4 imaging and ESP32-S31 radio and peripheral paths |
-| 130–141 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
-| 142–143 | [ESP-Mosaico](articles/esp-mosaico.typ) | Board tour and a three-gesture BMI270 project |
-| 144–145 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
-| 146–147 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
-| 148 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
+| 12–25 | [ECOS Team Milestones](articles/ecos-milestones.typ) | A linked timeline and thirteen reports on engineering, classrooms and community events |
+| 26–27 | [In Brief opening](articles/openers/briefs.typ) | Poster and editorial note |
+| 28–31 | [In Brief](articles/briefs.typ) | Puppy and Yocto features, six dispatches and eight illustrations |
+| 32–33 | [Cover Story opening](articles/openers/cover-story.typ) | Poster and editorial note |
+| 34–41 | [Cover Story](articles/layout.typ) | ECOS image, four landmarks and a separate metal-layer lesson |
+| 42–43 | [Project Spotlight](articles/ics55.typ) | ICsprout 55nm Open Source PDK and library generations |
+| 44–79 | [Project Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
+| 80–81 | [Classroom opening](articles/openers/classroom.typ) | Poster and editorial note |
+| 82–87 | [Classroom](articles/classroom.typ) | A* path search and a weighted two-layer exercise |
+| 88–89 | [Tool Bench opening](articles/openers/tool-bench.typ) | Poster and editorial note |
+| 90–95 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
+| 96–97 | [Deep Dive opening](articles/openers/deep-dive.typ) | Poster and editorial note |
+| 98–103 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
+| 104–105 | [Workshop opening](articles/openers/workshop.typ) | Poster and editorial note |
+| 106–111 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
+| 112–113 | [Hardware Tour opening](articles/openers/hardware-tour.typ) | Poster and editorial note |
+| 114–121 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
+| 122–123 | [Community Builds opening](articles/openers/community.typ) | Poster and editorial note |
+| 124–129 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
+| 130–131 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
+| 132–135 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
+| 136–139 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
+| 140–143 | [Espressif](articles/espressif.typ) | ESP32-P4 imaging and ESP32-S31 radio and peripheral paths |
+| 144–155 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
+| 156–157 | [ESP-Mosaico](articles/esp-mosaico.typ) | Board tour and a three-gesture BMI270 project |
+| 158–159 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
+| 160–161 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
+| 162 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
 
 The [physical design record](../../examples/rtl-to-gds/README.md) distinguishes
 the sky130hd run from the ECOS image. Run `python examples/face/face.py --play`
@@ -100,7 +103,7 @@ carry no bylines. Read the [portrait workflow](../../docs/PRODUCTION.md#editoria
 before replacing the sample entries. Use `python scripts/people_review.py --json`
 for the two-page excerpt and a 300 ppi spread.
 
-## Founders spread
+## Founders
 
 The [original four layouts](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2)
 introduce the profile. The [next batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.3)
@@ -114,6 +117,12 @@ For an isolated public build pass the same `--out-dir`. Find the four-page
 `ecos-team.pdf`, `08-09-300ppi.png`, `10-11-300ppi.png` and
 `ecos-team-verification.json` in the proof's `review/` directory.
 See the [verification record](../../docs/reviews/Chip-wall-104.md).
+
+The [milestone index](milestones.json) follows the dates of thirteen [English posts](https://openecos.com/en/news/).
+The group runs through page 25. Start at the linked timeline on 12 or use
+its own bookmark. The two teaching sketches accompany video links.
+Use [the 25 release images](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.5) for all photographs and plates.
+Run `python scripts/milestones_review.py --json` to export the new stories and the complete founders section.
 
 ## Project Spotlight
 
@@ -139,7 +148,7 @@ to extract both articles, the combined section and the full-size R1 plates.
 
 The [news desk handbook](../../docs/IN-BRIEF.md) gives the reporting workflow.
 The [selection record](../../docs/reviews/In-Brief-000.md) tracks 30 leads,
-including LinkedIn and X discovery links. Pages 14–17 cite the underlying
+including LinkedIn and X discovery links. Pages 28–31 cite the underlying
 sources. Run `python scripts/briefs_review.py --json` after verification for
 the four-page handout, photo credits and working board references.
 
@@ -147,7 +156,7 @@ the four-page handout, photo credits and working board references.
 
 The guide has one contents entry. Its [shared layouts](picks.typ) use the
 board chapter data in [issue.json](issue.json). The two SparkFun products
-on page 116 illustrate scale only. The recommendation list has ten boards, including four two-page tours.
+on page 130 illustrate scale only. The recommendation list has ten boards, including four two-page tours.
 Keep official product claims separate from dated community test results.
 See the [photo workflow](../../docs/PRODUCTION.md#annual-guide-photographs).
 
