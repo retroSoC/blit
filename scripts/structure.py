@@ -391,10 +391,18 @@ def records(number, edition, *, historical=False):
     if number == "000" and not historical:
         require("physical-design" in ids, "Missing physical design series preview")
     if "physical-design" in ids:
-        illustration = next((a for a in credits["assets"] if a["id"] == "city-illustration"), {})
+        series = next(a for a in articles if a["id"] == "physical-design")
+        hero = series.get("hero_art", "city-illustration" if historical else None)
+        illustration = next((a for a in credits["assets"] if a["id"] == hero), {})
         require(illustration.get("storage") == "github-release" and kind(illustration) == "release"
                 and illustration["used_in"] == ["physical-design", "credits"],
                 "The city illustration needs a pinned release and both credits")
+        if "hero_art" in series:
+            require(hero == "city-illustration-final" and series.get("hero_width_mm") == 134
+                    and illustration.get("creator") == "Yuchi Miao"
+                    and illustration.get("credit_text") == "AI-assisted illustration by Yuchi Miao"
+                    and illustration.get("license") == "CC-BY-4.0",
+                    "Check the selected city artwork, credit and print width")
         path = file(directory / "course-outline.json", directory)
         required.add(path)
         course = read_json(path)

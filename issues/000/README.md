@@ -95,7 +95,10 @@ sources, changes, rights and locations of artwork and data.
 The first Classroom story owns the department opener. Both stories appear
 under one contents heading. The [course outline](course-outline.json) supplies
 the introduction, landmark order, destinations, questions and reading cycle.
-The map on 83 links to five positions on 84–85. Each stop links back.
+The selected city image and its width come from the article’s `hero_art` and
+`hero_width_mm` fields. The bakery in Yuchi Miao’s illustration introduces
+the placement question on 83. The map on 83 links to five positions on
+84–85. Each stop links back.
 The second article owns the route plate on 86. The search program, trace,
 byline and lesson remain attached to that article.
 

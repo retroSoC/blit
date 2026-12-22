@@ -254,10 +254,18 @@ class Integration(unittest.TestCase):
         self.assertIn("08–25", pdf.pages[1].extract_text())
         self.assertIn("THE CHIP WALL", " ".join(pdf.pages[9].extract_text().split()))
         self.assertIn("FROM DESIGN TO SILICON", " ".join(pdf.pages[10].extract_text().split()))
-        for n in (82, 165):
+        series = next(a for a in articles if a["id"] == "physical-design")
+        city = records[series["hero_art"]]
+        self.assertEqual(inputs[city["path"]], city["sha256"])
+        for key in city["used_in"]:
+            n = next(a["page"] for a in articles if a["id"] == key)
             links = [a.get_object().get("/A", {}).get("/URI") for a in pdf.pages[n-1]["/Annots"]]
-            self.assertIn(records["city-illustration"]["source_url"], links)
-        self.assertIn(records["city-illustration"]["credit_text"], pdf.pages[81].extract_text())
+            self.assertIn(city["source_url"], links)
+            self.assertFalse(any(url and "issue-000-assets-v1.0.6" in url for url in links))
+        first = pdf.pages[series["page"]-1]
+        self.assertIn(city["credit_text"], first.extract_text())
+        self.assertEqual([im.image.size for im in first.images], [(1086, 1448)])
+        self.assertIn("Where would you put the bakery?", pdf.pages[series["page"]].extract_text())
         photo_uses = {1: ["ecos-chip-layout"], 2: ["ecos-chip-layout"],
                       3: ["ecos-board", "ecos-robot"], 4: ["ecos-board", "ecos-pixel-art"],
                       6: ["editor-yuchi"],

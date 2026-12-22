@@ -151,7 +151,10 @@ deep purple with three numbered steps and linked contribution resources.
 ### Signed article openings
 
 Use [the byline component](../templates/sections/author.typ) on the first
-body page of each signed story except the series preview. Its illustration and title fill page 82, with the author strip on 83. A fine rule introduces the 136 mm strip.
+body page of each signed story except the series preview. On page 82, center
+the complete portrait at 134 mm with 17 mm cream margins. Leave the bridge
+and roofs visible. Keep the hand-lettered title below it. The article profile
+appears on 83. A fine rule introduces the 136 mm strip.
 Use the section colors, a rounded portrait on the left, an uppercase name,
 the full role and institution and a short article-specific introduction.
 Set the first appearance at 24–27 mm high and later appearances at 18–21 mm.

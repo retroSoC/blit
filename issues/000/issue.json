@@ -353,7 +353,9 @@
         "art": [
           "city-map"
         ]
-      }
+      },
+      "hero_art": "city-illustration-final",
+      "hero_width_mm": 134
     },
     {
       "id": "classroom",

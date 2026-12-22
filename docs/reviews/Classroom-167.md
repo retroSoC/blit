@@ -20,7 +20,20 @@ follow the active chapter order. This preview introduces a way of learning
 and leaves worked examples for later installments. The physical design
 map and the A* search trace have different purposes.
 
-## Artwork
+## Title artwork update · 22 December 2026
+
+The four-page series now opens with a model maker lifting a bakery roof.
+On page 83 the reader weighs a location by the station against a site across
+the bridge. The preceding street plan and the five linked stops are unchanged.
+
+[The selected illustration](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.7)
+is credited to Yuchi Miao on pages 82 and 165 with an AI disclosure. The
+1086 × 1448 PNG is reproduced in full at 134 × 178.67 mm, about 206 PPI.
+Keep this distinction when examining a page preview rendered at 300 PPI.
+The picture, opening paragraph and artwork attribution are the only
+editorial changes from the [previous edition](https://github.com/retroSoC/blit/tree/dd5c0751c7de64f740a1da4c227844a1c4147173).
+
+## Earlier artwork
 
 [Issue 000 asset batch 1.0.6](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.6)
 contains one PNG and its manifest. The export retains the original compressed
@@ -36,7 +49,7 @@ same continuous streets, river and tram line. The plan exceeds the preferred
 100 KiB source size because individual buildings, parks and transit marks
 remain editable. It contains no embedded photography, external tiles or fonts.
 
-## Review record
+## Original review record
 
 The 21 December 2026 local review covered the opening, article lettering,
 map links, A* plate and transitions. All 167 page images matched the approved

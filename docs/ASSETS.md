@@ -80,10 +80,13 @@ Size and digest checks apply before installing any new file.
 
 Issue 000 pins 92 first-party exports across seven releases, including the two complete
 [ICsprout JPEGs](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4) credited to Yuyang Miao / ECOS Team. The [milestone batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.5)
-adds 25 lossless PNGs with original credits. The [Classroom batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.6)
-adds one AI-assisted city illustration with a CC BY 4.0 credit on pages 82 and 165.
-The 36
-third-party inputs follow the [reviewed host and path rules](PRODUCTION.md#public-third-party-assets)
+adds 25 lossless PNGs with original credits.
+The [Classroom artwork](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.7)
+used on pages 82 and 165 is Yuchi Miao’s AI-assisted illustration under CC BY 4.0.
+Only the selected image belongs in the active issue credits. Keep the
+[earlier artwork](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.6)
+and alternatives in the archive so they remain available without an extra download.
+The 36 third-party inputs follow the [reviewed host and path rules](PRODUCTION.md#public-third-party-assets)
 and retain the 16 MiB limit.
 
 ## Review and prepare a batch

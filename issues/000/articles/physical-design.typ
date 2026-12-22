@@ -20,15 +20,13 @@
   #set par(leading:4.3pt,spacing:0pt)
   #body
 ]
-// The irregular ink edge is an overlay. The complete native PNG stays intact.
-#let silhouette = "<path d='M0 10 L7 10 7 9 12 9 12 6 14 6 14 5 18 5 20 2 21 5 23 5 23 6 25 6 25 10 32 10 32 8 35 8 35 7 36 7 36 8 42 8 42 11 44 11 Q45 7 48 9 Q50 5 52 10 L62 10 62 11 73 11 Q82 12 91 10 L99 10 99 8 106 8 106 10 115 10 116 7 118 6 118 4 122 4 122 6 126 6 126 9 135 9 135 8 140 8 144 6 148 8 148 10 152 10 152 9 155 9 155 5 159 5 159 3 160 3 160 5 163 5 163 9 168 9 V16H0Z' fill='#FBF6EB'/>"
 #let title-leaf() = {
   set page(fill:paper,margin:0mm)
   set text(hyphenate:false)
   set par(leading:0pt,spacing:0pt)
   bookmark(a)
-  point(0,0,picture("city-illustration",width:168mm))
-  point(0,166,vector(silhouette,"0 0 168 16",168mm,"Riverfront skyline"))
+  let width = a.hero_width_mm
+  point((168 - width)/2,0,picture(city-image.id,width:width*1mm))
   point(13,181,micro([CLASSROOM    /    SERIES PREVIEW],c:rust,sz:9pt))
   on(90,181,65,align(right,micro([By #author-of(a).name],c:deep,sz:9pt)))
   let words=a.title.split(" ")
@@ -39,7 +37,7 @@
   point(13,224,display(17.7pt,book.subtitle,color:deep,weight:700))
   point(13,235.5,line(length:142mm,stroke:.65pt+deep))
   point(13,240,display(11pt,page-number(a.page),color:sea))
-  point(28,240.5,note(8.6pt,link(find-art("city-illustration").source_url,find-art("city-illustration").credit_text)))
+  point(28,240.5,note(8.6pt,city-attribution(city-image.credit_text)))
   on(98,240.5,57,align(right,display(8.4pt,[Blit   /   OPEN SILICON MONTHLY],color:deep,weight:700)))
 }
 #title-leaf()
