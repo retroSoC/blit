@@ -28,7 +28,7 @@ the bridge. The preceding street plan and the five linked stops are unchanged.
 
 [The selected illustration](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.7)
 is credited to Yuchi Miao on pages 82 and 165 with an AI disclosure. The
-1086 × 1448 PNG is reproduced in full at 134 × 178.67 mm, about 206 PPI.
+1086 × 1448 PNG is reproduced in full at 142 × 189.33 mm, about 194 PPI.
 Keep this distinction when examining a page preview rendered at 300 PPI.
 The picture, opening paragraph and artwork attribution are the only
 editorial changes from the [previous edition](https://github.com/retroSoC/blit/tree/dd5c0751c7de64f740a1da4c227844a1c4147173).

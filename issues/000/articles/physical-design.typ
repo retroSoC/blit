@@ -26,19 +26,24 @@
   set par(leading:0pt,spacing:0pt)
   bookmark(a)
   let width = a.hero_width_mm
-  point((168 - width)/2,0,picture(city-image.id,width:width*1mm))
-  point(13,181,micro([CLASSROOM    /    SERIES PREVIEW],c:rust,sz:9pt))
-  on(90,181,65,align(right,micro([By #author-of(a).name],c:deep,sz:9pt)))
+  let inset = (168 - width)/2
+  // Keep the original gap beneath the full 3:4 portrait.
+  let caption = width*4/3 + 7/3
+  point(inset,0,picture(city-image.id,width:width*1mm))
+  point(inset,caption,micro([CLASSROOM    /    SERIES PREVIEW],c:rust,sz:9pt))
+  on(inset,caption,width,align(right,micro([By #author-of(a).name],c:deep,sz:9pt)))
   let words=a.title.split(" ")
-  point(12,189,pen(40pt,words.slice(0,3).join(" ")))
-  point(43,204,pen(40pt,words.slice(3).join(" ")))
-  point(13,203,vector("<path d='M2 1 C1 16 20 13 18 8 Q17 4 12 8 Q10 11 20 13' fill='none' stroke='#CC5629' stroke-width='.6' stroke-linecap='round'/><circle cx='2' cy='1' r='.9' fill='#CC5629'/><path d='M19 11L21 13L18 14' fill='none' stroke='#CC5629' stroke-width='.6'/>","0 0 22 15",21mm,"Pencil line"))
-  point(43,216,vector("<path d='M1 3.8Q21 .1 82 2.5 Q39 1.4 3 4.2L.5 4Z' fill='#D25D33'/>","0 0 84 5",81mm,"Ink underline"))
-  point(13,224,display(17.7pt,book.subtitle,color:deep,weight:700))
-  point(13,235.5,line(length:142mm,stroke:.65pt+deep))
-  point(13,240,display(11pt,page-number(a.page),color:sea))
-  point(28,240.5,note(8.6pt,city-attribution(city-image.credit_text)))
-  on(98,240.5,57,align(right,display(8.4pt,[Blit   /   OPEN SILICON MONTHLY],color:deep,weight:700)))
+  let title-y = 198.2
+  point(12,title-y,pen(40pt,words.slice(0,3).join(" ")))
+  point(43,title-y+15,pen(40pt,words.slice(3).join(" ")))
+  point(13,title-y+14,vector("<path d='M2 1 C1 16 20 13 18 8 Q17 4 12 8 Q10 11 20 13' fill='none' stroke='#CC5629' stroke-width='.6' stroke-linecap='round'/><circle cx='2' cy='1' r='.9' fill='#CC5629'/><path d='M19 11L21 13L18 14' fill='none' stroke='#CC5629' stroke-width='.6'/>","0 0 22 15",21mm,"Pencil line"))
+  point(43,title-y+27,vector("<path d='M1 3.8Q21 .1 82 2.5 Q39 1.4 3 4.2L.5 4Z' fill='#D25D33'/>","0 0 84 5",81mm,"Ink underline"))
+  point(13,232.5,display(17.7pt,book.subtitle,color:deep,weight:700))
+  let footer-y = 240.7
+  point(inset,footer-y,line(length:width*1mm,stroke:.65pt+deep))
+  point(13,footer-y+4,display(11pt,page-number(a.page),color:sea))
+  point(28,footer-y+4.5,note(8.6pt,city-attribution(city-image.credit_text)))
+  on(98,footer-y+4.5,57,align(right,display(8.4pt,[Blit   /   OPEN SILICON MONTHLY],color:deep,weight:700)))
 }
 #title-leaf()
 #pagebreak(weak:true)

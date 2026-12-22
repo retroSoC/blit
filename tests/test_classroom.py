@@ -80,7 +80,7 @@ class ClassroomSeries(unittest.TestCase):
         self.assertEqual([row["id"] for row in images], ["city-illustration-final"])
         art = images[0]
         self.assertEqual(self.preview["hero_art"], art["id"])
-        self.assertEqual(self.preview["hero_width_mm"], 134)
+        self.assertEqual(self.preview["hero_width_mm"], 142)
         self.assertEqual(art["release_tag"], "issue-000-assets-v1.0.7")
         self.assertEqual(art["used_in"], ["physical-design", "credits"])
         self.assertEqual(art["creator"], "Yuchi Miao")

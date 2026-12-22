@@ -152,8 +152,9 @@ deep purple with three numbered steps and linked contribution resources.
 
 Use [the byline component](../templates/sections/author.typ) on the first
 body page of each signed story except the series preview. On page 82, center
-the complete portrait at 134 mm with 17 mm cream margins. Leave the bridge
-and roofs visible. Keep the hand-lettered title below it. The article profile
+the complete portrait at 142 mm with 13 mm cream margins and its top at the trim.
+Align the image edges with the section label and the end of the byline.
+Keep both 40 pt title lines and the 17.7 pt subtitle below the artwork. The article profile
 appears on 83. A fine rule introduces the 136 mm strip.
 Use the section colors, a rounded portrait on the left, an uppercase name,
 the full role and institution and a short article-specific introduction.

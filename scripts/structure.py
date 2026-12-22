@@ -398,7 +398,8 @@ def records(number, edition, *, historical=False):
                 and illustration["used_in"] == ["physical-design", "credits"],
                 "The city illustration needs a pinned release and both credits")
         if "hero_art" in series:
-            require(hero == "city-illustration-final" and series.get("hero_width_mm") == 134
+            width = series.get("hero_width_mm")
+            require(hero == "city-illustration-final" and (width == 142 or (historical and width == 134))
                     and illustration.get("creator") == "Yuchi Miao"
                     and illustration.get("credit_text") == "AI-assisted illustration by Yuchi Miao"
                     and illustration.get("license") == "CC-BY-4.0",
