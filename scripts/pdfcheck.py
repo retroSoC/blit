@@ -254,12 +254,12 @@ def check_timeline(story, data, pages, assets):
                         and compact(asset["credit_text"]) in text, f"Check sticker credit for {key}")
 
 
-def check_course(story, course, pages):
+def check_course(story, course, pages, illustration):
     """Check live map coordinates, editorial copy and return paths in the rendered PDF."""
     start = story["page"]
     cover, tour, left, right = pages[start-1:start+3]
     require(compact(course["subtitle"]) in compact(cover["text"]) and
-            "ai-assistedillustrationbyblit" in compact(cover["text"]), "Check the title leaf")
+            compact(illustration["credit_text"]) in compact(cover["text"]), "Check the title leaf")
     require(all(compact(p) in compact(tour["text"]) for p in [*course["intro"], course["aside"]]),
             "Missing text in the miniature city introduction")
     guide = sorted((a for a in tour["links"] if "page" in a), key=lambda a: a["rect"][0])
@@ -341,9 +341,12 @@ def check_pdf(path, issue):
             if "physical-design" in rows:
                 series = rows["physical-design"]
                 directory = Path("issues") / issue["id"]
-                check_course(series, read_json(directory / "course-outline.json"), pages)
                 city = next(a for a in read_json(directory / "credits.json")["assets"]
-                            if a["id"] == "city-illustration")
+                            if a["id"] == series["hero_art"])
+                check_course(series, read_json(directory / "course-outline.json"), pages, city)
+                credit = compact(city["creator"] + " illustrated the miniature city with AI")
+                require(credit in compact(pages[rows["credits"]["page"] - 1]["text"]),
+                        "Check the city illustration credit in the masthead")
                 for key in city["used_in"]:
                     urls = [link.get("url") for link in pages[rows[key]["page"] - 1]["links"]]
                     require(city["source_url"] in urls, "Missing link to the city artwork")

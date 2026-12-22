@@ -35,7 +35,7 @@
     #staff.filter(p => "bylines" in p).map(p => p.name).join(", ",last:" and ").
     #v(2mm)
 
-    Blit Editorial Team edited and adapted the articles. AI tools assisted writing, design and programming. The #jump(item("physical-design"),strong[miniature city]) is an #link(find-art("city-illustration").source_url)[AI] illustration. Blit drew the maps. Project credits imply no endorsement.
+    Blit Editorial Team edited and adapted the articles. AI tools assisted writing, design and programming. #city-attribution(city-image.creator) illustrated the #jump(city-story,strong[miniature city]) with AI. Blit drew the maps. Project credits imply no endorsement.
 
     #capline([Technical review])
     #if issue.status=="reviewed" [

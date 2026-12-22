@@ -73,9 +73,18 @@ class ClassroomSeries(unittest.TestCase):
         self.assertEqual(groups[42:45], [(84, 85), (86,), (87, 88)])
         self.assertEqual(groups[-2:], [(165, 166), (167,)])
         self.assertEqual(len(groups), 85)
-        art = next(a for a in read_json(self.path / "credits.json")["assets"]
-                   if a["id"] == "city-illustration")
-        self.assertEqual(art["release_tag"], "issue-000-assets-v1.0.6")
+
+    def test_only_selected_city_art_is_required(self):
+        assets = read_json(self.path / "credits.json")["assets"]
+        images = [row for row in assets if row["id"].startswith("city-illustration")]
+        self.assertEqual([row["id"] for row in images], ["city-illustration-final"])
+        art = images[0]
+        self.assertEqual(self.preview["hero_art"], art["id"])
+        self.assertEqual(self.preview["hero_width_mm"], 142)
+        self.assertEqual(art["release_tag"], "issue-000-assets-v1.0.7")
         self.assertEqual(art["used_in"], ["physical-design", "credits"])
-        self.assertIn("AI-assisted", art["credit_text"])
+        self.assertEqual(art["creator"], "Yuchi Miao")
+        self.assertEqual(art["credit_text"], "AI-assisted illustration by Yuchi Miao")
+        self.assertEqual(art["license"], "CC-BY-4.0")
+        self.assertEqual(art["sha256"], "234a29f5e4bfadcd0deb43993b0098a3128e63813216020a0299b00c2b2fa683")
         self.assertIn("/first-party/", art["path"])

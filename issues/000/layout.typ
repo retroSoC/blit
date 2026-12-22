@@ -21,6 +21,9 @@
 #let stories = issue.articles.filter(x => x.at("in_toc", default: false))
 #let founders = item("ecos-team")
 #let find-art(id) = credit.find(a => a.id == id)
+#let city-story = item("physical-design")
+#let city-image = find-art(city-story.hero_art)
+#let city-attribution(body) = link(city-image.source_url,body)
 #let supplement = {
   let spec = json("articles/retrosoc/spotlight.json")
   spec.figures = spec.figures.map(f => find-art("retrosoc-" + f.id) + f)

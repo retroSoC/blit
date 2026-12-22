@@ -4331,28 +4331,28 @@
       "rights_status": "cleared"
     },
     {
-      "id": "city-illustration",
-      "title": "A miniature tram stop under a magnifying glass",
-      "creator": "Blit Editorial Team / AI-assisted original",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "id": "city-illustration-final",
+      "title": "Building a City in Miniature / The bakery roof",
       "used_in": [
         "physical-design",
         "credits"
       ],
+      "creator": "Yuchi Miao",
+      "credit_text": "AI-assisted illustration by Yuchi Miao",
+      "modifications": "Original AI-assisted illustration. The supplied PNG is unchanged. Placed in full at its native aspect ratio.",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "accessed": "2026-12-22",
       "rights_status": "cleared",
       "repository_and_pdf": true,
-      "credit_text": "AI-assisted illustration by Blit",
-      "modifications": "AI-assisted original for Blit. The publication PNG omits the embedded provenance metadata. Pixel data is unchanged. A vector skyline overlays the lower edge in the page layout.",
-      "accessed": "2026-12-21",
-      "size_bytes": 3999239,
-      "sha256": "0982f2796186f5fb546a1b14eb7086653640cc5e3a7a66514d48b17807072fbf",
+      "size_bytes": 4719460,
+      "sha256": "234a29f5e4bfadcd0deb43993b0098a3128e63813216020a0299b00c2b2fa683",
       "ownership": "first-party",
       "storage": "github-release",
-      "release_tag": "issue-000-assets-v1.0.6",
-      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.6",
-      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.6/city-illustration-0982f2796186f5fb.png",
-      "path": "issues/000/assets/classroom/first-party/city-illustration-0982f2796186f5fb.png"
+      "release_tag": "issue-000-assets-v1.0.7",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.7",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.7/city-illustration-final-234a29f5e4bfadcd.png",
+      "path": "issues/000/assets/classroom/first-party/city-illustration-final-234a29f5e4bfadcd.png"
     },
     {
       "id": "city-plan",
