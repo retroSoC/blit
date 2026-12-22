@@ -5,6 +5,13 @@ technical diagrams, editorial improvements, and publishing-tool improvements.
 
 ## Workflow
 
+Use the local GitHub CLI (`gh`) for all GitHub operations in Blit and
+blit-assets. Use `gh pr`, `gh run`, `gh release` and `gh api` as appropriate.
+Do not use the GitHub plugin or connector. If access fails, run
+`gh auth status` and check the selected repository and account.
+Keep using Git for version control and the project downloader for anonymous
+asset verification. The same approval rules apply to every write.
+
 1. Check the working tree, index, worktrees and upstream. Start a short
    `dev/<task>` branch from verified main. Aim for a reviewable change in
    one or two working days. Split unrelated changes into separate PRs.
