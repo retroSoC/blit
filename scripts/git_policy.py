@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
-"""Install Blit's local Git hooks or inspect merged development branches."""
+"""Manage Blit hooks and merged branches. Set BLIT_TASK_BRANCH for task-scoped Git operations."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -96,34 +97,58 @@ def repository_state():
     return response["data"]["repository"]
 
 
-def cleanup(apply):
+def cleanup(apply, branch=None, head=None):
     # Squashes have new commit IDs. Require an exact merged PR head and an
     # integrated squash commit, even if a local remote-tracking ref is gone.
+    scope = os.environ.get("BLIT_TASK_BRANCH")
+    if scope is not None and (not scope or scope != branch):
+        raise ValueError("Use --branch matching BLIT_TASK_BRANCH and its verified --head")
+    if branch is not None or head is not None:
+        if not (branch and branch.startswith("dev/") and re.fullmatch("[0-9a-f]{40}", head or "")):
+            raise ValueError("Provide both --branch dev/<task> and --head <full PR commit SHA>")
+        git("check-ref-format", "refs/heads/" + branch)
+
+    def skipped(reason):
+        if branch:
+            print(f"No cleanup for {branch}: {reason}")
+
     heads = local_heads()
+    if branch:
+        if heads.get(branch) != head:
+            return skipped("absent, busy, changed or missing matching upstream")
+        heads = {branch: head}
     if not heads:
         return
     if git("remote", "get-url", "origin").removesuffix(".git") not in (
             f"git@github.com:{REPO}", f"https://github.com/{REPO}", f"ssh://git@github.com/{REPO}"):
-        return
+        return skipped("unexpected origin")
     repo = repository_state()
     main = repo["defaultBranchRef"]["target"]["oid"]
     if main != git("rev-parse", "refs/remotes/origin/main"):
-        return
+        return skipped("stale origin/main")
+    if branch and main != git("rev-parse", "refs/heads/main"):
+        return skipped("local main has not been synchronized")
+    candidates = eligible(repo, heads)
+    if not candidates:
+        return skipped("missing merge evidence, incomplete results or active dependency")
     latest = local_heads()
-    for name, merge in eligible(repo, heads).items():
+    for name, merge in candidates.items():
         sha = heads[name]
         if latest.get(name) != sha or subprocess.run(
                 ["git", "merge-base", "--is-ancestor", merge, main]).returncode:
+            skipped("branch changed or squash not reachable from main")
             continue
         if not apply:
             print(f"Eligible: {name} {sha}")
             continue
         if local_heads().get(name) != sha:
+            skipped("branch changed or became busy")
             continue
         # Compare-and-delete refuses to discard a concurrent new commit.
         tracking = "refs/remotes/origin/" + name
         old = git("for-each-ref", "--format=%(objectname)", tracking)
         if old and old != sha:
+            skipped("remote-tracking branch changed")
             continue
         updates = f"delete refs/heads/{name} {sha}\n"
         if old:
@@ -136,20 +161,18 @@ def cleanup(apply):
         print(f"Removed merged branch {name} at {sha[:12]}")
 
 
-def install():
+def install(*, check=False):
     if subprocess.run(["git", "config", "--get", "core.hooksPath"],
                       stdout=subprocess.DEVNULL).returncode != 1:
         raise ValueError("Existing core.hooksPath configured. Preserve the custom hooks.")
     directory = Path(git("rev-parse", "--git-common-dir")) / "hooks"
-    directory.mkdir(exist_ok=True)
     # Copy reviewed code into Git's private directory. Never execute a hook
     # straight from a branch that has just been checked out.
     target = directory / "blit-policy.py"
     for p in [target, *(directory / name for name in HOOKS)]:
         if p.is_symlink() or (p.exists() and MARKER not in p.read_text(encoding="utf-8").splitlines()[:2]):
             raise ValueError(f"Refusing to replace an unrelated hook: {p}")
-    target.write_text(MARKER + "\n" + Path(__file__).read_text(encoding="utf-8"),
-                      encoding="utf-8", newline="\n")
+    files = {target: MARKER + "\n" + Path(__file__).read_text(encoding="utf-8")}
     for name, command in HOOKS.items():
         lines = ["#!/bin/sh", MARKER]
         if name == "reference-transaction":
@@ -159,13 +182,25 @@ def install():
             lines += ['[ "$3" = 1 ] && [ "$(git symbolic-ref -q HEAD)" = refs/heads/main ] || exit 0']
         if name != "commit-msg":
             lines += ['[ -n "$(git for-each-ref --count=1 --format="%(refname)" refs/heads/dev/)" ] || exit 0']
+            # During delivery the explicit cleanup runs only after post-merge verification.
+            lines += ['if [ "${BLIT_TASK_BRANCH+x}" = x ]; then',
+                      '  echo "Blit: deferred cleanup for task delivery" >&2', '  exit 0', 'fi']
         lines += ["py=python", "command -v python >/dev/null 2>&1 || py=python3",
                   '"$py" -I "$(dirname "$0")/blit-policy.py" ' + command]
         if name != "commit-msg":
             lines += ["exit 0"]
-        path = directory / name
-        path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-        path.chmod(0o755)
+        files[directory / name] = "\n".join(lines) + "\n"
+    if check:
+        for path, expected in files.items():
+            if not path.is_file() or path.read_text(encoding="utf-8") != expected:
+                raise ValueError(f"Missing or stale {path.name}. Review and reinstall the managed hooks.")
+        print("Blit hook snapshot matches the current policy")
+        return
+    directory.mkdir(exist_ok=True)
+    for path, content in files.items():
+        path.write_text(content, encoding="utf-8", newline="\n")
+        if path != target:
+            path.chmod(0o755)
     if "origin" in git("remote").splitlines():
         git("config", "--local", "remote.origin.prune", "true")
     print(f"Installed Blit hooks in {directory}")
@@ -175,19 +210,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("install")
+    commands.add_parser("check-hooks", help="Check the installed snapshot without changing it")
     commands.add_parser("check").add_argument("file", type=Path)
     commands.add_parser("check-pr").add_argument("event", type=Path)
-    commands.add_parser("list")
-    commands.add_parser("cleanup")
+    for name in ("list", "cleanup"):
+        command = commands.add_parser(name)
+        command.add_argument("--branch", help="Restrict to this task's dev/ branch")
+        command.add_argument("--head", help="Full verified PR head SHA, required with --branch")
     args = parser.parse_args()
     try:
-        if args.command == "install":
-            install()
+        if args.command in ("install", "check-hooks"):
+            install(check=args.command == "check-hooks")
         elif args.command == "check-pr":
             check_pr(json.loads(args.event.read_text(encoding="utf-8")))
         elif args.command == "check":
             check_title(args.file.read_text(encoding="utf-8-sig").partition("\n")[0])
         else:
-            cleanup(args.command == "cleanup")
+            cleanup(args.command == "cleanup", args.branch, args.head)
     except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError) as exc:
         sys.exit(f"Blit {args.command}: {exc}")
