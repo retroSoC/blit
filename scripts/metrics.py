@@ -1,16 +1,93 @@
 # SPDX-License-Identifier: MIT
-"""Summarize manually supplied, chronological task observations without network access."""
+"""Summarize chronological task observations without network access."""
 from collections import defaultdict
+from datetime import datetime
 import json
 from math import isfinite
 from pathlib import Path
 from statistics import mean, median
 
-from common import cli, parser
+from common import cli, confined, parser
 from structure import require
 
 
 COUNTERS = ("unauthorized_merges", "private_leaks", "unexpected_diffs", "stale_branches")
+USAGE = ("input_tokens", "cached_input_tokens", "output_tokens", "read_bytes", "status_queries")
+
+
+def delivery_log(log):
+    return confined(log.with_suffix(".delivery.jsonl"), "build/000")
+
+
+def instant(value):
+    time = datetime.fromisoformat(value)
+    require(time.tzinfo is not None, "Use ISO 8601 timestamps with offsets")
+    return time
+
+
+def delivery_sample(task, entry):
+    """Join only observed milestones. Waiting intervals can overlap across attempts."""
+    require(entry["schema_version"] == 1 and entry["category"].strip()
+            and type(entry["pages"]) is int and entry["pages"] > 0, "Invalid delivery group")
+    accepted, prepared, opened, ready, merged, finished = map(instant, (
+        entry["accepted"], task["started"], entry["opened"], task["ready"],
+        entry["merged"], entry["finished"]))
+    first, final = entry["first"], entry["final"]
+    start, result = instant(first["created"]), instant(first["completed"])
+    success = instant(final["completed"])
+    require(accepted <= prepared <= opened <= start <= result <= ready <= finished
+            and opened <= instant(final["created"]) <= success <= merged <= finished
+            and result <= success, "Inconsistent delivery chronology")
+    require(first["conclusion"] in ("success", "failure", "timed_out")
+            and (first["conclusion"] == "success") == task["first_pass"]
+            and final["conclusion"] == "success" and final["head"] == entry["head"],
+            "Inconsistent CI evidence")
+    usage = entry["usage"]
+    require(set(usage) <= set(USAGE) and all(type(n) is int and n >= 0 for n in usage.values()),
+            "Use nonnegative integer counts for observed usage")
+    require("cached_input_tokens" not in usage or
+            ("input_tokens" in usage and usage["cached_input_tokens"] <= usage["input_tokens"]),
+            "Cached input must be included in total input")
+    if "input_tokens" in usage and "output_tokens" in usage:
+        usage = dict(usage, total_tokens=usage["input_tokens"] + usage["output_tokens"])
+    return dict(minutes=(merged - accepted).total_seconds() / 60,
+                execution_seconds=(prepared - accepted).total_seconds(),
+                preparation_seconds=(opened - prepared).total_seconds(),
+                first_ci_seconds=(result - start).total_seconds(),
+                pr_seconds=(merged - opened).total_seconds(),
+                merge_wait_seconds=(merged - success).total_seconds(),
+                post_merge_seconds=(finished - merged).total_seconds(),
+                first_pass=task["first_pass"], interventions=task["interventions"], **usage)
+
+
+def deliveries(rows, entries):
+    tasks = {row["task_id"]: row for row in rows if "task_id" in row}
+    groups = defaultdict(list)
+    for item in sorted(entries, key=lambda e: instant(e["merged"])):
+        task = tasks.pop(item["task_id"], None)
+        require(task is not None, "Duplicate delivery or missing task")
+        group = (task["kind"], item["category"], item["schema_version"], item["pages"])
+        groups[group].append(delivery_sample(task, item))
+    output = []
+    for (kind, category, version, pages), samples in groups.items():
+        stats = dict(kind=kind, category=category, schema_version=version, pages=pages,
+                     total=delivery_summary(samples), change=None)
+        if len(samples) >= 20:
+            stats.update(baseline=delivery_summary(samples[:10]), latest=delivery_summary(samples[-10:]))
+            stats["change"] = reductions(stats["baseline"], stats["latest"])
+        output.append(stats)
+    return output
+
+
+def delivery_summary(samples):
+    result = dict(tasks=len(samples), median_minutes=median(s["minutes"] for s in samples),
+                  first_pass=mean(s["first_pass"] for s in samples),
+                  mean_interventions=mean(s["interventions"] for s in samples))
+    phases = [k for k in samples[0] if k.endswith("_seconds")]
+    for key in (*phases, *USAGE, "total_tokens"):
+        values = [s[key] for s in samples if key in s]
+        result[key] = dict(observed=len(values), median=median(values) if values else None)
+    return result
 
 
 def summary(rows):
@@ -84,7 +161,13 @@ def evaluate(scores, cases):
 def main(args):
     result = {}
     if args.log:
-        result["tasks"] = collect(json.loads(s) for s in args.log.read_text(encoding="utf-8").splitlines() if s.strip())
+        rows = [json.loads(s) for s in args.log.read_text(encoding="utf-8").splitlines() if s.strip()]
+        result["tasks"] = collect(rows)
+        if args.log.absolute().is_relative_to(Path("build/000").absolute()):
+            extra = delivery_log(args.log)
+            if extra.is_file():
+                lines = extra.read_text(encoding="utf-8").splitlines()
+                result["deliveries"] = deliveries(rows, (json.loads(s) for s in lines if s.strip()))
     if args.evals:
         scores = json.loads(args.evals.read_text(encoding="utf-8"))
         skills = json.loads(Path("tests/skill_cases.json").read_text(encoding="utf-8"))
