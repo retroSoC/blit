@@ -14,7 +14,7 @@ import uuid
 import zipfile
 
 from common import (ROOT, check_issue, cli, compiler, confined, digest, fonts, git,
-                    packages, parser, write_json)
+                    packages, parser, read_json, write_json)
 from fetch_assets import fetch
 from pdfcheck import inspect_pdf
 from structure import reconcile, records, require
@@ -161,14 +161,20 @@ def compare(args):
                           for name, value in (("base", prior), ("candidate", current))})
     path = out / "report.json"
     write_json(path, result)
-    return dict(message=f"Equivalent: {result['equivalent']}. Report: {path}",
-                report=path.relative_to(ROOT).as_posix(), sha256=digest(path),
-                exit_code=0 if result["equivalent"] else 4, **result)
+    receipt = dict(message=f"Equivalent: {result['equivalent']}. Report: {path}",
+                   report=path.relative_to(ROOT).as_posix(), sha256=digest(path),
+                   exit_code=0 if result["equivalent"] else 4, **result)
+    if getattr(args, "review", False):
+        from visual_review import review
+        return review(receipt, prior, current, read_json(ROOT / "issues" / args.issue / "issue.json"))
+    return receipt
 
 
 if __name__ == "__main__":
     p = parser(__doc__)
     p.add_argument("--base", required=True)
+    p.add_argument("--review", action="store_true",
+                   help="Write facing-page overviews and review.json. With --json return compact evidence.")
     p.add_argument("--jobs", type=int, choices=(1, 2), default=2 if (os.cpu_count() or 1) > 1 else 1,
                    help="Poppler processes for the two PDFs. Use 1 for serial conversion.")
     cli(p, compare)
