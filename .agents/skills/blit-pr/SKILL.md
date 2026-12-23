@@ -1,33 +1,41 @@
 ---
 name: blit-pr
-description: Prepare, review or deliver a focused Blit branch and pull request. Apply for Git status, branch handoff, authorized PR creation, merge verification and safe cleanup.
+description: Review or deliver a Blit PR through verified merge and scoped cleanup.
 ---
 
-# Deliver a focused change
+# Deliver one task
 
-Inspect the worktree, index, branch, remote and current authorization. Keep
-unrelated edits intact. Start a short dev/ branch from the verified main tip.
-For a review-only request return the findings without mutating Git or GitHub.
+Check Git state, scope, diff and PR template. Review only means no writes.
+Use local `gh` only for GitHub. Never bypass rules or publish.
 
-Use English `type: summary` commit subjects, PR titles and squash messages.
-Choose `feat`, `fix`, `chore` or another type listed in CONTRIBUTING.md.
+Set `BLIT_TASK_BRANCH` to the exact `dev/<task>` for each task Git process.
+Before checkout or fetch run `python scripts/git_policy.py check-hooks`.
+Review stale managed hooks before authorized reinstall. Preserve custom hooks.
+Start at verified main. Use English `type: summary` subjects.
 
-Use the verification workflow. Review the explicit diff, exclusions and
-current base. Stage only scoped files. On authorization commit, push without
-force, check for an existing PR and create a draft using the repository
-template. Include the actual checks, review scope and material limitations.
-Publish no private paths or proof assets. Use the local GitHub CLI (`gh`)
-for every GitHub read and write. Do not use the GitHub plugin or connector.
-Check the exact head with `gh pr list` before `gh pr create --draft`.
-If a call fails, check `gh auth status` and re-read the remote state with
-`gh` before retrying. Use `gh pr checks`, `gh run view` and `gh api` to
-verify CI and review threads.
+Follow `blit-verify`. Stage only scoped files. With authorization commit and
+push without force. Check `gh pr list --head <branch> --state all` for the
+exact head and base. Reuse a matching open PR. If none exists use `gh pr create --draft`
+with known checks, review scope and omissions. Exclude private data.
+Edits can restart CI. Keep live status in Actions.
 
-Before any authorized merge re-read the PR head, base, full file list, required
-jobs and reviews. Stop on changes, unresolved concerns or missing checks.
-Use `gh pr merge --squash --match-head-commit <sha>` with the verified
-head. Never bypass rules. Verify the resulting
-tree, fast-forward a clean main and rebuild. GitHub deletes eligible merged
-heads. Run `git fetch --prune origin` and `python scripts/git_policy.py cleanup`
-to remove verified local dev branches. Report retained heads with new commits
-or active worktrees. Do not force-delete unverified refs or publish a release.
+Match Blit CI to the PR head. Suppress refresh output locally from
+`gh run watch <id> --compact --exit-status --interval 30`. Keep errors and exit
+code. Return changes, failures and a final summary via
+`gh run view <id> --json databaseId,attempt,headSha,status,conclusion,url`.
+Repair in-scope failures. Refresh checks after cancellation or revision changes.
+After uncertain writes check `gh auth status` and read back remote state
+before retrying. Never repeat a confirmed write.
+
+Mark ready when scope is clear. Before authorized merge recheck base, head,
+all files, `gh pr checks --required`, reviews and threads via `gh api`.
+Stop on drift, missing checks or unresolved concerns. Use
+`gh pr merge --squash --match-head-commit <sha>` with the verified head.
+
+Check the merged tree, `git fetch --prune origin`, fast-forward clean main,
+rebuild and verify. GitHub removes eligible remote heads. Use the original PR head.
+
+- `python scripts/git_policy.py list --branch <branch> --head <sha>`
+- `python scripts/git_policy.py cleanup --branch <branch> --head <sha>`
+
+Read back refs. Report retained work.

@@ -3,12 +3,40 @@
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class SkillContracts(unittest.TestCase):
+    def test_guide_routes_each_skill_to_its_entry_point(self):
+        guide = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        routes = re.findall(r"^\| [^|]+ \| `(blit-[\w-]+)` \| ([^|]+) \|", guide, re.M)
+        installed = {s.parent.name for s in (ROOT / ".agents/skills").glob("*/SKILL.md")}
+        self.assertCountEqual([name for name, _ in routes], installed)
+        for name, entry in routes:
+            skill = (ROOT / ".agents/skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            for script in re.findall(r"python (scripts/[\w-]+\.py)", entry):
+                self.assertIn(script, skill, name)
+        for link in re.findall(r"\]\(([^)]+\.md)\)", guide):
+            self.assertTrue((ROOT / link).is_file(), link)
+
+    def test_delivery_uses_supported_scoped_commands(self):
+        skill = (ROOT / ".agents/skills/blit-pr/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("BLIT_TASK_BRANCH", skill)
+        self.assertIn("python scripts/git_policy.py check-hooks", skill)
+        commands = re.findall(r"python scripts/git_policy\.py (list|cleanup)\b([^`\n]*)", skill)
+        self.assertEqual({cmd for cmd, _ in commands}, {"list", "cleanup"})
+        for command, args in commands:
+            help_text = subprocess.check_output(
+                [sys.executable, str(ROOT / "scripts/git_policy.py"), command, "--help"], text=True)
+            options = re.findall(r"--[\w-]+", args)
+            self.assertCountEqual(options, ["--branch", "--head"])
+            for option in options:
+                self.assertIn(option, help_text)
+
     def test_discovery_and_cases(self):
         cases = json.loads((ROOT / "tests/skill_cases.json").read_text(encoding="utf-8"))
         paths = list((ROOT / ".agents/skills").glob("*/SKILL.md"))
