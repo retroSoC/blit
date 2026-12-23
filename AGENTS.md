@@ -35,14 +35,16 @@ expand the project into a CMS, service or agent platform.
 Load the matching repository Skill on demand. Keep deterministic checks in
 scripts. Retain exit codes, warnings, revisions, evidence paths and blockers.
 Read detailed logs only when needed to diagnose a failure or review evidence.
+For questions about a pending change, apply the workflow to the checkout
+before answering. Separate observed results from general requirements.
 
 | Task | Skill | Entry point |
 | --- | --- | --- |
 | Diagnose or build | `blit-build` | `python scripts/doctor.py`, `python scripts/build.py 000` |
 | Validate a proof | `blit-verify` | `python scripts/verify.py 000` |
-| Compare renderings | `blit-visual-review` | `python scripts/compare.py 000 --base origin/main` |
-| Prepare or deliver a change | `blit-pr` | Inspect Git and the PR template first |
-| Check a release candidate | `blit-release` | `python scripts/release.py --help` |
+| Compare rendering or PDF links | `blit-visual-review` | `python scripts/compare.py 000 --base origin/main --json` |
+| Assess a merge or deliver a change | `blit-pr` | Check branch, pending diff and evidence against the PR template |
+| Review a correction or release | `blit-release` | Trace version history and approval in `docs/PRODUCTION.md` |
 
 Build at the root with Python 3.11+ and the exact CLI in `.typst-version`.
 For a fresh checkout, run `python scripts/fetch_assets.py 000` before building
