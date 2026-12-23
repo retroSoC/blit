@@ -1,14 +1,29 @@
 # SPDX-License-Identifier: MIT
-"""Append one completed, comparable observation to an ignored local task log."""
+"""Record first CI results locally. Audit or complete a delivery with read-only gh queries."""
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
+import subprocess
 from uuid import uuid4
 
 from common import cli, confined, parser
-from metrics import collect, COUNTERS
+from metrics import collect, COUNTERS, delivery_log, delivery_sample, instant, USAGE
 from publish import writer
 from structure import require
+
+
+def append(path, prior, row):
+    temp = path.with_name(f".{uuid4().hex}.tmp")
+    try:
+        with temp.open("x", encoding="utf-8", newline="\n") as handle:
+            handle.write(prior)
+            if prior and not prior.endswith("\n"):
+                handle.write("\n")
+            handle.write(json.dumps(row, ensure_ascii=True) + "\n")
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def record(args):
@@ -29,26 +44,110 @@ def record(args):
         if rows and "ready" in rows[-1]:
             require(datetime.fromisoformat(rows[-1]["ready"]) <= end, "Record tasks in completion order")
         progress = collect([*rows, row])[row["kind"]]
-        temp = path.with_name(f".{uuid4().hex}.tmp")
-        try:
-            with temp.open("x", encoding="utf-8", newline="\n") as handle:
-                handle.write(prior)
-                if prior and not prior.endswith("\n"):
-                    handle.write("\n")
-                handle.write(json.dumps(row, ensure_ascii=True) + "\n")
-            temp.replace(path)
-        finally:
-            temp.unlink(missing_ok=True)
+        append(path, prior, row)
     return dict(message=f"Recorded {row['task_id']} in {path}", output=str(path), progress=progress)
+
+
+def api(endpoint):
+    return json.loads(subprocess.check_output(
+        ["gh", "api", "--hostname", "github.com", f"repos/retroSoC/blit/{endpoint}"], timeout=45))
+
+
+def milestone(run, pr):
+    require(run["event"] == "pull_request" and run["path"] == ".github/workflows/build.yml"
+            and run["head_branch"] == pr["head"]["ref"] and run["status"] == "completed",
+            "Expected completed Blit CI for this PR branch")
+    return dict(run=run["id"], attempt=run["run_attempt"], head=run["head_sha"],
+                created=run["created_at"], completed=run["updated_at"], conclusion=run["conclusion"])
+
+
+def delivery(args):
+    if args.complete is not None:
+        require(all((args.accepted, args.finished, args.pages, args.category, args.verification,
+                     args.cleanup)), "Provide accepted, finished, pages, category, verification and cleanup")
+    path = confined(args.log, "build/000")
+    require(path.suffix == ".jsonl", "Use a local .jsonl log under build/000")
+    tasks = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    matches = [t for t in tasks if t.get("task_id") == args.task_id]
+    require(len(matches) == 1, "Provide one recorded task ID")
+    task = matches[0]
+    number = args.audit if args.audit is not None else args.complete
+    require(number > 0, "Use a positive PR number")
+    pr = api(f"pulls/{number}")
+    require(pr["base"]["ref"] == "main" and pr["number"] == number
+            and pr["head"]["repo"]["full_name"] == "retroSoC/blit", "Unexpected PR")
+    require(instant(task["ready"]) >= instant(pr["created_at"]), "Ready time precedes PR creation")
+    match = re.fullmatch(r"https://github.com/retroSoC/blit/actions/runs/([0-9]+)(?:/attempts/([0-9]+))?",
+                         task["evidence"])
+    require(match, "Provide the first Blit CI run URL as evidence")
+    run, attempt = match[1], match[2] or "1"
+    first = milestone(api(f"actions/runs/{run}/attempts/{attempt}"), pr)
+    require(first["run"] == int(run) and first["attempt"] == int(attempt)
+            and instant(pr["created_at"]) <= instant(first["created"]) <= instant(first["completed"])
+            <= instant(task["ready"]), "First CI timestamps or identity do not match")
+    require(first["conclusion"] in ("success", "failure", "timed_out")
+            and (first["conclusion"] == "success") == task["first_pass"], "First CI outcome mismatch")
+    if args.audit:
+        return dict(message=f"Verified first CI evidence for {args.task_id}", first=first)
+    require(pr["merged_at"], "Wait for merge before completing a delivery")
+    head = pr["head"]["sha"]
+    require(re.fullmatch("[0-9a-f]{40}", head), "Missing PR head")
+    runs = api(f"actions/workflows/build.yml/runs?event=pull_request&head_sha={head}&per_page=1")
+    final = milestone(runs["workflow_runs"][0], pr)
+    require(instant(args.finished) <= datetime.now(timezone.utc), "Completion is in the future")
+    require(re.fullmatch("[a-z][a-z0-9-]*", args.category), "Use a short lowercase category")
+    entry = dict(schema_version=1, task_id=args.task_id, category=args.category, pages=args.pages,
+                 pr=number, head=head, accepted=args.accepted, opened=pr["created_at"],
+                 first=first, final=final, merged=pr["merged_at"], finished=args.finished,
+                 verification=args.verification, cleanup=args.cleanup,
+                 usage={k: getattr(args, k) for k in USAGE if getattr(args, k) is not None})
+    sample = delivery_sample(task, entry)
+    extra = delivery_log(path)
+    with writer(extra.parent):
+        prior = extra.read_text(encoding="utf-8") if extra.exists() else ""
+        for line in prior.splitlines():
+            old = json.loads(line)
+            if old["task_id"] == args.task_id:
+                require(old == entry, "Conflicting delivery for this task")
+                return dict(message="Delivery already recorded", sample=sample)
+        append(extra, prior, entry)
+    return dict(message=f"Recorded delivery in {extra}", sample=sample)
 
 
 if __name__ == "__main__":
     p = parser(__doc__, issue=False)
     p.add_argument("--log", type=Path, default=Path("build/000/tasks.jsonl"))
-    for field in ("task-id", "kind", "started", "ready", "evidence"):
-        p.add_argument("--" + field, required=True)
-    p.add_argument("--first-pass", choices=("yes", "no"), required=True)
-    p.add_argument("--interventions", type=int, required=True)
+    p.add_argument("--task-id", required=True)
+    action = p.add_mutually_exclusive_group(required=True)
+    action.add_argument("--first-pass", choices=("yes", "no"), help="Record a prepared patch as before")
+    action.add_argument("--audit", type=int, metavar="PR", help="Check first CI evidence without writes")
+    action.add_argument("--complete", type=int, metavar="PR", help="Join a merged PR to the recorded task")
+    for field in ("kind", "started", "ready", "evidence"):
+        p.add_argument("--" + field)
+    p.add_argument("--interventions", type=int)
+    done = p.add_argument_group("Delivery details for --complete", "Use observed ISO 8601 times with offsets. "
+                                "Omit unknown usage. Input tokens include cached input.")
+    for field in ("accepted", "finished", "category"):
+        done.add_argument("--" + field)
+    done.add_argument("--pages", type=int)
+    done.add_argument("--verification", choices=("passed", "failed"))
+    done.add_argument("--cleanup", choices=("removed", "retained"))
+    for field in USAGE:
+        done.add_argument("--" + field.replace("_", "-"), type=int)
     for counter in COUNTERS:
         p.add_argument("--" + counter.replace("_", "-"), type=int, default=0)
-    cli(p, record)
+
+    def run(args):
+        details = ("accepted", "finished", "category", "pages", "verification", "cleanup", *USAGE)
+        if args.complete is None and any(getattr(args, field) is not None for field in details):
+            p.error("Delivery details require --complete")
+        if args.first_pass is None:
+            if any((args.kind, args.started, args.ready, args.evidence, args.interventions is not None,
+                    *(getattr(args, field) for field in COUNTERS))):
+                p.error("Use --first-pass to record the initial observation separately")
+            return delivery(args)
+        if not all((args.kind, args.started, args.ready, args.evidence)) or args.interventions is None:
+            p.error("Provide kind, started, ready, evidence and interventions")
+        return record(args)
+
+    cli(p, run)
