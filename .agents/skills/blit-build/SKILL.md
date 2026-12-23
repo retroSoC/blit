@@ -8,7 +8,8 @@ description: Diagnose a Blit toolchain or build a public prototype, draft or loc
 Read the issue ID from the task. Use the repository root and run
 `python scripts/doctor.py --json` if the environment is new or a build failed.
 Use the pinned Typst binary and Python requirements. A missing simulator does
-not prevent a PDF build.
+not prevent a PDF build. If Poppler is missing, follow the human review
+handoff in `blit-visual-review` even when the public build succeeds.
 
 Run `python scripts/fetch_assets.py 000 --json` on first use or missing
 web inputs. Keep web photos and all other public third-party editorial

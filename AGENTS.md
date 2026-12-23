@@ -42,7 +42,7 @@ before answering. Separate observed results from general requirements.
 | --- | --- | --- |
 | Diagnose or build | `blit-build` | `python scripts/doctor.py`, `python scripts/build.py 000` |
 | Validate a proof | `blit-verify` | `python scripts/verify.py 000` |
-| Compare rendering or PDF links | `blit-visual-review` | `python scripts/compare.py 000 --base origin/main --json` |
+| Compare PDF pages or links, or handle missing Poppler | `blit-visual-review` | `python scripts/compare.py 000 --base origin/main --json` |
 | Assess a merge or deliver a change | `blit-pr` | Check branch, pending diff and evidence against the PR template |
 | Review a correction or release | `blit-release` | Trace version history and approval in `docs/PRODUCTION.md` |
 
@@ -53,6 +53,10 @@ Use `python3` when needed. Check actual exits, warnings and paths. Draft mode
 only relaxes page count. Private proofs require local inputs. Never upload
 private files, the build tree, or arbitrary logs. Only share verified public
 outputs. Re-run the example checks when lab inputs change.
+
+If Poppler is unavailable, report the blocked comparison and explicitly
+refer the PDF to a human reviewer. Keep visual equivalence unconfirmed
+even if the strict build and structural verification pass.
 
 ## Production invariants
 

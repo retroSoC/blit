@@ -1,9 +1,14 @@
 ---
 name: blit-visual-review
-description: Compare Blit revisions for layout, PDF link and annotation changes, including differences invisible in a page preview.
+description: Compare Blit revisions for layout and PDF link changes, or arrange human review when Poppler is unavailable.
 ---
 
 # Review rendered pages
+
+If Poppler is unavailable, withhold visual equivalence and explicitly ask
+a human reviewer to inspect the PDF, spreads and fine labels. Identify the
+proof and any checks that could not run. Typst previews and a passing
+structural check alone cannot establish visual equivalence.
 
 Check the branch, base, head and working diff. For a question about links,
 inspect the local changes even when the user describes identical pages.
@@ -30,8 +35,6 @@ Inspect complete pages, real even–odd spreads and relevant difference crops.
 For a template refactor check every page and technical labels at reading size.
 Exit 0 means equivalent output. Exit 4 means a completed comparison found
 changes. Exit 1 is a failed comparison. Report any unverified dimension.
-If Poppler is missing, explicitly refer the proof to a human reviewer and
-withhold equivalence. Typst previews alone cannot close that review.
 
 State which pages you actually saw. Return base, head, tested SHA, CI run
 and attempt, comparison digest, verdict and concerns to the independent

@@ -8,6 +8,8 @@ description: Check an existing Blit PDF, its current source and asset records, l
 Run `python scripts/verify.py 000 --json` with the selected build's
 `--out-dir` and edition flags. If stale, rebuild from the intended source
 first. Never promote a draft, relabel a private proof or waive a failed check.
+If Poppler is unavailable, apply the `blit-visual-review` handoff. Give the
+human reviewer the PDF location and the checks still needed.
 
 Run `python -m unittest discover -s tests` for engineering changes.
 If lab inputs changed, run `python scripts/check_examples.py 000` with
