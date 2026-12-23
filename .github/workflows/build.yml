@@ -117,11 +117,12 @@ jobs:
       - name: Check PR title and commit subjects
         if: github.event_name == 'pull_request'
         run: python scripts/git_policy.py check-pr "$GITHUB_EVENT_PATH"
-      - name: Validate environment and run fault tests
-        run: |
-          python scripts/fetch_assets.py 000
-          python scripts/doctor.py
-          python -m unittest discover -s tests -v
+      - name: Fetch public inputs for verification
+        run: python scripts/fetch_assets.py 000
+      - name: Validate the build environment
+        run: python scripts/doctor.py
+      - name: Run fault tests and report the 15 slowest cases
+        run: python -m unittest discover -s tests -v --durations 15
       - name: Restore the earlier 998 asset batch offline
         run: python scripts/asset_trial.py --json
       - name: Verify published 998 release assets
