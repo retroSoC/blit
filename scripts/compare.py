@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Compare two public renderings with fixed review-only clock and revision."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import chdir
 import io
 import json
@@ -30,7 +31,7 @@ def extract_base(revision, folder):
         archive.extractall(folder)
 
 
-def render(root, binary, version, issue, dest, raster, label, epoch, *, historical=False):
+def prepare_pdf(root, binary, version, issue, dest, label, epoch, *, historical=False):
     dest.mkdir()
     proof = dest / "comparison.pdf"
     with TemporaryDirectory() as staging, chdir(root):
@@ -49,12 +50,28 @@ def render(root, binary, version, issue, dest, raster, label, epoch, *, historic
                  for name in json.loads(proc.stdout)["inputs"]}
         reconcile(issue, required, paths)
         shutil.copyfile(candidate, proof)
-    doc = inspect_pdf(proof)
+    return proof, inspect_pdf(proof), [f["sha256"] for f in manifest]
+
+
+def rasterize(raster, prepared):
+    proof, doc, font_hashes = prepared
+    dest = proof.parent
     subprocess.run([raster, "-r", "120", "-png", str(proof), str(dest / "page")],
-                   check=True, capture_output=True, timeout=120)
+                   cwd=dest, check=True, capture_output=True, timeout=120)
     pictures = sorted(dest.glob("page-*.png"), key=lambda p: int(p.stem[5:]))
     require(len(pictures) == len(doc["pages"]) > 0, "PDF and raster counts disagree")
-    return doc, pictures, [f["sha256"] for f in manifest]
+    return doc, pictures, font_hashes
+
+
+def rasterize_pair(raster, base, candidate, jobs):
+    # Compile serially before starting workers. Typst uses substantial memory
+    # and prepare_pdf changes the process-wide working directory.
+    if jobs == 1:
+        return rasterize(raster, base), rasterize(raster, candidate)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        prior = pool.submit(rasterize, raster, base)
+        current = pool.submit(rasterize, raster, candidate)
+        return prior.result(), current.result()
 
 
 def pixel_diff(before, after, dest, page):
@@ -132,8 +149,9 @@ def compare(args):
         extract_base(base, root)
         with chdir(root):
             fetch(args.issue, cache=ROOT, historical=True)
-        prior = render(root, binary, version, args.issue, out / "base", raster, label, epoch, historical=True)
-        current = render(ROOT, binary, version, args.issue, out / "candidate", raster, label, epoch)
+        before = prepare_pdf(root, binary, version, args.issue, out / "base", label, epoch, historical=True)
+        after = prepare_pdf(ROOT, binary, version, args.issue, out / "candidate", label, epoch)
+        prior, current = rasterize_pair(raster, before, after, args.jobs)
         result = differences(prior, current, out)
     result.update(schema_version=1, purpose="comparison-only", issue=args.issue, base=base,
                   tested=head, head=os.getenv("BLIT_HEAD_SHA") or head,
@@ -151,4 +169,6 @@ def compare(args):
 if __name__ == "__main__":
     p = parser(__doc__)
     p.add_argument("--base", required=True)
+    p.add_argument("--jobs", type=int, choices=(1, 2), default=2 if (os.cpu_count() or 1) > 1 else 1,
+                   help="Poppler processes for the two PDFs. Use 1 for serial conversion.")
     cli(p, compare)
