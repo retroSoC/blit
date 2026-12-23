@@ -42,8 +42,8 @@ class Directory(TestCase):
         check_plan(self.issue)
         self.assertEqual([r["page"] for r in self.issue["articles"][2:7]], [4, 6, 8, 12, 28])
         staff = self.roster["editors"]
-        self.assertEqual([p["name"] for p in staff], ["Yuchi Miao", "Yuyang Miao", "Hao Li"])
-        self.assertEqual([p["avatar_type"] for p in staff], ["github", "initials", "initials"])
+        self.assertEqual([p["name"] for p in staff], ["Hao Li", "Yuyang Miao", "Yuchi Miao"])
+        self.assertEqual([p["avatar_type"] for p in staff], ["initials", "initials", "github"])
         self.assertEqual(len(self.roster["contributors"]), 10)
         self.issue["articles"][3]["chapters"][1]["offset"] = 2
         with self.assertRaisesRegex(ValueError, "directory pages"):
@@ -52,10 +52,13 @@ class Directory(TestCase):
     def test_personal_bylines(self):
         check_people(self.roster, self.issue, self.credits)
         self.assertTrue(all(p["publication_consent"] == "proof-only" for p in self.roster["editors"]))
-        for editor, stories in zip(self.roster["editors"], [
-            ["layout", "retrosoc", "physical-design", "classroom", "tools", "agent-harness", "blink"],
-            ["ics55"], ["hardware", "community"]
-        ]):
+        assignments = {
+            "yuchi-miao": ["layout", "retrosoc", "physical-design", "classroom", "tools", "agent-harness", "blink"],
+            "yuyang-miao": ["ics55"],
+            "hao-li": ["hardware", "community"],
+        }
+        for editor in self.roster["editors"]:
+            stories = assignments[editor["id"]]
             signed = [a["id"] for a in self.issue["articles"] if a["author"] == editor["id"]]
             self.assertEqual(signed, stories)
             self.assertEqual([editor["bylines"][s]["format"] for s in signed],

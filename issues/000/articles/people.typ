@@ -34,7 +34,10 @@
   #rule(color:ink,weight:.65pt)
   #v(2.1mm)
   #text(size:8.6pt,fill:ink)[
-    Editor portrait · #link(roster.editors.first().github, strong[GitHub / #find-art(roster.editors.first().avatar).credit_text])
+    #let portrait = roster.editors.find(person => person.avatar_type == "github")
+    #if portrait != none [
+      Editor portrait · #link(portrait.github, strong[GitHub / #find-art(portrait.avatar).credit_text])
+    ]
     #h(1fr)#visit(guide.offset, text(fill:plum,weight:700,size:9.5pt)[Write for Blit  /  #page-number(page-of(a,offset:guide.offset)) →])
   ]
 ]

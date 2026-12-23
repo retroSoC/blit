@@ -2,6 +2,54 @@
   "schema_version": 1,
   "editors": [
     {
+      "id": "hao-li",
+      "name": "Hao Li",
+      "role": "Embedded Systems Engineer",
+      "organization": "Institute of Computing Technology, CAS",
+      "group": "editor",
+      "avatar": null,
+      "avatar_type": "initials",
+      "github": null,
+      "pull_request": null,
+      "placeholder": false,
+      "publication_consent": "proof-only",
+      "initials": "HL",
+      "avatar_color": "#006461",
+      "initials_approved": false,
+      "bylines": {
+        "hardware": {
+          "format": "full",
+          "text": "He invites readers to explore the ECOS development board. He shows how to read component markings and decide which questions about a connection need a schematic to answer."
+        },
+        "community": {
+          "format": "short",
+          "text": "He explores how a handful of pixels can give a desktop robot a personality."
+        }
+      }
+    },
+    {
+      "id": "yuyang-miao",
+      "name": "Yuyang Miao",
+      "role": "Embedded Systems Engineer",
+      "organization": "Institute of Computing Technology, CAS",
+      "group": "editor",
+      "avatar": null,
+      "avatar_type": "initials",
+      "github": null,
+      "pull_request": null,
+      "placeholder": false,
+      "publication_consent": "proof-only",
+      "initials": "YM",
+      "avatar_color": "#51368A",
+      "initials_approved": false,
+      "bylines": {
+        "ics55": {
+          "format": "full",
+          "text": "He wrote the original overview of the ICsprout 55 nm PDK. His adaptation explores how open design tools can use standard cells, memory blocks and a phase-locked loop in one design."
+        }
+      }
+    },
+    {
       "id": "yuchi-miao",
       "name": "Yuchi Miao",
       "role": "SoC Design Engineer",
@@ -41,54 +89,6 @@
         "physical-design": {
           "format": "short",
           "text": "He invites readers to explore chip layouts through the streets of a miniature city."
-        }
-      }
-    },
-    {
-      "id": "yuyang-miao",
-      "name": "Yuyang Miao",
-      "role": "Embedded Systems Engineer",
-      "organization": "Institute of Computing Technology, CAS",
-      "group": "editor",
-      "avatar": null,
-      "avatar_type": "initials",
-      "github": null,
-      "pull_request": null,
-      "placeholder": false,
-      "publication_consent": "proof-only",
-      "initials": "YM",
-      "avatar_color": "#51368A",
-      "initials_approved": false,
-      "bylines": {
-        "ics55": {
-          "format": "full",
-          "text": "He wrote the original overview of the ICsprout 55 nm PDK. His adaptation explores how open design tools can use standard cells, memory blocks and a phase-locked loop in one design."
-        }
-      }
-    },
-    {
-      "id": "hao-li",
-      "name": "Hao Li",
-      "role": "Embedded Systems Engineer",
-      "organization": "Institute of Computing Technology, CAS",
-      "group": "editor",
-      "avatar": null,
-      "avatar_type": "initials",
-      "github": null,
-      "pull_request": null,
-      "placeholder": false,
-      "publication_consent": "proof-only",
-      "initials": "HL",
-      "avatar_color": "#006461",
-      "initials_approved": false,
-      "bylines": {
-        "hardware": {
-          "format": "full",
-          "text": "He invites readers to explore the ECOS development board. He shows how to read component markings and decide which questions about a connection need a schematic to answer."
-        },
-        "community": {
-          "format": "short",
-          "text": "He explores how a handful of pixels can give a desktop robot a personality."
         }
       }
     }
