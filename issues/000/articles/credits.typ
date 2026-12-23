@@ -32,9 +32,7 @@
     #v(2mm)
     #jump(item("people"),label([Article authors],color:plum,size:10pt))
     #v(1.25mm)
-    // List authors by first appearance, independently of the directory layout.
-    #let authors = staff.filter(p => "bylines" in p)
-    #authors.sorted(key: p => issue.articles.position(row => row.author == p.id)).map(p => p.name).join(", ",last:" and ").
+    #staff.filter(p => "bylines" in p).map(p => p.name).join(", ",last:" and ").
     #v(2mm)
 
     Blit Editorial Team edited and adapted the articles. AI tools assisted writing, design and programming. #city-attribution(city-image.creator) illustrated the #jump(city-story,strong[miniature city]) with AI. Blit drew the maps. Project credits imply no endorsement.
