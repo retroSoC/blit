@@ -37,12 +37,15 @@ scripts. Retain exit codes, warnings, revisions, evidence paths and blockers.
 Read detailed logs only when needed to diagnose a failure or review evidence.
 For questions about a pending change, apply the workflow to the checkout
 before answering. Separate observed results from general requirements.
+For a read-only visual review, read the relevant guide sections together.
+Wait for the completed comparison before opening images or investigating
+differences. The review summary points to all full-resolution evidence.
 
 | Task | Skill | Entry point |
 | --- | --- | --- |
 | Diagnose or build | `blit-build` | `python scripts/doctor.py`, `python scripts/build.py 000` |
 | Validate a proof | `blit-verify` | `python scripts/verify.py 000` |
-| Compare PDF pages or links, or handle missing Poppler | `blit-visual-review` | `python scripts/compare.py 000 --base origin/main --json` |
+| Compare PDF pages or links, or handle missing Poppler | `blit-visual-review` | `python scripts/compare.py 000 --base origin/main --review --json` |
 | Assess a merge or deliver a change | `blit-pr` | Check branch, pending diff and evidence against the PR template |
 | Review a correction or release | `blit-release` | Trace version history and approval in `docs/PRODUCTION.md` |
 
