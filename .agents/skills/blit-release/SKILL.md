@@ -1,15 +1,35 @@
 ---
 name: blit-release
-description: Check release readiness or prepare a local reviewed Blit issue candidate. Use for version tags, correction packages, source provenance and human publication boundaries.
+description: Check Blit release readiness, correction evidence and version history, or prepare an authorized local candidate.
 ---
 
-# Prepare a candidate
+# Review a release or correction
+
+## Corrections
+
+For a correction, distinguish a reader's report from publishing a corrected
+edition. When the request is ambiguous, cover both. Reporting the error
+alone does not establish that the revision is ready.
+
+- For intake, identify the affected issue and version, location, discrepancy
+  and supporting source or reproducible example.
+- For the corrected edition, link the previous version and tag to a new
+  patch version, the precise corrected Git commit and the change notes.
+  Preserve the original files and history. Rebuild and verify the corrected
+  public proof. Obtain a fresh independent human review covering editorial,
+  technical, visual and rights checks for the new revision, PDF hash and
+  release notes hash. Prior approval cannot carry over.
+
+Apply the release rules in `docs/PRODUCTION.md`. For a policy question give
+the evidence requirements without inventing a version or creating a package.
+
+## Prepare a candidate
 
 Check that the regular issue has an assigned date, status reviewed and a
 clean identified revision. Issue 000 is permanently a prototype. Do not
 weaken the guard or change issue metadata to make packaging pass.
 
-Follow docs/PRODUCTION.md. Validate the exact public proof and independent
+Validate the exact public proof and independent
 human review evidence including hashes of the PDF and release notes. Never
 make a review record on the reviewer's behalf. Run `python scripts/release.py`
 only for an authorized local candidate. Inspect the file list, checksums,

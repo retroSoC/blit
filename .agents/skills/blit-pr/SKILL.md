@@ -1,12 +1,31 @@
 ---
 name: blit-pr
-description: Review or deliver a Blit PR through verified merge and scoped cleanup.
+description: Assess merge readiness, summarize current changes or deliver a Blit PR through verified merge and scoped cleanup.
 ---
 
 # Deliver one task
 
-Check Git state, scope, diff and PR template. Review only means no writes.
 Use local `gh` only for GitHub. Never bypass rules or publish.
+
+## Assess a proposed change
+
+A merge question is a read-only assessment, including when it asks what
+evidence to provide. Use `.github/pull_request_template.md` and apply it to
+the current checkout. A clean working tree can still contain unmerged commits.
+
+- Identify the branch, intended base and actual head with `git branch -vv`
+  and `git rev-parse origin/main HEAD` for a main-bound change. Use the
+  known target if different. Report missing refs instead of guessing.
+- Inspect `git diff --stat origin/main...HEAD` and the relevant diff. Summarize
+  changed paths and scope separately from staged or uncommitted work.
+- Match available PR, CI and review records to those revisions. Distinguish
+  what passed from missing, outdated or unrun checks. Label simulated
+  evidence. State what still blocks merging. Do not infer a pass from silence.
+
+Use a generic checklist alone only for an explicitly generic request.
+Review or advice grants no permission to modify Git or GitHub.
+
+## Deliver an authorized change
 
 Set `BLIT_TASK_BRANCH` to the exact `dev/<task>` for each task Git process.
 Before checkout or fetch run `python scripts/git_policy.py check-hooks`.

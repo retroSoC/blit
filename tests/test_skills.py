@@ -40,6 +40,10 @@ class SkillContracts(unittest.TestCase):
     def test_discovery_and_cases(self):
         cases = json.loads((ROOT / "tests/skill_cases.json").read_text(encoding="utf-8"))
         paths = list((ROOT / ".agents/skills").glob("*/SKILL.md"))
+        # Compare strings so a case-insensitive checkout catches broken Linux paths too.
+        references = {p.relative_to(ROOT).as_posix()
+                      for folder in ("scripts", "docs", ".github")
+                      for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".md")}
         self.assertEqual({s.parent.name for s in paths}, set(cases))
         self.assertTrue(paths)
         for path in paths:
@@ -55,5 +59,5 @@ class SkillContracts(unittest.TestCase):
                 self.assertNotIn(name, cases[name][1][0])
                 for prompt, result in cases[name]:
                     self.assertTrue(prompt.strip() and result.strip())
-                for command in re.findall(r"python (scripts/[\w-]+\.py)", data):
-                    self.assertTrue((ROOT / command).is_file(), command)
+                for ref in re.findall(r"(?:scripts|docs|\.github)/[\w./-]+\.(?:py|md)\b", data):
+                    self.assertIn(ref, references, ref)
