@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Use a disposable checkout for all fault injection, never the working issue."""
+from functools import partial
 import json
 import os
 from pathlib import Path
@@ -137,25 +138,30 @@ class Integration(unittest.TestCase):
             (self.repo / path).write_bytes(original)
 
     def test_count_and_stale_previews(self):
-        self.run_tool()
+        # The oversized draft itself supplies the stale preview for the strict rebuild.
+        folder = "build/000/stale-previews"
+        run = partial(self.run_tool, "--out-dir", folder)
+        out = self.repo / folder
+        extra = out / "pages/page-168.png"
         path = Path("issues/000/main.typ")
         original = (self.repo / path).read_bytes()
         try:
             # Extra page in an isolated test copy, all required inputs retained.
             with (self.repo / path).open("a", encoding="utf-8") as f:
                 f.write("\n#pagebreak()\nExtra test page\n")
-            self.assertIn("rendered 168", self.run_tool(code=1)["message"])
-            self.assertTrue(self.run_tool("--draft")["warnings"])
-            self.assertIn("strict proof", self.run_tool(tool="verify", code=1)["message"])
+            self.assertIn("rendered 168", run(code=1)["message"])
+            self.assertFalse((out / "build-info.json").exists())
+            self.assertTrue(run("--draft")["warnings"])
+            self.assertTrue(extra.is_file())
+            self.assertIn("strict proof", run(tool="verify", code=1)["message"])
         finally:
             (self.repo / path).write_bytes(original)
-        self.run_tool()
-        self.assertEqual(self.run_tool(tool="verify")["pages"], 167)
-        out = self.repo / "build/000"
-        self.assertFalse((out / "pages/page-168.png").exists())
+        run()
+        self.assertEqual(run(tool="verify")["pages"], 167)
+        self.assertFalse(extra.exists())
         self.assertTrue((out / "spreads/166-167.png").exists())
         (out / "pages/page-001.png").write_bytes(b"damaged")
-        self.assertIn("Output changed", self.run_tool(tool="verify", code=1)["message"])
+        self.assertIn("Output changed", run(tool="verify", code=1)["message"])
 
     def test_extracted_but_oversize_listing_blocks_packaging(self):
         path = Path("examples/blink/blink.v")
