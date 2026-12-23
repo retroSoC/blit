@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Compare two public renderings with fixed review-only clock and revision."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import as_completed, ThreadPoolExecutor
 from contextlib import chdir
 import io
 import json
@@ -10,6 +10,8 @@ import shutil
 import stat
 import subprocess
 from tempfile import TemporaryDirectory
+from threading import Event
+from time import monotonic
 import uuid
 import zipfile
 
@@ -18,6 +20,13 @@ from common import (ROOT, check_issue, cli, compiler, confined, digest, fonts, g
 from fetch_assets import fetch
 from pdfcheck import inspect_pdf
 from structure import reconcile, records, require
+
+
+# A full issue can take over two minutes on a busy runner. Bound a stalled
+# converter separately from one which is still producing new pages.
+RASTER_IDLE_SECONDS = 120
+RASTER_LIMIT_SECONDS = 360
+RASTER_POLL_SECONDS = 5
 
 
 def extract_base(revision, folder):
@@ -50,28 +59,70 @@ def prepare_pdf(root, binary, version, issue, dest, label, epoch, *, historical=
                  for name in json.loads(proc.stdout)["inputs"]}
         reconcile(issue, required, paths)
         shutil.copyfile(candidate, proof)
-    return proof, inspect_pdf(proof), [f["sha256"] for f in manifest]
+    return proof, [f["sha256"] for f in manifest]
 
 
-def rasterize(raster, prepared):
-    proof, doc, font_hashes = prepared
+def convert_pages(raster, proof, stop):
+    """Watch a single Poppler process in its own fresh output directory."""
     dest = proof.parent
-    subprocess.run([raster, "-r", "120", "-png", str(proof), str(dest / "page")],
-                   cwd=dest, check=True, capture_output=True, timeout=120)
-    pictures = sorted(dest.glob("page-*.png"), key=lambda p: int(p.stem[5:]))
-    require(len(pictures) == len(doc["pages"]) > 0, "PDF and raster counts disagree")
+    cmd = [raster, "-r", "120", "-png", str(proof), str(dest / "page")]
+    started = progress = monotonic()
+    seen = 0
+    with subprocess.Popen(cmd, cwd=dest, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) as proc:
+        try:
+            while True:
+                try:
+                    _, err = proc.communicate(timeout=RASTER_POLL_SECONDS)
+                    break
+                except subprocess.TimeoutExpired:
+                    require(not stop.is_set(), "Comparison cancelled")
+                    now = monotonic()
+                    # Track new files, not writes to a single unfinished page.
+                    count = sum(1 for _ in dest.glob("page-*.png"))
+                    if count > seen:
+                        seen, progress = count, now
+                    require(now - started < RASTER_LIMIT_SECONDS,
+                            f"Poppler exceeded {RASTER_LIMIT_SECONDS}s on {dest.name} ({seen} page files)")
+                    require(now - progress < RASTER_IDLE_SECONDS,
+                            f"Poppler stalled on {dest.name} at {seen} page files for {RASTER_IDLE_SECONDS}s")
+            if proc.returncode:
+                raise subprocess.CalledProcessError(proc.returncode, cmd, stderr=err)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.communicate()
+
+
+def checked_side(prepared, doc):
+    proof, font_hashes = prepared
+    pictures = sorted(proof.parent.glob("page-*.png"), key=lambda p: int(p.stem[5:]))
+    count = len(doc["pages"])
+    require(len(pictures) == count > 0, "PDF and raster counts disagree")
+    require(all(int(path.stem[5:]) == number for number, path in enumerate(pictures, 1)),
+            "Raster pages are missing or out of sequence")
     return doc, pictures, font_hashes
 
 
 def rasterize_pair(raster, base, candidate, jobs):
-    # Compile serially before starting workers. Typst uses substantial memory
-    # and prepare_pdf changes the process-wide working directory.
+    # Keep both compilations serial and finish all chdir calls before spawning
+    # workers. Read PDF structure one side at a time while Poppler renders.
+    sides = (base, candidate)
+    stop = Event()
     if jobs == 1:
-        return rasterize(raster, base), rasterize(raster, candidate)
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        prior = pool.submit(rasterize, raster, base)
-        current = pool.submit(rasterize, raster, candidate)
-        return prior.result(), current.result()
+        docs = []
+        for proof, _ in sides:
+            docs.append(inspect_pdf(proof))
+            convert_pages(raster, proof, stop)
+    else:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            try:
+                workers = [pool.submit(convert_pages, raster, proof, stop) for proof, _ in sides]
+                docs = [inspect_pdf(proof) for proof, _ in sides]
+                for worker in as_completed(workers):
+                    worker.result()
+            finally:
+                stop.set()
+    return tuple(checked_side(side, doc) for side, doc in zip(sides, docs))
 
 
 def pixel_diff(before, after, dest, page):
