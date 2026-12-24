@@ -11,6 +11,7 @@ from common import cli, confined, parser
 from metrics import collect, COUNTERS, delivery_log, delivery_sample, instant, USAGE
 from publish import writer
 from structure import require
+from task_profile import measure, profile_log
 
 
 def append(path, prior, row):
@@ -46,6 +47,27 @@ def record(args):
         progress = collect([*rows, row])[row["kind"]]
         append(path, prior, row)
     return dict(message=f"Recorded {row['task_id']} in {path}", output=str(path), progress=progress)
+
+
+def attach(args):
+    """Attach a settled local measurement after completion, even when counters arrive late."""
+    path = confined(args.log, "build/000")
+    require(path.suffix == ".jsonl", "Use a local .jsonl log under build/000")
+    profile = json.loads(confined(args.profile, "build/000").read_text(encoding="utf-8-sig"))
+    target = profile_log(path)
+    with writer(target.parent):
+        rows = (json.loads(s) for s in delivery_log(path).read_text(encoding="utf-8").splitlines() if s.strip())
+        matches = [row for row in rows if row["task_id"] == args.task_id]
+        require(len(matches) == 1, "Expected one completed delivery")
+        sample = measure(profile, matches[0])
+        prior = target.read_text(encoding="utf-8") if target.exists() else ""
+        for line in prior.splitlines():
+            old = json.loads(line)
+            if old["task_id"] == args.task_id:
+                require(old == profile, "Conflicting task profile")
+                return dict(message="Profile already recorded", sample=sample)
+        append(target, prior, profile)
+    return dict(message=f"Recorded local measurements in {target}", sample=sample)
 
 
 def api(endpoint):
@@ -122,6 +144,7 @@ if __name__ == "__main__":
     action.add_argument("--first-pass", choices=("yes", "no"), help="Record a prepared patch as before")
     action.add_argument("--audit", type=int, metavar="PR", help="Check first CI evidence without writes")
     action.add_argument("--complete", type=int, metavar="PR", help="Join a merged PR to the recorded task")
+    action.add_argument("--profile", type=Path, help="Attach a local measurement file to a completed delivery")
     for field in ("kind", "started", "ready", "evidence"):
         p.add_argument("--" + field)
     p.add_argument("--interventions", type=int)
@@ -145,7 +168,7 @@ if __name__ == "__main__":
             if any((args.kind, args.started, args.ready, args.evidence, args.interventions is not None,
                     *(getattr(args, field) for field in COUNTERS))):
                 p.error("Use --first-pass to record the initial observation separately")
-            return delivery(args)
+            return attach(args) if args.profile else delivery(args)
         if not all((args.kind, args.started, args.ready, args.evidence)) or args.interventions is None:
             p.error("Provide kind, started, ready, evidence and interventions")
         return record(args)

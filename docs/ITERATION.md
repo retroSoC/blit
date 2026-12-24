@@ -40,6 +40,49 @@ Suggested targets after establishing a baseline are 30% lower median time,
 Investigate any unauthorized merge, privacy leak, unexpected change under
 an equivalence claim or obsolete task branch immediately.
 
+### Measure one delivery
+
+Keep the original observation and its `--complete` row immutable. For new
+measurements, omit token flags at completion. When counters settle, run
+`python scripts/record_task.py --task-id "$ID" --profile "$FILE" --json`
+once. This offline step joins by task and PR head, rejects conflicting
+replays and writes a separate local `tasks.profiles.jsonl`. Use only aggregate
+counters from the client. Never read chat histories or store raw diagnostics.
+
+Example input under `build/000/` (synthetic, replace the ID, SHA and times).
+
+```json
+{
+  "task_id": "example",
+  "head": "0123456789abcdef0123456789abcdef01234567",
+  "toolchain": "typst-0.15.1+python-3.13",
+  "rounds": 0,
+  "phases": [["tests", "2026-01-01T10:01Z", "2026-01-01T10:03Z"]],
+  "usage": {"source": "desktop", "scope": "unknown", "reason": "client-unavailable"}
+}
+```
+
+Use a stable toolchain label and the number of full behavioral rounds.
+Record observed intervals for `development`, `targeted`, `tests`, `proof`,
+`evaluation`, `preparation` and `review`. Include retries. The log summary
+reports their union, also clipped at PR creation, and groups measured tasks
+by toolchain and rounds within each delivery group. Gaps stay unmeasured.
+
+Each token component contains nonnegative integer `input_tokens`,
+`cached_input_tokens` (included in input) and `output_tokens`. Use an
+alphanumeric source label. Choose one scope per task.
+
+- `inclusive` requires `task` covering all work. An optional `evaluation`
+  subset is displayed separately and never added.
+- `separate` requires mutually exclusive `primary`, `children` (other work)
+  and `evaluation` components. Use explicit zeros only for known zero usage.
+- `unknown` requires a reason of `client-unavailable`, `unattributed` or
+  `partial`. An optional known `evaluation` subset never fills task totals.
+
+Check total token coverage with the log summary. Target eight observations
+per ten comparable tasks. Report bytes and query counts separately where
+available. Defer savings claims when attribution is missing.
+
 ### Verified patch deliveries
 
 Use the existing kind `verified-patch-delivery` for a prepared change.

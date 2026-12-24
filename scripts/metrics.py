@@ -9,6 +9,7 @@ from statistics import mean, median
 
 from common import cli, confined, parser
 from structure import require
+from task_profile import measure, profile_log
 
 
 COUNTERS = ("unauthorized_merges", "private_leaks", "unexpected_diffs", "stale_branches")
@@ -60,18 +61,34 @@ def delivery_sample(task, entry):
                 first_pass=task["first_pass"], interventions=task["interventions"], **usage)
 
 
-def deliveries(rows, entries):
+def deliveries(rows, entries, profiles=()):
     tasks = {row["task_id"]: row for row in rows if "task_id" in row}
+    pending = {}
+    for profile in profiles:
+        require(profile["task_id"] not in pending, "Duplicate task profile")
+        pending[profile["task_id"]] = profile
     groups = defaultdict(list)
+    workloads = defaultdict(lambda: defaultdict(list))
     for item in sorted(entries, key=lambda e: instant(e["merged"])):
         task = tasks.pop(item["task_id"], None)
         require(task is not None, "Duplicate delivery or missing task")
         group = (task["kind"], item["category"], item["schema_version"], item["pages"])
-        groups[group].append(delivery_sample(task, item))
+        sample = delivery_sample(task, item)
+        profile = pending.pop(item["task_id"], None)
+        if profile:
+            sample.update(measure(profile, item))
+            key = profile["toolchain"], profile["rounds"]
+            workloads[group][key].append(sample)
+        groups[group].append(sample)
+    require(not pending, "Unmatched task profile")
     output = []
     for (kind, category, version, pages), samples in groups.items():
         stats = dict(kind=kind, category=category, schema_version=version, pages=pages,
                      total=delivery_summary(samples), change=None)
+        key = kind, category, version, pages
+        if key in workloads:
+            stats["workloads"] = [dict(toolchain=tools, rounds=count, total=delivery_summary(group))
+                                  for (tools, count), group in sorted(workloads[key].items())]
         if len(samples) >= 20:
             stats.update(baseline=delivery_summary(samples[:10]), latest=delivery_summary(samples[-10:]))
             stats["change"] = reductions(stats["baseline"], stats["latest"])
@@ -83,8 +100,8 @@ def delivery_summary(samples):
     result = dict(tasks=len(samples), median_minutes=median(s["minutes"] for s in samples),
                   first_pass=mean(s["first_pass"] for s in samples),
                   mean_interventions=mean(s["interventions"] for s in samples))
-    phases = [k for k in samples[0] if k.endswith("_seconds")]
-    for key in (*phases, *USAGE, "total_tokens"):
+    fields = {k for sample in samples for k in sample if k.endswith(("_seconds", "_tokens"))}
+    for key in sorted(fields.union(USAGE, {"total_tokens"})):
         values = [s[key] for s in samples if key in s]
         result[key] = dict(observed=len(values), median=median(values) if values else None)
     return result
@@ -167,7 +184,10 @@ def main(args):
             extra = delivery_log(args.log)
             if extra.is_file():
                 lines = extra.read_text(encoding="utf-8").splitlines()
-                result["deliveries"] = deliveries(rows, (json.loads(s) for s in lines if s.strip()))
+                profiles = profile_log(args.log)
+                extra_lines = profiles.read_text(encoding="utf-8").splitlines() if profiles.exists() else []
+                result["deliveries"] = deliveries(rows, (json.loads(s) for s in lines if s.strip()),
+                                                   (json.loads(s) for s in extra_lines if s.strip()))
     if args.evals:
         scores = json.loads(args.evals.read_text(encoding="utf-8"))
         skills = json.loads(Path("tests/skill_cases.json").read_text(encoding="utf-8"))
