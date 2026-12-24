@@ -83,6 +83,25 @@ def milestone(run, pr):
                 created=run["created_at"], completed=run["updated_at"], conclusion=run["conclusion"])
 
 
+def confirmed_completion(first, current, pr):
+    """An attempt's updated_at can lag its run. Require independent completion evidence."""
+    require(first["conclusion"] == "success" and first["head"] == pr["head"]["sha"]
+            and dict(first, completed=current["completed"]) == current
+            and instant(current["completed"]) < instant(first["completed"]),
+            "Conflicting CI run or attempt")
+    data = api(f"actions/runs/{first['run']}/attempts/{first['attempt']}/jobs")
+    jobs = data["jobs"]
+    require(data["total_count"] == len(jobs) == 2
+            and {job["name"] for job in jobs} == {"blit/equivalence", "blit/verify"}
+            and all(job["run_id"] == first["run"] and job["run_attempt"] == first["attempt"]
+                    and job["head_sha"] == first["head"] and job["status"] == "completed"
+                    and job["conclusion"] == "success" and job["completed_at"]
+                    and instant(job["completed_at"]) >= instant(first["created"]) for job in jobs)
+            and max(instant(job["completed_at"]) for job in jobs) == instant(current["completed"]),
+            "Job completion does not confirm the workflow time")
+    return current
+
+
 def delivery(args):
     if args.complete is not None:
         require(all((args.accepted, args.finished, args.pages, args.category, args.verification,
@@ -105,10 +124,13 @@ def delivery(args):
     run, attempt = match[1], match[2] or "1"
     first = milestone(api(f"actions/runs/{run}/attempts/{attempt}"), pr)
     require(first["run"] == int(run) and first["attempt"] == int(attempt)
-            and instant(pr["created_at"]) <= instant(first["created"]) <= instant(first["completed"])
-            <= instant(task["ready"]), "First CI timestamps or identity do not match")
+            and instant(pr["created_at"]) <= instant(first["created"]) <= instant(first["completed"]),
+            "First CI timestamps or identity do not match")
     require(first["conclusion"] in ("success", "failure", "timed_out")
             and (first["conclusion"] == "success") == task["first_pass"], "First CI outcome mismatch")
+    if instant(first["completed"]) > instant(task["ready"]) and first["conclusion"] == "success":
+        first = confirmed_completion(first, milestone(api(f"actions/runs/{run}"), pr), pr)
+    require(instant(first["completed"]) <= instant(task["ready"]), "First CI result after observation")
     if args.audit:
         return dict(message=f"Verified first CI evidence for {args.task_id}", first=first)
     require(pr["merged_at"], "Wait for merge before completing a delivery")
@@ -116,6 +138,9 @@ def delivery(args):
     require(re.fullmatch("[0-9a-f]{40}", head), "Missing PR head")
     runs = api(f"actions/workflows/build.yml/runs?event=pull_request&head_sha={head}&per_page=1")
     final = milestone(runs["workflow_runs"][0], pr)
+    if (first["run"], first["attempt"]) == (final["run"], final["attempt"]) and (
+            instant(first["completed"]) > instant(final["completed"])):
+        first = confirmed_completion(first, final, pr)
     require(instant(args.finished) <= datetime.now(timezone.utc), "Completion is in the future")
     require(re.fullmatch("[a-z][a-z0-9-]*", args.category), "Use a short lowercase category")
     entry = dict(schema_version=1, task_id=args.task_id, category=args.category, pages=args.pages,
