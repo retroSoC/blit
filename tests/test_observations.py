@@ -10,7 +10,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from metrics import collect, COUNTERS, deliveries, delivery_log, main as summarize, USAGE
-from record_task import delivery, record
+from record_task import attach, delivery, record
+from task_profile import profile_log
 
 
 class Observations(unittest.TestCase):
@@ -122,6 +123,87 @@ class Deliveries(unittest.TestCase):
                     delivery(self.args)
         self.assertFalse(self.extra.exists())
         self.assertEqual(self.original, self.args.log.read_bytes())
+
+    def profile(self, **changes):
+        return dict(dict(task_id="one", head="b"*40, toolchain="python-3.13", rounds=1,
+                         phases=[["tests", "2024-04-01T10:10:00Z", "2024-04-01T10:20:00Z"],
+                                 ["evaluation", "2024-04-01T12:15:00+02:00", "2024-04-01T10:25:00Z"],
+                                 ["tests", "2024-04-01T10:19:00Z", "2024-04-01T10:22:00Z"],
+                                 ["tests", "2024-04-01T10:28:00Z", "2024-04-01T10:29:00Z"]],
+                         usage=dict(scope="unknown", source="desktop", reason="client-unavailable",
+                                    evaluation=dict(input_tokens=55, cached_input_tokens=40, output_tokens=3))),
+                    **changes)
+
+    def test_late_profile_preserves_history_and_overlap(self):
+        delivery(self.args)
+        original = self.extra.read_bytes()
+        args = self.args
+        args.profile = Path("build/000/late.json")
+        args.profile.write_text(json.dumps(self.profile()))
+        self.assertNotIn("workloads", summarize(SimpleNamespace(log=args.log, evals=None))["deliveries"][0])
+        sample = attach(args)["sample"]
+        self.assertEqual(sample["phase_tests_seconds"], 780)
+        self.assertEqual(sample["measured_seconds"], 960)
+        self.assertEqual(sample["measured_pre_pr_seconds"], 660)
+        self.assertEqual(attach(args)["sample"], sample)
+        report, = summarize(SimpleNamespace(log=args.log, evals=None))["deliveries"]
+        self.assertEqual(report["workloads"][0]["rounds"], 1)
+        self.assertEqual(report["total"]["total_tokens"]["observed"], 0)
+        self.assertEqual(report["total"]["evaluation_input_tokens"]["median"], 55)
+        self.assertEqual(self.extra.read_bytes(), original)
+        self.assertEqual(args.log.read_bytes(), self.original)
+        args.profile.write_text(json.dumps(self.profile(rounds=2)))
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            attach(args)
+
+    def test_scopes_and_cached_input(self):
+        delivery(self.args)
+        task, item = json.loads(self.original), json.loads(self.extra.read_bytes())
+        values = lambda x: dict(input_tokens=x, cached_input_tokens=x//2, output_tokens=x//4)
+        for usage in [dict(scope="inclusive", source="client", task=values(40), evaluation=values(8)),
+                      dict(scope="separate", source="client", primary=values(20),
+                           children=values(12), evaluation=values(8))]:
+            report, = deliveries([task], [item], [self.profile(usage=usage)])
+            self.assertEqual(report["total"]["total_tokens"]["median"], 50)
+            self.assertEqual(report["total"]["uncached_input_tokens"]["median"], 20)
+            self.assertEqual(report["total"]["evaluation_input_tokens"]["median"], 8)
+
+    def test_invalid_profiles_do_not_append(self):
+        delivery(self.args)
+        args = self.args
+        args.profile = Path("build/000/profile.json")
+        m = self.profile()
+        counts = m["usage"]["evaluation"]
+        usage = dict(source="test", scope="inclusive", task=counts)
+        for data in [dict(m, task_id="other"), dict(m, head="a"*40), dict(m, raw="exclude"),
+                     dict(m, rounds=-1), dict(m, phases=[m["phases"][0]]),
+                     dict(m, phases=[["evaluation", "2024-04-01T09:00Z", "2024-04-01T10:20Z"]]),
+                     dict(m, usage=dict(usage, task=dict(counts, output_tokens=True))),
+                     dict(m, usage=dict(usage, task=dict(counts, cached_input_tokens=56))),
+                     dict(m, usage=dict(usage, evaluation=dict(counts, cached_input_tokens=10))),
+                     dict(m, usage=dict(usage, primary=counts)),
+                     dict(m, usage=dict(scope="separate", source="test", primary=counts)),
+                     dict(m, usage=dict(scope="unknown", source="test"))]:
+            args.profile.write_text(json.dumps(data))
+            with self.subTest(case=data), self.assertRaises(ValueError):
+                attach(args)
+            self.assertFalse(profile_log(args.log).exists())
+
+    def test_workload_groups_and_legacy_conflicts(self):
+        delivery(self.args)
+        task, item = json.loads(self.original), json.loads(self.extra.read_bytes())
+        m = self.profile()
+        for profiles in [[m, m], [dict(m, task_id="other")]]:
+            with self.assertRaises(ValueError):
+                deliveries([task], [item], profiles)
+        with self.assertRaises(ValueError):
+            deliveries([task], [dict(item, usage=dict(input_tokens=1))], [m])
+        ids = ["old", "one", "two", "three"]
+        group, = deliveries([dict(task, task_id=i) for i in ids], [dict(item, task_id=i) for i in ids],
+                            [m, dict(m, task_id="two", rounds=2), dict(m, task_id="three", toolchain="alt")])
+        self.assertEqual(len(group["workloads"]), 3)
+        self.assertEqual(group["total"]["phase_tests_seconds"]["observed"], 3)
+        self.assertEqual(group["total"]["tasks"], 4)
 
     def test_audit_and_comparable_groups(self):
         self.args.audit, self.args.complete = 7, None
