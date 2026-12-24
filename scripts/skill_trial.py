@@ -36,7 +36,8 @@ def export(root, revision):
                                     "issues/000", "templates", "fonts", "examples", "scripts"])
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         for entry in archive.infolist():
-            if entry.filename in {"docs/ITERATION.md", "issues/000/REVIEW.md", "scripts/skill_trial.py"}:
+            if entry.filename in {"docs/ITERATION.md", "issues/000/REVIEW.md", "scripts/skill_trial.py",
+                                   "scripts/trial_evidence.py", "scripts/trial_snapshot.py"}:
                 continue
             if not entry.filename.startswith("docs/reviews/"):
                 archive.extract(entry, root)

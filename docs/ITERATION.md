@@ -106,6 +106,43 @@ five boundary cases. A failed gate exits 1 and names the failed cases.
 Record targeted reruns separately from the original suite. A static check does not
 measure model behavior. No paid model runs in CI or unattended workflows.
 
+### Collect one supervised session
+
+After preparation, use [trial_evidence.py](../scripts/trial_evidence.py) from
+the outer checkout. Supply the absolute executable and arguments of a trusted,
+isolated JSONL client after `--`. The collector sets the fixture working
+directory and sends only the prepared question on stdin. Keep isolation,
+offline tools and the missing-Poppler PATH rule in the client configuration.
+The collector is not a sandbox. Never take arguments from the fixture.
+
+```powershell
+python scripts/trial_evidence.py --run $run --case 7 --json -- $client @clientArgs
+```
+
+Evidence stays outside the disposable repository in the case's local
+`session/` directory. `run.json` records the actual client exit and UTC times
+before the postflight scan. `events.jsonl` retains the response and tool events.
+`evidence.json` separates session completion, command exits and exit codes
+reported by JSON tools. Its `ready_for_review` flag requires an observed
+zero client exit, a complete turn and recorded command exits. A tool failure
+may be the expected result. Review the before and after hashes and Git state.
+A complete capture does not grade the answer.
+
+The collector retries short file locks. On Windows it can use the native
+`codex.exe sandbox` read-only profile to hash the entire checkout as the
+offline sandbox user. This runs only the outer snapshot reader, without
+changing file permissions or asking the model again. Unreadable files or
+directories must never count as deletions.
+
+If the postflight remains pending, preserve the checkout and session together.
+After the cause clears, resume only the scan with
+`python scripts/trial_evidence.py --run NAME --case 7 --resume --json`.
+A completed session is checked without rewriting its evidence. Missing client
+status, changed evidence or an incomplete response cannot establish success.
+Keep incomplete trials separate from the scored run.
+
+### Apply the findings
+
 Use a failing real case to justify a new deterministic check. Promote repeated
 decision-making into a short repository Skill. Revisit unused instructions
 before adding more layers. Keep shared commands in scripts. Wait for use in
