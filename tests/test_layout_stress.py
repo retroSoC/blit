@@ -4,10 +4,11 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from common import compiler
+from common import compiler, digest
 from layout_stress import analyze, check_details, expand, perturb, RATIOS, run_case
 from pdfcheck import LISTING_MM, check_navigation, inspect_pdf, listing_widths
 
@@ -71,9 +72,18 @@ class ReflowTests(unittest.TestCase):
     def test_bad_printed_numbers_with_correct_link_targets(self):
         with TemporaryDirectory() as tmp:
             dest = Path(tmp) / "control"
-            run_case("baseline", dest, compiler()[0])
+            # Use the actual inspection from run_case only for an identical copy.
+            inspected = {}
+
+            def inspect(path):
+                doc = inspect_pdf(path)
+                inspected[digest(path)] = doc["pages"]
+                return doc
+
+            with patch("layout_stress.inspect_pdf", side_effect=inspect):
+                run_case("baseline", dest, compiler()[0])
             issue = json.loads((ROOT / "issues/000/issue.json").read_text(encoding="utf-8"))
-            pages = inspect_pdf(dest / "blit-000.pdf")["pages"]
+            pages = inspected[digest(dest / "blit-000.pdf")]
             check_navigation(issue, pages)
             link = next(x for x in pages[25]["links"] if "page" in x)
             link["page"] = 26

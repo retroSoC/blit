@@ -58,11 +58,14 @@ def check_images(out, pages):
         seen.add(fingerprint)
         if i == 1 or i == len(pages) and i % 2 == 0:
             continue
-        left = i - i % 2
-        with Image.open(out / f"spreads/{left:02}-{left+1:02}.png") as spread:
-            x = w * (i % 2)
-            require(spread.size == (2 * w, h) and ImageChops.difference(
-                image, spread.crop((x, 0, x + w, h)).convert("RGB")).getbbox() is None,
+        if i % 2 == 0:
+            with Image.open(out / f"spreads/{i:02}-{i+1:02}.png") as spread:
+                require(spread.size == (2 * w, h), f"Incorrect spread for page {i}")
+                expected = spread.crop((0, 0, w, h)).convert("RGB")
+                right = spread.crop((w, 0, 2 * w, h)).convert("RGB")
+        else:
+            expected = right
+        require(image.size == expected.size and ImageChops.difference(image, expected).getbbox() is None,
                 f"Incorrect spread for page {i}")
     with Image.open(out / "overview.png") as overview:
         overview.verify()

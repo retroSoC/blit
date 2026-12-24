@@ -184,6 +184,8 @@ class Integration(unittest.TestCase):
 
         import pypdf
         pdf = pypdf.PdfReader(self.repo / "build/000/isolated/blit-000.pdf")
+        # Every page is checked below. Extract this immutable proof once per test.
+        texts = [page.extract_text() for page in pdf.pages]
         root = self.repo / "issues/000"
         assets = json.loads((root / "credits.json").read_text(encoding="utf-8"))["assets"]
         records = {a["id"]: a for a in assets}
@@ -193,7 +195,7 @@ class Integration(unittest.TestCase):
         inputs = build["inputs"]
         revision = next(arg.removeprefix("revision=") for arg in build["commands"][0]["argv"]
                         if arg.startswith("revision="))
-        self.assertIn(f"Source / {revision}", " ".join(pdf.pages[-3].extract_text().split()))
+        self.assertIn(f"Source / {revision}", " ".join(texts[-3].split()))
         team = ["team-shuttle", "team-student", "team-collaboration", "team-compiler"]
         articles = json.loads((root / "issue.json").read_text(encoding="utf-8"))["articles"]
         groups = next(row for row in articles if row["id"] == "ecos-team")["collections"]
@@ -204,7 +206,7 @@ class Integration(unittest.TestCase):
         self.assertIn(records["robot-outline"]["path"], inputs)
         self.assertEqual({p for p in inputs if "/assets/cover/first-party/" in p},
                          {records[k]["path"] for k in cover})
-        text = pdf.pages[0].extract_text()
+        text = texts[0]
         self.assertNotIn("Prototype 0", text)
         self.assertIn("OPEN SILICON MONTHLY INAUGURAL ISSUE · SPECIAL EDITION ISSUE 000",
                       " ".join(text.split()))
@@ -223,43 +225,43 @@ class Integration(unittest.TestCase):
                          [records["ecos-chip-layout"]["source_url"]])
         self.assertIn(records["robot-outline"]["reference_url"],
                       [a.get_object().get("/A", {}).get("/URI") for a in pdf.pages[-2]["/Annots"]])
-        self.assertIn("Robot line art by Blit", pdf.pages[-2].extract_text())
+        self.assertIn("Robot line art by Blit", texts[-2])
         self.assertIn("All rights reserved. Used with permission.",
-                      " ".join(pdf.pages[-2].extract_text().split()))
+                      " ".join(texts[-2].split()))
         directory = pdf.pages[5]
         roster = json.loads((root / "people.json").read_text(encoding="utf-8"))
         names = [p["name"] for p in roster["editors"] + roster["contributors"]]
-        printed = directory.extract_text().splitlines()
+        printed = texts[5].splitlines()
         self.assertEqual([word for word in printed if word in names], names)
         self.assertIn("Sample contributor profiles for layout review only.", printed)
-        self.assertIn("06–07", pdf.pages[1].extract_text())
-        self.assertIn("WRITE FOR BLIT", " ".join(pdf.pages[6].extract_text().split()))
+        self.assertIn("06–07", texts[1])
+        self.assertIn("WRITE FOR BLIT", " ".join(texts[6].split()))
         urls = [a.get_object()["/A"]["/URI"] for a in directory["/Annots"] if "/A" in a.get_object()]
         self.assertEqual(urls, [records["editor-yuchi"]["source_url"]] * 3)
-        self.assertIn(records["editor-yuchi"]["credit_text"], directory.extract_text())
+        self.assertIn(records["editor-yuchi"]["credit_text"], texts[5])
         portraits = [o.get_object() for o in directory["/Resources"]["/XObject"].values()
                      if o.get_object()["/Subtype"] == "/Image"]
         self.assertEqual(len(portraits), 1)
         self.assertEqual(portraits[0]["/Filter"], "/DCTDecode")
         self.assertEqual(portraits[0].get_data(), (self.repo / records["editor-yuchi"]["path"]).read_bytes())
-        self.assertIn("We founded Blit", pdf.pages[7].extract_text())
+        self.assertIn("We founded Blit", texts[7])
         for n, initials in ((6, "YM"), (6, "HL"), (42, "YM"), (119, "HL"), (129, "HL")):
-            self.assertIn(initials, pdf.pages[n-1].extract_text().split())
+            self.assertIn(initials, texts[n-1].split())
         for n in (42, 43):
-            self.assertIn("By Yuyang Miao", pdf.pages[n-1].extract_text())
+            self.assertIn("By Yuyang Miao", texts[n-1])
         for n in (34, 44, 83, 87, 95, 103, 111):
             page = pdf.pages[n-1]
             photos = [x.get_object() for x in page["/Resources"]["/XObject"].values()
                       if x.get_object().get("/Filter") == "/DCTDecode" and x.get_object().get("/Width") == 460]
             self.assertEqual(len(photos), 1)
             self.assertEqual(photos[0].get_data(), portraits[0].get_data())
-        self.assertIn("External collaboration", pdf.pages[8].extract_text())
-        self.assertIn("ECOS Team founded Blit", " ".join(pdf.pages[-3].extract_text().split()))
-        self.assertNotIn("local preview", pdf.pages[-3].extract_text().lower())
-        self.assertNotIn("Shuttle data", pdf.pages[7].extract_text())
-        self.assertIn("08–25", pdf.pages[1].extract_text())
-        self.assertIn("THE CHIP WALL", " ".join(pdf.pages[9].extract_text().split()))
-        self.assertIn("FROM DESIGN TO SILICON", " ".join(pdf.pages[10].extract_text().split()))
+        self.assertIn("External collaboration", texts[8])
+        self.assertIn("ECOS Team founded Blit", " ".join(texts[-3].split()))
+        self.assertNotIn("local preview", texts[-3].lower())
+        self.assertNotIn("Shuttle data", texts[7])
+        self.assertIn("08–25", texts[1])
+        self.assertIn("THE CHIP WALL", " ".join(texts[9].split()))
+        self.assertIn("FROM DESIGN TO SILICON", " ".join(texts[10].split()))
         series = next(a for a in articles if a["id"] == "physical-design")
         city = records[series["hero_art"]]
         self.assertEqual(inputs[city["path"]], city["sha256"])
@@ -269,9 +271,9 @@ class Integration(unittest.TestCase):
             self.assertIn(city["source_url"], links)
             self.assertFalse(any(url and "issue-000-assets-v1.0.6" in url for url in links))
         first = pdf.pages[series["page"]-1]
-        self.assertIn(city["credit_text"], first.extract_text())
+        self.assertIn(city["credit_text"], texts[series["page"]-1])
         self.assertEqual([im.image.size for im in first.images], [(1086, 1448)])
-        self.assertIn("Where would you put the bakery?", pdf.pages[series["page"]].extract_text())
+        self.assertIn("Where would you put the bakery?", texts[series["page"]])
         photo_uses = {1: ["ecos-chip-layout"], 2: ["ecos-chip-layout"],
                       3: ["ecos-board", "ecos-robot"], 4: ["ecos-board", "ecos-pixel-art"],
                       6: ["editor-yuchi"],
@@ -307,7 +309,7 @@ class Integration(unittest.TestCase):
                 self.assertIn(records[name]["source_url"], links, (page, name))
                 if name.startswith("ep-"):
                     self.assertIn(records[name]["license_url"], links, (page, name))
-                    self.assertIn(records[name]["credit_text"], pdf.pages[page-1].extract_text())
+                    self.assertIn(records[name]["credit_text"], texts[page-1])
         from openers_review import handout as opening_pairs
         opening_pdf = self.repo / "openings.pdf"
         full_issue = json.loads((root / "issue.json").read_text(encoding="utf-8"))
@@ -332,7 +334,7 @@ class Integration(unittest.TestCase):
             uri = f'{inventory["repository"]}/blob/{inventory["commit"]}/{figure["source"]}'
             for n in [r1 - 1 + leaf for leaf in figure["leaves"]]:
                 page = pdf.pages[n-1]
-                self.assertIn(f"Fig. {i:02}", page.extract_text())
+                self.assertIn(f"Fig. {i:02}", texts[n-1])
                 self.assertIn(uri, [a.get_object().get("/A", {}).get("/URI") for a in page["/Annots"]])
         from spotlight_review import bookmarks, check_pdk, vector_pages
         avatar = records["editor-yuchi"]
@@ -345,8 +347,8 @@ class Integration(unittest.TestCase):
             vector_pages(pdf, 6, 1, author_photo=avatar)
         check_pdk(pdf, plan, records)
         self.assertEqual(bookmarks(pdf)["Project Spotlight / ICsprout 55nm Open Source PDK"], 42)
-        self.assertNotIn("world", pdf.pages[41].extract_text().lower())
-        self.assertNotIn("retrosoc", pdf.pages[42].extract_text().lower())
+        self.assertNotIn("world", texts[41].lower())
+        self.assertNotIn("retrosoc", texts[42].lower())
         self.assertFalse(any("/Dest" in r.get_object() for r in pdf.pages[42]["/Annots"]))
         self.assertEqual(list(bookmarks(pdf).values()),
                          [2, 4, 6, 7, 8, 10, 12, 26, 28, 32, 34, 42, 44, 50, 62, 68, 76, 78,
@@ -368,8 +370,8 @@ class Integration(unittest.TestCase):
         self.assertEqual(plates["E07"]["used_on"], [8, 11])
         self.assertEqual(plates["S02"]["used_on"], [9, 10])
         self.assertEqual(len(plates), 21)
-        for n, page in enumerate(pdf.pages, 1):
-            words = " ".join(page.extract_text().split())
+        for n, text in enumerate(texts, 1):
+            words = " ".join(text.split())
             expected = n == 135 or 137 <= n <= 162
             self.assertEqual(words.count("Editor Recommendation"), int(expected), n)
             if 137 <= n <= 148:
@@ -378,15 +380,15 @@ class Integration(unittest.TestCase):
                 self.assertIn("No sponsorship or affiliation.", words)
                 if n <= 142 or n in (145, 147):
                     self.assertIn(records[photo_uses[n][-1]]["credit_text"], words)
-        self.assertIn("Ten boards.", pdf.pages[135].extract_text())
-        self.assertIn("ESP32-P4", pdf.pages[144].extract_text())
-        self.assertIn("ESP32-S31", pdf.pages[146].extract_text())
+        self.assertIn("Ten boards.", texts[135])
+        self.assertIn("ESP32-P4", texts[144])
+        self.assertIn("ESP32-S31", texts[146])
         for n in (136, 163, 164):
             page = pdf.pages[n-1]
-            self.assertIn("ESP-Mosaico", page.extract_text())
+            self.assertIn("ESP-Mosaico", texts[n-1])
             links = [r.get_object() for r in page["/Annots"]]
             self.assertIn(161, [pdf.get_page_number(r["/Dest"][0].get_object())+1 for r in links if "/Dest" in r])
-        exercise = " ".join(pdf.pages[161].extract_text().split())
+        exercise = " ".join(texts[161].split())
         for label in ("V1.0", "V1.2", "BMI270", "No hardware test.", "idf.py --preview set-target esp32s31"):
             self.assertIn(label, exercise)
         notices = {Path(name).name: entry[0] for name, entry in pdf.attachments.items()}
