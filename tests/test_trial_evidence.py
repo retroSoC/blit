@@ -113,6 +113,32 @@ class Session(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.start()
 
+    def test_compact_coverage_preserves_failure_warning_and_receipt(self):
+        counters = dict(input_tokens=200, cached_input_tokens=150, output_tokens=17)
+        self.events[-1]["usage"] = dict(counters, reasoning_output_tokens=5)
+        item = self.events[2]["item"]
+        item.update(id="cmd", aggregated_output='{"exit_code":1,"warnings":["inspect"]}\n{"exit_code":0}')
+        self.capture.side_effect = [dict(self.snap, files={"a": "old", "b": "same", "c": "old"}),
+                                    dict(self.snap, files={"a": "new", "b": "same", "d": "new"}, status="M a")]
+        receipt = self.start()
+        report = evidence.summary(self.session, receipt)
+        self.assertEqual(report["changes"], dict(added=1, removed=1, modified=1, git=["status"]))
+        self.assertEqual(report["usage"], counters)
+        self.assertEqual(report["tool_bytes"], len(item["aggregated_output"].encode()))
+        self.assertEqual(report["reported_exits"], [1, 0])
+        self.assertEqual(report["command_exits"], [0])
+        self.assertEqual((report["first_alert"], report["warning_commands"]), ("cmd", 1))
+        self.assertEqual(report["sha256"], digest(report["receipt"]))
+        self.assertEqual(read_json(report["receipt"])["commands"][0]["reported_warnings"], [["inspect"]])
+        self.assertEqual(report, evidence.summary(self.session, self.resume()))
+
+    def test_bad_usage_is_unknown_and_code_is_independent(self):
+        self.events[-1]["usage"] = dict(input_tokens=10, cached_input_tokens=11, output_tokens=1)
+        report = evidence.summary(self.session, self.start(37))
+        self.assertIsNone(report["usage"])
+        self.assertEqual((report["client_exit"], report["exit_code"]), (37, 1))
+        self.assertFalse(report["ready_for_review"])
+
     def test_exit_is_durable_before_postflight_and_never_inferred(self):
         self.capture.side_effect = [self.snap, PermissionError("blocked"), self.snap]
         with self.assertRaises(PermissionError):

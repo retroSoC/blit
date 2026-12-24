@@ -199,7 +199,7 @@ def compare(args):
         root = Path(tmp).resolve()
         extract_base(base, root)
         with chdir(root):
-            fetch(args.issue, cache=ROOT, historical=True)
+            fetch(args.issue, cache=ROOT, historical=True, offline=getattr(args, "offline", False))
         before = prepare_pdf(root, binary, version, args.issue, out / "base", label, epoch, historical=True)
         after = prepare_pdf(ROOT, binary, version, args.issue, out / "candidate", label, epoch)
         prior, current = rasterize_pair(raster, before, after, args.jobs)
@@ -224,6 +224,7 @@ def compare(args):
 if __name__ == "__main__":
     p = parser(__doc__)
     p.add_argument("--base", required=True)
+    p.add_argument("--offline", action="store_true", help="Restore the base only from pinned local inputs")
     p.add_argument("--review", action="store_true",
                    help="Write facing-page overviews and review.json. With --json return compact evidence.")
     p.add_argument("--jobs", type=int, choices=(1, 2), default=2 if (os.cpu_count() or 1) > 1 else 1,
