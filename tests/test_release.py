@@ -48,6 +48,23 @@ class CandidateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "stale"):
                 release.prepare(args)
             write_json("review", review)
+            with patch.object(args, "check_only", True, create=True), patch.dict(data, pages=7):
+                with patch("release.verify", return_value=(data, [])) as verify:
+                    checked = release.prepare(args)
+                    verify.assert_called_once_with("123", out)
+                self.assertEqual(checked["pdf_sha256"], review["pdf_sha256"])
+                self.assertEqual(checked["notes_sha256"], review["notes_sha256"])
+                self.assertEqual(checked["human_authority"], "unverified")
+                self.assertFalse(checked["published"] or checked["packaged"])
+                self.assertNotIn(review["reviewer"], str(checked))
+                write_json("review", dict(review, notes_sha256="0"*64))
+                with self.assertRaisesRegex(ValueError, "stale"):
+                    release.prepare(args)
+                write_json("review", review)
+                with patch("release.verify", side_effect=ValueError("Output changed")), self.assertRaisesRegex(
+                        ValueError, "Output changed"):
+                    release.prepare(args)
+                self.assertFalse((out / "candidates").exists())
             result = release.prepare(args)
             self.assertFalse(result["published"])
             dest = Path(result["output"])

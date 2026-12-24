@@ -171,6 +171,20 @@ zero client exit, a complete turn and recorded command exits. A tool failure
 may be the expected result. Review the before and after hashes and Git state.
 A complete capture does not grade the answer.
 
+The CLI prints a compact receipt by default. It includes the evidence path
+and digest, shell and reported exits, alert and warning counts, Git and file
+change counts, tool output bytes and the client's own usage when available.
+Use `--details` before the command separator for all command records. Inspect
+the named receipt, trace and snapshots for grading, especially for alerts.
+Unknown usage is null. Never add cached input twice.
+
+For a paired evaluation, prepare separate copies of both revisions. Keep
+the question, rubric, client, model settings, public inputs and tool versions
+fixed. Record the number of trials and the elapsed time, including retries.
+Use the same concurrency on both sides. Run heavy comparisons separately
+when resources are constrained. After the paired checks, score the full
+suite in fresh sessions. Keep the two sets of decisions separate.
+
 The collector retries short file locks. On Windows it can use the native
 `codex.exe sandbox` read-only profile to hash the entire checkout as the
 offline sandbox user. This runs only the outer snapshot reader, without

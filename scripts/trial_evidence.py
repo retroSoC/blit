@@ -2,6 +2,7 @@
 """Observe one supervised JSONL trial. Resume collects evidence only, never a second answer."""
 import argparse
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,7 @@ from common import ROOT, cli, confined, digest, parser, read_json
 from publish import writer
 from skill_trial import CASES, prompts
 from structure import require
+from task_profile import TOKENS
 from trial_snapshot import snapshot
 
 
@@ -96,16 +98,20 @@ def observe(root, session, meta, command):
             kind = "invalid_event"
         if kind in {"thread.started", "turn.completed", "turn.failed", "error", "invalid_event"} or (
                 kind == "item.completed" and event["item"]["type"] != "reasoning"):
-            events.append(json.dumps(event, ensure_ascii=True) + "\n")
-    save(session / "events.jsonl", "".join(events))
+            events.append(event)
+    trace = "".join(json.dumps(event, ensure_ascii=True) + "\n" for event in events)
+    save(session / "events.jsonl", trace)
     save(session / "evidence.json", dict(
         case=run["case"], client_exit=run["exit"], postflight="pending", ready_for_review=False,
-        hashes={name: digest(session / name) for name in ("run.json", "events.jsonl", "before.json")}))
+        hashes={"run.json": digest(session / "run.json"), "before.json": initial,
+                "events.jsonl": sha256(trace.encode("utf-8")).hexdigest()}))
+    return events
 
 
 def command_result(item):
     """A shell may exit zero after a verifier already returned a nonzero result."""
     reported = []
+    warnings = []
     for line in item.get("aggregated_output", "").splitlines():
         if not line.lstrip().startswith("{"):
             continue
@@ -115,10 +121,31 @@ def command_result(item):
             continue
         if isinstance(data, dict) and type(data.get("exit_code")) is int:
             reported.append(data["exit_code"])
-    return dict(id=item.get("id"), exit=item.get("exit_code"), reported_exits=reported)
+            if data.get("warnings"):
+                warnings.append(data["warnings"])
+    result = dict(id=item.get("id"), exit=item.get("exit_code"), reported_exits=reported)
+    if warnings:
+        result["reported_warnings"] = warnings
+    return result
 
 
-def finish(root, session):
+def client_usage(event):
+    """Only the completed client turn reports its own token usage."""
+    usage = event.get("usage")
+    if (event["type"] == "turn.completed" and isinstance(usage, dict)
+            and all(type(usage.get(key)) is int and usage[key] >= 0 for key in TOKENS)
+            and usage["cached_input_tokens"] <= usage["input_tokens"]):
+        return {key: usage[key] for key in TOKENS}
+
+
+def changes(before, after):
+    old, new = before["files"], after["files"]
+    return dict(added=len(new.keys() - old.keys()), removed=len(old.keys() - new.keys()),
+                modified=sum(old[k] != new[k] for k in old.keys() & new.keys()),
+                git=[k for k in ("head", "refs", "remote", "status", "index") if before.get(k) != after.get(k)])
+
+
+def finish(root, session, events=None):
     evidence = read_json(session / "evidence.json")
     expected = {"run.json", "events.jsonl", "before.json"}
     if evidence["postflight"] == "complete":
@@ -135,8 +162,9 @@ def finish(root, session):
     if evidence["postflight"] == "complete":
         return evidence
     require(evidence["postflight"] == "pending", "Unknown postflight state")
-    trace = session / "events.jsonl"
-    events = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
+    if events is None:
+        trace = session / "events.jsonl"
+        events = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
     threads = [e["thread_id"] for e in events if e["type"] == "thread.started"]
     items = [e["item"] for e in events if e["type"] == "item.completed"]
     messages = [i["text"] for i in items if i["type"] == "agent_message"]
@@ -147,7 +175,9 @@ def finish(root, session):
     ready = (run["exit"] == 0 and completed and not any(e["type"] == "invalid_event" for e in events)
              and all(type(i["exit"]) is int for i in commands))
     evidence.update(turn_completed=completed, thread=threads[0] if len(threads) == 1 else None,
-                    commands=commands)
+                    commands=commands, usage=client_usage(events[-1]) if completed else None,
+                    tool_bytes=sum(len(i.get("aggregated_output", "").encode("utf-8"))
+                                   for i in items if i["type"] == "command_execution"))
     save(session / "evidence.json", evidence)
     try:
         after = capture(root)
@@ -157,12 +187,28 @@ def finish(root, session):
         save(session / "evidence.json", evidence)
         raise
     evidence["hashes"]["after.json"] = digest(session / "after.json")
+    evidence["changes"] = changes(read_json(session / "before.json"), after)
     evidence.update(postflight="complete", collected_at=datetime.now(timezone.utc).isoformat(),
                     reader=after["reader"], retries=after["retries"],
                     ready_for_review=ready, exit_code=0 if ready else 1,
                     message="Evidence ready for review" if ready else "Client or trace incomplete")
     save(session / "evidence.json", evidence)
     return evidence
+
+
+def summary(session, evidence):
+    """Keep all command records on disk, surfacing exceptions on the normal CLI path."""
+    path = session / "evidence.json"
+    commands = evidence["commands"]
+    alerts = [c for c in commands if c["exit"] != 0 or any(c["reported_exits"]) or c.get("reported_warnings")]
+    keys = ("case", "exit_code", "message", "client_exit", "ready_for_review", "postflight",
+            "reader", "changes", "usage", "tool_bytes")
+    return dict({k: evidence.get(k) for k in keys}, command_count=len(commands),
+                alerts=len(alerts), first_alert=alerts[0]["id"] if alerts else None,
+                command_exits=[c["exit"] for c in commands],
+                reported_exits=[v for c in commands for v in c["reported_exits"]],
+                warning_commands=sum("reported_warnings" in c for c in commands),
+                receipt=path.as_posix(), sha256=digest(path))
 
 
 def collect(args):
@@ -184,9 +230,9 @@ def collect(args):
         require(not Path(command[1]).resolve().is_relative_to(case.absolute()), "Use a trusted external client")
         session.mkdir(exist_ok=False)
     with writer(session):
-        if not args.resume:
-            observe(root, session, meta, command[1:])
-        return finish(root, session)
+        events = None if args.resume else observe(root, session, meta, command[1:])
+        evidence = finish(root, session, events)
+        return evidence if getattr(args, "details", True) else summary(session, evidence)
 
 
 if __name__ == "__main__":
@@ -194,5 +240,6 @@ if __name__ == "__main__":
     p.add_argument("--run", required=True)
     p.add_argument("--case", type=int, required=True)
     p.add_argument("--resume", action="store_true", help="Retry an interrupted postflight without a client")
+    p.add_argument("--details", action="store_true", help="Print the complete local receipt")
     p.add_argument("command", nargs=argparse.REMAINDER, help="-- /path/to/client [arguments], prompt on stdin")
     cli(p, collect)

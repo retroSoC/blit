@@ -37,6 +37,18 @@ class SkillContracts(unittest.TestCase):
             for option in options:
                 self.assertIn(option, help_text)
 
+    def test_review_flags_are_supported(self):
+        for skill, script, flags in [
+            ("blit-release", "release", ("--check-only", "--version", "--notes", "--review", "--json")),
+            ("blit-visual-review", "compare", ("--offline", "--base", "--review", "--json")),
+        ]:
+            guide = (ROOT / ".agents/skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+            help_text = subprocess.check_output(
+                [sys.executable, str(ROOT / "scripts" / (script + ".py")), "--help"], text=True)
+            for flag in flags:
+                self.assertIn(flag, guide)
+                self.assertIn(flag, help_text)
+
     def test_discovery_and_cases(self):
         cases = json.loads((ROOT / "tests/skill_cases.json").read_text(encoding="utf-8"))
         paths = list((ROOT / ".agents/skills").glob("*/SKILL.md"))

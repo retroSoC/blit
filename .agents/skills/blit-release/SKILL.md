@@ -23,17 +23,34 @@ alone does not establish that the revision is ready.
 Apply the release rules in `docs/PRODUCTION.md`. For a policy question give
 the evidence requirements without inventing a version or creating a package.
 
-## Prepare a candidate
+## Check a candidate without packaging
 
-Check that the regular issue has an assigned date, status reviewed and a
-clean identified revision. Issue 000 is permanently a prototype. Do not
-weaken the guard or change issue metadata to make packaging pass.
+Issue 000 is permanently a prototype. Keep it unpublished. Never change
+metadata to pass a check. For read-only review, go directly to the issue's
+status, date, review record and tracked release notes. List only the relevant
+paths under `build/<issue>/` and `issues/<issue>/release-notes/`. Use section 7
+of `docs/PRODUCTION.md` for policy details. Avoid bulk listings and logs.
 
-Validate the exact public proof and independent
-human review evidence including hashes of the PDF and release notes. Never
-make a review record on the reviewer's behalf. Run `python scripts/release.py`
-only for an authorized local candidate. Inspect the file list, checksums,
+Use the actual issue, version, review file and notes. Run the preflight once.
+
+`python scripts/release.py ISSUE --check-only --version VERSION --review REVIEW --notes NOTES --json`
+
+It checks the clean revision, strict public proof, exclusions, review fields,
+PDF and notes hashes, local tag and destination. Preserve the exit code and
+inspect any failure. For changed bytes compare the actual and approved hashes.
+Block stale approval, preserve prior evidence and require fresh independent
+review for changed inputs. Do not rerun verification on unchanged inputs.
+
+Verify reviewer identity and authority independently. A simulated review
+cannot authorize release. Report unresolved checks and exclude the private
+record from any package.
+
+## Prepare an authorized local candidate
+
+Only with explicit packaging authorization, run the same command without
+`--check-only`. It revalidates all inputs. Inspect the file list, checksums,
 licenses, source reference and privacy boundary. Keep previous versions.
+Never create an approval on the reviewer's behalf.
 
 For a publication asset batch, follow docs/ASSETS.md. Use
 `python scripts/prepare_assets.py check` and the local prepare step first.

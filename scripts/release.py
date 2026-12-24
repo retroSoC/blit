@@ -46,6 +46,15 @@ def prepare(args):
     require(git("tag", "--list", tag) == "", "Local version tag is occupied or unavailable")
     dest = confined(Path("build") / args.issue / "candidates" / tag, "build")
     require(not dest.exists(), "Preserve the existing candidate")
+    if getattr(args, "check_only", False):
+        # Reuse the packaging preflight, but stop before any candidate writes.
+        require(git("rev-parse", "HEAD") == revision and git("status", "--porcelain") == "",
+                "Repository moved during preflight")
+        return dict(message="Local checks passed. Authenticate the independent reviewer separately.",
+                    issue=args.issue, version=args.version, revision=revision, pages=info["pages"],
+                    proof=str(out / f"blit-{args.issue}.pdf"), pdf_sha256=info["pdf_sha256"],
+                    notes_sha256=approval["notes_sha256"], tag=tag, warnings=warnings,
+                    human_authority="unverified", packaged=False, published=False)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as temp:
         folder = Path(temp) / tag
@@ -77,6 +86,7 @@ def prepare(args):
 
 if __name__ == "__main__":
     p = parser(__doc__)
+    p.add_argument("--check-only", action="store_true", help="Validate inputs without creating a candidate")
     p.add_argument("--version")
     p.add_argument("--out-dir", type=Path)
     p.add_argument("--review", type=Path)
