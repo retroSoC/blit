@@ -34,9 +34,11 @@ def previews(pages, dest):
             if i % 2 and i + 1 < len(pages):
                 pair = Image.new("RGB", (2 * w, h))
                 pair.paste(im, (0, 0))
-                with Image.open(pages[i + 1]) as right:
-                    pair.paste(right, (w, 0))
-                pair.save(dest / "spreads" / f"{i+1:02}-{i+2:02}.png")
+            elif i and not i % 2:
+                # The right page has already been decoded for the overview.
+                pair.paste(im, (w, 0))
+                pair.save(dest / "spreads" / f"{i:02}-{i+1:02}.png")
+                pair.close()
     overview.save(dest / "overview.png")
 
 
@@ -79,7 +81,8 @@ def build(args):
         work = Path(temp).relative_to(ROOT)
         pdf = work / f"blit-{args.issue}.pdf"
         (work / "pages").mkdir()
-        for flags, target in [([], pdf), (["--ppi", "120"], work / "pages/page-{0p}.png")]:
+
+        def render(target, flags):
             cmd = command + flags + [str(src / "main.typ"), str(target)]
             result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
             report["commands"].append(dict(argv=cmd, exit_code=result.returncode))
@@ -99,25 +102,35 @@ def build(args):
             if "inputs" in report and current != report["inputs"]:
                 raise ValueError("Source changed during compilation")
             report["inputs"] = current
-        pages = sorted((work / "pages").glob("page-*.png"), key=lambda p: int(p.stem[5:]))
+        render(pdf, [])
         document = pypdf.PdfReader(pdf)
         count = len(document.pages)
-        if not count or [int(p.stem[5:]) for p in pages] != list(range(1, count + 1)):
+        if not count:
             raise ValueError("PDF page count and numbered PNGs disagree")
         expected = issue["expected_pages"]
-        if count != expected:
+
+        def count_error():
             msg = f"Expected {expected} pages, rendered {count}"
             if args.issue == "000" or issue.get("status") == "rehearsal":
                 from pdfcheck import start_errors
                 errors = start_errors(issue, [page.extract_text() for page in document.pages])
                 if errors:
                     msg += ". Article starts: " + ", ".join(errors)
-            if not args.draft:
-                raise ValueError(msg)
+            return msg
+
+        # A strict mismatch cannot be installed. Keep all PDF diagnostics.
+        if count != expected and not args.draft:
+            raise ValueError(count_error())
+        render(work / "pages/page-{0p}.png", ["--ppi", "120"])
+        pages = sorted((work / "pages").glob("page-*.png"), key=lambda p: int(p.stem[5:]))
+        if [int(p.stem[5:]) for p in pages] != list(range(1, count + 1)):
+            raise ValueError("PDF page count and numbered PNGs disagree")
+        if count != expected:
+            msg = count_error()
             report["warnings"].append(msg)
             if not args.json:
                 print(f"DRAFT: {msg}", file=sys.stderr)
-        if count == expected:
+        else:
             reconcile(args.issue, required, report["inputs"])
         previews(pages, work)
         report.update(pages=count, expected_pages=expected, pdf_sha256=digest(pdf))
