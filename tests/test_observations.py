@@ -87,7 +87,53 @@ class Deliveries(unittest.TestCase):
         responses = {"pulls/7": self.pr, "actions/runs/91/attempts/1": self.first,
                      "actions/workflows/build.yml/runs?event=pull_request&head_sha=" + "b"*40
                      + "&per_page=1": {"workflow_runs": [self.final]}}
+        self.responses = responses
         self.enterContext(patch("record_task.api", side_effect=responses.__getitem__))
+
+    def successful_attempt(self):
+        self.first.update(head_sha=self.pr["head"]["sha"], conclusion="success",
+                          updated_at="2024-04-01T10:25:01Z")
+        self.final.update(self.first, updated_at="2024-04-01T10:25:00Z")
+        self.responses["actions/runs/91"] = self.final
+        task = json.loads(self.original)
+        self.args.log.write_text(json.dumps(dict(task, first_pass=True)) + "\n")
+        jobs = [dict(name=name, run_id=91, run_attempt=1, head_sha=self.first["head_sha"],
+                     status="completed", conclusion="success", completed_at=self.final["updated_at"])
+                for name in ("blit/equivalence", "blit/verify")]
+        jobs[0]["completed_at"] = "2024-04-01T10:22:00Z"
+        self.responses["actions/runs/91/attempts/1/jobs"] = dict(total_count=2, jobs=jobs)
+        return jobs
+
+    def test_delayed_attempt_update_requires_exact_job_time(self):
+        self.successful_attempt()
+        raw = self.args.log.read_bytes()
+        with patch.dict(vars(self.args), audit=7, complete=None):
+            self.assertEqual(delivery(self.args)["first"]["completed"], self.final["updated_at"])
+        sample = delivery(self.args)["sample"]
+        self.assertEqual(sample["first_ci_seconds"], 237)
+        self.assertEqual(self.args.log.read_bytes(), raw)
+        self.assertEqual(delivery(self.args)["sample"], sample)
+
+    def test_late_observation_still_uses_confirmed_run_time(self):
+        self.successful_attempt()
+        task = json.loads(self.args.log.read_text())
+        self.args.log.write_text(json.dumps(dict(task, ready="2024-04-01T10:26:00Z")))
+        self.assertEqual(delivery(self.args)["sample"]["first_ci_seconds"], 237)
+
+    def test_reject_ambiguous_completion(self):
+        jobs = self.successful_attempt()
+        for obj, field, value in [
+            (self.final, "run_attempt", 2), (self.final, "head_sha", "a"*40),
+            (self.final, "id", 92), (jobs[1], "run_id", 92), (jobs[1], "run_attempt", 2),
+            (jobs[0], "head_sha", "c"*40), (jobs[0], "name", "unrelated"),
+            (jobs[1], "completed_at", "2024-04-01T10:24:59Z"), (jobs[1], "completed_at", None),
+            (jobs[0], "conclusion", "skipped"), (jobs[0], "status", "cancelled"),
+            (self.responses["actions/runs/91/attempts/1/jobs"], "total_count", 3),
+        ]:
+            with self.subTest(field=field, value=value), patch.dict(obj, {field: value}):
+                with self.assertRaises(ValueError):
+                    delivery(self.args)
+                self.assertFalse(self.extra.exists())
 
     def test_preserve_first_failure_and_deduplicate(self):
         self.args.input_tokens, self.args.cached_input_tokens = 80, 30
