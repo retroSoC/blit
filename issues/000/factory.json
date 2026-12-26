@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-26",
+  "shuttles": [
+    {
+      "code": "ECOS55-2512",
+      "state": "Completed",
+      "deadline": "31 OCT 2025",
+      "templates": [
+        "MPW",
+        "Frame",
+        "OSOC"
+      ]
+    },
+    {
+      "code": "ECOS55-2610",
+      "state": "In production",
+      "deadline": "16 OCT 2026",
+      "templates": [
+        "MPW",
+        "Frame",
+        "OSOC"
+      ]
+    },
+    {
+      "code": "ECOS55-2704",
+      "state": "Taking orders",
+      "deadline": "18 APR 2027",
+      "templates": [
+        "MPW"
+      ]
+    }
+  ]
+}

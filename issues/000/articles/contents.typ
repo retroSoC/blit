@@ -11,17 +11,17 @@
   deep-dive:rgb("#185373"),workshop:rgb("#005879"),hardware:rgb("#14774b"),community:rgb("#006349"))
 #let project-group(entries) = {
   rule(color:rgb("#807e82"),weight:.48pt)
-  v(1.5mm)
+  v(1.2mm)
   label(entries.first().section,color:tints.spotlight,size:10pt)
-  v(1.6mm)
+  v(1.4mm)
   set par(spacing:0pt)
-  let colors = (ecc:(rgb("#252628"),rgb("#ff924e")),ics55:(rgb("#ffe6e1"),rgb("#b8222a")),retrosoc:(acid,tints.spotlight),osoc:(rgb("#dceaff"),rgb("#1354b6")))
-  let hints = (ecc:[From RTL to GDS],ics55:[Inside a process kit],retrosoc:[Six designs, two profiles],osoc:[Students build their own CPUs])
+  let colors = (factory:(rgb("#101536"),rgb("#ffdf48")),studio:(rgb("#114bd7"),white),ecc:(rgb("#252628"),rgb("#ff924e")),ics55:(rgb("#ffe6e1"),rgb("#b8222a")),retrosoc:(acid,tints.spotlight),osoc:(rgb("#dceaff"),rgb("#1354b6")))
+  let hints = (factory:item("factory").deck,studio:item("studio").deck,ecc:[From RTL to GDS],ics55:[Inside a process kit],retrosoc:[Six designs, two profiles],osoc:[Students build their own CPUs])
   for (i,project) in entries.enumerate() {
     let (paper, tone) = colors.at(project.id)
-    if i > 0 {v(1.85mm)}
+    if i > 0 {v(.69mm)}
     jump(project,grid(columns:(15mm,1fr,auto),gutter:2.5mm,align:horizon,
-      block(width:15mm,inset:(y:1.4mm),fill:paper,align(center,display(17.5pt,page-number(project.page),color:tone))),
+      block(width:15mm,inset:(y:.91mm),fill:paper,align(center,display(16pt,page-number(project.page),color:tone))),
       display(14pt,project.title,color:black),
       text(size:9.1pt,fill:rgb("#49434d"),hints.at(project.id))))
   }
@@ -30,7 +30,7 @@
 #let row(entry) = {
   let tone = tints.at(entry.template,default:black)
   rule(color:rgb("#807e82"),weight:.48pt)
-  v(if entry.page>r1.page {.68mm} else if compact-index {0.35mm} else {1.4mm})
+  v(if entry.page>r1.page {.68mm} else if compact-index {0.28mm} else {1.4mm})
   if entry.id == "ecos-team" {
     let next = item("ecos-milestones")
     grid(columns:(1fr,33mm),gutter:1mm,
@@ -55,12 +55,12 @@
           width:15mm,inset:(y:2mm),align(center,display(20pt,page-number(entry.page),color:tone))),
     [
       #label(entry.section, size:10pt,color:tone)
-      #v(if entry.page>r1.page {.66mm} else if compact-index {.56mm} else {1.15mm})
+      #v(if entry.page>r1.page {.66mm} else if compact-index {.45mm} else {1.15mm})
       #display(15.3pt,entry.title,color:black)#if entry.id in ("people","ecos-team","annual-picks") {
         h(1fr)
         text(font:mono,weight:400,fill:tone,size:8.6pt,page-number(entry.page)+"–"+page-number(if entry.id=="annual-picks" {item("credits").page - 1} else {entry.page+entry.pages - 1}))
       }
-      #v(if entry.page>r1.page {.49mm} else if compact-index {.43mm} else {.8mm})
+      #v(if entry.page>r1.page {.49mm} else if compact-index {.36mm} else {.8mm})
       #text(size:9.4pt,entry.deck)
     ]))
   v(if entry.page>r1.page {.54mm} else if compact-index {.35mm} else {1.2mm})
@@ -69,11 +69,11 @@
   #bookmark(item("contents"))
   #display(42pt,[CONTENTS],color:black)#h(1fr)#display(30pt,issue.id,color:black)
   #v(2mm)
-  #jump(feature,block(width:100%,height:if compact-index {27mm} else if expanded {48mm} else {60mm},fill:black,clip:true)[
+  #jump(feature,block(width:100%,height:if compact-index {24mm} else if expanded {48mm} else {60mm},fill:black,clip:true)[
     #point(51,-9,rotate(-12deg,picture(cover-art.die,width:101mm)))
     #point(4,if compact-index {2.7} else {5},label(feature.section,color:acid,size:11pt))
-    #point(4,if compact-index {8.8} else if expanded {11} else {14},display(if compact-index {31pt} else if expanded {46pt} else {56pt},page-number(feature.page),color:white))
-    #point(4,if compact-index {18.8} else if expanded {26} else {33},block(width:39mm,display(if compact-index {14pt} else if expanded {15.5pt} else {17pt},feature.title,color:white)))
+    #point(4,if compact-index {8.15} else if expanded {11} else {14},display(if compact-index {28.5pt} else if expanded {46pt} else {56pt},page-number(feature.page),color:white))
+    #point(4,if compact-index {17.3} else if expanded {26} else {33},block(width:39mm,display(if compact-index {14pt} else if expanded {15.5pt} else {17pt},feature.title,color:white)))
     #point(24,10.6,label([Read the layout],color:acid))
   ])
   #v(.8mm)

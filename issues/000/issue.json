@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 185,
+  "expected_pages": 197,
   "publication_date": null,
   "authors": [
     {
@@ -285,6 +285,46 @@
       "technical_review": null
     },
     {
+      "id": "studio",
+      "file": "articles/studio.typ",
+      "template": "spotlight",
+      "title": "ECOS Studio",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "deck": "A tour of the workspace",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 6,
+      "page": 54,
+      "topics": [
+        "Open silicon",
+        "EDA",
+        "Graphical design tools"
+      ],
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
+      "id": "factory",
+      "file": "articles/factory.typ",
+      "template": "spotlight",
+      "title": "ECOS Factory",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "deck": "Choosing a tapeout shuttle",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 6,
+      "page": 60,
+      "topics": [
+        "Open silicon",
+        "Shared tapeouts",
+        "Chip manufacturing"
+      ],
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
       "id": "ics55",
       "file": "articles/ics55.typ",
       "template": "spotlight",
@@ -295,7 +335,7 @@
       "author": "yuyang-miao",
       "in_toc": true,
       "pages": 2,
-      "page": 54,
+      "page": 66,
       "topics": [
         "Open silicon",
         "PDK",
@@ -320,7 +360,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 56,
+      "page": 68,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -368,7 +408,7 @@
       "author": "editors",
       "in_toc": true,
       "pages": 6,
-      "page": 92,
+      "page": 104,
       "topics": [
         "Processor education",
         "Open silicon",
@@ -380,7 +420,7 @@
     {
       "id": "physical-design",
       "file": "articles/physical-design.typ",
-      "page": 100,
+      "page": 112,
       "pages": 4,
       "title": "Building a City in Miniature",
       "section": "Classroom",
@@ -410,7 +450,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 105,
+      "page": 117,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -443,7 +483,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 113,
+      "page": 125,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -476,7 +516,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 121,
+      "page": 133,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -505,7 +545,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 129,
+      "page": 141,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -539,7 +579,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 137,
+      "page": 149,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -565,7 +605,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 147,
+      "page": 159,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -607,7 +647,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 153,
+      "page": 165,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -617,7 +657,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 155,
+      "page": 167,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -635,7 +675,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 159,
+      "page": 171,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -653,7 +693,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 163,
+      "page": 175,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -1005,7 +1045,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 167
+      "page": 179
     },
     {
       "id": "selector",
@@ -1023,7 +1063,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 181
+      "page": 193
     },
     {
       "id": "credits",
@@ -1036,7 +1076,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 183,
+      "page": 195,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -1045,7 +1085,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 185,
+      "page": 197,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -2465,6 +2505,170 @@
         "ecc"
       ],
       "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-home",
+      "title": "ECOS Studio",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-faq",
+      "title": "Desktop and ECC",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/FAQ.md#L125-L131",
+      "used_in": [
+        "studio"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-hub",
+      "title": "Project Hub",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L435-L456",
+      "used_in": [
+        "studio"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-setup",
+      "title": "Workspace setup",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L283-L307",
+      "used_in": [
+        "studio"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-flow",
+      "title": "Flow DAG",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L488-L507",
+      "used_in": [
+        "studio"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-timing",
+      "title": "Timing reports",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L508-L529",
+      "used_in": [
+        "studio"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-viewer",
+      "title": "Chip Viewer",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L822-L859",
+      "used_in": [
+        "studio"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-replay",
+      "title": "Layout Replay",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L861-L888",
+      "used_in": [
+        "studio"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-pdk",
+      "title": "Resource Manager",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L194-L218",
+      "used_in": [
+        "studio"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "studio-notes",
+      "title": "Capture notes",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/README.md",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "factory-home",
+      "title": "ECOS Factory",
+      "org": "ECOS Team",
+      "url": "https://factory.openecos.com/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ]
+    },
+    {
+      "id": "factory-shuttles",
+      "title": "Shuttle schedule",
+      "org": "ECOS Team",
+      "url": "https://factory.openecos.com/shuttles",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-templates",
+      "title": "Tapeout templates and services",
+      "org": "ECOS Team",
+      "url": "https://factory.openecos.com/templates",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-library",
+      "title": "ECOS IP Library",
+      "org": "ECOS Team",
+      "url": "https://factory.openecos.com/ip",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-silicon",
+      "title": "First open 55 nm run and bring-up report",
+      "org": "ECOS Team",
+      "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ]
+    },
+    {
+      "id": "factory-meetup",
+      "title": "Shenzhen meetup and the 44 designs",
+      "org": "ECOS Team",
+      "url": "https://openecos.com/en/news/20261209_szoss_2026/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
     }
   ],
   "editorial_license": "CC-BY-4.0",

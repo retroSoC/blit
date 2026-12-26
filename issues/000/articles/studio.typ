@@ -236,7 +236,7 @@
     #v(1.6mm)
     #text(size:9.4pt)[Resource Manager lists the kits that describe a process. Open one to see what the tools need.]
   ])
-  #point(0,190,jump(item("ics55"),block(width:136mm,fill:cobalt,inset:(x:3mm,y:2.75mm))[
-    #line-code([NEXT   /   #page-ref("ics55")],colour:white) #h(3mm) #display(11.4pt,item("ics55").title,color:white)#h(1fr)#display(12pt,[→],color:white)
+  #point(0,190,jump(item("factory"),block(width:136mm,fill:cobalt,inset:(x:3mm,y:2.75mm))[
+    #line-code([NEXT   /   #page-ref("factory")],colour:white) #h(3mm) #display(11.4pt,item("factory").title,color:white)#h(1fr)#display(12pt,[→],color:white)
   ]))
 ]
