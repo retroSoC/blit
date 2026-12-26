@@ -24,7 +24,7 @@ class Openings(TestCase):
                          ["briefs", "layout", "physical-design", "tools", "agent-harness",
                           "blink", "hardware", "community"])
         starts = [r["page"] - r["opener"]["pages"] for r in self.openings]
-        self.assertEqual(starts, [26, 32, 86, 99, 107, 115, 123, 133])
+        self.assertEqual(starts, [26, 32, 98, 111, 119, 127, 135, 145])
         links = planned_links(self.issue)
         self.assertFalse(set(starts).intersection(links))
         marks = dict(expected_marks(self.issue))

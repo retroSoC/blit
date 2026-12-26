@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 173,
+  "expected_pages": 185,
   "publication_date": null,
   "authors": [
     {
@@ -255,6 +255,36 @@
       }
     },
     {
+      "id": "ecc",
+      "file": "articles/ecc.typ",
+      "template": "spotlight",
+      "title": "ECOS Chip Compiler",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "deck": "A circuit from RTL to GDS.",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 12,
+      "page": 42,
+      "chapters": [
+        {
+          "offset": 0,
+          "title": "ECC / From RTL to GDS"
+        },
+        {
+          "offset": 6,
+          "title": "ECC / Inside the Compiler"
+        }
+      ],
+      "topics": [
+        "EDA",
+        "RTL to GDS",
+        "Physical design"
+      ],
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
       "id": "ics55",
       "file": "articles/ics55.typ",
       "template": "spotlight",
@@ -265,7 +295,7 @@
       "author": "yuyang-miao",
       "in_toc": true,
       "pages": 2,
-      "page": 42,
+      "page": 54,
       "topics": [
         "Open silicon",
         "PDK",
@@ -290,7 +320,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 44,
+      "page": 56,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -338,7 +368,7 @@
       "author": "editors",
       "in_toc": true,
       "pages": 6,
-      "page": 80,
+      "page": 92,
       "topics": [
         "Processor education",
         "Open silicon",
@@ -350,7 +380,7 @@
     {
       "id": "physical-design",
       "file": "articles/physical-design.typ",
-      "page": 88,
+      "page": 100,
       "pages": 4,
       "title": "Building a City in Miniature",
       "section": "Classroom",
@@ -380,7 +410,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 93,
+      "page": 105,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -413,7 +443,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 101,
+      "page": 113,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -446,7 +476,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 109,
+      "page": 121,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -475,7 +505,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 117,
+      "page": 129,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -509,7 +539,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 125,
+      "page": 137,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -535,7 +565,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 135,
+      "page": 147,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -577,7 +607,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 141,
+      "page": 153,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -587,7 +617,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 143,
+      "page": 155,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -605,7 +635,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 147,
+      "page": 159,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -623,7 +653,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 151,
+      "page": 163,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -975,7 +1005,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 155
+      "page": 167
     },
     {
       "id": "selector",
@@ -993,7 +1023,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 169
+      "page": 181
     },
     {
       "id": "credits",
@@ -1006,7 +1036,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 171,
+      "page": 183,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -1015,7 +1045,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 173,
+      "page": 185,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -1420,7 +1450,9 @@
       "org": "ECOS Team",
       "url": "https://github.com/openecos-projects/ecc",
       "used_in": [
-        "ecos-team"
+        "ecos-team",
+        "ecc",
+        "credits"
       ],
       "accessed": "2026-12-18"
     },
@@ -2331,6 +2363,106 @@
       "url": "https://openecos.com/en/news/20260311_osoc_two_sessions/",
       "used_in": [
         "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-rtl",
+      "title": "GCD source",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecc/blob/8fd2355ae415c2711f70b24c06e116100f5c33d6/docs/examples/gcd/gcd.v",
+      "used_in": [
+        "ecc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-guide",
+      "title": "ECC tutorial",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecc/blob/8fd2355ae415c2711f70b24c06e116100f5c33d6/chipcompiler/docs/ecc-tutorial.en.md",
+      "used_in": [
+        "ecc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-arch",
+      "title": "Flow builder",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecc/blob/8fd2355ae415c2711f70b24c06e116100f5c33d6/chipcompiler/rtl2gds/builder.py",
+      "used_in": [
+        "ecc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-policy",
+      "title": "Data dependencies",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecc/blob/8fd2355ae415c2711f70b24c06e116100f5c33d6/chipcompiler/data/flow/policy.py",
+      "used_in": [
+        "ecc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-protocol",
+      "title": "Tool interface",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecc/blob/8fd2355ae415c2711f70b24c06e116100f5c33d6/chipcompiler/tools/protocol.py",
+      "used_in": [
+        "ecc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-config",
+      "title": "Configuration",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecc/blob/8fd2355ae415c2711f70b24c06e116100f5c33d6/chipcompiler/docs/ecc-config-ref.en.md",
+      "used_in": [
+        "ecc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-lock",
+      "title": "Version pins",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ecc/blob/8fd2355ae415c2711f70b24c06e116100f5c33d6/.github/revision.toml",
+      "used_in": [
+        "ecc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-kit",
+      "title": "ICS55 v2",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/icsprout55-pdk/tree/525ac37736bc43223259d853e20314f5bf60fe33",
+      "used_in": [
+        "ecc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-shuttle",
+      "title": "FSiC 2026 / Hao Wang",
+      "org": "ECOS Team",
+      "url": "https://wiki.f-si.org/images/5/5f/ECOS_Studio.pdf",
+      "used_in": [
+        "ecc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "ecc-talk",
+      "title": "COSCUP 2026",
+      "org": "ECOS Team",
+      "url": "https://coscup.org/2026/en/session/KEJ9LU/",
+      "used_in": [
+        "ecc"
       ],
       "accessed": "2026-12-26"
     }

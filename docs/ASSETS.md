@@ -78,15 +78,16 @@ and the download is an individual attachment under that exact tag in
 accepts a single redirect to `release-assets.githubusercontent.com`.
 Size and digest checks apply before installing any new file.
 
-Issue 000 pins 98 first-party exports across eight active releases, including the two complete
+Issue 000 pins 104 first-party exports across nine active releases, including the two complete
 [ICsprout JPEGs](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4) credited to Yuyang Miao / ECOS Team. The [milestone batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.5)
 adds 25 lossless PNGs with original credits.
 The [Classroom artwork](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.7)
-used on pages 88 and 171 is Yuchi Miao’s AI-assisted illustration under CC BY 4.0.
+used on pages 100 and 183 is Yuchi Miao’s AI-assisted illustration under CC BY 4.0.
 Only the selected image belongs in the active issue credits. Keep the
 [earlier artwork](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.6)
 and alternatives in the archive so they remain available without an extra download.
 The [OSOC batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8) adds five photos and a project mark.
+The [ECC batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.9) adds six plots by Blit Editorial Team from its GCD run.
 The 36 third-party inputs follow the [reviewed host and path rules](PRODUCTION.md#public-third-party-assets)
 and retain the 16 MiB limit.
 
@@ -226,4 +227,4 @@ temporary checkout. It must fail if either release is unavailable. It restores
 the first version into a third checkout without networking and checks the
 page pixels. The ordinary PR workflow runs the local exercise, which cannot
 substitute for anonymous hosted verification. Neither mode changes Issue 000
-or adds files to its 262-file package.
+or adds files to its 280-file package.

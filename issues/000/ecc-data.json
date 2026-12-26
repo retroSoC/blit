@@ -1,0 +1,215 @@
+{
+  "cell_count": 295,
+  "mix": {
+    "LVT": 153,
+    "SVT": 142
+  },
+  "synthesis_area_um2": 1227.24,
+  "die_nm": [
+    59400,
+    59800
+  ],
+  "rows": 31,
+  "placement": {
+    "tap": 91,
+    "other": 283,
+    "clock": 2,
+    "register": 34
+  },
+  "samples": [
+    {
+      "ns": 25,
+      "req_val": 0,
+      "req_rdy": 1,
+      "resp_val": 0,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 35,
+      "req_val": 1,
+      "req_rdy": 1,
+      "resp_val": 0,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 45,
+      "req_val": 0,
+      "req_rdy": 0,
+      "resp_val": 0,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 55,
+      "req_val": 0,
+      "req_rdy": 0,
+      "resp_val": 0,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 65,
+      "req_val": 0,
+      "req_rdy": 0,
+      "resp_val": 0,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 75,
+      "req_val": 0,
+      "req_rdy": 0,
+      "resp_val": 0,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 85,
+      "req_val": 0,
+      "req_rdy": 0,
+      "resp_val": 0,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 95,
+      "req_val": 0,
+      "req_rdy": 0,
+      "resp_val": 0,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 105,
+      "req_val": 0,
+      "req_rdy": 0,
+      "resp_val": 1,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 115,
+      "req_val": 0,
+      "req_rdy": 0,
+      "resp_val": 1,
+      "resp_rdy": 0
+    },
+    {
+      "ns": 125,
+      "req_val": 0,
+      "req_rdy": 0,
+      "resp_val": 1,
+      "resp_rdy": 1
+    }
+  ],
+  "steps": [
+    [
+      "Synthesis",
+      "Yosys",
+      "synthesis"
+    ],
+    [
+      "Initial floorplan",
+      "ECC",
+      "pre_floorplan"
+    ],
+    [
+      "Macro placement",
+      "ECC",
+      "macro_placement"
+    ],
+    [
+      "Floorplan completion",
+      "ECC",
+      "post_floorplan"
+    ],
+    [
+      "Pre-placement sizing",
+      "Sizer",
+      "preplace"
+    ],
+    [
+      "Placement",
+      "DREAMPlace",
+      "placement"
+    ],
+    [
+      "Differential sizing",
+      "DREAMPlace",
+      "diff_sizing"
+    ],
+    [
+      "Clock tree synthesis",
+      "ECC",
+      "cts"
+    ],
+    [
+      "Legalisation",
+      "DREAMPlace",
+      "legalization"
+    ],
+    [
+      "Timing optimisation",
+      "Sizer",
+      "timing_optimization"
+    ],
+    [
+      "Signal routing",
+      "ECC",
+      "routing"
+    ],
+    [
+      "Filler insertion",
+      "ECC",
+      "filler"
+    ],
+    [
+      "LVS",
+      "ECC",
+      "lvs"
+    ],
+    [
+      "DRC",
+      "ECC",
+      "drc"
+    ],
+    [
+      "Antenna check",
+      "ECC",
+      "antenna_check"
+    ],
+    [
+      "Logic equivalence",
+      "Kepler",
+      "post_route_lec"
+    ],
+    [
+      "RC extraction",
+      "ECC",
+      "rcx"
+    ],
+    [
+      "Timing",
+      "ECC",
+      "sta"
+    ],
+    [
+      "Power",
+      "ECC",
+      "power_analysis"
+    ],
+    [
+      "EMIR",
+      "ECC",
+      "emir"
+    ],
+    [
+      "Harden",
+      "ECC",
+      "harden"
+    ]
+  ],
+  "em": {
+    "applicable": 6419,
+    "evaluated": 6419,
+    "no_rule": 0,
+    "invalid_input": 0,
+    "excluded": 0,
+    "violations": 0,
+    "coverage_percent": 100.0,
+    "threshold_percent": 100.0
+  }
+}

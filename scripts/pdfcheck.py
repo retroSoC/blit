@@ -327,6 +327,32 @@ def check_cover(issue, page):
         require(f'{issue["expected_pages"]} PAGES' in lines, "Check the cover page count")
 
 
+def check_ecc_pages(issue, rows, pages):
+    story = rows["ecc"]
+    start = story["page"]
+    leaves = pages[start-1:start-1+story["pages"]]
+    art = read_json(Path("issues") / issue["id"] / "credits.json")["assets"]
+    require(any(a.get("page") == start for a in pages[start-2]["links"]), "Check the handoff to ECC")
+    for j, page in enumerate(leaves):
+        targets = {a.get("page") for a in page["links"]}
+        require(start + (6 if j < 6 else 0) in targets, "Check the ECC part links")
+        if j in (0, 6):
+            require("bybliteditorialteam" in compact(page["text"]), "Check both ECC bylines")
+        if j == 5:
+            require(rows["ecos-team"]["page"] in targets, "Check the E07 shuttle link")
+        if j == 11:
+            require(rows["ics55"]["page"] in targets, "Check the handoff to ICsprout")
+    for a in art:
+        if "ecc" not in a["used_in"]:
+            continue
+        shuttle = a["id"] == "team-shuttle"
+        page = leaves[5 if shuttle else a["offset"]]
+        urls = {x.get("url") for x in page["links"]}
+        require(a["source_url"] in urls and (shuttle or a["download_url"] in urls)
+                and ("ECOS Team" if shuttle else "Blit") in page["text"],
+                f"Missing ECC figure credit for {a['id']}")
+
+
 def check_osoc_pages(issue, row, pages):
     start = row["page"]
     leaves = pages[start - 1:start - 1 + row["pages"]]
@@ -368,6 +394,8 @@ def check_pdf(path, issue):
             require(doc["bookmarks"] == expected, f"Check PDF outline: {doc['bookmarks']}")
             check_cover(issue, pages[0])
             rows = {r["id"]: r for r in issue["articles"]}
+            if "ecc" in rows:
+                check_ecc_pages(issue, rows, pages)
             if "osoc" in rows:
                 check_osoc_pages(issue, rows["osoc"], pages)
             if "physical-design" in rows:

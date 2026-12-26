@@ -14,18 +14,16 @@
   v(1.5mm)
   label(entries.first().section,color:tints.spotlight,size:10pt)
   v(1.6mm)
+  set par(spacing:0pt)
+  let colors = (ecc:(rgb("#252628"),rgb("#ff924e")),ics55:(rgb("#ffe6e1"),rgb("#b8222a")),retrosoc:(acid,tints.spotlight),osoc:(rgb("#dceaff"),rgb("#1354b6")))
+  let hints = (ecc:[From RTL to GDS],ics55:[Inside a process kit],retrosoc:[Six designs, two profiles],osoc:[Students build their own CPUs])
   for (i,project) in entries.enumerate() {
-    if i > 0 {v(1.45mm)}
-    let pdk = project.id == "ics55"
-    let school = project.id == "osoc"
-    jump(project,grid(columns:(15mm,1fr),gutter:2.5mm,align:horizon,
-        block(width:15mm,inset:(y:1.6mm),fill:if pdk {rgb("#ffe6e1")} else if school {rgb("#dceaff")} else {acid},
-          align(center,display(17.5pt,page-number(project.page),color:if pdk {rgb("#b8222a")} else if school {rgb("#1354b6")} else {tints.spotlight}))),
-        [
-          #display(14pt,project.title,color:black)
-          #v(.8mm)
-          #text(size:9.2pt,project.deck)
-        ]))
+    let (paper, tone) = colors.at(project.id)
+    if i > 0 {v(1.85mm)}
+    jump(project,grid(columns:(15mm,1fr,auto),gutter:2.5mm,align:horizon,
+      block(width:15mm,inset:(y:1.4mm),fill:paper,align(center,display(17.5pt,page-number(project.page),color:tone))),
+      display(14pt,project.title,color:black),
+      text(size:9.1pt,fill:rgb("#49434d"),hints.at(project.id))))
   }
   v(1mm)
 }
@@ -57,12 +55,12 @@
           width:15mm,inset:(y:2mm),align(center,display(20pt,page-number(entry.page),color:tone))),
     [
       #label(entry.section, size:10pt,color:tone)
-      #v(if entry.page>r1.page {.66mm} else if compact-index {.8mm} else {1.15mm})
+      #v(if entry.page>r1.page {.66mm} else if compact-index {.56mm} else {1.15mm})
       #display(15.3pt,entry.title,color:black)#if entry.id in ("people","ecos-team","annual-picks") {
         h(1fr)
         text(font:mono,weight:400,fill:tone,size:8.6pt,page-number(entry.page)+"–"+page-number(if entry.id=="annual-picks" {item("credits").page - 1} else {entry.page+entry.pages - 1}))
       }
-      #v(if entry.page>r1.page {.49mm} else if compact-index {.62mm} else {.8mm})
+      #v(if entry.page>r1.page {.49mm} else if compact-index {.43mm} else {.8mm})
       #text(size:9.4pt,entry.deck)
     ]))
   v(if entry.page>r1.page {.54mm} else if compact-index {.35mm} else {1.2mm})

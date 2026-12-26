@@ -96,9 +96,9 @@ class Commercial(TestCase):
         check_plan(issue)
         profiles = [r for r in issue["articles"] if r["template"] == "brand-insert"]
         self.assertEqual([(r["id"], r["page"], r["pages"], r["in_toc"]) for r in profiles],
-                         [("spacemit", 143, 4, False), ("xuantie", 147, 4, False),
-                          ("espressif", 151, 4, False)])
-        self.assertEqual([r["page"] for r in issue["articles"][-2:]], [171, 173])
+                         [("spacemit", 155, 4, False), ("xuantie", 159, 4, False),
+                          ("espressif", 163, 4, False)])
+        self.assertEqual([r["page"] for r in issue["articles"][-2:]], [183, 185])
         profiles[0]["pages"] = 3
         with self.assertRaisesRegex(ValueError, "brand spread"):
             check_plan(issue)

@@ -22,15 +22,15 @@ class StudentFeature(TestCase):
     def test_added_project_and_legacy_navigation(self):
         check_plan(self.issue)
         self.assertEqual(self.story["author"], "editors")
-        self.assertEqual(dict(expected_marks(self.issue))["Project Spotlight / One Student One Chip"], 80)
-        self.assertEqual(planned_links(self.issue)[7:16], [42, 44, 80, 44, 50, 62, 68, 76, 78])
+        self.assertEqual(dict(expected_marks(self.issue))["Project Spotlight / One Student One Chip"], 92)
+        self.assertEqual(planned_links(self.issue)[7:17], [42, 54, 56, 92, 56, 62, 74, 80, 88, 90])
         self.rows.remove(self.story)
         self.issue["expected_pages"] -= self.story["pages"]
         for other in self.rows:
             if other["page"] > self.story["page"]:
                 other["page"] -= self.story["pages"]
         check_plan(self.issue)
-        self.assertEqual(planned_links(self.issue)[7:15], [42, 44, 44, 50, 62, 68, 76, 78])
+        self.assertEqual(planned_links(self.issue)[7:16], [42, 54, 56, 56, 62, 74, 80, 88, 90])
 
     def test_seven_stages_have_real_entries(self):
         data = read_json(ROOT / "issues/000/osoc.json")
