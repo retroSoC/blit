@@ -407,7 +407,7 @@
     #v(1.7mm)
     A process design kit connects the names used by a router with the layer numbers in a file. In this kit, MET1 drawing shapes live on layer 81, datatype 1. Try isolating that pair in a layout viewer.
   ])
-  #point(0,188,jump(item("ics55"),block(width:136mm,fill:lead,inset:3mm)[
-    #tag([NEXT   /   #page-ref("ics55")]) #h(3mm)#display(11.5pt,item("ics55").title,color:cream)
+  #point(0,188,jump(item("studio"),block(width:136mm,fill:lead,inset:3mm)[
+    #tag([NEXT   /   #page-ref("studio")]) #h(3mm)#display(11.5pt,item("studio").title,color:cream)
   ]))
 ]

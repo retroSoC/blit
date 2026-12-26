@@ -48,6 +48,20 @@ class AnnualPicks(TestCase):
         # The comparison tool applies the current validator to the 122-page base.
         rows = self.issue["articles"]
         # First restore the approved 173-page plan, before ECC.
+        factory = next(r for r in rows if r["id"] == "factory")
+        for row in rows[rows.index(factory) + 1:]:
+            row["page"] -= factory["pages"]
+        rows.remove(factory)
+        self.issue["expected_pages"] -= factory["pages"]
+        self.assertEqual(self.issue["expected_pages"], 191)
+        check_plan(self.issue)
+        studio = next(r for r in rows if r["id"] == "studio")
+        for row in rows[rows.index(studio)+1:]:
+            row["page"] -= studio["pages"]
+        rows.remove(studio)
+        self.issue["expected_pages"] -= studio["pages"]
+        self.assertEqual(self.issue["expected_pages"], 185)
+        check_plan(self.issue)
         ecc = next(r for r in rows if r["id"] == "ecc")
         for row in rows[rows.index(ecc)+1:]:
             row["page"] -= ecc["pages"]

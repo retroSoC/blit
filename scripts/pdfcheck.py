@@ -341,7 +341,7 @@ def check_ecc_pages(issue, rows, pages):
         if j == 5:
             require(rows["ecos-team"]["page"] in targets, "Check the E07 shuttle link")
         if j == 11:
-            require(rows["ics55"]["page"] in targets, "Check the handoff to ICsprout")
+            require(rows.get("studio", rows["ics55"])["page"] in targets, "Check the article after ECC")
     for a in art:
         if "ecc" not in a["used_in"]:
             continue
@@ -351,6 +351,55 @@ def check_ecc_pages(issue, rows, pages):
         require(a["source_url"] in urls and (shuttle or a["download_url"] in urls)
                 and ("ECOS Team" if shuttle else "Blit") in page["text"],
                 f"Missing ECC figure credit for {a['id']}")
+
+
+def check_studio(issue, rows, pages):
+    start = rows["studio"]["page"]
+    leaves = pages[start - 1:start - 1 + rows["studio"]["pages"]]
+    targets = [{link.get("page") for link in page["links"]} for page in leaves]
+    require("bybliteditorialteam" in compact(leaves[0]["text"])
+            and {start + n for n in range(1, 5)} <= targets[0], "Check Studio byline and index")
+    require(rows.get("factory", rows["ics55"])["page"] in targets[-1], "Check handoff from Studio")
+    require(all(start in links for links in targets[1:]), "Check Studio return links")
+    require(sum(link.get("page") == start for link in pages[1]["links"]) == 1,
+            "Check Studio contents")
+    assets = read_json(Path("issues") / issue["id"] / "credits.json")["assets"]
+    for photo in assets:
+        if "studio" not in photo["used_in"]:
+            continue
+        page = leaves[photo["offset"]]
+        links = {link.get("url") for link in page["links"]}
+        require(photo["credit_text"] in page["text"]
+                and {photo["source_url"], photo["reference_url"]} <= links,
+                f"Check Studio attribution for {photo['id']}")
+        if photo["capture_kind"] == "video":
+            require(photo["time"] in page["text"], "Check Studio replay timestamps")
+
+
+def check_factory(issue, rows, pages):
+    """Trace the two handoffs and verify both sources on each screen or photograph."""
+    start = rows["factory"]["page"]
+    leaves = pages[start - 1:start - 1 + rows["factory"]["pages"]]
+    targets = [{link.get("page") for link in page["links"]} for page in leaves]
+    require("bybliteditorialteam" in compact(leaves[0]["text"])
+            and sum(link.get("page") == start for link in pages[1]["links"]) == 1,
+            "Check Factory byline and contents")
+    require({start - 1, start + 1, start + 2, start + 4} <= targets[0]
+            and all(start in t for t in targets[1:]) and start + 3 in targets[2]
+            and start + 4 in targets[3] and rows["ics55"]["page"] in targets[-1],
+            "Check Factory links to Studio, the tour and ICsprout")
+    directory = Path("issues") / issue["id"]
+    for row in read_json(directory / "factory.json")["shuttles"]:
+        fields = [row["code"], row["state"], row["deadline"], " / ".join(row["templates"])]
+        require(compact(" ".join(fields)) in compact(leaves[1]["text"]),
+                f"Check the shuttle board for {row['code']}")
+    for art in read_json(directory / "credits.json")["assets"]:
+        if "factory" in art["used_in"]:
+            page = leaves[art["offset"]]
+            links = {a.get("url") for a in page["links"]}
+            require(art["credit_text"] in page["text"] and art["reference_url"] in links
+                    and ("source_url" not in art or art["source_url"] in links),
+                    f"Missing Factory source for {art['id']}")
 
 
 def check_osoc_pages(issue, row, pages):
@@ -396,6 +445,10 @@ def check_pdf(path, issue):
             rows = {r["id"]: r for r in issue["articles"]}
             if "ecc" in rows:
                 check_ecc_pages(issue, rows, pages)
+            if "studio" in rows:
+                check_studio(issue, rows, pages)
+            if "factory" in rows:
+                check_factory(issue, rows, pages)
             if "osoc" in rows:
                 check_osoc_pages(issue, rows["osoc"], pages)
             if "physical-design" in rows:

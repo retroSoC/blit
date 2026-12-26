@@ -229,6 +229,84 @@ def check_ecc(data, assets):
             "Check both ECC transaction handshakes")
 
 
+def check_studio_art(assets):
+    """Check the source document, the published crop and the replay film strip."""
+    offsets = {"bench": 0, "hub": 1, "wizard": 1, "actions": 2, "checks": 2,
+               "timing": 3, "reports": 3, "viewer": 4, "kit": 5,
+               "place": 5, "clock": 5, "route": 5}
+    times = {"place": "02:01", "clock": "02:07", "route": "02:11"}
+    art = [a for a in assets if "studio" in a["used_in"]]
+    require(index(art, "Studio image") == {"studio-" + k for k in offsets},
+            "Check the nine Studio screens and three video frames")
+    for a in art:
+        key = a["id"].removeprefix("studio-")
+        size = a["dimensions"]
+        require(kind(a) == "release" and "credits" in a["used_in"]
+                and a["creator"] == a["credit_text"] == "ECOS Team"
+                and a["offset"] == offsets[key] and a["capture_version"]
+                and len(size) == 2 and all(type(n) is int and n > 0 for n in size)
+                and 0 < a["print_mm"] <= size[0] * 25.4 / 300
+                and re.fullmatch(r"https://github\.com/openecos-projects/ecos-studio/blob/"
+                                 r"[0-9a-f]{40}/ecos/docs/.+", a["reference_url"]),
+                f"Check Studio credit, source and scale for {key}")
+        if key in times:
+            require(a["capture_kind"] == "video" and a["time"] == times[key]
+                    and size == a["source_px"] == [960, 544] and "crop_xywh" not in a
+                    and "user-guide.md#" in a["reference_url"],
+                    f"Keep the complete Studio replay frame at {times[key]}")
+        else:
+            x, y, w, h = a["crop_xywh"]
+            require(a["capture_kind"] == "official" and a["reference_url"].endswith(".png")
+                    and re.fullmatch("[a-f0-9]{64}", a["original_sha256"])
+                    and re.fullmatch("[a-f0-9]{40}", a["git_blob"])
+                    and all(type(n) is int for n in (x, y, w, h))
+                    and [w, h] == size and min(x, y) >= 0
+                    and x + w <= a["source_px"][0] and y + h <= a["source_px"][1]
+                    and (key not in ("bench", "hub", "wizard", "actions") or y + h <= 930),
+                    f"Check Studio source pixels for {key}")
+
+
+def check_factory_art(schedule, assets):
+    """Keep the dated shuttle board distinct from the site's sample order."""
+    board = schedule["shuttles"]
+    require(schedule["schema_version"] == 1 and schedule["as_of"] == "2026-12-26"
+            and [s["code"] for s in board] == ["ECOS55-2512", "ECOS55-2610", "ECOS55-2704"]
+            and [s["templates"] for s in board] == [["MPW", "Frame", "OSOC"]] * 2 + [["MPW"]],
+            "Check the Factory snapshot and the MPW-only listing")
+    site = "https://factory.openecos.com/"
+    report = "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results/"
+    views = {"departures": (1, site + "shuttles"), "catalog": (1, site + "ip"),
+             "templates": (2, site + "templates"), "ring": (3, site + "templates"),
+             "submission": (4, site), "order": (4, site), "production": (4, site),
+             "t1": (5, report), "display": (5, report)}
+    drawings = {"wafer": (0, site), "dedicated": (2, site + "templates"), "shared": (2, site + "templates")}
+    expected = views | drawings
+    art = [a for a in assets if "factory" in a["used_in"]]
+    require(index(art, "Factory art") == {"factory-" + key for key in expected}, "Incomplete Factory artwork")
+    for a in art:
+        key = a["id"].removeprefix("factory-")
+        require("credits" in a["used_in"] and (a["offset"], a["reference_url"]) == expected[key],
+                f"Check Factory placement and attribution for {key}")
+        if key in drawings:
+            require(kind(a) == "original" and a["creator"] == "Blit Editorial Team"
+                    and a["license"] == "CC-BY-4.0" and a["path"].endswith(f"/factory/{key}.svg"),
+                    f"Keep the original Factory diagram for {key}")
+            continue
+        w, h = a["dimensions"]
+        require(kind(a) == "release" and a["creator"] == a["credit_text"] == "ECOS Team"
+                and a["accessed"] == schedule["as_of"] and re.fullmatch("[0-9a-f]{64}", a["original_sha256"])
+                and 0 < a["print_mm"] <= w * 25.4 / 300 and h > 0,
+                f"Check Factory source pixels, scale and credit for {key}")
+        if a["reference_url"] == report:
+            require(a["source_px"] == [w, h] and "crop_xywh" not in a,
+                    "Keep both historical views complete")
+        else:
+            x, y, width, height = a["crop_xywh"]
+            require(min(x, y) >= 0 and (width, height) == (w, h)
+                    and x + w <= a["source_px"][0] and y + h <= a["source_px"][1],
+                    f"Check Factory interface crop for {key}")
+
+
 def check_osoc(course, sources, assets):
     """Check stage order, source keys and the six photographs and marks in the spotlight."""
     stages = course["stages"]
@@ -293,9 +371,17 @@ def check_editorial(issue):
         if "ecc" in by_id:
             ecc = by_id["ecc"]
             require(ecc["page"] == following and ecc["pages"] == 12 and ecc["author"] == "editors"
-                    and [p["offset"] for p in ecc["chapters"]] == [0, 6], "Check ECC before ICsprout")
+                    and [p["offset"] for p in ecc["chapters"]] == [0, 6], "Check ECC after the cover story")
             expected.insert(0, ecc)
             following += ecc["pages"]
+            for position, (key, previous) in enumerate((("studio", "ecc"), ("factory", "studio")), 1):
+                if key in by_id:
+                    row = by_id[key]
+                    require(row["author"] == "editors" and row["page"] == following
+                            and row["pages"] == 6 and expected[position - 1]["id"] == previous,
+                            f"Check the six pages and reading order of {key}")
+                    expected.insert(position, row)
+                    following += row["pages"]
         if "osoc" in by_id:
             osoc = by_id["osoc"]
             expected.append(osoc)
@@ -448,6 +534,7 @@ def records(number, edition, *, historical=False):
         require("ecos-milestones" in ids, "Missing ECOS milestones")
         require("people" in ids, "Missing team and contributor directory")
         require("ecc" in ids, "Missing ECOS Chip Compiler in Project Spotlight")
+        require({"studio", "factory"} <= ids, "Missing ECOS product tour in Project Spotlight")
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
         require("osoc" in ids, "Missing One Student One Chip in Project Spotlight")
         require(any("opener" in a for a in articles), "Missing section openers")
@@ -487,6 +574,12 @@ def records(number, edition, *, historical=False):
         run = file(directory / "ecc-data.json", directory)
         required.add(run)
         check_ecc(read_json(run), credits["assets"])
+    if "studio" in ids:
+        check_studio_art(credits["assets"])
+    if "factory" in ids:
+        schedule = file(directory / "factory.json", directory)
+        required.add(schedule)
+        check_factory_art(read_json(schedule), credits["assets"])
     if "osoc" in ids:
         route = file(directory / "osoc.json", directory)
         required.add(route)

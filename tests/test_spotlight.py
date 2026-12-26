@@ -38,15 +38,17 @@ class FeatureInputs(TestCase):
         rows = issue["articles"]
         projects = [a for a in rows if a.get("toc_group") == "projects"]
         self.assertEqual([(p["id"], p["page"], p["pages"]) for p in projects],
-                         [("ecc", 42, 12), ("ics55", 54, 2), ("retrosoc", 56, 36), ("osoc", 92, 6)])
-        self.assertEqual(projects[1]["title"], "ICsprout 55nm Open Source PDK")
+                         [("ecc", 42, 12), ("studio", 54, 6), ("factory", 60, 6), ("ics55", 66, 2), ("retrosoc", 68, 36), ("osoc", 104, 6)])
+        self.assertEqual(projects[3]["title"], "ICsprout 55nm Open Source PDK")
         check_plan(issue)
         for row, key, value in [(projects[0], "author", "hao-li"), (projects[0], "pages", 10),
-                                (projects[1], "toc_group", "extra"),
-                                (projects[2], "section", "Product Spotlight"),
-                                (projects[2], "in_toc", False),
-                                (projects[3], "author", "yuchi-miao"),
-                                (projects[3], "in_toc", False)]:
+                                (projects[1], "author", "hao-li"), (projects[1], "pages", 4),
+                                (projects[2], "author", "hao-li"), (projects[2], "pages", 4),
+                                (projects[3], "toc_group", "extra"),
+                                (projects[4], "section", "Product Spotlight"),
+                                (projects[4], "in_toc", False),
+                                (projects[5], "author", "yuchi-miao"),
+                                (projects[5], "in_toc", False)]:
             old = row[key]
             row[key] = value
             with self.subTest(field=key), self.assertRaises(ValueError):
@@ -61,7 +63,7 @@ class FeatureInputs(TestCase):
         self.assertEqual(len({a["sha256"] for a in vectors}), 38)
         self.assertTrue(all(a["path"].endswith(".svg") and "retrosoc" in a["used_in"]
                             for a in vectors))
-        self.assertEqual(planned_links(issue), [34, 4, 6, 8, 12, 28, 34, 42, 54, 56, 92, 56, 62, 74, 80, 88, 90, 100, 105, 113, 121, 129, 137, 147, 153, 183])
+        self.assertEqual(planned_links(issue), [34, 4, 6, 8, 12, 28, 34, 42, 54, 60, 66, 68, 104, 68, 74, 86, 92, 100, 102, 112, 117, 125, 133, 141, 149, 159, 165, 195])
         self.assertEqual(issue["articles"][-1]["page"], issue["expected_pages"])
 
 

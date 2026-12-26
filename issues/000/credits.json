@@ -4718,6 +4718,959 @@
       "offset": 11,
       "pixel_width": 1120,
       "pixel_height": 853
+    },
+    {
+      "id": "studio-bench",
+      "title": "Backend workspace before the first GCD run",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio. Native detail at x, y, width, height = 0, 0, 1440, 930 px. Original at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/backend-workbench.png",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 109959,
+      "sha256": "ea85d25adff9b40b262ad3b4abc575046cd13e3ce315fa03af1565233e6a2d31",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-bench-ea85d25adff9b40b.png",
+      "path": "issues/000/assets/studio/first-party/studio-bench-ea85d25adff9b40b.png",
+      "offset": 0,
+      "dimensions": [
+        1440,
+        930
+      ],
+      "print_mm": 120,
+      "capture_kind": "official",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/backend-workbench.png",
+      "capture_version": "Desktop redesign ba38ec47",
+      "source_px": [
+        1440,
+        960
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1440,
+        930
+      ],
+      "original_sha256": "b547f876c919aff12ff094b4211816080d6a64d458f9bcb95e07d35bd949e727",
+      "git_blob": "c780f4f4d369bea7a642a8b475bd416dda3d2f34"
+    },
+    {
+      "id": "studio-hub",
+      "title": "Project Hub and the unstarted workspace",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio. Native detail at x, y, width, height = 0, 0, 1440, 396 px. Original at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/project-management.png",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 39337,
+      "sha256": "cefaeea9d7940c347efcd8375ed70a28050e7864c01ec2167923a62dbf5cfdb9",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-hub-cefaeea9d7940c34.png",
+      "path": "issues/000/assets/studio/first-party/studio-hub-cefaeea9d7940c34.png",
+      "offset": 1,
+      "dimensions": [
+        1440,
+        396
+      ],
+      "print_mm": 120,
+      "capture_kind": "official",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/project-management.png",
+      "capture_version": "Desktop redesign ba38ec47",
+      "source_px": [
+        1440,
+        960
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1440,
+        396
+      ],
+      "original_sha256": "c23ec6cfdc7ff6d29be9e7ede670620a27eaa6d283ff289d91247edd675ede48",
+      "git_blob": "10f4bbed7453595611fe08484401dfab43c9f57b"
+    },
+    {
+      "id": "studio-wizard",
+      "title": "New Workspace dialog and three setup stages",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio. Native detail at x, y, width, height = 216, 58, 1008, 334 px. Original at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/backend-wizard.png",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 30111,
+      "sha256": "6cd0efa6937f6951318802e0efd4c9fba55bba791005dde102ce6155f7167d7c",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-wizard-6cd0efa6937f6951.png",
+      "path": "issues/000/assets/studio/first-party/studio-wizard-6cd0efa6937f6951.png",
+      "offset": 1,
+      "dimensions": [
+        1008,
+        334
+      ],
+      "print_mm": 84,
+      "capture_kind": "official",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/backend-wizard.png",
+      "capture_version": "Desktop redesign ba38ec47",
+      "source_px": [
+        1440,
+        960
+      ],
+      "crop_xywh": [
+        216,
+        58,
+        1008,
+        334
+      ],
+      "original_sha256": "561f1623fe0d703f5a3d54c05c6da9511fd63a4329c35ffa87859edbe632f1dc",
+      "git_blob": "4d4a4f00cbcba7f6c75af3595cf1f7a28df3c582"
+    },
+    {
+      "id": "studio-actions",
+      "title": "Synthesis inspector, step actions and empty reports",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio. Native detail at x, y, width, height = 0, 0, 1440, 484 px. Original at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/step-actions.png",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 79037,
+      "sha256": "14924b5568d68fa9e6f5fa6bdf4913a178f09ac6a3ea249f4be2de8add2531e8",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-actions-14924b5568d68fa9.png",
+      "path": "issues/000/assets/studio/first-party/studio-actions-14924b5568d68fa9.png",
+      "offset": 2,
+      "dimensions": [
+        1440,
+        484
+      ],
+      "print_mm": 120,
+      "capture_kind": "official",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/step-actions.png",
+      "capture_version": "Desktop redesign ba38ec47",
+      "source_px": [
+        1440,
+        960
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1440,
+        484
+      ],
+      "original_sha256": "8084d16bd3330ca713d47d3b512774421bface2683c60f9c5f9ca94b17c38d0f",
+      "git_blob": "45f77bc1ae9fc440e0cf171c537c960719ba55ce"
+    },
+    {
+      "id": "studio-checks",
+      "title": "Route checklist and its evidence path",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "ECOS Studio. Full screenshot. Original at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/step-checklist.png",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 43697,
+      "sha256": "a2570976766d3e0d977fccca30f63e0080f3aa52223c02b3f3cd1a14de46d5ab",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-checks-a2570976766d3e0d.png",
+      "path": "issues/000/assets/studio/first-party/studio-checks-a2570976766d3e0d.png",
+      "offset": 2,
+      "dimensions": [
+        800,
+        558
+      ],
+      "print_mm": 66,
+      "capture_kind": "official",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/step-checklist.png",
+      "capture_version": "Earlier ECOS Studio documentation",
+      "source_px": [
+        800,
+        558
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        800,
+        558
+      ],
+      "original_sha256": "a2570976766d3e0d977fccca30f63e0080f3aa52223c02b3f3cd1a14de46d5ab",
+      "git_blob": "7c6624e72a760843fea6277e69e5cbc3fd5b8cb7"
+    },
+    {
+      "id": "studio-timing",
+      "title": "Timing overview for an earlier GCD demonstration",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio. Native detail at x, y, width, height = 0, 0, 1080, 618 px. Original at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/timing-analysis.png",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 74293,
+      "sha256": "f91ded4207a6d3e794706ac257061644f06115bd6f075bb900a058dfc3146d67",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-timing-f91ded4207a6d3e7.png",
+      "path": "issues/000/assets/studio/first-party/studio-timing-f91ded4207a6d3e7.png",
+      "offset": 3,
+      "dimensions": [
+        1080,
+        618
+      ],
+      "print_mm": 90,
+      "capture_kind": "official",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/timing-analysis.png",
+      "capture_version": "Earlier ECOS Studio documentation",
+      "source_px": [
+        1080,
+        752
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1080,
+        618
+      ],
+      "original_sha256": "31d91f5e8740a14191b3e2aebb67eb96430418c955a8392eac490f6a1949235f",
+      "git_blob": "cec5934d8170c0bb027676e2ecfb7951d75f4a4b"
+    },
+    {
+      "id": "studio-reports",
+      "title": "STA summary, path groups and frequency caveat",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio. Native detail at x, y, width, height = 0, 0, 1100, 378 px. Original at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/step-reports.png",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 46668,
+      "sha256": "45b86bc60f30eac13934033ec37bf8ac5720f0705a4ce621ba1c0f0addd81b70",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-reports-45b86bc60f30eac1.png",
+      "path": "issues/000/assets/studio/first-party/studio-reports-45b86bc60f30eac1.png",
+      "offset": 3,
+      "dimensions": [
+        1100,
+        378
+      ],
+      "print_mm": 91,
+      "capture_kind": "official",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/step-reports.png",
+      "capture_version": "Earlier ECOS Studio documentation",
+      "source_px": [
+        1100,
+        730
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        1100,
+        378
+      ],
+      "original_sha256": "c74a2c98585d8579ec43b19b9a218ac337aff3180d27e29f4db6aba176a4be50",
+      "git_blob": "2a4da377dbd7647e94bd843f5d00f513cb4b8b05"
+    },
+    {
+      "id": "studio-viewer",
+      "title": "GCD route geometry and physical layer controls in Chip Viewer",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "ECOS Studio. Full screenshot. Original at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/chip-viewer.png",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 635002,
+      "sha256": "1791f96bb5fe7eb4bf49978e105415117dff0c428cace713e4e863ce9fa64a7f",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-viewer-1791f96bb5fe7eb4.png",
+      "path": "issues/000/assets/studio/first-party/studio-viewer-1791f96bb5fe7eb4.png",
+      "offset": 4,
+      "dimensions": [
+        2560,
+        1600
+      ],
+      "print_mm": 136,
+      "capture_kind": "official",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/chip-viewer.png",
+      "capture_version": "Earlier ECOS Studio documentation",
+      "source_px": [
+        2560,
+        1600
+      ],
+      "crop_xywh": [
+        0,
+        0,
+        2560,
+        1600
+      ],
+      "original_sha256": "1791f96bb5fe7eb4bf49978e105415117dff0c428cace713e4e863ce9fa64a7f",
+      "git_blob": "9db91be087dbb073bf3ef573c8825afb3727a67b"
+    },
+    {
+      "id": "studio-kit",
+      "title": "ICsprout 55nm PDK entry in Resource Manager",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio. Native detail at x, y, width, height = 254, 240, 990, 201 px. Original at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/resource-pdks.png",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 21177,
+      "sha256": "6ad7af6c010fb6a66c13924950b5fcc29fd83677e735f062fc5351bc43907780",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-kit-6ad7af6c010fb6a6.png",
+      "path": "issues/000/assets/studio/first-party/studio-kit-6ad7af6c010fb6a6.png",
+      "offset": 5,
+      "dimensions": [
+        990,
+        201
+      ],
+      "print_mm": 82,
+      "capture_kind": "official",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/asset/resource-pdks.png",
+      "capture_version": "Earlier ECOS Studio documentation",
+      "source_px": [
+        1280,
+        760
+      ],
+      "crop_xywh": [
+        254,
+        240,
+        990,
+        201
+      ],
+      "original_sha256": "7de02b612826e804c81aeeb62adb4a5290df9b4af6422352037ca1491114d6cf",
+      "git_blob": "03ebb54d9c9db73e6e21bea8a7c199a28f02e328"
+    },
+    {
+      "id": "studio-place",
+      "title": "Placement",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio Layout Replay at 02:01. Full frame, no crop. Companion guide at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L861-L888",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 353769,
+      "sha256": "e7459e9773bdde4e25f054d6393ec6a7b793e89231a2baaf60bd29a4437771fe",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-place-e7459e9773bdde4e.png",
+      "path": "issues/000/assets/studio/first-party/studio-place-e7459e9773bdde4e.png",
+      "offset": 5,
+      "dimensions": [
+        960,
+        544
+      ],
+      "print_mm": 42.6666667,
+      "capture_kind": "video",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L861-L888",
+      "capture_version": "Supplied video, build unspecified",
+      "source_px": [
+        960,
+        544
+      ],
+      "time": "02:01"
+    },
+    {
+      "id": "studio-clock",
+      "title": "Clock tree",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio Layout Replay at 02:07. Full frame, no crop. Companion guide at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L861-L888",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 451360,
+      "sha256": "26b991f2af91fe6c9cc074c8e21eb64172c26814a19d28bc2dd609e3a2e984c9",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-clock-26b991f2af91fe6c.png",
+      "path": "issues/000/assets/studio/first-party/studio-clock-26b991f2af91fe6c.png",
+      "offset": 5,
+      "dimensions": [
+        960,
+        544
+      ],
+      "print_mm": 42.6666667,
+      "capture_kind": "video",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L861-L888",
+      "capture_version": "Supplied video, build unspecified",
+      "source_px": [
+        960,
+        544
+      ],
+      "time": "02:07"
+    },
+    {
+      "id": "studio-route",
+      "title": "Routing",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Unspecified pixel aspect metadata removed. ECOS Studio Layout Replay at 02:11. Full frame, no crop. Companion guide at https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L861-L888",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "studio",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 352370,
+      "sha256": "081823c0603ccd6739d6620e93498d4c1cdc94ec07eef431fcd3a555a2022bb7",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/studio-route-081823c0603ccd67.png",
+      "path": "issues/000/assets/studio/first-party/studio-route-081823c0603ccd67.png",
+      "offset": 5,
+      "dimensions": [
+        960,
+        544
+      ],
+      "print_mm": 42.6666667,
+      "capture_kind": "video",
+      "reference_url": "https://github.com/openecos-projects/ecos-studio/blob/b45ffb5ee8789fa80635acc45c3e9a64a473ea01/ecos/docs/user-guide.md#L861-L888",
+      "capture_version": "Supplied video, build unspecified",
+      "source_px": [
+        960,
+        544
+      ],
+      "time": "02:11"
+    },
+    {
+      "id": "factory-departures",
+      "title": "The three ECOS55 shuttle rows with deadlines, status and supported templates",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Public ECOS Factory interface. Native detail at x, y, width, height = 36, 252, 1194, 252 px. Source: https://factory.openecos.com/shuttles",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 58760,
+      "sha256": "cc6a4513a3edf7f0224ab044ffb3dbefc2935891d7d6cab19a6489a78f374313",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-departures-cc6a4513a3edf7f0.png",
+      "path": "issues/000/assets/factory/first-party/factory-departures-cc6a4513a3edf7f0.png",
+      "offset": 1,
+      "dimensions": [
+        1194,
+        252
+      ],
+      "print_mm": 100,
+      "capture_kind": "Public interface",
+      "reference_url": "https://factory.openecos.com/shuttles",
+      "source_px": [
+        1265,
+        1653
+      ],
+      "original_sha256": "fb6fe40e8de3e0f6eac54fe53a8aa121b7dfc640d53a8609ab9cd93b0f5fd628",
+      "crop_xywh": [
+        36,
+        252,
+        1194,
+        252
+      ]
+    },
+    {
+      "id": "factory-catalog",
+      "title": "ECOS IP Library search, silicon filter and four categories",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Public ECOS Factory interface. Native detail at x, y, width, height = 36, 246, 1194, 280 px. Source: https://factory.openecos.com/ip",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 77598,
+      "sha256": "fe3feab5e05b54d2a7d08934d0ae077772ae150fc347cb465984d0592f29987b",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-catalog-fe3feab5e05b54d2.png",
+      "path": "issues/000/assets/factory/first-party/factory-catalog-fe3feab5e05b54d2.png",
+      "offset": 1,
+      "dimensions": [
+        1194,
+        280
+      ],
+      "print_mm": 100,
+      "capture_kind": "Public interface",
+      "reference_url": "https://factory.openecos.com/ip",
+      "source_px": [
+        1265,
+        881
+      ],
+      "original_sha256": "40f02f817515bdff3caf521ffc522ce9ac8428e6324f1dbc8f06537601dd3031",
+      "crop_xywh": [
+        36,
+        246,
+        1194,
+        280
+      ]
+    },
+    {
+      "id": "factory-templates",
+      "title": "Dedicated MPW die and shared MPC chip on the Factory template page",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Public ECOS Factory interface. Native detail at x, y, width, height = 36, 322, 1194, 186 px. Source: https://factory.openecos.com/templates",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 72276,
+      "sha256": "7c9108ac0ce718932b4c1f337c84ff34238fb7f021e172b54f851270de50470b",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-templates-7c9108ac0ce71893.png",
+      "path": "issues/000/assets/factory/first-party/factory-templates-7c9108ac0ce71893.png",
+      "offset": 2,
+      "dimensions": [
+        1194,
+        186
+      ],
+      "print_mm": 100,
+      "capture_kind": "Public interface",
+      "reference_url": "https://factory.openecos.com/templates",
+      "source_px": [
+        1265,
+        2898
+      ],
+      "original_sha256": "4ac28a6bf2a9355dec384817051547425d9494a1cf0f3ea07fa67e59bd2bfe15",
+      "crop_xywh": [
+        36,
+        322,
+        1194,
+        186
+      ]
+    },
+    {
+      "id": "factory-ring",
+      "title": "Shared MPC package map and pad categories in the Factory plan",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Public ECOS Factory interface. Native detail at x, y, width, height = 38, 1446, 568, 648 px. Source: https://factory.openecos.com/templates",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 131688,
+      "sha256": "ca1c1b53123d8a1ceefa2172081478fbef5d8d6925988fa692997c5e1f31fe35",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-ring-ca1c1b53123d8a1c.png",
+      "path": "issues/000/assets/factory/first-party/factory-ring-ca1c1b53123d8a1c.png",
+      "offset": 3,
+      "dimensions": [
+        568,
+        648
+      ],
+      "print_mm": 46,
+      "capture_kind": "Public interface",
+      "reference_url": "https://factory.openecos.com/templates",
+      "source_px": [
+        1265,
+        2898
+      ],
+      "original_sha256": "4ac28a6bf2a9355dec384817051547425d9494a1cf0f3ea07fa67e59bd2bfe15",
+      "crop_xywh": [
+        38,
+        1446,
+        568,
+        648
+      ]
+    },
+    {
+      "id": "factory-submission",
+      "title": "Official preview of the Frame template, DEF and gate-level netlist",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Public ECOS Factory demonstration. Native detail at x, y, width, height = 651, 933, 564, 425 px. Source: https://factory.openecos.com/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 74929,
+      "sha256": "ca72aad5c0372a66305d8eb5882a4b9e4d21498ef94e2ef498caee688758fb25",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-submission-ca72aad5c0372a66.png",
+      "path": "issues/000/assets/factory/first-party/factory-submission-ca72aad5c0372a66.png",
+      "offset": 4,
+      "dimensions": [
+        564,
+        425
+      ],
+      "print_mm": 46,
+      "capture_kind": "Public demonstration",
+      "reference_url": "https://factory.openecos.com/",
+      "source_px": [
+        1265,
+        4646
+      ],
+      "original_sha256": "063e084fbf978d5a0264079e3452694afb0dd2775048b1910cc18521d8ddf09f",
+      "crop_xywh": [
+        651,
+        933,
+        564,
+        425
+      ]
+    },
+    {
+      "id": "factory-order",
+      "title": "Official preview of the order confirmation and review states",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Public ECOS Factory demonstration. Native detail at x, y, width, height = 651, 933, 564, 439 px. Source: https://factory.openecos.com/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 73668,
+      "sha256": "a0edd9eba55cf98c41bb9653294d732a415f15323d4f35a28b140881d7092a85",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-order-a0edd9eba55cf98c.png",
+      "path": "issues/000/assets/factory/first-party/factory-order-a0edd9eba55cf98c.png",
+      "offset": 4,
+      "dimensions": [
+        564,
+        439
+      ],
+      "print_mm": 46,
+      "capture_kind": "Public demonstration",
+      "reference_url": "https://factory.openecos.com/",
+      "source_px": [
+        1265,
+        4646
+      ],
+      "original_sha256": "5caf2c1c7c2020d3602a1a3e347f8f9641958400157784d9f093b8f520b79de8",
+      "crop_xywh": [
+        651,
+        933,
+        564,
+        439
+      ]
+    },
+    {
+      "id": "factory-production",
+      "title": "Official preview of the manufacturing timeline with estimated dates",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "Public ECOS Factory demonstration. Native detail at x, y, width, height = 651, 933, 564, 395 px. Source: https://factory.openecos.com/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 66260,
+      "sha256": "c67f7d6b1de019c5ba46129a0a33a71f09b47b7e7cb34e44d2b744b39a2a7a0d",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-production-c67f7d6b1de019c5.png",
+      "path": "issues/000/assets/factory/first-party/factory-production-c67f7d6b1de019c5.png",
+      "offset": 4,
+      "dimensions": [
+        564,
+        395
+      ],
+      "print_mm": 46,
+      "capture_kind": "Public demonstration",
+      "reference_url": "https://factory.openecos.com/",
+      "source_px": [
+        1265,
+        4646
+      ],
+      "original_sha256": "677580f738bcf6c296eaffe4ac440cc9b47fca676a5e1a682466966eb09ed94e",
+      "crop_xywh": [
+        651,
+        933,
+        564,
+        395
+      ]
+    },
+    {
+      "id": "factory-t1",
+      "title": "ECOS T1 layout beside its packaged chip, first open 55 nm run",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "First-round ECOS 55 nm results. Complete original decoded from WebP to PNG with identical pixels. https://raw.githubusercontent.com/openecos-projects/website-res/602877da0e52d467ece36da75e49b606faa9f179/img/web/news/20260922/04_a.webp via https://openecos.com/en/news/20260922_1st_55nm_tapeout_results/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 13025688,
+      "sha256": "76efd51f793b91eee9f314c0366ad3fd868a7c1181a2854c28024334d3f20326",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-t1-76efd51f793b91ee.png",
+      "path": "issues/000/assets/factory/first-party/factory-t1-76efd51f793b91ee.png",
+      "offset": 5,
+      "dimensions": [
+        3781,
+        1791
+      ],
+      "print_mm": 136,
+      "capture_kind": "Layout and package photograph",
+      "reference_url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results/",
+      "source_px": [
+        3781,
+        1791
+      ],
+      "original_sha256": "2a3a253971121977372c80f5a67d1d026d7cad8286b060cb4596ee0f70dca480",
+      "original_url": "https://raw.githubusercontent.com/openecos-projects/website-res/602877da0e52d467ece36da75e49b606faa9f179/img/web/news/20260922/04_a.webp"
+    },
+    {
+      "id": "factory-display",
+      "title": "A YSYX-8-C2 test board drives a QSPI colour display",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "modifications": "First-round ECOS 55 nm results. Complete original decoded from WebP to PNG with identical pixels. https://raw.githubusercontent.com/openecos-projects/website-res/602877da0e52d467ece36da75e49b606faa9f179/img/web/news/20260922/03_a.webp via https://openecos.com/en/news/20260922_1st_55nm_tapeout_results/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 720726,
+      "sha256": "a14da814f54f301690f54546ce00dc3869e00381d190d718e8d42fdf2e4201fd",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.10",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-display-a14da814f54f3016.png",
+      "path": "issues/000/assets/factory/first-party/factory-display-a14da814f54f3016.png",
+      "offset": 5,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "print_mm": 76,
+      "capture_kind": "Bench photograph",
+      "reference_url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results/",
+      "source_px": [
+        1280,
+        720
+      ],
+      "original_sha256": "99b1c62bfd2d8677201365e62fd2738433d6949f54c5ee4b18f8d1c4e019d439",
+      "original_url": "https://raw.githubusercontent.com/openecos-projects/website-res/602877da0e52d467ece36da75e49b606faa9f179/img/web/news/20260922/03_a.webp"
+    },
+    {
+      "id": "factory-dedicated",
+      "title": "Dedicated die. One project controls the area within its pad ring.",
+      "creator": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit_text": "Blit",
+      "modifications": "Conceptual vector diagram, not to scale. Original explanatory drawing based on ECOS Factory documentation.",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "storage": "git",
+      "rights_status": "cleared",
+      "path": "issues/000/assets/factory/dedicated.svg",
+      "offset": 2,
+      "sha256": "a9996bcbb88fe41c0abc8911ea31275e4090389baa585621933d9fecc2dff83d",
+      "reference_url": "https://factory.openecos.com/templates"
+    },
+    {
+      "id": "factory-shared",
+      "title": "Shared die. A small project in yellow shares infrastructure with the other blocks.",
+      "creator": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit_text": "Blit",
+      "modifications": "Conceptual vector diagram, not to scale. Original explanatory drawing based on ECOS Factory documentation.",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "storage": "git",
+      "rights_status": "cleared",
+      "path": "issues/000/assets/factory/shared.svg",
+      "offset": 2,
+      "sha256": "81824c72af64bb4d50ccf3317515045f19b2af6dc32c90dd7073571e5a073170",
+      "reference_url": "https://factory.openecos.com/templates"
+    },
+    {
+      "id": "factory-wafer",
+      "title": "One wafer, one repeated exposure field and one shared die. The selected user block is yellow.",
+      "creator": "Blit Editorial Team",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit_text": "Blit",
+      "modifications": "Conceptual vector diagram, not to scale. Original explanatory drawing based on ECOS Factory documentation.",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "storage": "git",
+      "rights_status": "cleared",
+      "path": "issues/000/assets/factory/wafer.svg",
+      "offset": 0,
+      "sha256": "cd856e165756e20177ceb782bc9875bd713ecb53de80e3c52b4872dc451564be",
+      "reference_url": "https://factory.openecos.com/"
     }
   ]
 }

@@ -69,7 +69,7 @@ def check_photos(doc, story, assets):
                         require(image.convert("RGBA").getchannel("A").tobytes()
                                 == obj["/SMask"].get_object().get_data(), "Changed transparency")
             inspected.append(dict(asset, folio=folio, effective_ppi=round(ppi, 1)))
-    require(sorted(a["title"] for a in inspected) == sorted(photos), "Missing or repeated OSOC image")
+    require(sorted(a["title"] for a in inspected) == sorted(photos), f"Missing or repeated image in {story['id']}")
     return inspected
 
 

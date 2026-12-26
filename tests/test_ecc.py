@@ -24,6 +24,20 @@ class CompilerFeature(TestCase):
         marks = dict(expected_marks(self.issue))
         self.assertEqual([marks["ECC / From RTL to GDS"], marks["ECC / Inside the Compiler"]], [42, 48])
         stories = self.issue["articles"]
+        factory = next(r for r in stories if r["id"] == "factory")
+        for row in stories[stories.index(factory) + 1:]:
+            row["page"] -= factory["pages"]
+        stories.remove(factory)
+        self.issue["expected_pages"] -= factory["pages"]
+        self.assertEqual(self.issue["expected_pages"], 191)
+        check_plan(self.issue)
+        studio = next(r for r in stories if r["id"] == "studio")
+        for row in stories[stories.index(studio)+1:]:
+            row["page"] -= studio["pages"]
+        stories.remove(studio)
+        self.issue["expected_pages"] -= studio["pages"]
+        self.assertEqual(self.issue["expected_pages"], 185)
+        check_plan(self.issue)
         ecc = next(a for a in stories if a["id"] == "ecc")
         for row in stories[stories.index(ecc)+1:]:
             row["page"] -= ecc["pages"]
