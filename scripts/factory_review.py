@@ -20,7 +20,7 @@ def audit_images(reader, records, first=1, plates=False):
 
     indexed = {a["title"]: a for a in records}
     found = []
-    for index in range(len(records) if plates else 6):
+    for index in range(len(records) if plates else 10):
         page = reader.pages[first + index - 1]
         ops = page.get_contents().operations
         for i, (names, op) in enumerate(ops):
@@ -68,8 +68,9 @@ def review(args):
     info, warnings = verify("000", out)
     require(not warnings, "Resolve warnings before exporting Factory")
     assets = [a for a in read_json("issues/000/credits.json")["assets"] if "factory" in a["used_in"]]
-    views = [a for a in assets if kind(a) == "release"]
-    diagrams = [a for a in assets if kind(a) == "original"]
+    views = sorted(assets, key=lambda a: a["offset"])
+    require(len(views) == 23 and all(kind(a) == "release" and a["creator"] == "ECOS Team" for a in views),
+            "Check all ECOS views and original credits")
     plan = read_json("issues/000/issue.json")
     articles = {a["id"]: a for a in plan["articles"]}
     article = articles["factory"]
@@ -87,10 +88,10 @@ def review(args):
     require(previous["pdf_sha256"] == info["pdf_sha256"]
             and previous["outputs"][face.name] == digest(face), "Refresh the facing reader")
     links = {str(i): dict(internal=jumps(source, p), external=urls(p)) for i, p in enumerate(source.pages, 1)}
-    for a in diagrams:
-        page = source.pages[first - 1 + a["offset"]]
-        labels = [v[1].get("/Alt") for v, k in page.get_contents().operations if k == b"BDC"]
-        require(a["title"] in labels and a["reference_url"] in urls(page), "Check conceptual diagram")
+    require(len(marks) == 54 and len(pairs) == 102 and (120,) in pairs, "Check the standalone A* plate")
+    require(not any("IP Library" in name for name in marks), "Keep IP Library within Factory")
+    for leaf, target in [(59, 60), (60, 59), (61, 62), (64, 65), (65, 66), (69, 70)]:
+        require(target in links[str(leaf)]["internal"], f"Check handoff at {leaf}")
     readers, previews = [], {}
     with TemporaryDirectory(dir=out) as temp:
         work = Path(temp)
@@ -105,11 +106,11 @@ def review(args):
                              capture_output=True, text=True, encoding="utf8", timeout=150)
         require(not run.returncode and not run.stderr, run.stderr)
         album = PdfReader(companion, strict=True)
-        require(len(album.pages) == 9 and [a.title for a in album.outline] == [a["title"] for a in raw],
+        require(len(album.pages) == len(views) and [a.title for a in album.outline] == [a["title"] for a in raw],
                 "Check the screen and silicon companion")
         audit_images(album, views, plates=True)
-        readers.append(dict(file=companion.name, sha256=digest(companion), pages=9, verified_objects=9))
-        summary = Image.new("RGB", (1344, 2980), "#cdd4e6")
+        readers.append(dict(file=companion.name, sha256=digest(companion), pages=len(views), verified_objects=len(views)))
+        summary = Image.new("RGB", (1344, 4956), "#cdd4e6")
         for j, n in enumerate(range(first, last, 2)):
             seq = str(pairs.index((n, n+1)) + 1)
             prefix = work / f"{n}-{n+1}-300ppi"
@@ -125,14 +126,14 @@ def review(args):
         require(digest(pdf) == info["pdf_sha256"], "Proof changed during export")
         for name in (sub.name, companion.name, *previews, "factory-overview.png"):
             replace(work / name, dest / name)
-    result = dict(scope="local editorial proof", readers=readers, previews=previews,
+    result = dict(scope="ECOS Factory editorial proof", readers=readers, previews=previews,
                   pdf_sha256=info["pdf_sha256"], pages=info["pages"], bookmarks=marks, sheets=len(pairs),
                   links=links, minimum_ppi=min(a["effective_ppi"] for a in raw),
-                  raster_objects=len(raw), diagrams=diagrams, internal=sum(len(a["internal"]) for a in links.values()),
+                  raster_objects=len(raw), original_drawings=0, internal=sum(len(a["internal"]) for a in links.values()),
                   external=sum(len(a["external"]) for a in links.values()))
     write_json(dest / "factory-images.json", raw)
     write_json(dest / "factory-verification.json", result)
-    return dict(message="Verified the local Factory reader, companion and three spreads",
+    return dict(message="Verified the local Factory reader, companion and five spreads",
                 pdf_sha256=info["pdf_sha256"], images=len(raw), minimum_ppi=result["minimum_ppi"])
 
 

@@ -1,8 +1,9 @@
 # Blit 000 · Inside the Chip
 
-This [197-page editorial proof](../../docs/reviews/Studio-Factory-197.md) develops
+This [201-page editorial proof](../../docs/reviews/Factory-IP-201.md) develops
 the planned inaugural special. Publication still requires verification and
-approval. The [185-page proof](../../docs/reviews/ECC-185.md) introduced the ECC feature.
+approval. The [197-page proof](../../docs/reviews/Studio-Factory-197.md) introduced Studio and Factory.
+The [185-page proof](../../docs/reviews/ECC-185.md) introduced the ECC feature.
 The [173-page edition](../../docs/reviews/OSOC-173.md) introduced One Student One Chip.
 The [167-page proof](../../docs/reviews/Classroom-167.md) introduced the physical design preview.
 The [162-page edition](../../docs/reviews/Article-authors-162.md)
@@ -60,33 +61,33 @@ Keep a single manuscript per entry.
 | 34–41 | [Cover Story](articles/layout.typ) | ECOS image, four landmarks and a separate metal-layer lesson |
 | 42–53 | [Project Spotlight](articles/ecc.typ) | ECOS Chip Compiler, from GCD RTL to GDS and inside the compiler |
 | 54–59 | [Project Spotlight](articles/studio.typ) | ECOS Studio workspaces, reports, Chip Viewer and Layout Replay |
-| 60–65 | [Project Spotlight](articles/factory.typ) | ECOS Factory shuttle schedule, template selection, order tracking and first-run results |
-| 66–67 | [Project Spotlight](articles/ics55.typ) | ICsprout 55nm Open Source PDK and library generations |
-| 68–103 | [Project Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
-| 104–109 | [Project Spotlight](articles/osoc.typ) | One Student One Chip, the seven v26.07 stages and two student profiles |
-| 110–111 | [Classroom opening](articles/openers/classroom.typ) | Illustrated street plan and two linked stories |
-| 112–115 | [Building a City in Miniature](articles/physical-design.typ) | Interactive series preview and five destinations |
-| 116 | [A* route map](articles/openers/astar-plate.typ) | Standalone illustration from the recorded search |
-| 117–122 | [How A* Finds a Path](articles/classroom.typ) | Path search and a weighted two-layer exercise |
-| 123–124 | [Tool Bench opening](articles/openers/tool-bench.typ) | Poster and editorial note |
-| 125–130 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
-| 131–132 | [Deep Dive opening](articles/openers/deep-dive.typ) | Poster and editorial note |
-| 133–138 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
-| 139–140 | [Workshop opening](articles/openers/workshop.typ) | Poster and editorial note |
-| 141–146 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
-| 147–148 | [Hardware Tour opening](articles/openers/hardware-tour.typ) | Poster and editorial note |
-| 149–156 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
-| 157–158 | [Community Builds opening](articles/openers/community.typ) | Poster and editorial note |
-| 159–164 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
-| 165–166 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
-| 167–170 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
-| 171–174 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
-| 175–178 | [Espressif](articles/espressif.typ) | ESP32-P4 imaging and ESP32-S31 radio and peripheral paths |
-| 179–190 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
-| 191–192 | [ESP-Mosaico](articles/esp-mosaico.typ) | Board tour and a three-gesture BMI270 project |
-| 193–194 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
-| 195–196 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
-| 197 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
+| 60–69 | [Project Spotlight](articles/factory.typ) | ECOS Factory schedule, IP Library, SRAM and ROM compilers, submission and first-run results |
+| 70–71 | [Project Spotlight](articles/ics55.typ) | ICsprout 55nm Open Source PDK and library generations |
+| 72–107 | [Project Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
+| 108–113 | [Project Spotlight](articles/osoc.typ) | One Student One Chip, the seven v26.07 stages and two student profiles |
+| 114–115 | [Classroom opening](articles/openers/classroom.typ) | Illustrated street plan and two linked stories |
+| 116–119 | [Building a City in Miniature](articles/physical-design.typ) | Interactive series preview and five destinations |
+| 120 | [A* route map](articles/openers/astar-plate.typ) | Standalone illustration from the recorded search |
+| 121–126 | [How A* Finds a Path](articles/classroom.typ) | Path search and a weighted two-layer exercise |
+| 127–128 | [Tool Bench opening](articles/openers/tool-bench.typ) | Poster and editorial note |
+| 129–134 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
+| 135–136 | [Deep Dive opening](articles/openers/deep-dive.typ) | Poster and editorial note |
+| 137–142 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
+| 143–144 | [Workshop opening](articles/openers/workshop.typ) | Poster and editorial note |
+| 145–150 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
+| 151–152 | [Hardware Tour opening](articles/openers/hardware-tour.typ) | Poster and editorial note |
+| 153–160 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
+| 161–162 | [Community Builds opening](articles/openers/community.typ) | Poster and editorial note |
+| 163–168 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
+| 169–170 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
+| 171–174 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
+| 175–178 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
+| 179–182 | [Espressif](articles/espressif.typ) | ESP32-P4 imaging and ESP32-S31 radio and peripheral paths |
+| 183–194 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
+| 195–196 | [ESP-Mosaico](articles/esp-mosaico.typ) | Board tour and a three-gesture BMI270 project |
+| 197–198 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
+| 199–200 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
+| 201 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
 
 The [physical design record](../../examples/rtl-to-gds/README.md) distinguishes
 the sky130hd run from the ECOS image. Run `python examples/face/face.py --play`
@@ -104,9 +105,9 @@ under one contents heading. The [course outline](course-outline.json) supplies
 the introduction, landmark order, destinations, questions and reading cycle.
 The selected city image and its width come from the article’s `hero_art` and
 `hero_width_mm` fields. The bakery in Yuchi Miao’s illustration introduces
-the placement question on 113. The map on 113 links to five positions on
-114–115. Each stop links back.
-The second article owns the route plate on 116. The search program, trace,
+the placement question on 117. The map on 117 links to five positions on
+118–119. Each stop links back.
+The second article owns the route plate on 120. The search program, trace,
 byline and lesson remain attached to that article.
 
 ## Section openings
@@ -162,6 +163,7 @@ Keep them separate from the measurements in Blit’s ECC story.
 
 Factory includes a [dated schedule](factory.json) and shows how to choose a submission template.
 The public examples, available template list and first-round bench report are distinct.
+On 62–65, follow the IP Library from open RTL to [two memory compiler previews](../../docs/reviews/Factory-IP-201.md).
 See [the two product tours](../../docs/reviews/Studio-Factory-197.md) for sources.
 
 The kit overview reproduces the first two images from
@@ -179,10 +181,10 @@ maps to a `retrosoc-` asset in [credits.json](credits.json). The
 contains 38 unmodified exports by retroSoC / ECOS Team. They retain the
 upstream license, notices and applicable third-party terms. After a
 verified default build, run `python scripts/spotlight_review.py --json`
-to extract the PDK, R1 and OSOC articles, the 68-page section and the full-size R1 plates.
+to extract the PDK, R1 and OSOC articles, the 72-page section and the full-size R1 plates.
 Run the Classroom export and then `python scripts/ecc_review.py --json` for ECC.
 Use `python scripts/studio_review.py --json` for the Studio article and full-size references.
-Use `python scripts/factory_review.py --json` for the Factory article and its nine reference plates.
+Use `python scripts/factory_review.py --json` for the Factory article and its 23 reference plates.
 
 ### One Student One Chip
 
@@ -203,7 +205,7 @@ the four-page handout, photo credits and working board references.
 
 The guide has one contents entry. Its [shared layouts](picks.typ) use the
 board chapter data in [issue.json](issue.json). The two SparkFun products
-on page 165 illustrate scale only. The recommendation list has ten boards, including four two-page tours.
+on page 169 illustrate scale only. The recommendation list has ten boards, including four two-page tours.
 Keep official product claims separate from dated community test results.
 See the [photo workflow](../../docs/PRODUCTION.md#annual-guide-photographs).
 

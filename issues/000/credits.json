@@ -5325,49 +5325,6 @@
       ]
     },
     {
-      "id": "factory-templates",
-      "title": "Dedicated MPW die and shared MPC chip on the Factory template page",
-      "creator": "ECOS Team",
-      "credit_text": "ECOS Team",
-      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
-      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
-      "modifications": "Public ECOS Factory interface. Native detail at x, y, width, height = 36, 322, 1194, 186 px. Source: https://factory.openecos.com/templates",
-      "accessed": "2026-12-26",
-      "used_in": [
-        "factory",
-        "credits"
-      ],
-      "rights_status": "cleared",
-      "repository_and_pdf": true,
-      "size_bytes": 72276,
-      "sha256": "7c9108ac0ce718932b4c1f337c84ff34238fb7f021e172b54f851270de50470b",
-      "ownership": "first-party",
-      "storage": "github-release",
-      "release_tag": "issue-000-assets-v1.0.10",
-      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
-      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-templates-7c9108ac0ce71893.png",
-      "path": "issues/000/assets/factory/first-party/factory-templates-7c9108ac0ce71893.png",
-      "offset": 2,
-      "dimensions": [
-        1194,
-        186
-      ],
-      "print_mm": 100,
-      "capture_kind": "Public interface",
-      "reference_url": "https://factory.openecos.com/templates",
-      "source_px": [
-        1265,
-        2898
-      ],
-      "original_sha256": "4ac28a6bf2a9355dec384817051547425d9494a1cf0f3ea07fa67e59bd2bfe15",
-      "crop_xywh": [
-        36,
-        322,
-        1194,
-        186
-      ]
-    },
-    {
       "id": "factory-ring",
       "title": "Shared MPC package map and pad categories in the Factory plan",
       "creator": "ECOS Team",
@@ -5390,7 +5347,7 @@
       "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
       "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-ring-ca1c1b53123d8a1c.png",
       "path": "issues/000/assets/factory/first-party/factory-ring-ca1c1b53123d8a1c.png",
-      "offset": 3,
+      "offset": 7,
       "dimensions": [
         568,
         648
@@ -5433,7 +5390,7 @@
       "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
       "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-submission-ca72aad5c0372a66.png",
       "path": "issues/000/assets/factory/first-party/factory-submission-ca72aad5c0372a66.png",
-      "offset": 4,
+      "offset": 8,
       "dimensions": [
         564,
         425
@@ -5476,7 +5433,7 @@
       "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
       "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-order-a0edd9eba55cf98c.png",
       "path": "issues/000/assets/factory/first-party/factory-order-a0edd9eba55cf98c.png",
-      "offset": 4,
+      "offset": 8,
       "dimensions": [
         564,
         439
@@ -5519,7 +5476,7 @@
       "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
       "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-production-c67f7d6b1de019c5.png",
       "path": "issues/000/assets/factory/first-party/factory-production-c67f7d6b1de019c5.png",
-      "offset": 4,
+      "offset": 8,
       "dimensions": [
         564,
         395
@@ -5562,7 +5519,7 @@
       "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
       "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-t1-76efd51f793b91ee.png",
       "path": "issues/000/assets/factory/first-party/factory-t1-76efd51f793b91ee.png",
-      "offset": 5,
+      "offset": 9,
       "dimensions": [
         3781,
         1791
@@ -5600,7 +5557,7 @@
       "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10",
       "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.10/factory-display-a14da814f54f3016.png",
       "path": "issues/000/assets/factory/first-party/factory-display-a14da814f54f3016.png",
-      "offset": 5,
+      "offset": 9,
       "dimensions": [
         1280,
         720
@@ -5616,61 +5573,669 @@
       "original_url": "https://raw.githubusercontent.com/openecos-projects/website-res/602877da0e52d467ece36da75e49b606faa9f179/img/web/news/20260922/03_a.webp"
     },
     {
-      "id": "factory-dedicated",
-      "title": "Dedicated die. One project controls the area within its pad ring.",
-      "creator": "Blit Editorial Team",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "credit_text": "Blit",
-      "modifications": "Conceptual vector diagram, not to scale. Original explanatory drawing based on ECOS Factory documentation.",
+      "id": "factory-ip-wafer",
+      "title": "Wafer / scheduled shuttle",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
       "used_in": [
         "factory",
         "credits"
       ],
-      "storage": "git",
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
       "rights_status": "cleared",
-      "path": "issues/000/assets/factory/dedicated.svg",
-      "offset": 2,
-      "sha256": "a9996bcbb88fe41c0abc8911ea31275e4090389baa585621933d9fecc2dff83d",
-      "reference_url": "https://factory.openecos.com/templates"
-    },
-    {
-      "id": "factory-shared",
-      "title": "Shared die. A small project in yellow shares infrastructure with the other blocks.",
-      "creator": "Blit Editorial Team",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "credit_text": "Blit",
-      "modifications": "Conceptual vector diagram, not to scale. Original explanatory drawing based on ECOS Factory documentation.",
-      "used_in": [
-        "factory",
-        "credits"
-      ],
-      "storage": "git",
-      "rights_status": "cleared",
-      "path": "issues/000/assets/factory/shared.svg",
-      "offset": 2,
-      "sha256": "81824c72af64bb4d50ccf3317515045f19b2af6dc32c90dd7073571e5a073170",
-      "reference_url": "https://factory.openecos.com/templates"
-    },
-    {
-      "id": "factory-wafer",
-      "title": "One wafer, one repeated exposure field and one shared die. The selected user block is yellow.",
-      "creator": "Blit Editorial Team",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "credit_text": "Blit",
-      "modifications": "Conceptual vector diagram, not to scale. Original explanatory drawing based on ECOS Factory documentation.",
-      "used_in": [
-        "factory",
-        "credits"
-      ],
-      "storage": "git",
-      "rights_status": "cleared",
-      "path": "issues/000/assets/factory/wafer.svg",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 23, 177, 1211, 468. Source: https://factory.openecos.com/",
+      "size_bytes": 158473,
+      "sha256": "6830fadb326eb63074c2cebd2ef771987f027c2365b99217916f558993a11b70",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-wafer-6830fadb326eb630.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-wafer-6830fadb326eb630.png",
       "offset": 0,
-      "sha256": "cd856e165756e20177ceb782bc9875bd713ecb53de80e3c52b4872dc451564be",
-      "reference_url": "https://factory.openecos.com/"
+      "dimensions": [
+        1211,
+        468
+      ],
+      "print_mm": 102,
+      "capture_kind": "Official animation still",
+      "reference_url": "https://factory.openecos.com/",
+      "source_px": [
+        1265,
+        712
+      ],
+      "original_sha256": "55d73137eaa639464eb17604f3704396ce44abe3e1c58ce3249e0564b0e3b411",
+      "crop_xywh": [
+        23,
+        177,
+        1211,
+        468
+      ],
+      "plate_note": "The blue outline marks one repeated field on the wafer. Dates belong to the captured interface.",
+      "plate_mm": 305
+    },
+    {
+      "id": "factory-ip-shot",
+      "title": "Shot / dedicated dies",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 32, 25, 397, 330. Source: https://factory.openecos.com/",
+      "size_bytes": 18166,
+      "sha256": "12ec9e75a23282767c888ecebfe5f6a98dcf74c33ab7da5dc18b29b465349351",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-shot-12ec9e75a2328276.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-shot-12ec9e75a2328276.png",
+      "offset": 0,
+      "dimensions": [
+        397,
+        330
+      ],
+      "print_mm": 33,
+      "capture_kind": "Official animation still",
+      "reference_url": "https://factory.openecos.com/",
+      "source_px": [
+        478,
+        455
+      ],
+      "original_sha256": "bd11faaed608b6d7deacb9504838845f39b00375a7aa9081c324682a600b632c",
+      "crop_xywh": [
+        32,
+        25,
+        397,
+        330
+      ],
+      "plate_note": "A closer look at one exposure field. Blue marks one die in the field.",
+      "plate_mm": 180
+    },
+    {
+      "id": "factory-ip-mpc-die",
+      "title": "MPC die / shared resources",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 32, 25, 397, 330. Source: https://factory.openecos.com/",
+      "size_bytes": 30108,
+      "sha256": "aeaa59ae3b119c987cdad92601d1ba6a69fa0dacfddcda8043947df6a68ceed9",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-mpc-die-aeaa59ae3b119c98.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-mpc-die-aeaa59ae3b119c98.png",
+      "offset": 0,
+      "dimensions": [
+        397,
+        330
+      ],
+      "print_mm": 33,
+      "capture_kind": "Official animation still",
+      "reference_url": "https://factory.openecos.com/",
+      "source_px": [
+        478,
+        455
+      ],
+      "original_sha256": "c687f5fa721cb0c163f7a09de3ebea6fa97e3418d9efd73993a5cd9c15f475e0",
+      "crop_xywh": [
+        32,
+        25,
+        397,
+        330
+      ],
+      "plate_note": "Different blocks share a single piece of silicon.",
+      "plate_mm": 180
+    },
+    {
+      "id": "factory-ip-slot",
+      "title": "Slot / one example user area",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 32, 25, 397, 330. Source: https://factory.openecos.com/",
+      "size_bytes": 49971,
+      "sha256": "71afe4a95b43d0a296733e7be4062e2e50a3d2f3c9999aa52e238c526475596d",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-slot-71afe4a95b43d0a2.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-slot-71afe4a95b43d0a2.png",
+      "offset": 0,
+      "dimensions": [
+        397,
+        330
+      ],
+      "print_mm": 33,
+      "capture_kind": "Official animation still",
+      "reference_url": "https://factory.openecos.com/",
+      "source_px": [
+        478,
+        455
+      ],
+      "original_sha256": "991be4e3abc90de6527d4b302a09fa7ce07f5a46d7bf52af9f5af7581c0c1650",
+      "crop_xywh": [
+        32,
+        25,
+        397,
+        330
+      ],
+      "plate_note": "The 0.07 mm square is the example in this animation.",
+      "plate_mm": 180
+    },
+    {
+      "id": "factory-ip-index",
+      "title": "The IP Library in List view",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 37, 246, 1193, 672. Source: https://factory.openecos.com/ip",
+      "size_bytes": 188175,
+      "sha256": "ff3d427de95dbed571e0ee334d3cec2b563cdb8ed9a24c5d548ef6d7dae82593",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-index-ff3d427de95dbed5.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-index-ff3d427de95dbed5.png",
+      "offset": 2,
+      "dimensions": [
+        1193,
+        672
+      ],
+      "print_mm": 100,
+      "capture_kind": "Interface detail",
+      "reference_url": "https://factory.openecos.com/ip",
+      "source_px": [
+        1265,
+        1269
+      ],
+      "original_sha256": "010a25367f911e6a01ed0ee392f0bed6030d8401dee26fe6573e36c22627297c",
+      "crop_xywh": [
+        37,
+        246,
+        1193,
+        672
+      ],
+      "plate_note": "The catalog sketch uses its own default. The memory comparison uses 1,024 words of 32 bits.",
+      "plate_mm": 305
+    },
+    {
+      "id": "factory-ip-uart",
+      "title": "The APB4 UART Controller source entry",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 44, 551, 794, 326. Source: https://factory.openecos.com/ip",
+      "size_bytes": 41234,
+      "sha256": "e94777bad138e592d0b04d53a232f0d9b19f0c180e046bea2c89ab1a9668f046",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-uart-e94777bad138e592.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-uart-e94777bad138e592.png",
+      "offset": 2,
+      "dimensions": [
+        794,
+        326
+      ],
+      "print_mm": 66,
+      "capture_kind": "Interface detail",
+      "reference_url": "https://factory.openecos.com/ip",
+      "source_px": [
+        1280,
+        1231
+      ],
+      "original_sha256": "0f97892d0f8bd26dd676ec83608a49ac43b505915c44b93914c162df62aeb965",
+      "crop_xywh": [
+        44,
+        551,
+        794,
+        326
+      ],
+      "plate_note": "A search for UART returns two choices. Check the selected RTL files and their notices.",
+      "plate_mm": 250
+    },
+    {
+      "id": "factory-ip-pll",
+      "title": "ICS55 PLL / integration package",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 44, 490, 795, 326. Source: https://factory.openecos.com/ip",
+      "size_bytes": 41262,
+      "sha256": "d982c86189ba54a8122d9b136e92f4e815040e0403a9d34c5ece957e7d975938",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-pll-d982c86189ba54a8.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-pll-d982c86189ba54a8.png",
+      "offset": 3,
+      "dimensions": [
+        795,
+        326
+      ],
+      "print_mm": 66,
+      "capture_kind": "Interface detail",
+      "reference_url": "https://factory.openecos.com/ip",
+      "source_px": [
+        1280,
+        1335
+      ],
+      "original_sha256": "c79b6597a32488a60b7763f59211d5ee237d98a0edcfb3c80344bea6b9d5e966",
+      "crop_xywh": [
+        44,
+        490,
+        795,
+        326
+      ],
+      "plate_note": "The published PLL package has its own model and timing limitations.",
+      "plate_mm": 250
+    },
+    {
+      "id": "factory-ip-phy",
+      "title": "DDR3/2 PHY / catalog record",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 44, 490, 795, 326. Source: https://factory.openecos.com/ip",
+      "size_bytes": 44094,
+      "sha256": "9f3be79aecf3b684ad8d887d04623dd7eea5c8c6e6dd2560923203022c8d2c24",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-phy-9f3be79aecf3b684.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-phy-9f3be79aecf3b684.png",
+      "offset": 3,
+      "dimensions": [
+        795,
+        326
+      ],
+      "print_mm": 66,
+      "capture_kind": "Interface detail",
+      "reference_url": "https://factory.openecos.com/ip",
+      "source_px": [
+        1280,
+        1335
+      ],
+      "original_sha256": "2271d658bc1f41943a505b4edf4da7c2f26b25c0400b2859f368509e0374eba1",
+      "crop_xywh": [
+        44,
+        490,
+        795,
+        326
+      ],
+      "plate_note": "This record is marked In verification. Check which files are actually public.",
+      "plate_mm": 250
+    },
+    {
+      "id": "factory-ip-compiled",
+      "title": "The ROM configuration entry",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 35, 490, 795, 326. Source: https://factory.openecos.com/ip",
+      "size_bytes": 62582,
+      "sha256": "43eda5ee78942bd1956dda7bb7a40681075c8590a7b331c5f4af321b549df853",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-compiled-43eda5ee78942bd1.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-compiled-43eda5ee78942bd1.png",
+      "offset": 3,
+      "dimensions": [
+        795,
+        326
+      ],
+      "print_mm": 66,
+      "capture_kind": "Interface detail",
+      "reference_url": "https://factory.openecos.com/ip",
+      "source_px": [
+        1265,
+        1335
+      ],
+      "original_sha256": "19840d10d81a217d92b7fe19b824e43219e662e55e4499807165216645c2f544",
+      "crop_xywh": [
+        35,
+        490,
+        795,
+        326
+      ],
+      "plate_note": "Configure opens the memory compiler. This card describes a generated package.",
+      "plate_mm": 250
+    },
+    {
+      "id": "factory-ip-sram",
+      "title": "SRAM / 1,024 words of 32 bits",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 36, 318, 1194, 502. Source: https://factory.openecos.com/ip/sram",
+      "size_bytes": 121863,
+      "sha256": "59c30e5edc45993dcbb7314f256b07a1ef6c43a0663c17b04b30e59f431df60f",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-sram-59c30e5edc45993d.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-sram-59c30e5edc45993d.png",
+      "offset": 4,
+      "dimensions": [
+        1194,
+        502
+      ],
+      "print_mm": 91,
+      "capture_kind": "Compiler preview",
+      "reference_url": "https://factory.openecos.com/ip/sram",
+      "source_px": [
+        1265,
+        1685
+      ],
+      "original_sha256": "e26b3f86a4d243e7fadf33c2d95eff79299714b58334429b3da7af751778ca00",
+      "crop_xywh": [
+        36,
+        318,
+        1194,
+        502
+      ],
+      "plate_note": "Live controls and the model preview at TT, 1.20 V and 25 °C. The figures are estimates.",
+      "plate_mm": 305
+    },
+    {
+      "id": "factory-ip-sram-pins",
+      "title": "SRAM / signal and dimension detail",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 659, 430, 384, 264. Source: https://factory.openecos.com/ip/sram",
+      "size_bytes": 25219,
+      "sha256": "2421a4eeec0bb2464c0c91b51642ce81d0265847ac5563df10e4b7a6fd91d0e6",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-sram-pins-2421a4eeec0bb246.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-sram-pins-2421a4eeec0bb246.png",
+      "offset": 4,
+      "dimensions": [
+        384,
+        264
+      ],
+      "print_mm": 32,
+      "capture_kind": "Compiler detail",
+      "reference_url": "https://factory.openecos.com/ip/sram",
+      "source_px": [
+        1265,
+        1685
+      ],
+      "original_sha256": "e26b3f86a4d243e7fadf33c2d95eff79299714b58334429b3da7af751778ca00",
+      "crop_xywh": [
+        659,
+        430,
+        384,
+        264
+      ],
+      "plate_note": "Native detail from the same preview. Each schematic is fitted to its own view.",
+      "plate_mm": 180
+    },
+    {
+      "id": "factory-ip-rom",
+      "title": "ROM / 1,024 words of 32 bits",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 36, 318, 1194, 502. Source: https://factory.openecos.com/ip/rom",
+      "size_bytes": 117980,
+      "sha256": "0036320ffcada84fabd20d1a487dce203bad94db1870c258707c0c193a46accf",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-rom-0036320ffcada84f.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-rom-0036320ffcada84f.png",
+      "offset": 5,
+      "dimensions": [
+        1194,
+        502
+      ],
+      "print_mm": 91,
+      "capture_kind": "Compiler preview",
+      "reference_url": "https://factory.openecos.com/ip/rom",
+      "source_px": [
+        1265,
+        1787
+      ],
+      "original_sha256": "3103231539e28bad000a8a861be63add4a658a55a3bfc91dd1507b8d69c48fcd",
+      "crop_xywh": [
+        36,
+        318,
+        1194,
+        502
+      ],
+      "plate_note": "Live controls and the model preview at TT, 1.20 V and 25 °C. The figures are estimates.",
+      "plate_mm": 305
+    },
+    {
+      "id": "factory-ip-rom-pins",
+      "title": "ROM / signal and dimension detail",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Lossless PNG crop of the public English web capture. No resampling or retouching. Crop (x, y, width, height) in pixels: 556, 430, 623, 264. Source: https://factory.openecos.com/ip/rom",
+      "size_bytes": 23038,
+      "sha256": "0fa3b31db347593ef8f645697889151c9de7cbc144506ff96d98959e8f0f227a",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-rom-pins-0fa3b31db347593e.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-rom-pins-0fa3b31db347593e.png",
+      "offset": 5,
+      "dimensions": [
+        623,
+        264
+      ],
+      "print_mm": 51,
+      "capture_kind": "Compiler detail",
+      "reference_url": "https://factory.openecos.com/ip/rom",
+      "source_px": [
+        1265,
+        1787
+      ],
+      "original_sha256": "3103231539e28bad000a8a861be63add4a658a55a3bfc91dd1507b8d69c48fcd",
+      "crop_xywh": [
+        556,
+        430,
+        623,
+        264
+      ],
+      "plate_note": "Native detail from the same preview. Each schematic is fitted to its own view.",
+      "plate_mm": 250
+    },
+    {
+      "id": "factory-ip-mpw-symbol",
+      "title": "One project on a dedicated die",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Original embedded ECOS artwork rasterized on white at 800 px with Typst. No redrawing. Source: https://factory.openecos.com/templates",
+      "size_bytes": 14362,
+      "sha256": "258293b75cecf1a87b0c943c0a9a3d42de30f00dba79929f95ef04e026d1f9f9",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-mpw-symbol-258293b75cecf1a8.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-mpw-symbol-258293b75cecf1a8.png",
+      "offset": 6,
+      "dimensions": [
+        800,
+        800
+      ],
+      "print_mm": 54,
+      "capture_kind": "Official template artwork",
+      "reference_url": "https://factory.openecos.com/templates",
+      "source_px": [
+        800,
+        800
+      ],
+      "original_sha256": "09325975143a3f354b5459472b8ccab6127a5a0714605b6dffa764197e0f8946",
+      "render_sha256": "6608ffd9c1627db613b4bc1599a5068851349d71c357a95fd714b5534875b864",
+      "plate_note": "Factory’s MPW symbol shows the area for a single project.",
+      "plate_mm": 250
+    },
+    {
+      "id": "factory-ip-mpc-symbol",
+      "title": "Several projects on a shared die",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "modifications": "Original embedded ECOS artwork rasterized on white at 800 px with Typst. No redrawing. Source: https://factory.openecos.com/templates",
+      "size_bytes": 21121,
+      "sha256": "0b437447a964d639753c6d308180a3d5a17273266e9fc2d875f86664e7c62f31",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.11",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.11/factory-ip-mpc-symbol-0b437447a964d639.png",
+      "path": "issues/000/assets/factory/first-party/factory-ip-mpc-symbol-0b437447a964d639.png",
+      "offset": 6,
+      "dimensions": [
+        800,
+        800
+      ],
+      "print_mm": 54,
+      "capture_kind": "Official template artwork",
+      "reference_url": "https://factory.openecos.com/templates",
+      "source_px": [
+        800,
+        800
+      ],
+      "original_sha256": "47ab616f121e4b40787db8e9484eb9c0a67a3d5295be5d5db82e291f84c0c7f2",
+      "render_sha256": "3fd2be8883a00a0a8f4892d3ef2492713addeefa533fd66a98766a48faeec898",
+      "plate_note": "Factory uses separate colored areas to show how projects can share one die.",
+      "plate_mm": 250
     }
   ]
 }

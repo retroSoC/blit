@@ -22,7 +22,7 @@ def file(path, directory):
     return checked.as_posix()
 
 
-def check_plan(issue, *, before_inserts=False):
+def check_plan(issue, *, before_inserts=False, legacy_factory=False):
     cursor = 1
     rows = issue["articles"]
     openers = set()
@@ -92,7 +92,7 @@ def check_plan(issue, *, before_inserts=False):
         check_annual(rows, order)
     sections = [r for r in rows if r["in_toc"] and r["template"] not in extras]
     if "editorial" in issue:
-        check_editorial(issue)
+        check_editorial(issue, legacy_factory=legacy_factory)
     kinds = {"briefs", "feature", "classroom", "tools", "deep-dive", "workshop", "hardware", "community"}
     require({r["template"] for r in sections} == kinds, "Expected the eight distinct Issue 000 sections")
     for kind in kinds:
@@ -266,7 +266,7 @@ def check_studio_art(assets):
                     f"Check Studio source pixels for {key}")
 
 
-def check_factory_art(schedule, assets):
+def check_factory_art(schedule, assets, *, legacy_factory=False):
     """Keep the dated shuttle board distinct from the site's sample order."""
     board = schedule["shuttles"]
     require(schedule["schema_version"] == 1 and schedule["as_of"] == "2026-12-26"
@@ -275,36 +275,51 @@ def check_factory_art(schedule, assets):
             "Check the Factory snapshot and the MPW-only listing")
     site = "https://factory.openecos.com/"
     report = "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results/"
+    shift = 0 if legacy_factory else 4
     views = {"departures": (1, site + "shuttles"), "catalog": (1, site + "ip"),
-             "templates": (2, site + "templates"), "ring": (3, site + "templates"),
-             "submission": (4, site), "order": (4, site), "production": (4, site),
-             "t1": (5, report), "display": (5, report)}
-    drawings = {"wafer": (0, site), "dedicated": (2, site + "templates"), "shared": (2, site + "templates")}
-    expected = views | drawings
+             "ring": (3 + shift, site + "templates"), "submission": (4 + shift, site),
+             "order": (4 + shift, site), "production": (4 + shift, site),
+             "t1": (5 + shift, report), "display": (5 + shift, report)}
+    drawings = {}
+    if legacy_factory:
+        # Only the historical 197-page edition used Blit drawings on pages 60 and 62.
+        drawings = {"wafer": (0, site), "dedicated": (2, site + "templates"), "shared": (2, site + "templates")}
+        views.update(drawings, templates=(2, site + "templates"))
+    else:
+        groups = [(0, "", ["wafer", "shot", "mpc-die", "slot"]), (2, "ip", ["index", "uart"]),
+                  (3, "ip", ["pll", "phy", "compiled"]), (4, "ip/sram", ["sram", "sram-pins"]),
+                  (5, "ip/rom", ["rom", "rom-pins"]), (6, "templates", ["mpw-symbol", "mpc-symbol"])]
+        views.update({"ip-" + k: (n, site + path) for n, path, keys in groups for k in keys})
     art = [a for a in assets if "factory" in a["used_in"]]
-    require(index(art, "Factory art") == {"factory-" + key for key in expected}, "Incomplete Factory artwork")
+    require(index(art, "Factory art") == {"factory-" + key for key in views}, "Incomplete Factory artwork")
     for a in art:
         key = a["id"].removeprefix("factory-")
-        require("credits" in a["used_in"] and (a["offset"], a["reference_url"]) == expected[key],
+        require("credits" in a["used_in"] and (a["offset"], a["reference_url"]) == views[key],
                 f"Check Factory placement and attribution for {key}")
         if key in drawings:
             require(kind(a) == "original" and a["creator"] == "Blit Editorial Team"
                     and a["license"] == "CC-BY-4.0" and a["path"].endswith(f"/factory/{key}.svg"),
                     f"Keep the original Factory diagram for {key}")
             continue
+        require(kind(a) == "release" and a["path"].endswith(".png"), f"Check Factory export for {key}")
         w, h = a["dimensions"]
-        require(kind(a) == "release" and a["creator"] == a["credit_text"] == "ECOS Team"
-                and a["accessed"] == schedule["as_of"] and re.fullmatch("[0-9a-f]{64}", a["original_sha256"])
-                and 0 < a["print_mm"] <= w * 25.4 / 300 and h > 0,
-                f"Check Factory source pixels, scale and credit for {key}")
-        if a["reference_url"] == report:
-            require(a["source_px"] == [w, h] and "crop_xywh" not in a,
-                    "Keep both historical views complete")
+        require(a["creator"] == a["credit_text"] == "ECOS Team" and a["accessed"] == schedule["as_of"]
+                and re.fullmatch("[0-9a-f]{64}", a["original_sha256"])
+                and 0 < a["print_mm"] <= w * 25.4 / 300 and h > 0, f"Check Factory artwork {key}")
+        if a["reference_url"] == report or key.endswith("-symbol"):
+            require(a["source_px"] == [w, h] and "crop_xywh" not in a, "Keep original full figure")
         else:
             x, y, width, height = a["crop_xywh"]
             require(min(x, y) >= 0 and (width, height) == (w, h)
-                    and x + w <= a["source_px"][0] and y + h <= a["source_px"][1],
-                    f"Check Factory interface crop for {key}")
+                    and x + w <= a["source_px"][0] and y + h <= a["source_px"][1], f"Check crop {key}")
+    if legacy_factory:
+        return
+    require([v["count"] for v in schedule["categories"]] == [4, 2, 2, 18], "Check IP catalog snapshot")
+    require(schedule["corner"] == "TT  /  1.20 V  /  25 °C", "Check common preview conditions")
+    for row, key, mux, count in zip(schedule["memory"], ("SRAM", "ROM"), (4, 8), (14, 15), strict=True):
+        require(row["name"] == key and (row["words"], row["bits"], row["mux"], row["files"]) == (1024, 32, mux, count)
+                and row["instance"].startswith(f"ics55_ecos_{key.lower()}_1024x32_m{mux}_"),
+                "Keep the two 4 KiB instances and their variants distinct")
 
 
 def check_osoc(course, sources, assets):
@@ -327,7 +342,7 @@ def check_osoc(course, sources, assets):
                 f"Check OSOC provenance for {art['id']}")
 
 
-def check_editorial(issue):
+def check_editorial(issue, *, legacy_factory=False):
     desk = issue["editorial"]
     require(desk["stage"] in STAGES, "Invalid desk stage")
     by_id = {a["id"]: a for a in issue["articles"]}
@@ -378,8 +393,9 @@ def check_editorial(issue):
                 if key in by_id:
                     row = by_id[key]
                     require(row["author"] == "editors" and row["page"] == following
-                            and row["pages"] == 6 and expected[position - 1]["id"] == previous,
-                            f"Check the six pages and reading order of {key}")
+                            and row["pages"] == (10 if key == "factory" and not legacy_factory else 6)
+                            and expected[position - 1]["id"] == previous,
+                            f"Check the page count and reading order of {key}")
                     expected.insert(position, row)
                     following += row["pages"]
         if "osoc" in by_id:
@@ -509,6 +525,7 @@ def records(number, edition, *, historical=False):
     require(type(count) is int and count > 0, "Invalid expected page count")
     legacy = historical and count == 8 and "cover_story" not in issue
     before_inserts = historical and count == 32
+    legacy_factory = historical and count == 197
     has_spotlight = any(row.get("id") == "retrosoc" for row in issue["articles"])
     if number == "000" and not legacy:
         prior = historical and "editorial" not in issue
@@ -516,7 +533,7 @@ def records(number, edition, *, historical=False):
                 issue["language"] == "en" and issue["status"] in ("prototype", "reviewed"),
                 "Issue 000 requires an English plan and the R1 spotlight")
     if "cover_story" in issue or (number == "000" and not legacy):
-        check_plan(issue, before_inserts=before_inserts)
+        check_plan(issue, before_inserts=before_inserts, legacy_factory=legacy_factory)
     articles = issue["articles"]
     if number == "000" and not historical:
         require(any(a["template"] == "founders" and "collections" in a for a in articles),
@@ -579,7 +596,7 @@ def records(number, edition, *, historical=False):
     if "factory" in ids:
         schedule = file(directory / "factory.json", directory)
         required.add(schedule)
-        check_factory_art(read_json(schedule), credits["assets"])
+        check_factory_art(read_json(schedule), credits["assets"], legacy_factory=legacy_factory)
     if "osoc" in ids:
         route = file(directory / "osoc.json", directory)
         required.add(route)

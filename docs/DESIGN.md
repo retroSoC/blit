@@ -39,7 +39,7 @@ from the upper left of the unmodified image.
 These labels follow editorial identification. The supplied PNG alone
 cannot establish physical connectivity or confirm macro functions.
 Crop the same ECOS plate on pages 34–39. Keep the independent metal
-lesson on page 40 and the sky130hd evidence on pages 125–130 distinct.
+lesson on page 40 and the sky130hd evidence on pages 129–134 distinct.
 
 Set the one-line headline in 64 pt Barlow Semi Condensed Black. Reduce
 the point size proportionally for longer rehearsal headlines. Link the
@@ -85,7 +85,7 @@ from `teasers`. The R1 family is reached through the contents and outline.
   diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair 2–115, display the map on 116 alone, then pair 117–196. The back cover is 197. Read each page from top to bottom, left to
+  alone. Pair 2–119, display the map on 120 alone, then pair 121–200. The back cover is 201. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
@@ -151,11 +151,11 @@ deep purple with three numbered steps and linked contribution resources.
 ### Signed article openings
 
 Use [the byline component](../templates/sections/author.typ) on the first
-body page of each signed story except the series preview. On page 112, center
+body page of each signed story except the series preview. On page 116, center
 the complete portrait at 142 mm with 13 mm cream margins and its top at the trim.
 Align the image edges with the section label and the end of the byline.
 Keep both 40 pt title lines and the 17.7 pt subtitle below the artwork. The article profile
-appears on 113. A fine rule introduces the 136 mm strip.
+appears on 117. A fine rule introduces the 136 mm strip.
 Use the section colors, a rounded portrait on the left, an uppercase name,
 the full role and institution and a short article-specific introduction.
 Set the first appearance at 24–27 mm high and later appearances at 18–21 mm.
@@ -203,16 +203,20 @@ distinction between the unstarted workspace, earlier results and replay.
 Show three full frames in time order. Each image links to its asset batch
 and each credit opens the source capture or replay guide.
 
-On 60–65, use an indigo and yellow shuttle board. Keep all interface colors intact.
+On 60–69, open the indigo and yellow shuttle board with four stills from
+the official Factory animation. Use the white and blue IP Library tour on
+62–65 to compare the two 4 KiB configurations under the same conditions.
+Label area and read access as online estimates. Keep the original interface
+colors and allow readers to enlarge the screenshots in the companion.
 Label the public order demo separately from the dated schedule. Retain the
 full T1 layout and package view and identify C2 on its own test board.
-Keep the linked template comparison and the original diagrams legible.
+Use the official MPW and MPC illustrations without redrawing them.
 
-On 66–67, center the two complete original images at the same 107.5 mm height.
+On 70–71, center the two complete original images at the same 107.5 mm height.
 Keep the original priority claim and all artwork visible. Use a warm white field
 and align the red heading rules. Put the linked credits and editorial notes
 below the images. Keep the author’s port separate from the upstream preview.
-Close on the two version notes. R1 begins on 68.
+Close on the two version notes. R1 begins on 72.
 
 Keep the Cover Story hero in the contents. List Project Spotlight once
 after the Cover Story. Keep the fourteen contents groups
@@ -223,7 +227,7 @@ scale. Set their explanatory columns toward the gutter. Use purple for
 embedded systems and gold for professional concepts. Preserve all source
 marks, qualification notes, linked credits and the original proportions.
 
-On pages 104–109, use a blue and yellow documentary treatment for One Student One Chip.
+On pages 108–113, use a blue and yellow documentary treatment for One Student One Chip.
 Credit Blit Editorial Team on the opening page. Link each photograph to the
 asset batch and each visible credit to the reporting source. Keep all seven
 course stages equally prominent, including the status of unfinished units.
@@ -243,7 +247,7 @@ See the [news desk guide](IN-BRIEF.md) for reporting and credit checks.
 ## Blit Picks 2026
 
 Give the annual guide one index row and 15 bookmarks. Keep all eight regular
-departments. On page 165 the 55 × 9.5 mm recommendation badge starts at
+departments. On page 169 the 55 × 9.5 mm recommendation badge starts at
 (12 mm, 17 mm). Keep the lettering, the upper margin and the photo credits clear.
 Use the photographed edges to align five boards and the RP2350A on horizontal
 and vertical axes. Calibrate the PCB or package body to 1.10×. Include ports
@@ -251,7 +255,7 @@ in the 5 ± 0.3 mm gaps. Correct camera roll with rotation alone. Keep the
 smallest effective density at or above 300 ppi.
 
 Put the three RP2350 boards together. The two SparkFun photographs illustrate
-scale only. Retain the badge on pages 167–192 and omit it on the guide and
+scale only. Retain the badge on pages 171–196 and omit it on the guide and
 selector leaves. Give each board its own palette. Read the specifications,
 project prompts and comparison rows from the same chapter records.
 
@@ -267,23 +271,23 @@ Use a 0.5 pt black outline on light pages. It marks an
 editorial selection. Keep the independence and sponsorship statements
 visible in `profile-foot` on every leaf.
 
-- On 167–168 and 169–170, pair black (`#080B09`) and lime (`#B5E600`)
+- On 171–172 and 173–174, pair black (`#080B09`) and lime (`#B5E600`)
   with Anton model names. Each left page pairs the package rendering
   and reflection with a product title. Preserve the full K3 carrier
   photograph and V100 count key. Use matching 140 mm white-backed
   diagram panels at right. Keep the K3x series designation.
-- On 171–174, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
+- On 175–178, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
   C950 banner spans the trim. The architecture figure is 128 mm wide.
   Place the eight-wide decode illustration and worked example on the
   following leaf. Keep the comparison and TH1520 photograph together.
-- On 175–178, place the Espressif evaluation boards against charcoal and
+- On 179–182, place the Espressif evaluation boards against charcoal and
   red. Pair each board with a warm white explanation of a data path.
   Keep module and package labels distinct. Identify the simplified
   illustrations as Blit artwork. Carry the red into the ESP-Mosaico
-  spread on 191–192. Keep the board revision and feedback together.
+  spread on 195–196. Keep the board revision and feedback together.
 - Link every picture caption to its official source and distinguish the
   manufacturer's illustration from a measured device. Scan the QR codes
-  on 170, 174 and 178 in both the PDF and single-page previews.
+  on 174, 178 and 182 in both the PDF and single-page previews.
 
 ## Front and back matter
 

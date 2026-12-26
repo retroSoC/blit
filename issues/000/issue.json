@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 197,
+  "expected_pages": 201,
   "publication_date": null,
   "authors": [
     {
@@ -314,12 +314,14 @@
       "deck": "Choosing a tapeout shuttle",
       "author": "editors",
       "in_toc": true,
-      "pages": 6,
+      "pages": 10,
       "page": 60,
       "topics": [
         "Open silicon",
         "Shared tapeouts",
-        "Chip manufacturing"
+        "Chip manufacturing",
+        "Reusable IP",
+        "Memory compilers"
       ],
       "stage": "draft",
       "technical_review": null
@@ -335,7 +337,7 @@
       "author": "yuyang-miao",
       "in_toc": true,
       "pages": 2,
-      "page": 66,
+      "page": 70,
       "topics": [
         "Open silicon",
         "PDK",
@@ -360,7 +362,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 68,
+      "page": 72,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -408,7 +410,7 @@
       "author": "editors",
       "in_toc": true,
       "pages": 6,
-      "page": 104,
+      "page": 108,
       "topics": [
         "Processor education",
         "Open silicon",
@@ -420,7 +422,7 @@
     {
       "id": "physical-design",
       "file": "articles/physical-design.typ",
-      "page": 112,
+      "page": 116,
       "pages": 4,
       "title": "Building a City in Miniature",
       "section": "Classroom",
@@ -450,7 +452,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 117,
+      "page": 121,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -483,7 +485,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 125,
+      "page": 129,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -516,7 +518,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 133,
+      "page": 137,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -545,7 +547,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 141,
+      "page": 145,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -579,7 +581,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 149,
+      "page": 153,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -605,7 +607,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 159,
+      "page": 163,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -647,7 +649,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 165,
+      "page": 169,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -657,7 +659,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 167,
+      "page": 171,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -675,7 +677,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 171,
+      "page": 175,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -693,7 +695,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 175,
+      "page": 179,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -1045,7 +1047,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 179
+      "page": 183
     },
     {
       "id": "selector",
@@ -1063,7 +1065,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 193
+      "page": 197
     },
     {
       "id": "credits",
@@ -1076,7 +1078,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 195,
+      "page": 199,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -1085,7 +1087,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 197,
+      "page": 201,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -2646,7 +2648,8 @@
       "url": "https://factory.openecos.com/ip",
       "accessed": "2026-12-26",
       "used_in": [
-        "factory"
+        "factory",
+        "credits"
       ]
     },
     {
@@ -2665,6 +2668,76 @@
       "title": "Shenzhen meetup and the 44 designs",
       "org": "ECOS Team",
       "url": "https://openecos.com/en/news/20261209_szoss_2026/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-sram",
+      "title": "SRAM Compiler",
+      "org": "ECOS Team",
+      "url": "https://factory.openecos.com/ip/sram",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-rom",
+      "title": "ROM Compiler",
+      "org": "ECOS Team",
+      "url": "https://factory.openecos.com/ip/rom",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-sram-files",
+      "title": "SRAM package",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ics55_ecos_sram/blob/7e69553fea6f31b2b6e052022c16d18070ed3d3c/README.md",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-rom-files",
+      "title": "ROM package and code",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ics55_ecos_rom/blob/f556b5df34ecbe211ce07318fcd3ffbdab20f861/README.md",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-pll",
+      "title": "ICS55 PLL integration views",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/ics55_ecos_pll/blob/99567cf5f1adcf368472d16e3ef7bb64b0cc6470/README.md",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-phy",
+      "title": "DDR PHY project status",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/55nm-ddr3-ddr2-phy/blob/7660f6e652e13bbbcc9a3b70428664b81af28aa0/README.md",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "factory"
+      ]
+    },
+    {
+      "id": "factory-uart",
+      "title": "APB4 UART controller and notices",
+      "org": "ECOS Team",
+      "url": "https://github.com/openecos-projects/apb4-uart-controller/blob/b5caa89ec7804cc8f35c167c01681a4f09ac5f55/README.md",
       "accessed": "2026-12-26",
       "used_in": [
         "factory"

@@ -384,22 +384,27 @@ def check_factory(issue, rows, pages):
     require("bybliteditorialteam" in compact(leaves[0]["text"])
             and sum(link.get("page") == start for link in pages[1]["links"]) == 1,
             "Check Factory byline and contents")
-    require({start - 1, start + 1, start + 2, start + 4} <= targets[0]
-            and all(start in t for t in targets[1:]) and start + 3 in targets[2]
-            and start + 4 in targets[3] and rows["ics55"]["page"] in targets[-1],
-            "Check Factory links to Studio, the tour and ICsprout")
+    require(len(leaves) == 10 and {start - 1, start + 1, start + 2, start + 6, start + 8} <= targets[0]
+            and all(start in t for t in targets[1:]) and rows["ics55"]["page"] in targets[-1]
+            and all(start + i + 1 in targets[i] for i in range(1, 8)), "Check all ten Factory leaves")
     directory = Path("issues") / issue["id"]
-    for row in read_json(directory / "factory.json")["shuttles"]:
+    spec = read_json(directory / "factory.json")
+    for row in spec["shuttles"]:
         fields = [row["code"], row["state"], row["deadline"], " / ".join(row["templates"])]
-        require(compact(" ".join(fields)) in compact(leaves[1]["text"]),
-                f"Check the shuttle board for {row['code']}")
-    for art in read_json(directory / "credits.json")["assets"]:
-        if "factory" in art["used_in"]:
-            page = leaves[art["offset"]]
-            links = {a.get("url") for a in page["links"]}
-            require(art["credit_text"] in page["text"] and art["reference_url"] in links
-                    and ("source_url" not in art or art["source_url"] in links),
-                    f"Missing Factory source for {art['id']}")
+        require(compact(" ".join(fields)) in compact(leaves[1]["text"]), f"Check board for {row['code']}")
+    registered = [a for a in read_json(directory / "credits.json")["assets"] if "factory" in a["used_in"]]
+    for art in registered:
+        page = leaves[art["offset"]]
+        links = {a.get("url") for a in page["links"]}
+        require(art["credit_text"] in page["text"] and {art["reference_url"], art["source_url"]} <= links,
+                f"Missing Factory attribution for {art['id']}")
+    for n, chip in enumerate(spec["memory"], 4):
+        words = compact(leaves[n]["text"])
+        require(all(compact(t) in words for t in [chip["instance"], "4 KiB", spec["corner"],
+                    f"{chip['area']:,}", str(chip["access_ps"]/1000), "A[9:0]", "Q[31:0]"]),
+                "Check the displayed macro, address bus, area and access time")
+    require("GWEB" in leaves[4]["text"] and ".romcode" in leaves[5]["text"],
+            "Check write control and ROM content guidance")
 
 
 def check_osoc_pages(issue, row, pages):

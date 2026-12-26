@@ -78,11 +78,11 @@ and the download is an individual attachment under that exact tag in
 accepts a single redirect to `release-assets.githubusercontent.com`.
 Size and digest checks apply before installing any new file.
 
-Issue 000 pins 125 first-party exports across ten active releases, including the two complete
+Issue 000 pins 139 first-party exports across eleven active releases, including the two complete
 [ICsprout JPEGs](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4) credited to Yuyang Miao / ECOS Team. The [milestone batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.5)
 adds 25 lossless PNGs with original credits.
 The [Classroom artwork](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.7)
-used on pages 112 and 195 is Yuchi Miao’s AI-assisted illustration under CC BY 4.0.
+used on pages 116 and 199 is Yuchi Miao’s AI-assisted illustration under CC BY 4.0.
 Only the selected image belongs in the active issue credits. Keep the
 [earlier artwork](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.6)
 and alternatives in the archive so they remain available without an extra download.
@@ -90,7 +90,10 @@ The [OSOC batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-
 The [ECC batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.9) adds six plots by Blit Editorial Team from its GCD run.
 The [Studio and Factory batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.10)
 adds twelve Studio views and nine Factory images credited to ECOS Team.
-The three original, editable Factory SVGs stay in the issue sources.
+The [Factory IP batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.11)
+adds 15 ECOS Team exports. The 201-page proof keeps eight earlier Factory
+images. The original template thumbnail remains available in the previous
+release. The new official illustrations replace three Blit diagrams.
 Keep the recording and its local identifiers out of the public files.
 The 36 third-party inputs follow the [reviewed host and path rules](PRODUCTION.md#public-third-party-assets)
 and retain the 16 MiB limit.
@@ -231,4 +234,4 @@ temporary checkout. It must fail if either release is unavailable. It restores
 the first version into a third checkout without networking and checks the
 page pixels. The ordinary PR workflow runs the local exercise, which cannot
 substitute for anonymous hosted verification. Neither mode changes Issue 000
-or adds files to its 298-file package.
+or adds files to its 304-file package.
