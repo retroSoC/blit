@@ -30,6 +30,7 @@ class VisualReview(unittest.TestCase):
         order, views = overview(self.pages(plan["expected_pages"]), plan, self.out)
         self.assertEqual(order, "facing")
         seen = []
+        single = next(a["page"] - 1 for a in plan["articles"] if "prelude" in a)
         for name, (first, last) in views.items():
             with Image.open(self.out / name) as image:
                 colors = {rgb[0]: count for count, rgb in image.getcolors(4096)
@@ -38,7 +39,7 @@ class VisualReview(unittest.TestCase):
             seen.extend(range(first, last + 1))
             # The standalone map changes the parity of the subsequent facing pages.
             if last < plan["expected_pages"]:
-                self.assertEqual(last % 2, 1 if last < 86 else 0)
+                self.assertEqual(last % 2, 1 if last < single else 0)
         self.assertEqual(seen, list(range(1, plan["expected_pages"] + 1)))
 
     def compare(self, before, after, counts=(2, 2), pixel=False, plan=None):

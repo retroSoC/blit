@@ -79,7 +79,7 @@
     #robot-credit[Robot line art by Blit after a photo © ECOS.] All rights reserved. Used with permission. These assets are excluded from the Blit CC BY grant.
 
     #capline([Project Spotlight])
-    #small[#source("ics55-post",strong(item("ics55").title))   /   Original images © Yuyang Miao / ECOS Team. Used in full with permission. Article by #author-of(item("ics55")).name. Adapted for Blit by the editorial team.]
+    #small[#jump(item("ecc"),strong[ECC]) run and #link(find-art("run-gcd").source_url,[plots]) by Blit Editorial Team with #source("ecos-ecc",[ECOS Chip Compiler]). E07 © ECOS Team. #source("ics55-post",strong[ICsprout PDK]) by Yuyang Miao. Both original images © Yuyang Miao / ECOS Team, used in full by permission.]
     #v(1.4mm)
     #let root = supplement.repository+"/blob/"+supplement.commit+"/"
     #link(supplement.repository,strong(supplement.credit)) supplied #supplement.figures.len() original plates. See the #link(root+"LICENSE")[license], #link(root+"NOTICE")[notice] and #link(root+"ATTRIBUTIONS.md")[attributions]. Details enlarged to scale. Figure numbers link to the originals.

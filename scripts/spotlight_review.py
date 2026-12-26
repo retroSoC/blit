@@ -157,7 +157,8 @@ def make_review(args):
                      for link in a["links"]]
             require(links == b["links"], "Extracted link or destination changed")
 
-        # The combined excerpt starts at the PDK and retains the six R1 bookmarks.
+        # Keep the PDK reader independent of the first article in the group.
+        first_project = next(a["page"] for a in issue["articles"] if a.get("toc_group") == "projects")
         handouts = {}
         osoc = next((r for r in issue["articles"] if r["id"] == "osoc"), None)
         end = osoc["page"] + osoc["pages"] if osoc else start + count
@@ -168,7 +169,7 @@ def make_review(args):
             handouts[local.name] = digest(local)
         for name, stop, title in (("ics55-pdk.pdf", start, kit["title"]),
                                   ("project-spotlight.pdf", end, kit["section"])):
-            first = kit["page"]
+            first = kit["page"] if name == "ics55-pdk.pdf" else first_project
             path = work / name
             writer = PdfWriter()
             writer.append(original, pages=(first-1, stop-1))
@@ -178,9 +179,9 @@ def make_review(args):
             doc = PdfReader(path, strict=True)
             require(len(doc.pages) == stop-first and bookmarks(doc) == expected,
                     f"Check Project Spotlight excerpt {name}")
-            check_pdk(doc, issue, by_id, start=1)
+            check_pdk(doc, issue, by_id, start=kit["page"] - first + 1)
             if stop > start:
-                vector_pages(doc, kit["pages"] + 1, count, author_photo=avatar)
+                vector_pages(doc, start - first + 1, count, author_photo=avatar)
             handouts[name] = digest(path)
 
         words = sum(len(re.findall(r"[A-Za-z0-9]+(?:[’-][A-Za-z]+)*",

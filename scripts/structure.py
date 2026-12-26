@@ -201,6 +201,34 @@ def check_milestones(article, data, artwork):
                     f"Check milestone provenance for {key}")
 
 
+def check_ecc(data, assets):
+    """Keep the GCD run separate from the real shuttle in the sidebar."""
+    shots = {a["id"]: a for a in assets if "ecc" in a["used_in"]}
+    offsets = {"run-gcd": 0, "run-placement": 3, "run-clocks": 4,
+               "run-junction": 6, "run-first-metal": 11, "run-stack": 11}
+    require(set(shots) == set(offsets) | {"team-shuttle"}, "Check the six ECC plots and E07")
+    for key, offset in offsets.items():
+        item = shots[key]
+        require(kind(item) == "release" and item.get("offset") == offset
+                and item["creator"] == "Blit Editorial Team" and item["license"] == "CC-BY-4.0"
+                and item.get("pixel_width", 0) > 0 and item.get("pixel_height", 0) > 0,
+                f"Check ECC publication record for {key}")
+    require(len({shots[key]["sha256"] for key in offsets}) == 6, "Repeated ECC plot")
+    steps = [step[2] for step in data["steps"]]
+    require(len(steps) == len(set(steps)) == 21 and steps[0] == "synthesis"
+            and steps[10:12] == ["routing", "filler"] and steps[-1] == "harden",
+            "Use the completed 21-step GCD run")
+    require(data["cell_count"] == sum(data["mix"].values()) == 295, "Check the mapped cell tally")
+    samples = data["samples"]
+    require([s["ns"] for s in samples] == list(range(25, 126, 10))
+            and all(s[port + "_" + pin] in (0, 1)
+                    for s in samples for port in ("req", "resp") for pin in ("val", "rdy"))
+            and [s["ns"] for s in samples if s["req_val"] and s["req_rdy"]] == [35]
+            and [s["ns"] for s in samples if s["resp_val"]] == [105, 115, 125]
+            and [s["ns"] for s in samples if s["resp_val"] and s["resp_rdy"]] == [125],
+            "Check both ECC transaction handshakes")
+
+
 def check_osoc(course, sources, assets):
     """Check stage order, source keys and the six photographs and marks in the spotlight."""
     stages = course["stages"]
@@ -262,6 +290,12 @@ def check_editorial(issue):
     if "ics55" in by_id:
         kit = by_id["ics55"]
         expected = [kit, feature]
+        if "ecc" in by_id:
+            ecc = by_id["ecc"]
+            require(ecc["page"] == following and ecc["pages"] == 12 and ecc["author"] == "editors"
+                    and [p["offset"] for p in ecc["chapters"]] == [0, 6], "Check ECC before ICsprout")
+            expected.insert(0, ecc)
+            following += ecc["pages"]
         if "osoc" in by_id:
             osoc = by_id["osoc"]
             expected.append(osoc)
@@ -413,6 +447,7 @@ def records(number, edition, *, historical=False):
         require({"annual-picks", "espressif"} <= ids, "Missing annual guide or Espressif profile")
         require("ecos-milestones" in ids, "Missing ECOS milestones")
         require("people" in ids, "Missing team and contributor directory")
+        require("ecc" in ids, "Missing ECOS Chip Compiler in Project Spotlight")
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
         require("osoc" in ids, "Missing One Student One Chip in Project Spotlight")
         require(any("opener" in a for a in articles), "Missing section openers")
@@ -448,6 +483,10 @@ def records(number, edition, *, historical=False):
                 all(0 < s["y"] < 210 and s["route"] and s["question"] for s in stops) and
                 [(s["leaf"], s["y"]) for s in stops] == sorted({(s["leaf"], s["y"]) for s in stops}),
                 "Check the five distinct stops in the course map")
+    if "ecc" in ids:
+        run = file(directory / "ecc-data.json", directory)
+        required.add(run)
+        check_ecc(read_json(run), credits["assets"])
     if "osoc" in ids:
         route = file(directory / "osoc.json", directory)
         required.add(route)

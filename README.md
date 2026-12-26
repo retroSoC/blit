@@ -9,7 +9,7 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Inside the Chip** is the [173-page editorial proof](docs/reviews/OSOC-173.md)
+**Inside the Chip** is the [185-page editorial proof](docs/reviews/ECC-185.md)
 of the inaugural special. [Meet the editors and submit a story](issues/000/articles/people.typ)
 on pages 6–7. The external contributors are fictional layout examples.
 Read about [ECOS Team](issues/000/articles/ecos-team.typ) on pages 8–9 and
@@ -18,25 +18,28 @@ on page 12 to follow thirteen stories in [ECOS Team Milestones](issues/000/artic
 Each regular department opens with a [poster and a visual essay](issues/000/articles/openers).
 Use the eight opener bookmarks to browse them. The main contents take you directly to each story.
 [In Brief](issues/000/articles/briefs.typ) pairs eight new stories with original illustrations on pages 28–31.
-Read the cover layout on page 34. Open Project Spotlight with the
-[ICsprout 55nm Open Source PDK](issues/000/articles/ics55.typ) on pages 42–43, then explore six
-[retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 44–79.
+Read the cover layout on page 34. Open Project Spotlight on page 42 with
+[ECOS Chip Compiler](issues/000/articles/ecc.typ). Trace a GCD circuit from RTL to GDS,
+then look inside the tools on pages 48–53. Continue with the
+[ICsprout 55nm Open Source PDK](issues/000/articles/ics55.typ) on pages 54–55, then explore six
+[retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 56–91.
 Follow a student from simulation to a shared chip in [One Student One Chip](issues/000/articles/osoc.typ)
-on pages 80–85. The [Classroom city map](issues/000/articles/openers/classroom.typ) follows on pages 86–87.
+on pages 92–97. The [Classroom city map](issues/000/articles/openers/classroom.typ) follows on pages 98–99.
 [Building a City in Miniature](issues/000/articles/physical-design.typ) previews
-five physical design topics on 88–91. Tap the [route map](issues/000/articles/openers/astar-plate.typ)
-on 92 to read [How A* Finds a Path](issues/000/articles/classroom.typ) on 93–98.
-Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 101
-or [draw a face](examples/face/face.py) with 192 bytes on page 135.
+five physical design topics on 100–103. Tap the [route map](issues/000/articles/openers/astar-plate.typ)
+on 104 to read [How A* Finds a Path](issues/000/articles/classroom.typ) on 105–110.
+Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 113
+or [draw a face](examples/face/face.py) with 192 bytes on page 147.
 
-[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 141–170.
+[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 153–182.
 Compare processor architectures, explore [ten boards](issues/000/articles/boards.typ)
 and [choose a first project](issues/000/articles/selector.typ).
 
 Follow [Espressif](issues/000/articles/espressif.typ) from the ESP32-P4 camera path
-to the ESP32-S31 radio on pages 151–154. Try a [motion project](issues/000/articles/esp-mosaico.typ)
-with the ESP-Mosaico kit on pages 167–168.
+to the ESP32-S31 radio on pages 163–166. Try a [motion project](issues/000/articles/esp-mosaico.typ)
+with the ESP-Mosaico kit on pages 179–180.
 
+The [173-page proof](docs/reviews/OSOC-173.md) introduced One Student One Chip.
 The [167-page proof](docs/reviews/Classroom-167.md) introduced the physical design series and the A* plate.
 The [148-page proof](docs/reviews/Section-Openers-148.md) introduced the eight opening pairs.
 The [132-page proof](docs/reviews/Project-Spotlight-132.md) introduced the two-story Project Spotlight.
@@ -81,8 +84,9 @@ python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The first fetch verifies 134 downloads against the [issue credits](issues/000/credits.json).
-These include [five OSOC photos and the project mark](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8),
+The first fetch verifies 140 downloads against the [issue credits](issues/000/credits.json).
+These include [six ECC engineering plots](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.9),
+[five OSOC photos and the project mark](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8),
 [25 ECOS milestone images](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.5),
 [38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
 [four cover assets](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0),
@@ -96,20 +100,21 @@ and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 173-page public proof with attributed photography and original diagrams |
-| `pages/page-001.png` through `page-173.png` | Physical pages at 120 PPI |
+| `blit-000.pdf` | 185-page public proof with attributed photography and original diagrams |
+| `pages/page-001.png` through `page-185.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `172-173.png` | 86 consecutive physical pairs |
+| `spreads/02-03.png` through `184-185.png` | 92 consecutive physical pairs |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
 Run `python -B scripts/classroom_review.py --json` to export the two Classroom articles,
 the complete department and a facing-page PDF. View that PDF one sheet at a time.
-Page 92 stands alone so the next pair opens on 93–94.
+Page 104 stands alone so the next pair opens on 105–106.
 
 Run `python -B scripts/author_review.py --json` to inspect the ten signed profiles and their 300 ppi previews.
 Run `python scripts/milestones_review.py --json` for the 14-page timeline and stories, the 18-page founders reader and seven 300 ppi spreads.
 Run `python scripts/openers_review.py --json` for the 16-page opening sample and eight 300 ppi spreads.
-Run `python scripts/spotlight_review.py --json` for the three Project Spotlight stories, the 44-page collection and 38 original R1 plates.
+Run `python scripts/spotlight_review.py --json` for ICsprout, retroSoC and OSOC, the 56-page collection and 38 original R1 plates.
+Run `python scripts/ecc_review.py --json` after the Classroom export for the ECC reader and six 300 ppi spreads.
 After both reader exports, run `python scripts/osoc_review.py --json` for the OSOC photo checks and three 300 ppi spreads.
 See the [news desk guide](docs/IN-BRIEF.md) for the LinkedIn and X watchlist.
 Run `python scripts/briefs_review.py --json` for the illustrated four-page news PDF with source links and photo notices.
@@ -138,9 +143,9 @@ After setup, run this exercise to see how a longer opening moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies a 173-page control, a 173-page replacement and a
-175-page expansion. Inspect the crossing details on page 35, the extension
-on pages 38–39 and the shifted lab on pages 119–124.
+The report identifies a 185-page control, a 185-page replacement and a
+187-page expansion. Inspect the crossing details on page 35, the extension
+on pages 38–39 and the shifted lab on pages 131–136.
 
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 
