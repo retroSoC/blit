@@ -229,6 +229,43 @@ def check_ecc(data, assets):
             "Check both ECC transaction handshakes")
 
 
+def check_studio_art(assets):
+    """Check the source document, the published crop and the replay film strip."""
+    offsets = {"bench": 0, "hub": 1, "wizard": 1, "actions": 2, "checks": 2,
+               "timing": 3, "reports": 3, "viewer": 4, "kit": 5,
+               "place": 5, "clock": 5, "route": 5}
+    times = {"place": "02:01", "clock": "02:07", "route": "02:11"}
+    art = [a for a in assets if "studio" in a["used_in"]]
+    require(index(art, "Studio image") == {"studio-" + k for k in offsets},
+            "Check the nine Studio screens and three video frames")
+    for a in art:
+        key = a["id"].removeprefix("studio-")
+        size = a["dimensions"]
+        require(kind(a) == "release" and "credits" in a["used_in"]
+                and a["creator"] == a["credit_text"] == "ECOS Team"
+                and a["offset"] == offsets[key] and a["capture_version"]
+                and len(size) == 2 and all(type(n) is int and n > 0 for n in size)
+                and 0 < a["print_mm"] <= size[0] * 25.4 / 300
+                and re.fullmatch(r"https://github\.com/openecos-projects/ecos-studio/blob/"
+                                 r"[0-9a-f]{40}/ecos/docs/.+", a["reference_url"]),
+                f"Check Studio credit, source and scale for {key}")
+        if key in times:
+            require(a["capture_kind"] == "video" and a["time"] == times[key]
+                    and size == a["source_px"] == [960, 544] and "crop_xywh" not in a
+                    and "user-guide.md#" in a["reference_url"],
+                    f"Keep the complete Studio replay frame at {times[key]}")
+        else:
+            x, y, w, h = a["crop_xywh"]
+            require(a["capture_kind"] == "official" and a["reference_url"].endswith(".png")
+                    and re.fullmatch("[a-f0-9]{64}", a["original_sha256"])
+                    and re.fullmatch("[a-f0-9]{40}", a["git_blob"])
+                    and all(type(n) is int for n in (x, y, w, h))
+                    and [w, h] == size and min(x, y) >= 0
+                    and x + w <= a["source_px"][0] and y + h <= a["source_px"][1]
+                    and (key not in ("bench", "hub", "wizard", "actions") or y + h <= 930),
+                    f"Check Studio source pixels for {key}")
+
+
 def check_osoc(course, sources, assets):
     """Check stage order, source keys and the six photographs and marks in the spotlight."""
     stages = course["stages"]
@@ -296,6 +333,12 @@ def check_editorial(issue):
                     and [p["offset"] for p in ecc["chapters"]] == [0, 6], "Check ECC before ICsprout")
             expected.insert(0, ecc)
             following += ecc["pages"]
+            if "studio" in by_id:
+                studio = by_id["studio"]
+                require(studio["author"] == "editors" and studio["page"] == following
+                        and studio["pages"] == 6, "Studio belongs between ECC and the PDK")
+                expected.insert(1, studio)
+                following += studio["pages"]
         if "osoc" in by_id:
             osoc = by_id["osoc"]
             expected.append(osoc)
@@ -487,6 +530,8 @@ def records(number, edition, *, historical=False):
         run = file(directory / "ecc-data.json", directory)
         required.add(run)
         check_ecc(read_json(run), credits["assets"])
+    if "studio" in ids:
+        check_studio_art(credits["assets"])
     if "osoc" in ids:
         route = file(directory / "osoc.json", directory)
         required.add(route)

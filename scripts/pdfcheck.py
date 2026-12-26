@@ -341,7 +341,7 @@ def check_ecc_pages(issue, rows, pages):
         if j == 5:
             require(rows["ecos-team"]["page"] in targets, "Check the E07 shuttle link")
         if j == 11:
-            require(rows["ics55"]["page"] in targets, "Check the handoff to ICsprout")
+            require(rows.get("studio", rows["ics55"])["page"] in targets, "Check the article after ECC")
     for a in art:
         if "ecc" not in a["used_in"]:
             continue
@@ -351,6 +351,29 @@ def check_ecc_pages(issue, rows, pages):
         require(a["source_url"] in urls and (shuttle or a["download_url"] in urls)
                 and ("ECOS Team" if shuttle else "Blit") in page["text"],
                 f"Missing ECC figure credit for {a['id']}")
+
+
+def check_studio(issue, rows, pages):
+    start = rows["studio"]["page"]
+    leaves = pages[start - 1:start - 1 + rows["studio"]["pages"]]
+    targets = [{link.get("page") for link in page["links"]} for page in leaves]
+    require("bybliteditorialteam" in compact(leaves[0]["text"])
+            and {start + n for n in range(1, 5)} <= targets[0], "Check Studio byline and index")
+    require(rows["ics55"]["page"] in targets[-1], "Check handoff to ICsprout")
+    require(all(start in links for links in targets[1:]), "Check Studio return links")
+    require(sum(link.get("page") == start for link in pages[1]["links"]) == 1,
+            "Check Studio contents")
+    assets = read_json(Path("issues") / issue["id"] / "credits.json")["assets"]
+    for photo in assets:
+        if "studio" not in photo["used_in"]:
+            continue
+        page = leaves[photo["offset"]]
+        links = {link.get("url") for link in page["links"]}
+        require(photo["credit_text"] in page["text"]
+                and {photo["source_url"], photo["reference_url"]} <= links,
+                f"Check Studio attribution for {photo['id']}")
+        if photo["capture_kind"] == "video":
+            require(photo["time"] in page["text"], "Check Studio replay timestamps")
 
 
 def check_osoc_pages(issue, row, pages):
@@ -396,6 +419,8 @@ def check_pdf(path, issue):
             rows = {r["id"]: r for r in issue["articles"]}
             if "ecc" in rows:
                 check_ecc_pages(issue, rows, pages)
+            if "studio" in rows:
+                check_studio(issue, rows, pages)
             if "osoc" in rows:
                 check_osoc_pages(issue, rows["osoc"], pages)
             if "physical-design" in rows:
