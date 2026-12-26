@@ -1,4 +1,4 @@
-// Blit Editorial Team. Editorial text and conceptual diagrams under CC BY 4.0.
+// Blit Editorial Team. Editorial text under CC BY 4.0.
 // The signed-out interface and the two historical views retain ECOS Team rights.
 #import "../layout.typ": *
 #let story = item("factory")
@@ -39,21 +39,17 @@
 #let src(key,body) = source("factory-"+key,body)
 #let art(id) = find-art("factory-"+id)
 #let view(id,x,y) = {
-  let a=art(id)
+  let a = art(id)
   point(x,y,link(a.source_url,picture(a.id,width:a.print_mm*1mm)))
-}
-#let diagram(key,x,y,w) = {
-  let a=art(key)
-  point(x,y,link(a.reference_url,picture(a.id,width:w*1mm)))
 }
 #let credit-line(id,body,light:false) = {
   let a=art(id)
   tiny([#link(a.reference_url,text(weight:700,fill:if light {violet} else {aqua})[© #a.credit_text])  /  #body],c:if light {quiet} else {rain})
 }
 #let leaf(n,slug,category,refs,body,light:false) = {
-  let base=if light {polar} else {midnight}
+  let base=if n>=2 and n<=5 {white} else if light {polar} else {midnight}
   let high=if light {midnight} else {white}
-  let key=if light {violet} else {signal}
+  let key=if n>=2 and n<=5 {rgb("#075bd5")} else if light {violet} else {signal}
   let muted=if light {quiet} else {rain}
   if n>0 {pagebreak(weak:true)}
   page-body(story.section,if n==0 {"By "+editorial} else {"ECOS Factory   /   "+slug},
@@ -64,8 +60,8 @@
     #block(width:frame,height:215mm,above:0pt,below:0pt)[
       #hair(0,0,136,col:key,wt:1.1pt)
       #at(0,3.6,109,badge(category,c:key))
-      #for j in range(6) {
-        point(108+j*4.8,3.65,rect(width:4.05mm,height:2.15mm,fill:if j==n {key} else if light {rgb("#b4bfdb")} else {asphalt}))
+      #for j in range(story.pages) {
+        point(100+j*3.67,3.65,rect(width:3mm,height:2.15mm,fill:if j==n {key} else if light {rgb("#b4bfdb")} else {asphalt}))
       }
       #body
       #hair(0,205.2,136,col:if light {rgb("#929fbd")} else {stripe})
@@ -81,27 +77,41 @@
   ]
 }
 
-// 01. Zoom through three levels. The illustration is an editable vector, not a mask.
+// Four native website stills and selectable, linked labels.
 #leaf(0,"Overview",[TAPEOUT SERVICES    /    FIELD GUIDE],(("home","ECOS Factory"),("templates","Sharing options")))[
   #at(0,11,136,title([ECOS #text(fill:signal)[FACTORY]],s:66pt))
   #at(0,37.5,134,lead([You have a layout. Do you need a whole chip, or would one small corner of a shared chip do?]))
-  #diagram("wafer",0,51,136)
-  #at(0,144.6,77,badge([01   WAFER],c:rain))
-  #at(98,51.2,38,badge([02   FIELD],c:rain))
-  #at(100,144.6,36,badge([03   SHARED DIE],c:rain))
-  #at(0,150.1,136,tiny([Blit diagram, after #src("home",underline[ECOS Factory]). The yellow block is one user design. Not to scale.]))
-  #hair(0,155.8,136)
-  #at(0,159,65,[
+  #point(0,51,rect(width:136mm,height:43.5mm,fill:white))
+  #view("ip-wafer",2,53)
+  #at(106.5,55,28,[
+    #badge([01  /  WAFER],c:violet)
+    #v(3mm)
+    #set par(leading:3.5pt)
+    #text(size:9.6pt,fill:midnight,weight:650)[Follow the blue square. It marks one field among many on the wafer.]
+  ])
+  #for (i,p) in (("shot","SHOT"),("mpc-die","MPC DIE"),("slot","SLOT")).enumerate(){
+    let x=i*46.2
+    point(x,98,rect(width:43.6mm,height:29.3mm,fill:white))
+    view("ip-"+p.first(),x+5.3,98.95)
+    at(x,130,43.6,[
+      #badge([0#(i+2)   /   #p.last()])
+      #v(1.5mm)
+      #tiny(([One exposure field.],[Several designs on one die.],[A 0.07 mm square example.]).at(i),c:polar,s:9.2pt)
+    ])
+  }
+  #at(0,146.3,136,credit-line("ip-wafer",[Four frames from the Factory homepage animation. Each step changes scale.]))
+  #hair(0,154.3,136)
+  #at(0,158.2,65,[
     #head[One run, many projects]
     A shuttle groups designs for a fabrication run. ECOS Factory is the team’s online tapeout service. Pick a run, submit your files and track your order from review to delivery.
   ])
-  #at(71,159,65,[
+  #at(71,158.2,65,[
     #head[Read the map]
     The pattern in one exposure field repeats across the wafer. Zoom in on a single die within that field. Several small designs can share its perimeter and its connections to the outside world.
   ])
-  #for (i,p) in ((1,"Shuttles"),(2,"Templates"),(4,"Orders")).enumerate(){
-    point(i*46,192.5,move-to(p.first(),block(width:44mm,fill:signal,inset:(x:2.5mm,y:2mm))[
-      #badge(upper(p.last()),c:midnight) #h(1fr)#badge([#(story.page+p.first()) →],c:midnight)
+  #for (i,p) in ((1,"Shuttles"),(2,"IP Library"),(6,"Templates"),(8,"Orders")).enumerate(){
+    point(i*34.6,192.5,move-to(p.first(),block(width:32.2mm,fill:signal,inset:(x:1.9mm,y:2.1mm))[
+      #badge(upper(p.last()),c:midnight,s:8.4pt)#h(1fr)#badge([#(story.page+p.first()) →],c:midnight,s:8.4pt)
     ]))
   }
 ]
@@ -135,20 +145,173 @@
     The demo pairs Frame with 2704. The schedule lists only MPW for that run. For a Frame project, wait for a listing that includes it.
   ])
   #hair(0,162,136)
-  #at(0,165.4,136,[#display(13.8pt,[BEFORE YOU DRAW A BLOCK],color:signal)#h(1fr)#badge([ECOS IP LIBRARY],c:aqua)])
-  #at(0,173,136,[Search for SRAM and try the silicon filter. Check the process kit before reuse.])
+  #at(0,165.4,136,[#display(13.8pt,[BEFORE YOU DRAW A BLOCK],color:signal)#h(1fr)#move-to(2,badge([IP LIBRARY  /  #(story.page+2) →],c:aqua))])
+  #at(0,173,136,[Turn the page to compare source code, IP packages and a memory compiler.])
   #view("catalog",0,179)
   #at(103,180,33,credit-line("catalog",[Search controls and catalog groups.]))
 ]
 
-// 03. Compare the boundary that belongs to one project.
-#leaf(2,"Templates",[02   /   DESIGN SPACE],(("templates","Compare templates"),("home","Wafer map")))[
+// The IP tour is part of Factory. Keep the heading in the running navigation.
+#let azure = rgb("#075bd5")
+#let sky = rgb("#eff5ff")
+#let noteink = rgb("#415472")
+#let port = rgb("#c6d6ef")
+#let blue-head(body,s:14pt) = {
+  display(s,body,color:azure)
+  v(1.65mm)
+}
+#let section-name(body,s:33pt) = text(font:sans,weight:900,stretch:87.5%,
+  top-edge:"cap-height",bottom-edge:"baseline",tracking:-.01em,fill:midnight,size:s,body)
+#let fact(x,y,key,value,w:32) = {
+  at(x,y,w,[
+    #badge(key,c:noteink,s:8.3pt)
+    #v(2mm)
+    #display(16.5pt,value,color:azure)
+  ])
+}
+#let ip-next(n,name) = point(0,193.5,move-to(n,block(width:136mm,fill:azure,inset:(x:3mm,y:2.2mm))[
+  #badge([#upper(name)],c:white) #h(1fr)#badge([#(story.page+n) →],c:white)
+]))
+
+#leaf(2,"IP Library",[02   /   LIBRARY TOUR],(("library","Open the library"),("uart","UART source and notices")),light:true)[
+  #at(0,10,136,section-name([ECOS #text(fill:azure)[IP Library]],s:42pt))
+  #at(0,29,135,lead([Explore #logbook.categories.map(c=>c.count).sum() reusable blocks of chip intellectual property (IP). Some entries offer open-source RTL. Others supply models.],c:midnight,s:12.4pt))
+  #hair(0,44.5,136,col:port,wt:.8pt)
+  #for (i,c) in logbook.categories.enumerate(){
+    let x=(0,35.3,71,106.2).at(i)
+    at(x,48,33,[
+      #display(23pt,str(c.count),color:azure)
+      #v(1.3mm)
+      #display(10.7pt,c.name,color:midnight)
+    ])
+  }
+  #point(0,63.4,rect(width:136mm,height:60.3mm,fill:sky))
+  #view("ip-index",2,65.4)
+  #at(105.2,67,28.8,[
+    #badge([01 / LIST],c:azure)
+    #v(2.2mm)
+    #set par(leading:3.45pt)
+    #text(size:9.2pt)[Choose *ICS55 macros* to see the four process-specific blocks. Open a row to find its files and terms.]
+  ])
+  #at(0,126,136,credit-line("ip-index",[List view, #as-of. The SRAM card shows the catalog default.],light:true))
+  #at(0,134.5,65,[
+    #blue-head[Find a serial port]
+    Type #code[UART] in the filter and open Peripherals. Two controllers match. Choose the APB4 entry and follow *View source* to inspect the transmitter and receiver.
+  ])
+  #view("ip-uart",70,134.5)
+  #at(70,163.9,66,credit-line("ip-uart",[APB4 UART details.],light:true))
+  #hair(0,171.8,136,col:port)
+  #at(0,175,136,[
+    #text(size:9.7pt)[#text(weight:720,fill:azure)[READ THE NOTICES]  The APB4 project uses MulanPSL-2.0. Some RTL files retain Solderpad Hardware License 0.51 notices. Check the files you plan to reuse.]
+  ])
+  #ip-next(3,"What does each entry offer?")
+]
+
+#leaf(3,"IP Library",[03   /   READING AN ENTRY],(("library","Catalog"),("pll","PLL models"),("phy","DDR PHY record")),light:true)[
+  #at(0,10,136,section-name([Look for the #text(fill:azure)[delivery type]],s:32pt))
+  #at(0,26.5,136,lead([The UART entry takes you to source code. Compare the three actions below to see what else a designer can obtain.],c:midnight,s:12.5pt))
+  #for (i,row) in (
+    ("ip-pll","PUBLISHED PACKAGE","Open the PLL package",[
+      Factory points to a fixed set of files. The PLL includes a simulation model and a physical abstract. Its Liberty files list pins but contain no timing arcs.
+    ]),
+    ("ip-phy","CATALOG RECORD","Check what exists",[
+      The DDR3/2 interface is listed as *In verification*. Its project describes the block, but the public record supplies no implementation you can drop into a design.
+    ]),
+    ("ip-compiled","GENERATED PACKAGE","Configure a memory",[
+      SRAM and ROM offer *Configure*. Choose the number of words and the bits in each word. Factory previews a specific memory block, called a macro.
+    ])
+  ).enumerate(){
+    let y=43+i*43.4
+    hair(0,y,136,col:port,wt:.75pt)
+    view(row.first(),0,y+4)
+    at(0,y+33.7,66,credit-line(row.first(),[ #(("PLL","DDR PHY","ROM").at(i)) card.],light:true))
+    at(71,y+4,65,[
+      #badge(row.at(1),c:azure,s:8.45pt)
+      #v(2.1mm)
+      #blue-head(row.at(2),s:13.4pt)
+      #set par(leading:4.2pt)
+      #text(size:9.65pt,row.last())
+    ])
+  }
+  #at(0,175,136,[
+    #text(size:9.6pt)[#text(weight:720,fill:azure)[CHECK THE LICENSE]  The catalog marks the two memories and PLL as silicon-proven. All four ICS55 entries still list their license as being finalized. Check the terms before reuse.]
+  ])
+  #ip-next(4,"Compare two memories")
+]
+
+#let memory-leaf(i) = {
+  let ram = i==0
+  let a = logbook.memory.at(i)
+  let key = lower(a.name)
+  let view-id = "ip-"+key
+  let total = a.bits*a.words/8/1024
+  let area = str(a.area)
+  let grouped = area.slice(0,area.len() - 3)+","+area.slice(area.len() - 3)
+  let latency = str(a.access_ps/1000)
+  let ratio = calc.round(logbook.memory.first().area / logbook.memory.last().area, digits:2)
+  let refs=if ram { (("sram","SRAM Compiler"),("sram-files","SRAM package"),("library","IP Library")) }
+           else { (("rom","ROM Compiler"),("rom-files","ROM package"),("silicon","ECOS report")) }
+  leaf(4+i,"IP Library",if ram {[04   /   MEMORY COMPILERS     1 OF 2]} else {[05   /   MEMORY COMPILERS     2 OF 2]},refs,light:true)[
+    #at(0,10.4,136,section-name([#text(fill:azure,a.name) Compiler],s:34pt))
+    #at(100,10.9,36,align(right,display(29pt,[#total KiB],color:azure)))
+    #at(0,26.5,136,lead(if ram {[Give a processor a place to write temporary data. Set 1,024 words and 32 bits per word. Leave the bit write mask off.]}
+      else {[Keep the same capacity for a table of constants. Choose one bank and a column mux of eight. Where does the data come from?]},c:midnight,s:12.1pt))
+    #point(0,41,rect(width:136mm,height:42.6mm,fill:sky))
+    #view(view-id,2,43.2)
+    #at(96,43.4,38,[
+      #badge([MACRO PREVIEW],c:azure,s:8pt)
+      #v(1.9mm)
+      #set par(leading:3.85pt)
+      #text(size:9.6pt,if ram {[Select column mux *4*. Check that Capacity reads *32 Kbit*. A word holds four bytes.]}
+        else {[The preview shows a single read port. Find the memory bank above the decode and sense circuits.]})
+    ])
+    #at(0,85.8,136,credit-line(view-id,[#a.name preview  /  #a.instance],light:true))
+    #at(0,94,136,[#badge([ONLINE ESTIMATES],c:azure) #h(1fr)#badge(logbook.corner,c:noteink)])
+    #hair(0,99.4,136,col:port)
+    #fact(0,103,"AREA",[#grouped µm²],w:48)
+    #fact(49,103,"READ ACCESS",[#latency ns],w:48)
+    #fact(98,103,"PACKAGE",[#(a.files) files],w:38)
+    #hair(0,115.7,136,col:port)
+    #view(view-id+"-pins",if ram {11} else {1},120.6)
+    #at(0,144,54,credit-line(view-id+"-pins",[Pin detail.],light:true))
+    #at(58,120,78,[
+      #blue-head(if ram {[Follow a write]} else {[Follow a read]})
+      #set par(leading:4pt)
+      #text(size:9.8pt,if ram {[
+        Pick one of 1,024 locations with #code[A\[9:0\]]. With the chip enabled, pull #code[GWEB] low to write #code[D\[31:0\]]. On a read, look for the word on #code[Q\[31:0\]].
+      ]} else {[
+        #code[A\[9:0\]] selects a word. Read it on #code[Q\[31:0\]]. There is no write data bus. For simulation, replace the zero-filled #code[.romcode] file with one binary word per line.
+      ]})
+    ])
+    #hair(0,152,136,col:port)
+    #at(0,156,136,[
+      #blue-head(if ram {[Inside the package]} else {[One extra file]},s:13.8pt)
+      #set par(leading:4.3pt,spacing:4.4pt)
+      #text(size:9.6pt,if ram {[
+        The datasheet describes the interface. Verilog models support simulation and integration. LEF gives the layout tools a footprint and pin locations.
+
+        Eight Liberty files describe timing and power at different corners. The CPF file records power intent.
+      ]} else {[
+        Keep the filename. Supply 1,024 words of 32 bits in ascending address order, most significant bit first.
+
+        For silicon, request code replacement and a matching layout in the Factory order notes. Local edits affect simulation only.
+      ]})
+    ])
+    #at(0,183.7,136,tiny(if ram {[#text(fill:azure,weight:700)[COMPARE]  This SRAM occupies about #(ratio)× the estimated area of the ROM opposite.]} else {[#text(fill:azure,weight:700)[SCALE]  The two previews fit their own windows. Use the area figures to compare these instances.]},c:quiet))
+    #ip-next(if ram {5} else {6},if ram {"Compare with ROM"} else {"Choose a tapeout template"})
+  ]
+}
+#memory-leaf(0)
+#memory-leaf(1)
+
+// 07. Compare the boundary that belongs to one project.
+#leaf(6,"Templates",[06   /   DESIGN SPACE],(("templates","Compare templates"),("home","Wafer map")))[
   #at(0,11,136,title([WHO GETS THE DIE?],s:37pt))
-  #at(0,31,136,lead([Trace the yellow area in each drawing. It marks the space one designer controls. The pale squares are pads at the edge of the die.]))
+  #at(0,31,136,lead([Inside the blue outline on the left, one design has the die to itself. On the right, three blocks share a die.]))
   #at(0,48,66,[#badge([A   /   MPW])#h(1fr)#badge([DEDICATED],c:rain)])
   #at(71,48,65,[#badge([B   /   MPC])#h(1fr)#badge([SHARED],c:rain)])
-  #diagram("dedicated",5,55,55)
-  #diagram("shared",76,55,55)
+  #view("ip-mpw-symbol",5,55)
+  #view("ip-mpc-symbol",76,55)
   #at(0,115,65,[
     #head[One design per die]
     In a multi-project wafer (MPW) run, neighboring projects share the wafer. You get a die of your own. If your design needs its own arrangement of input and output pads, start here.
@@ -157,19 +320,17 @@
     #head[Several designs per die]
     A multi-project chip (MPC) puts several projects inside one pad ring. The projects share the package, board and test infrastructure. Each project has to fit the chosen interface.
   ])
-  #at(0,153,136,tiny([Blit schematics after #src("templates",underline[ECOS Factory]). Block sizes, pad counts and positions are illustrative.]))
-  #hair(0,160.5,136)
-  #view("templates",0,165)
-  #at(103,165,33,credit-line("templates",[The two paths in Templates.]))
-  #at(0,186,136,[
-    #display(13pt,[NEED ONLY A SMALL CORNER?],color:signal)
-    #v(1.5mm)
-    #move-to(3,text(weight:650,fill:white,size:10.3pt)[Compare Frame with the OSOC course option on page #(story.page+3) →])
+  #at(0,150,136,credit-line("ip-mpw-symbol",[Official MPW and MPC template illustrations. The shapes are schematic.]))
+  #hair(0,158.5,136)
+  #at(0,163,136,[
+    #head[Does your block fit?]
+    Count the signals your block must expose. If the shared interface meets that need, compare the Frame and OSOC options. Otherwise, look at a dedicated die.
   ])
+  #at(0,193.2,136,move-to(7,badge([NEXT   /   CHECK THE HANDOFF FILES   #(story.page+7) →])))
 ]
 
-// 04. A light page for looking up the interface contract.
-#leaf(3,"Handoff",[03   /   FILES AND INTERFACES],(("templates","Template details"),("home","Submission guide")),light:true)[
+// 08. A light page for looking up the interface contract.
+#leaf(7,"Handoff",[07   /   FILES AND INTERFACES],(("templates","Template details"),("home","Submission guide")),light:true)[
   #at(0,11,136,title([WHAT GOES IN THE UPLOAD?],s:30.9pt,c:midnight))
   #at(0,28.8,136,lead([Who assembles the final chip? Your answer determines which files to send. OSOC is the course option for One Student One Chip.],c:midnight))
   #let cols=(0,32,68,104)
@@ -205,11 +366,11 @@
     #head([Count the connections],c:violet)
     Factory lists 116 pads on the die and 96 pins on the package. Some pads carry power or ground. For a Frame project, check whether your signals fit the 73 available user connections.
   ])
-  #at(0,196,136,move-to(4,badge([NEXT   /   FOLLOW THE ORDER   →],c:violet)))
+  #at(0,196,136,move-to(8,badge([NEXT   /   FOLLOW THE ORDER   →],c:violet)))
 ]
 
-// 05. All three clips are examples of the signed-out site.
-#leaf(4,"Orders",[04   /   WORKSPACE PREVIEW],(("home","Order demo"),("templates","Signoff checks"),("shuttles","Shuttles")),light:true)[
+// 09. All three clips are examples of the signed-out site.
+#leaf(8,"Orders",[08   /   WORKSPACE PREVIEW],(("home","Order demo"),("templates","Signoff checks"),("shuttles","Shuttles")),light:true)[
   #at(0,11,136,title([TRACK AN ORDER],s:36pt,c:midnight))
   #at(0,30,136,lead([A file can be on the server while the order still needs review. Here is how to tell the stages apart in Factory’s public demo.],c:midnight))
   #for (i,row) in (
@@ -239,8 +400,8 @@
   ])
 ]
 
-// 06. A dated first-party record of physical silicon.
-#leaf(5,"Silicon",[05   /   FROM THE TEST BENCH],(("silicon","First-run results"),("meetup","Run 1 and Run 2")))[
+// 10. A dated first-party record of physical silicon.
+#leaf(9,"Silicon",[09   /   FROM THE TEST BENCH],(("silicon","First-run results"),("meetup","Run 1 and Run 2")))[
   #at(0,11,136,title([BACK FROM THE FAB],s:35.2pt))
   #at(0,29.8,136,lead([What can you test once a chip arrives? Two designs from ECOS’s first open 55 nm run give very different answers.]))
   #view("t1",0,45)

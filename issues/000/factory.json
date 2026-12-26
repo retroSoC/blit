@@ -30,5 +30,56 @@
         "MPW"
       ]
     }
+  ],
+  "categories": [
+    {
+      "name": "ICS55 macros",
+      "count": 4,
+      "example": "SRAM, ROM, PLL, DDR PHY"
+    },
+    {
+      "name": "Processor cores",
+      "count": 2,
+      "example": "RV32IMAC and RV32E"
+    },
+    {
+      "name": "Interconnect",
+      "count": 2,
+      "example": "Bus fabrics and bridges"
+    },
+    {
+      "name": "Peripherals",
+      "count": 18,
+      "example": "UART, SPI, GPIO and timers"
+    }
+  ],
+  "corner": "TT  /  1.20 V  /  25 °C",
+  "memory": [
+    {
+      "name": "SRAM",
+      "words": 1024,
+      "bits": 32,
+      "mux": 4,
+      "variant": "Whole word",
+      "instance": "ics55_ecos_sram_1024x32_m4_ww",
+      "area": 26288,
+      "access_ps": 1606,
+      "files": 14,
+      "width_um": 169.0,
+      "height_um": 155.5
+    },
+    {
+      "name": "ROM",
+      "words": 1024,
+      "bits": 32,
+      "mux": 8,
+      "variant": "One bank",
+      "instance": "ics55_ecos_rom_1024x32_m8_b1",
+      "area": 8294,
+      "access_ps": 1120,
+      "files": 15,
+      "width_um": 162.7,
+      "height_um": 51.0
+    }
   ]
 }

@@ -22,9 +22,9 @@ class StudioEdition(unittest.TestCase):
 
     def test_spread_order(self):
         check_plan(self.issue)
-        self.assertEqual(self.issue["expected_pages"], 197)
+        self.assertEqual(self.issue["expected_pages"], 201)
         projects = [a["page"] for a in self.rows.values() if a.get("toc_group") == "projects"]
-        self.assertEqual(projects, [42, 54, 60, 66, 68, 104])
+        self.assertEqual(projects, [42, 54, 60, 70, 72, 108])
         self.assertEqual(self.rows["studio"]["pages"], 6)
         self.assertEqual(len(list(expected_marks(self.issue))), 54)
         self.assertEqual(dict(expected_marks(self.issue))["Project Spotlight / ECOS Studio"], 54)
@@ -55,7 +55,7 @@ class StudioEdition(unittest.TestCase):
                 check_studio_art(art)
 
     def test_handoffs_and_source_links(self):
-        pages = [dict(text="ECOS Team", links=[]) for _ in range(197)]
+        pages = [dict(text="ECOS Team", links=[]) for _ in range(201)]
         pages[1]["links"] = [dict(page=54)]
         pages[53]["text"] += " By Blit Editorial Team"
         pages[58]["text"] += " 02:01 02:07 02:11"
