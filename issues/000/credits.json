@@ -4369,6 +4369,198 @@
         "credits"
       ],
       "rights_status": "cleared"
+    },
+    {
+      "id": "osoc-zurich",
+      "title": "One Student One Chip participants discussing open silicon at the EFCL Winter School in Zurich, February 2026.",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "modifications": "Lossless WebP to PNG conversion with optimized compression. Unchanged pixels. Print window on the meeting around the table. Original source at https://openecos.com/en/news/20260227_efcl_winter_school_2026/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "osoc",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 18149146,
+      "sha256": "b2854cb9209cb3f6bceb3dbf2e54a09965409e3e08d521548b9a637bac3f5137",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.8",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.8/osoc-zurich-b2854cb9209cb3f6.png",
+      "path": "issues/000/assets/osoc/first-party/osoc-zurich-b2854cb9209cb3f6.png",
+      "offset": 0,
+      "original_url": "https://openecos.com/en/res/img/web/news/20260227/15.webp",
+      "original_sha256": "9180cc4a24047d757f8fb361856bea4231a68801b55105462a76138a35fda610",
+      "dimensions": [
+        5712,
+        4284
+      ],
+      "reference_url": "https://openecos.com/en/news/20260227_efcl_winter_school_2026/"
+    },
+    {
+      "id": "osoc-mark",
+      "title": "One Student One Chip project mark.",
+      "creator": "One Student One Chip",
+      "credit_text": "One Student One Chip",
+      "modifications": "Removed embedded XMP. Unchanged pixels and transparency. Full mark, original colors. Original source at https://ysyx.oscc.cc/en/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "osoc",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 3116,
+      "sha256": "faa74a050b0a8ddfd3b794bbe6c8788323140d18e07857cd10325ebac3523b5c",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.8",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.8/osoc-mark-faa74a050b0a8ddf.png",
+      "path": "issues/000/assets/osoc/first-party/osoc-mark-faa74a050b0a8ddf.png",
+      "offset": 0,
+      "original_url": "https://ysyx.oscc.cc/res/images/logo/ysyx.png",
+      "original_sha256": "ed8dd16e43024f8553723bd14c8f0b07d0384f7c4dbfacaf2fa2d11aaefbd2b2",
+      "dimensions": [
+        582,
+        535
+      ],
+      "reference_url": "https://ysyx.oscc.cc/en/"
+    },
+    {
+      "id": "osoc-founders",
+      "title": "The first five students with their NutShell boards and a display of their design.",
+      "creator": "One Student One Chip",
+      "credit_text": "One Student One Chip",
+      "modifications": "Source JPEG bytes preserved with a corrected file extension. Photograph only, from the project retrospective slide. Original source at https://ysyx.oscc.cc/en/project/intro-past.html",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "osoc",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 489132,
+      "sha256": "5b72ee14912e7126afd202d65e5bd7aa83ecbaeddd2bd4a95dc3f187726684e0",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.8",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.8/osoc-founders-5b72ee14912e7126.jpg",
+      "path": "issues/000/assets/osoc/first-party/osoc-founders-5b72ee14912e7126.jpg",
+      "offset": 1,
+      "original_url": "https://ysyx.oscc.cc/res/images/project/intro-process-1.2.png",
+      "original_sha256": "5b72ee14912e7126afd202d65e5bd7aa83ecbaeddd2bd4a95dc3f187726684e0",
+      "dimensions": [
+        5461,
+        3072
+      ],
+      "reference_url": "https://ysyx.oscc.cc/en/project/intro-past.html"
+    },
+    {
+      "id": "osoc-class",
+      "title": "Zihao Yu teaching at the Astana bootcamp, December 2025.",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "modifications": "Lossless WebP to PNG conversion. Unchanged pixels. Classroom detail with students and projected diagrams. Original source at https://openecos.com/en/news/20260120_osoc_bootcamp/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "osoc",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 2788633,
+      "sha256": "23144595d4ea65835d710cc257de91e83d44e5741ffe15ccfc3b80213edfae9f",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.8",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.8/osoc-class-23144595d4ea6583.png",
+      "path": "issues/000/assets/osoc/first-party/osoc-class-23144595d4ea6583.png",
+      "offset": 1,
+      "original_url": "https://openecos.com/en/res/img/web/news/20260120/04.webp",
+      "original_sha256": "817eeea249d93e40fd1ae4ee71e00ecbb1362357442ff89b9b0df6a9dcf6b85a",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "reference_url": "https://openecos.com/en/news/20260120_osoc_bootcamp/"
+    },
+    {
+      "id": "osoc-beijing",
+      "title": "Olzhas’s processor test in Beijing, March 2025. A terminal, a demonstration board and three participants.",
+      "creator": "ECOS Team",
+      "credit_text": "ECOS Team",
+      "modifications": "Lossless WebP to PNG conversion. Unchanged pixels. Print window removes unused space above the display. Original source at https://openecos.com/en/news/20260120_osoc_bootcamp/",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "osoc",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 9192073,
+      "sha256": "8cc31a40ab59471b2b91e0cef84881c883fe11e7544e5b2bd1e7b82093203b72",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.8",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.8/osoc-beijing-8cc31a40ab59471b.png",
+      "path": "issues/000/assets/osoc/first-party/osoc-beijing-8cc31a40ab59471b.png",
+      "offset": 5,
+      "original_url": "https://openecos.com/en/res/img/web/news/20260120/02.webp",
+      "original_sha256": "d4d346c7dbd45efdbc19fbbbebb98d57d8be56d2815498d227cd3a728c648b30",
+      "dimensions": [
+        4032,
+        3024
+      ],
+      "reference_url": "https://openecos.com/en/news/20260120_osoc_bootcamp/"
+    },
+    {
+      "id": "osoc-board",
+      "title": "A third-cohort student project board from the OSOC retrospective.",
+      "creator": "One Student One Chip",
+      "credit_text": "One Student One Chip",
+      "modifications": "Source JPEG bytes preserved with a corrected file extension. Board photograph in the lower left of the source slide. Original source at https://ysyx.oscc.cc/en/project/intro-past.html",
+      "accessed": "2026-12-26",
+      "used_in": [
+        "osoc",
+        "credits"
+      ],
+      "license": "Used and distributed by Blit with permission through ECOS Team. Original rights and attribution retained. Excluded from the Blit CC BY 4.0 grant.",
+      "license_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "rights_status": "cleared",
+      "repository_and_pdf": true,
+      "size_bytes": 493597,
+      "sha256": "bc5fa82237a1f4f70b11132ee47f31edf4227f6590385155aa31106e6d1a5a0c",
+      "ownership": "first-party",
+      "storage": "github-release",
+      "release_tag": "issue-000-assets-v1.0.8",
+      "source_url": "https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8",
+      "download_url": "https://github.com/retroSoC/blit-assets/releases/download/issue-000-assets-v1.0.8/osoc-board-bc5fa82237a1f4f7.jpg",
+      "path": "issues/000/assets/osoc/first-party/osoc-board-bc5fa82237a1f4f7.jpg",
+      "offset": 5,
+      "original_url": "https://ysyx.oscc.cc/res/images/project/intro-process-3.3.png",
+      "original_sha256": "bc5fa82237a1f4f70b11132ee47f31edf4227f6590385155aa31106e6d1a5a0c",
+      "dimensions": [
+        5461,
+        3072
+      ],
+      "reference_url": "https://ysyx.oscc.cc/en/project/intro-past.html"
     }
   ]
 }

@@ -201,6 +201,26 @@ def check_milestones(article, data, artwork):
                     f"Check milestone provenance for {key}")
 
 
+def check_osoc(course, sources, assets):
+    """Check stage order, source keys and the six photographs and marks in the spotlight."""
+    stages = course["stages"]
+    require(course["version"] == "v26.07" and [s["stage"] for s in stages] == list("FEDCBAS")
+            and all("osoc-" + s["entry"] in sources for s in stages), "Check the v26.07 route")
+    photos = [a for a in assets if "osoc" in a["used_in"]]
+    offsets = {"osoc-zurich": 0, "osoc-mark": 0, "osoc-founders": 1,
+               "osoc-class": 1, "osoc-beijing": 5, "osoc-board": 5}
+    require({a["id"]: a["offset"] for a in photos} == offsets, "Check the OSOC inventory")
+    for art in photos:
+        require(kind(art) == "release" and "credits" in art["used_in"]
+                and art["creator"] == art["credit_text"]
+                and re.fullmatch(r"[0-9a-f]{64}", art["original_sha256"])
+                and all(type(i) is int and i > 0 for i in art["dimensions"])
+                and len(art["dimensions"]) == 2
+                and all(urlsplit(art[key]).scheme == "https" and urlsplit(art[key]).netloc
+                        in {"ysyx.oscc.cc", "openecos.com"} for key in ("original_url", "reference_url")),
+                f"Check OSOC provenance for {art['id']}")
+
+
 def check_editorial(issue):
     desk = issue["editorial"]
     require(desk["stage"] in STAGES, "Invalid desk stage")
@@ -241,10 +261,18 @@ def check_editorial(issue):
     following = lead["page"] + lead["pages"]
     if "ics55" in by_id:
         kit = by_id["ics55"]
-        require(projects == [kit, feature] and kit["page"] == following and kit["pages"] == 2
+        expected = [kit, feature]
+        if "osoc" in by_id:
+            osoc = by_id["osoc"]
+            expected.append(osoc)
+            require(osoc["author"] == "editors" and osoc["pages"] == 6
+                    and osoc["page"] == feature["page"] + feature["pages"]
+                    and by_id["physical-design"]["page"] == osoc["page"] + osoc["pages"] + 2,
+                    "Keep the OSOC feature between R1 and the Classroom opener")
+        require(projects == expected and kit["page"] == following and kit["pages"] == 2
                 and all(a["section"] == "Project Spotlight" and a["template"] == "spotlight"
                         and a["toc_group"] == "projects" and a["in_toc"] for a in projects),
-                "Keep the two Project Spotlight stories together after the cover story")
+                "Keep Project Spotlight together after the cover story")
         following += kit["pages"]
     else:
         require(not projects, "Missing ICsprout story in Project Spotlight")
@@ -386,6 +414,7 @@ def records(number, edition, *, historical=False):
         require("ecos-milestones" in ids, "Missing ECOS milestones")
         require("people" in ids, "Missing team and contributor directory")
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
+        require("osoc" in ids, "Missing One Student One Chip in Project Spotlight")
         require(any("opener" in a for a in articles), "Missing section openers")
         require("layout_caption" in articles[0], "Missing cover layout caption")
     if number == "000" and not historical:
@@ -419,6 +448,10 @@ def records(number, edition, *, historical=False):
                 all(0 < s["y"] < 210 and s["route"] and s["question"] for s in stops) and
                 [(s["leaf"], s["y"]) for s in stops] == sorted({(s["leaf"], s["y"]) for s in stops}),
                 "Check the five distinct stops in the course map")
+    if "osoc" in ids:
+        route = file(directory / "osoc.json", directory)
+        required.add(route)
+        check_osoc(read_json(route), sources, credits["assets"])
     if "ecos-milestones" in ids:
         timeline = file(directory / "milestones.json", directory)
         required.add(timeline)

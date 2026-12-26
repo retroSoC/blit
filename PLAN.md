@@ -5,12 +5,12 @@
 Prepare for early February 2027. Leave the publication date unset until
 the publisher confirms it. Use the [second editorial review](docs/reviews/Issue-000-M5.md)
 for the verification queue and deferred photo work. Use the [current page map](issues/000/README.md)
-to locate the stories after the Classroom insert.
+to locate the stories after the OSOC insert.
 
 ### M5.2–M5.5 — Outstanding reviews and evidence
 
 - [ ] Check small labels, credits and navigation with an editor in the
-      169-page local rehearsal. Recheck spreads affected by subsequent edits.
+      175-page local rehearsal. Recheck spreads affected by subsequent edits.
 - [ ] Confirm the milestone bylines and teaching sketches with ECOS before freeze.
       Keep the December Maker Faire invitation labeled as a preview.
 - [ ] Obtain an ECOS record for the first tapeout caption. Match the project,
@@ -24,7 +24,7 @@ to locate the stories after the Classroom insert.
       and permissions for all editors and contributors. Use initials only
       with the person's consent when a portrait is missing.
 - [ ] Obtain final publication consent for each editor’s name, biography and
-      portrait or initials. Revisit the ten article credits before freeze.
+      portrait or initials. Revisit the ten personal article credits before freeze.
 - [ ] Confirm the remaining bylines and the submission and corrections
       channels. Obtain consent for individual credits and record technical
       reviewers separately for each manuscript.
@@ -38,6 +38,7 @@ to locate the stories after the Classroom insert.
       counts, process options, IP milestones, MINI boot evidence, packages and
       planned specifications with matching drawings. Reserve TINY and MINI
       execution reports for later issues.
+- [ ] Recheck OSOC v26.07 course availability and fabrication eligibility at cutoff.
 - [ ] Recheck annual guide software versions, board revisions and project
       links at freeze. Keep the two extra SparkFun boards as scale examples.
 - [ ] Check ESP-Mosaico touch part numbers against the fitted board before

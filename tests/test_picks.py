@@ -47,6 +47,14 @@ class AnnualPicks(TestCase):
     def test_previous_nine_board_guide(self):
         # The comparison tool applies the current validator to the 122-page base.
         rows = self.issue["articles"]
+        # Remove the third spotlight before testing the 167-page predecessor.
+        osoc = next(r for r in rows if r["id"] == "osoc")
+        for row in rows[rows.index(osoc)+1:]:
+            row["page"] -= osoc["pages"]
+        rows.remove(osoc)
+        self.issue["expected_pages"] -= osoc["pages"]
+        self.assertEqual(self.issue["expected_pages"], 167)
+        check_plan(self.issue)
         # Rebuild the single-article, 162-page predecessor.
         series = next(a for a in rows if a["id"] == "physical-design")
         lesson = rows[rows.index(series)+1]
