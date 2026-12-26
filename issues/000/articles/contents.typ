@@ -3,7 +3,8 @@
 #import "../assets/tools/geometry.typ": chip
 #let feature = item(issue.cover_story)
 #let r1 = item("retrosoc")
-#let split = stories.position(entry => entry.id == r1.id) + 1
+#let projects = stories.filter(s => s.at("toc_group",default:none) == "projects")
+#let split = stories.position(entry => entry == projects.last()) + 1
 #let compact-index = split > 5
 #let expanded = split > 4
 #let tints = (people:plum,annual-picks:rgb("#304000"),founders:rgb("#a4390a"),briefs:rgb("#b5202a"),feature:plum,spotlight:rgb("#7933a9"),classroom:sea,tools:ink,
@@ -14,11 +15,12 @@
   label(entries.first().section,color:tints.spotlight,size:10pt)
   v(1.6mm)
   for (i,project) in entries.enumerate() {
-    if i > 0 {v(1.8mm)}
+    if i > 0 {v(1.45mm)}
     let pdk = project.id == "ics55"
+    let school = project.id == "osoc"
     jump(project,grid(columns:(15mm,1fr),gutter:2.5mm,align:horizon,
-        block(width:15mm,inset:(y:1.6mm),fill:if pdk {rgb("#ffe6e1")} else {acid},
-          align(center,display(17.5pt,page-number(project.page),color:if pdk {rgb("#b8222a")} else {tints.spotlight}))),
+        block(width:15mm,inset:(y:1.6mm),fill:if pdk {rgb("#ffe6e1")} else if school {rgb("#dceaff")} else {acid},
+          align(center,display(17.5pt,page-number(project.page),color:if pdk {rgb("#b8222a")} else if school {rgb("#1354b6")} else {tints.spotlight}))),
         [
           #display(14pt,project.title,color:black)
           #v(.8mm)
@@ -30,7 +32,7 @@
 #let row(entry) = {
   let tone = tints.at(entry.template,default:black)
   rule(color:rgb("#807e82"),weight:.48pt)
-  v(if entry.page>r1.page {.68mm} else if compact-index {0.5mm} else {1.4mm})
+  v(if entry.page>r1.page {.68mm} else if compact-index {0.35mm} else {1.4mm})
   if entry.id == "ecos-team" {
     let next = item("ecos-milestones")
     grid(columns:(1fr,33mm),gutter:1mm,
@@ -63,25 +65,25 @@
       #v(if entry.page>r1.page {.49mm} else if compact-index {.62mm} else {.8mm})
       #text(size:9.4pt,entry.deck)
     ]))
-  v(if entry.page>r1.page {.54mm} else if compact-index {.5mm} else {1.2mm})
+  v(if entry.page>r1.page {.54mm} else if compact-index {.35mm} else {1.2mm})
 }
 #page-body([Front Matter], [Special edition],tint:black)[
   #bookmark(item("contents"))
-  #display(48pt,[CONTENTS],color:black)#h(1fr)#display(30pt,issue.id,color:black)
-  #v(3mm)
-  #jump(feature,block(width:100%,height:if compact-index {34mm} else if expanded {48mm} else {60mm},fill:black,clip:true)[
+  #display(42pt,[CONTENTS],color:black)#h(1fr)#display(30pt,issue.id,color:black)
+  #v(2mm)
+  #jump(feature,block(width:100%,height:if compact-index {27mm} else if expanded {48mm} else {60mm},fill:black,clip:true)[
     #point(51,-9,rotate(-12deg,picture(cover-art.die,width:101mm)))
-    #point(4,if compact-index {3.5} else {5},label(feature.section,color:acid,size:11pt))
-    #point(4,if compact-index {9} else if expanded {11} else {14},display(if compact-index {36pt} else if expanded {46pt} else {56pt},page-number(feature.page),color:white))
-    #point(4,if compact-index {21} else if expanded {26} else {33},block(width:39mm,display(if compact-index {14pt} else if expanded {15.5pt} else {17pt},feature.title,color:white)))
-    #point(4,if compact-index {28} else if expanded {41} else {51},label([Read the layout],color:acid))
+    #point(4,if compact-index {2.7} else {5},label(feature.section,color:acid,size:11pt))
+    #point(4,if compact-index {8.8} else if expanded {11} else {14},display(if compact-index {31pt} else if expanded {46pt} else {56pt},page-number(feature.page),color:white))
+    #point(4,if compact-index {18.8} else if expanded {26} else {33},block(width:39mm,display(if compact-index {14pt} else if expanded {15.5pt} else {17pt},feature.title,color:white)))
+    #point(24,10.6,label([Read the layout],color:acid))
   ])
-  #v(1.4mm)
+  #v(.8mm)
   #die-credit[Four details from the cover, explained inside.]
-  #v(3mm)
+  #v(2mm)
   #let front = stories.slice(0,split).filter(r => r.id != "ecos-milestones")
   #for entry in front.filter(x => x.at("toc_group",default:none) != "projects") {row(entry)}
-  #project-group(front.filter(x => x.at("toc_group",default:none) == "projects"))
+  #project-group(projects)
   #v(1fr)
   #block(fill:black,width:100%,inset:3.5mm)[
     #label([Inside R1   /   Choose a chapter],color:acid,size:10.5pt)

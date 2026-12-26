@@ -1,0 +1,61 @@
+{
+  "version": "v26.07",
+  "stages": [
+    {
+      "stage": "F",
+      "title": "Build a tiny processor",
+      "entry": "F",
+      "link": "F6   /   Input and output",
+      "body": "Wire up logic gates and a state machine in Logisim. Give your processor just enough instructions to run a loop, then add a way to send its answer to a simulated display.",
+      "check": "Can you show the sum without peeking inside a register?"
+    },
+    {
+      "stage": "E",
+      "title": "Take a core to layout",
+      "entry": "E",
+      "link": "E8   /   Physical design",
+      "body": "Describe a small RISC-V processor in hardware, test it in simulation and connect it to a system on a chip (SoC). Turn the core into a network of cells. Place the cells and route the wires.",
+      "check": "You lay out your core. The team integrates it into a shared SoC."
+    },
+    {
+      "stage": "D",
+      "title": "Follow a C program",
+      "entry": "D",
+      "link": "D8   /   Supporting RV32E",
+      "body": "Trace a C expression down to machine instructions. Build a debugger to watch the program change the processor’s state. Extend the processor to run RV32E code using 16 integer registers.",
+      "check": "Find the instruction where a value first goes wrong."
+    },
+    {
+      "stage": "C",
+      "title": "Connect the system",
+      "entry": "C",
+      "link": "C5   /   The complete system",
+      "body": "Follow an executable from the linker into memory. Connect devices over a bus and trace a request as it leaves the processor. You can now look for a fault on either side of the connection.",
+      "check": "Can you follow a write from the program to its device?"
+    },
+    {
+      "stage": "B",
+      "title": "Overlap the work",
+      "entry": "B",
+      "link": "B4   /   The pipeline",
+      "body": "Explore how an operating system handles exceptions. Then look at how caching and pipelining change performance. What happens when one instruction needs a result the previous one has yet to produce?",
+      "check": "The timing and optimization unit (B2) is still under construction."
+    },
+    {
+      "stage": "A",
+      "title": "Look inside a Linux system",
+      "entry": "study",
+      "link": "Published outline",
+      "body": "How does a program get its own view of memory? The outline pairs virtual memory with privilege levels, system calls, xv6 and a Linux boot. It also lists arithmetic units, advanced caches and branch prediction.",
+      "check": "The course lists themes here. No lab sequence is posted yet."
+    },
+    {
+      "stage": "S",
+      "title": "What comes next?",
+      "entry": "study",
+      "link": "Check for updates",
+      "body": "The project has left this stage open. While you wait, try a challenge from Blit. Pick a bug you solved and show another student the smallest test that reveals it. Can they trace it back to its cause?",
+      "check": "No official S assignments are listed yet."
+    }
+  ]
+}

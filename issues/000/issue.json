@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 167,
+  "expected_pages": 173,
   "publication_date": null,
   "authors": [
     {
@@ -328,9 +328,29 @@
       "toc_group": "projects"
     },
     {
+      "id": "osoc",
+      "file": "articles/osoc.typ",
+      "template": "spotlight",
+      "title": "One Student One Chip",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "deck": "How students put their own processors on silicon.",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 6,
+      "page": 80,
+      "topics": [
+        "Processor education",
+        "Open silicon",
+        "RISC-V"
+      ],
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
       "id": "physical-design",
       "file": "articles/physical-design.typ",
-      "page": 82,
+      "page": 88,
       "pages": 4,
       "title": "Building a City in Miniature",
       "section": "Classroom",
@@ -360,7 +380,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 87,
+      "page": 93,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -393,7 +413,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 95,
+      "page": 101,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -426,7 +446,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 103,
+      "page": 109,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -455,7 +475,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 111,
+      "page": 117,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -489,7 +509,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 119,
+      "page": 125,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -515,7 +535,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 129,
+      "page": 135,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -557,7 +577,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 135,
+      "page": 141,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -567,7 +587,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 137,
+      "page": 143,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -585,7 +605,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 141,
+      "page": 147,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -603,7 +623,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 145,
+      "page": 151,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -955,7 +975,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 149
+      "page": 155
     },
     {
       "id": "selector",
@@ -973,7 +993,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 163
+      "page": 169
     },
     {
       "id": "credits",
@@ -986,7 +1006,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 165,
+      "page": 171,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -995,7 +1015,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 167,
+      "page": 173,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",
@@ -2163,6 +2183,156 @@
         "credits"
       ],
       "accessed": "2026-12-21"
+    },
+    {
+      "id": "osoc-home",
+      "title": "One Student One Chip",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/en/",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-start",
+      "title": "Project overview",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/en/project/intro.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-history",
+      "title": "Project archive",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/en/project/intro-past.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-study",
+      "title": "Course guide",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/docs/en/",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-F",
+      "title": "F6 / Simple input and output",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/docs/en/2607/f/6.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-E",
+      "title": "E8 / Physical design",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/docs/en/2607/e/8.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-D",
+      "title": "D8 / RV32E",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/docs/en/2607/d/8.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-C",
+      "title": "C5 / SoC computer system",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/docs/en/2607/c/5.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-B",
+      "title": "B4 / Pipelining",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/docs/en/2607/b/4.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-timing",
+      "title": "B2 / Timing analysis",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/docs/en/2607/b/2.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-admission",
+      "title": "E9 / Admission review",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/docs/en/2607/e/9.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-access",
+      "title": "Program FAQ",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/en/project/faq.html",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-join",
+      "title": "Sign up",
+      "org": "One Student One Chip",
+      "url": "https://ysyx.oscc.cc/en/signup/",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-yang",
+      "title": "UCAS profile of Yuheng Yang",
+      "org": "UCAS",
+      "url": "https://news.ucas.ac.cn/kyrw/58253568c1f84d47918884203b74f5a4.htm",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
+    },
+    {
+      "id": "osoc-reach",
+      "title": "March 2026 report",
+      "org": "ECOS Team",
+      "url": "https://openecos.com/en/news/20260311_osoc_two_sessions/",
+      "used_in": [
+        "osoc"
+      ],
+      "accessed": "2026-12-26"
     }
   ],
   "editorial_license": "CC-BY-4.0",

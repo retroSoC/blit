@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Check both Project Spotlight articles and extract the stories and original R1 plates."""
+"""Check the Project Spotlight articles and extract the stories and original R1 plates."""
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -159,8 +159,15 @@ def make_review(args):
 
         # The combined excerpt starts at the PDK and retains the six R1 bookmarks.
         handouts = {}
+        osoc = next((r for r in issue["articles"] if r["id"] == "osoc"), None)
+        end = osoc["page"] + osoc["pages"] if osoc else start + count
+        if osoc:
+            from classroom_review import excerpt as slice_story
+            local = work / "one-student-one-chip.pdf"
+            slice_story(original, issue, osoc["page"], end - 1, osoc["title"], local)
+            handouts[local.name] = digest(local)
         for name, stop, title in (("ics55-pdk.pdf", start, kit["title"]),
-                                  ("project-spotlight.pdf", start + count, kit["section"])):
+                                  ("project-spotlight.pdf", end, kit["section"])):
             first = kit["page"]
             path = work / name
             writer = PdfWriter()

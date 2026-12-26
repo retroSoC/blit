@@ -33,17 +33,19 @@ class FeatureInputs(TestCase):
                 self.assertEqual((props["width"], props["height"]),
                                  (asset["pixel_width"], asset["pixel_height"]))
 
-    def test_project_pair(self):
+    def test_project_group(self):
         issue = read_json("issues/000/issue.json")
         rows = issue["articles"]
         projects = [a for a in rows if a.get("toc_group") == "projects"]
         self.assertEqual([(p["id"], p["page"], p["pages"]) for p in projects],
-                         [("ics55", 42, 2), ("retrosoc", 44, 36)])
+                         [("ics55", 42, 2), ("retrosoc", 44, 36), ("osoc", 80, 6)])
         self.assertEqual(projects[0]["title"], "ICsprout 55nm Open Source PDK")
         check_plan(issue)
         for row, key, value in [(projects[0], "toc_group", "extra"),
                                 (projects[1], "section", "Product Spotlight"),
-                                (projects[1], "in_toc", False)]:
+                                (projects[1], "in_toc", False),
+                                (projects[2], "author", "yuchi-miao"),
+                                (projects[2], "in_toc", False)]:
             old = row[key]
             row[key] = value
             with self.subTest(field=key), self.assertRaises(ValueError):
@@ -58,7 +60,7 @@ class FeatureInputs(TestCase):
         self.assertEqual(len({a["sha256"] for a in vectors}), 38)
         self.assertTrue(all(a["path"].endswith(".svg") and "retrosoc" in a["used_in"]
                             for a in vectors))
-        self.assertEqual(planned_links(issue), [34, 4, 6, 8, 12, 28, 34, 42, 44, 44, 50, 62, 68, 76, 78, 82, 87, 95, 103, 111, 119, 129, 135, 165])
+        self.assertEqual(planned_links(issue), [34, 4, 6, 8, 12, 28, 34, 42, 44, 80, 44, 50, 62, 68, 76, 78, 88, 93, 101, 109, 117, 125, 135, 141, 171])
         self.assertEqual(issue["articles"][-1]["page"], issue["expected_pages"])
 
 

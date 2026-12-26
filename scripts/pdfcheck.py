@@ -117,11 +117,14 @@ def planned_links(issue, actual=None):
     rows = [row for row in issue["articles"] if row["in_toc"]]
     plan = actual if actual is not None else {row["id"]: row["page"] for row in rows}
     result = [plan[issue["cover_story"]]]
+    # The chapter strip follows the last project, even when R1 is in the middle.
+    feature = next((r for r in rows if r["id"] == "retrosoc"), None)
+    group = [r for r in rows if r.get("toc_group") == "projects"]
+    anchor = group[-1] if group else feature
     for item in rows:
-        start = plan[item["id"]]
-        result.append(start)
-        if item["id"] == "retrosoc" and start is not None:
-            result.extend(start + c["offset"] for c in item.get("chapters", []))
+        result.append(plan[item["id"]])
+        if feature and item is anchor and plan[feature["id"]] is not None:
+            result.extend(plan[feature["id"]] + c["offset"] for c in feature.get("chapters", []))
     return result
 
 
@@ -324,6 +327,33 @@ def check_cover(issue, page):
         require(f'{issue["expected_pages"]} PAGES' in lines, "Check the cover page count")
 
 
+def check_osoc_pages(issue, row, pages):
+    start = row["page"]
+    leaves = pages[start - 1:start - 1 + row["pages"]]
+    folder = Path("issues") / issue["id"]
+    course = read_json(folder / "osoc.json")
+    refs = {s["id"]: s["url"] for s in issue["sources"]}
+    require("bybliteditorialteam" in compact(leaves[0]["text"])
+            and course["version"] in compact(leaves[2]["text"])
+            and "yuhengyang" in compact(leaves[4]["text"])
+            and "olzhas" in compact(leaves[5]["text"]),
+            "Check the OSOC byline, course version and profiles")
+    for j, stop in enumerate(course["stages"]):
+        page = leaves[2 if j < 3 else 3]
+        require(all(compact(stop[key]) in compact(page["text"]) for key in ("title", "body", "check", "link"))
+                and refs["osoc-" + stop["entry"]] in {a.get("url") for a in page["links"]},
+                f"Incomplete OSOC stage {stop['stage']}")
+    for asset in read_json(folder / "credits.json")["assets"]:
+        if row["id"] in asset["used_in"]:
+            page = leaves[asset["offset"]]
+            urls = {a.get("url") for a in page["links"]}
+            require({asset["reference_url"], asset["source_url"]} <= urls
+                    and compact(asset["credit_text"]) in compact(page["text"]),
+                    f"Missing OSOC credit for {asset['id']}")
+    require(sum(a.get("page") == start for a in pages[1]["links"]) == 1,
+            "The OSOC entry should open from the project group")
+
+
 def check_pdf(path, issue):
     doc = inspect_pdf(path)
     pages = doc["pages"]
@@ -338,6 +368,8 @@ def check_pdf(path, issue):
             require(doc["bookmarks"] == expected, f"Check PDF outline: {doc['bookmarks']}")
             check_cover(issue, pages[0])
             rows = {r["id"]: r for r in issue["articles"]}
+            if "osoc" in rows:
+                check_osoc_pages(issue, rows["osoc"], pages)
             if "physical-design" in rows:
                 series = rows["physical-design"]
                 directory = Path("issues") / issue["id"]

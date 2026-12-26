@@ -80,10 +80,12 @@
 
     #capline([Project Spotlight])
     #small[#source("ics55-post",strong(item("ics55").title))   /   Original images © Yuyang Miao / ECOS Team. Used in full with permission. Article by #author-of(item("ics55")).name. Adapted for Blit by the editorial team.]
-    #v(2.5mm)
+    #v(1.4mm)
     #let root = supplement.repository+"/blob/"+supplement.commit+"/"
-    #link(supplement.repository,strong(supplement.credit)) supplied the original drawings. The #supplement.figures.len() plates retain the upstream #link(root+"LICENSE")[license], #link(root+"NOTICE")[notice] and #link(root+"ATTRIBUTIONS.md")[attributions]. Blit has enlarged details proportionally. Figure numbers in the article link to the original drawing sources.
+    #link(supplement.repository,strong(supplement.credit)) supplied #supplement.figures.len() original plates. See the #link(root+"LICENSE")[license], #link(root+"NOTICE")[notice] and #link(root+"ATTRIBUTIONS.md")[attributions]. Details enlarged to scale. Figure numbers link to the originals.
 
+    #v(1.4mm)
+    #small[#jump(item("osoc"),strong[OSOC]) by Blit Editorial Team. #link(find-art("osoc-mark").source_url,[Images]) © #source("osoc-home",[OSOC]) and ECOS Team. Used by permission. All rights reserved.]
     #capline([Type])
     #small[#fonts.map(f=>f.family).dedup().join(", "). SIL Open Font License 1.1. The font manifest retains version and checksum data alongside the original notices.]
 

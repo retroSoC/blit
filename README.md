@@ -9,7 +9,7 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Inside the Chip** is the [167-page editorial proof](docs/reviews/Classroom-167.md)
+**Inside the Chip** is the [173-page editorial proof](docs/reviews/OSOC-173.md)
 of the inaugural special. [Meet the editors and submit a story](issues/000/articles/people.typ)
 on pages 6–7. The external contributors are fictional layout examples.
 Read about [ECOS Team](issues/000/articles/ecos-team.typ) on pages 8–9 and
@@ -21,21 +21,23 @@ Use the eight opener bookmarks to browse them. The main contents take you direct
 Read the cover layout on page 34. Open Project Spotlight with the
 [ICsprout 55nm Open Source PDK](issues/000/articles/ics55.typ) on pages 42–43, then explore six
 [retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 44–79.
-Open the [Classroom city map](issues/000/articles/openers/classroom.typ) on pages 80–81.
+Follow a student from simulation to a shared chip in [One Student One Chip](issues/000/articles/osoc.typ)
+on pages 80–85. The [Classroom city map](issues/000/articles/openers/classroom.typ) follows on pages 86–87.
 [Building a City in Miniature](issues/000/articles/physical-design.typ) previews
-five physical design topics on 82–85. Tap the [route map](issues/000/articles/openers/astar-plate.typ)
-on 86 to read [How A* Finds a Path](issues/000/articles/classroom.typ) on 87–92.
-Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 95
-or [draw a face](examples/face/face.py) with 192 bytes on page 129.
+five physical design topics on 88–91. Tap the [route map](issues/000/articles/openers/astar-plate.typ)
+on 92 to read [How A* Finds a Path](issues/000/articles/classroom.typ) on 93–98.
+Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 101
+or [draw a face](examples/face/face.py) with 192 bytes on page 135.
 
-[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 135–164.
+[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 141–170.
 Compare processor architectures, explore [ten boards](issues/000/articles/boards.typ)
 and [choose a first project](issues/000/articles/selector.typ).
 
 Follow [Espressif](issues/000/articles/espressif.typ) from the ESP32-P4 camera path
-to the ESP32-S31 radio on pages 145–148. Try a [motion project](issues/000/articles/esp-mosaico.typ)
-with the ESP-Mosaico kit on pages 161–162.
+to the ESP32-S31 radio on pages 151–154. Try a [motion project](issues/000/articles/esp-mosaico.typ)
+with the ESP-Mosaico kit on pages 167–168.
 
+The [167-page proof](docs/reviews/Classroom-167.md) introduced the physical design series and the A* plate.
 The [148-page proof](docs/reviews/Section-Openers-148.md) introduced the eight opening pairs.
 The [132-page proof](docs/reviews/Project-Spotlight-132.md) introduced the two-story Project Spotlight.
 The [130-page proof](docs/reviews/In-Brief-000.md) expanded the illustrated news section.
@@ -79,8 +81,9 @@ python scripts/build.py 000
 python scripts/verify.py 000
 ```
 
-The first fetch verifies 128 downloads against the [issue credits](issues/000/credits.json).
-These include [25 ECOS milestone images](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.5),
+The first fetch verifies 134 downloads against the [issue credits](issues/000/credits.json).
+These include [five OSOC photos and the project mark](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.8),
+[25 ECOS milestone images](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.5),
 [38 retroSoC vectors](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.1),
 [four cover assets](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.0),
 [four ECOS Team layouts](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.2),
@@ -93,20 +96,21 @@ and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 167-page public proof with attributed photography and original diagrams |
-| `pages/page-001.png` through `page-167.png` | Physical pages at 120 PPI |
+| `blit-000.pdf` | 173-page public proof with attributed photography and original diagrams |
+| `pages/page-001.png` through `page-173.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `166-167.png` | 83 consecutive physical pairs |
+| `spreads/02-03.png` through `172-173.png` | 86 consecutive physical pairs |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
 Run `python -B scripts/classroom_review.py --json` to export the two Classroom articles,
 the complete department and a facing-page PDF. View that PDF one sheet at a time.
-Page 86 stands alone so the next pair opens on 87–88.
+Page 92 stands alone so the next pair opens on 93–94.
 
 Run `python -B scripts/author_review.py --json` to inspect the ten signed profiles and their 300 ppi previews.
 Run `python scripts/milestones_review.py --json` for the 14-page timeline and stories, the 18-page founders reader and seven 300 ppi spreads.
 Run `python scripts/openers_review.py --json` for the 16-page opening sample and eight 300 ppi spreads.
-Run `python scripts/spotlight_review.py --json` for the PDK, R1 and combined excerpts and the 38 original plates.
+Run `python scripts/spotlight_review.py --json` for the three Project Spotlight stories, the 44-page collection and 38 original R1 plates.
+After both reader exports, run `python scripts/osoc_review.py --json` for the OSOC photo checks and three 300 ppi spreads.
 See the [news desk guide](docs/IN-BRIEF.md) for the LinkedIn and X watchlist.
 Run `python scripts/briefs_review.py --json` for the illustrated four-page news PDF with source links and photo notices.
 Run `python scripts/people_review.py --json` for the two-page directory and
@@ -134,9 +138,9 @@ After setup, run this exercise to see how a longer opening moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies a 167-page control, a 167-page replacement and a
-169-page expansion. Inspect the crossing details on page 35, the extension
-on pages 38–39 and the shifted lab on pages 113–118.
+The report identifies a 173-page control, a 173-page replacement and a
+175-page expansion. Inspect the crossing details on page 35, the extension
+on pages 38–39 and the shifted lab on pages 119–124.
 
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 
