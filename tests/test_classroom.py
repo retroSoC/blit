@@ -24,7 +24,7 @@ class ClassroomSeries(unittest.TestCase):
         self.assertEqual(self.preview['page'] + self.preview['pages'] + self.lesson['prelude']['pages'], self.lesson['page'])
         self.assertEqual(self.preview['byline_offset'], 1)
         self.assertNotIn('opener', self.lesson)
-        self.assertEqual(dict(expected_marks(self.issue))['Classroom / Section opener'], 116)
+        self.assertEqual(dict(expected_marks(self.issue))['Classroom / Section opener'], 148)
         self.lesson['toc_group'] = 'projects'
         with self.assertRaises(ValueError):
             check_plan(self.issue)
@@ -42,7 +42,7 @@ class ClassroomSeries(unittest.TestCase):
 
     def test_two_titles_on_poster_do_not_count_as_articles(self):
         texts = [''] * self.issue['expected_pages']
-        texts[115] = self.preview['title'] + ' ' + self.lesson['title']
+        texts[147] = self.preview['title'] + ' ' + self.lesson['title']
         for row in (self.preview, self.lesson):
             self.assertIsNone(article_starts(self.issue, texts)[self.rows.index(row)-2])
 
@@ -54,8 +54,8 @@ class ClassroomSeries(unittest.TestCase):
         self.assertTrue(180 <= words <= 230)
 
     def test_one_map_only(self):
-        self.assertEqual(self.lesson["page"], 123)
-        self.assertEqual(dict(expected_marks(self.issue))["Classroom / A* route map"], 122)
+        self.assertEqual(self.lesson["page"], 155)
+        self.assertEqual(dict(expected_marks(self.issue))["Classroom / A* route map"], 154)
         plate = self.lesson["prelude"]
         for key, value in [("pages", 2), ("pages", True), ("art", []), ("file", "other.typ")]:
             bad = deepcopy(self.issue)
@@ -69,10 +69,10 @@ class ClassroomSeries(unittest.TestCase):
     def test_reader_spreads_and_linked_release(self):
         from classroom_review import sheets
         groups = sheets(self.issue)
-        self.assertEqual([n for group in groups for n in group], list(range(1, 204)))
-        self.assertEqual(groups[60:63], [(120, 121), (122,), (123, 124)])
-        self.assertEqual(groups[-2:], [(201, 202), (203,)])
-        self.assertEqual(len(groups), 103)
+        self.assertEqual([n for group in groups for n in group], list(range(1, 236)))
+        self.assertEqual(groups[76:79], [(152, 153), (154,), (155, 156)])
+        self.assertEqual(groups[-2:], [(233, 234), (235,)])
+        self.assertEqual(len(groups), 119)
 
     def test_only_selected_city_art_is_required(self):
         assets = read_json(self.path / "credits.json")["assets"]

@@ -14,7 +14,7 @@ import time
 import urllib.request
 from urllib.parse import urlsplit
 
-from asset_records import (CDN, PROFILE_MEDIA, RELEASES, WEB_LIMIT, check_download, kind,
+from asset_records import (CDN, ISHI_DIGEST, ISHI_SLIDES, PROFILE_MEDIA, RELEASES, WEB_LIMIT, check_download, kind,
                            origin, photo_windows, require)
 from common import check_issue, cli, confined, digest, parser, read_json
 from structure import index
@@ -83,6 +83,30 @@ def brief_figure(stream, asset):
         return BytesIO(diagram_png(page.images[spec["object"]].image))
     except (PdfReadError, KeyError, IndexError) as error:
         raise ValueError(f"Invalid document or image object for {asset['id']}") from error
+
+
+def read_slides(stream):
+    """Verify the whole deck once before extracting its seven photographs."""
+    from pypdf import PdfReader
+    data = stream.read(WEB_LIMIT + 1)
+    require(len(data) <= WEB_LIMIT and hashlib.sha256(data).hexdigest() == ISHI_DIGEST,
+            "Unexpected ISHI-KAI slide deck")
+    return PdfReader(BytesIO(data), strict=True)
+
+
+def slide_photo(pdf, asset):
+    spec = asset["extract"]
+    page = pdf.pages[spec["page"] - 1]
+    for ref in page["/Resources"]["/XObject"].values():
+        if ref.idnum == spec["object"]:
+            obj = ref.get_object()
+            require(obj["/Subtype"] == "/Image" and obj["/Filter"] == "/DCTDecode"
+                    and [obj["/Width"], obj["/Height"]] == asset["dimensions"],
+                    "Wrong ISHI-KAI photo object")
+            # Match the pinned editorial extraction, including pypdf's JPEG encoding.
+            image = next(pic for pic in page.images if pic.indirect_reference == ref)
+            return BytesIO(image.data)
+    raise ValueError("Missing ISHI-KAI slide photograph")
 
 
 def keep_complete(temp, path, asset):
@@ -171,6 +195,7 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
         require(path not in queue, f"Duplicate asset path: {path}")
         queue[path] = (asset, limit)
 
+    slides = None
     for path, (asset, limit) in queue.items():
         name = asset["id"]
         if path.exists():
@@ -191,9 +216,15 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
             path.parent.mkdir(parents=True, exist_ok=True)
             for attempt in range(3):
                 try:
-                    with closing(download(asset["download_url"])) as stream:
-                        data = brief_figure(stream, asset) if "extract" in asset else stream
-                        install(data, path, asset, limit)
+                    if asset["download_url"] == ISHI_SLIDES:
+                        if slides is None:
+                            with closing(download(ISHI_SLIDES)) as stream:
+                                slides = read_slides(stream)
+                        install(slide_photo(slides, asset), path, asset, limit)
+                    else:
+                        with closing(download(asset["download_url"])) as stream:
+                            data = brief_figure(stream, asset) if "extract" in asset else stream
+                            install(data, path, asset, limit)
                     break
                 except (OSError, HTTPException) as error:
                     if attempt == 2:

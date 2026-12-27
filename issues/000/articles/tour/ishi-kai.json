@@ -1,0 +1,340 @@
+{
+  "station": "ishi-kai",
+  "pages": [
+    {
+      "type": "opening",
+      "category": "Community / Tokyo, Japan",
+      "title": "THE OTHER SIDE OF THE TABLE",
+      "intro": "A visitor can walk up to an ISHI-KAI exhibition table with a question as basic as “What is a semiconductor?” That was also where the group’s first workshop began.",
+      "images": [
+        {
+          "key": "itbig-02",
+          "caption": "The ISHI-KAI exhibit at Open Source Conference 2024 Tokyo Fall. Organizers published the booth photograph.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A society for making ICs",
+          "text": "The name expands to Inter-linked Society on Homemade IC Kai. In the group’s account, the word ishi links the idea of a stone to silicon. Its first public exercise brought people together to learn what sits inside an integrated circuit. That starting point still helps explain the objects on the table."
+        },
+        {
+          "sub": "An object to discuss",
+          "text": "A board lets a visitor see a finished assembly. A photograph of a die reveals a different scale. A puzzle can pull its layers apart again. Each invites a different kind of question, and each gives someone from outside chip design a reason to stay for the next conversation."
+        }
+      ],
+      "refs": [
+        {
+          "name": "About ISHI-KAI",
+          "url": "https://ishi-kai.org/about/"
+        },
+        {
+          "name": "Tokyo 2024",
+          "url": "https://www.ospn.jp/press/20241106osc2024_tokyo_fall.html"
+        },
+        {
+          "name": "2023 diary",
+          "url": "https://ishi-kai.org/information/2023/12/24/ISHI-KAI_2023_report.html"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "dates",
+      "category": "Field notes / A community takes shape",
+      "title": "THIRTEEN AT THE START",
+      "intro": "The first milestone in the group’s own presentation is a photograph of people gathered around tables. The caption gives the date, the occasion and the size of the class.",
+      "images": [
+        {
+          "key": "slide-16-116",
+          "caption": "The founding workshop in May 2023.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "slide-17-120",
+          "caption": "A later meeting in the group’s archive.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "MAY 2023",
+          "text": "Thirteen people joined the first hands-on seminar on 7 May. The organizers count that gathering as the beginning of ISHI-KAI."
+        },
+        {
+          "sub": "JUN 2023",
+          "text": "A Japanese team was accepted into the IEEE SSCS Open-Source Ecosystem Chipathon. Students and people already working in industry took part together."
+        },
+        {
+          "sub": "OCT 2023",
+          "text": "At Maker Faire Tokyo the group showed an inverter puzzle. Visitors could handle an enlarged version of a structure normally hidden deep inside a package."
+        },
+        {
+          "sub": "2024",
+          "text": "The community documented several ways to share a submission. In the annotated layouts, rectangles on the same die carried the names of different contributors."
+        }
+      ],
+      "refs": [
+        {
+          "name": "Team slides",
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+        },
+        {
+          "name": "2023 diary",
+          "url": "https://ishi-kai.org/information/2023/12/24/ISHI-KAI_2023_report.html"
+        },
+        {
+          "name": "2024 diary",
+          "url": "https://ishi-kai.org/information/2024/12/24/ISHI-KAI_2024_report.html"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "pairs",
+      "category": "Maker Faire / Teaching objects",
+      "title": "A GATE YOU CAN TAKE APART",
+      "intro": "The inverter changes a high input into a low output, and a low input into a high one. What would that tiny circuit look like if you could hold its layers in your hands?",
+      "images": [
+        {
+          "key": "ifaire-02",
+          "caption": "The transparent acrylic puzzle.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ifaire-03",
+          "caption": "The same idea in a 3D-printed model.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Look straight down",
+          "text": "The 2023 exhibit offered two ways to examine a CMOS inverter. Looking down through the acrylic, a visitor can see shapes overlap. The pieces are easy to mistake for one flat drawing. Lift a layer and a gap appears where two shapes had seemed to touch."
+        },
+        {
+          "sub": "Turn it sideways",
+          "text": "The printed version gives the layers thickness. That makes a good starting point for reading a layout. When two lines cross on the page, ask which level each occupies. Then look for the structure that makes an electrical connection between them. The model is an aid to thinking about geometry, with no claim to physical scale."
+        }
+      ],
+      "refs": [
+        {
+          "name": "Maker Faire",
+          "url": "https://ishi-kai.org/information/2023/09/30/MarkerFaireTokyo2023.html"
+        },
+        {
+          "name": "2023 diary",
+          "url": "https://ishi-kai.org/information/2023/12/24/ISHI-KAI_2023_report.html"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "focus",
+      "category": "Shared design / PTC06",
+      "title": "A FLOORPLAN FULL OF NAMES",
+      "intro": "On the page below, a callout can stand for an entire design. The full outline belongs to an entry assembled from other people’s smaller contributions.",
+      "images": [
+        {
+          "key": "i24-03",
+          "caption": "The team’s published PTC06-1 submission plan. The original labels identify participating designs.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "The first afternoon",
+          "text": "In a one-day workshop described by Noritsuna Imamura, participants set up open tools, design an inverter, simulate its behaviour and work through a layout. For a newcomer, that is already a substantial journey. The shared plan adds another task, giving all those experiments somewhere to live."
+        },
+        {
+          "sub": "A place on the die",
+          "text": "Start at the outer boundary and look inward. The different rectangles have to coexist with wiring and connections to the outside. Each owner needs to know which contacts will reach the experiment. The drawing tells us how the team allocated space. Electrical results require a separate record."
+        }
+      ],
+      "refs": [
+        {
+          "name": "2024 diary",
+          "url": "https://ishi-kai.org/information/2024/12/24/ISHI-KAI_2024_report.html"
+        },
+        {
+          "name": "Measurement notes",
+          "url": "https://github.com/ishi-kai/OpenSourceSiliconMagazine/blob/142b84b298ee5e7402eea36babec51c444aaf0f8/Vol.1/book/contents/90-epi.re"
+        },
+        {
+          "name": "Team slides",
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "01",
+          "label": "Draw a circuit in Xschem"
+        },
+        {
+          "value": "02",
+          "label": "Explore it with ngspice"
+        },
+        {
+          "value": "03",
+          "label": "Work on the layout in KLayout"
+        }
+      ]
+    },
+    {
+      "type": "sequence",
+      "category": "After fabrication / Wire bonding",
+      "title": "A WAY OFF THE DIE",
+      "intro": "At the microscope, the change of scale is startling. The whole die can sit inside a square on a small board. The next job concerns just one pad along its edge.",
+      "images": [
+        {
+          "key": "slide-38-315",
+          "caption": "A bonding station in the group’s slides.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "slide-38-312",
+          "caption": "The carrier and its central die site.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "slide-38-314",
+          "caption": "A close look at a bond.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Start with a map",
+          "text": "Before following a signal, identify the die orientation and locate the first pad. A photograph can show where the work happened. The design’s pad assignment tells you what the operator needed to connect."
+        },
+        {
+          "sub": "Match the carrier",
+          "text": "On the board, copper tracks spread out to connections that larger instruments can reach. A drawing of the carrier and a record of the chip revision belong together when the board reaches the measurement bench."
+        },
+        {
+          "sub": "Move closer",
+          "text": "The wires have to land on tiny pieces of exposed metal. A microscope can show their shape. Continuity and circuit behaviour are different questions, each needing its own test. ISHI-KAI includes bonding in its public account of community activities."
+        }
+      ],
+      "refs": [
+        {
+          "name": "Team slides",
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+        },
+        {
+          "name": "About ISHI-KAI",
+          "url": "https://ishi-kai.org/about/"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "pairs",
+      "category": "Mail from the fab / GF180",
+      "title": "ONE PARCEL, TWO SCALES",
+      "intro": "A photograph in the group’s April 2026 report shows a short strip of samples laid across a keyboard. The second view takes the reader much closer.",
+      "images": [
+        {
+          "key": "idie-01",
+          "caption": "Display samples from the first wafer.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "idie-03",
+          "caption": "The ISHI lettering under magnification.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Read the slip",
+          "text": "The notice beside the strip identifies these as display samples. ISHI-KAI reported receiving them on 22 April, before the general wafer arrival dispatch that wafer.space published in May. The two dates belong to different shipments. Neither tells a reader how every circuit behaved."
+        },
+        {
+          "sub": "Read the surface",
+          "text": "A microscope brings the group’s mark into view. To move from that photograph to a measurement, a contributor still needs a way to find the circuit, make contact and choose an input. Keep the original design and its simulation close. A comparison is only useful if it asks the same question of both."
+        }
+      ],
+      "refs": [
+        {
+          "name": "Run 1 samples",
+          "url": "https://ishi-kai.org/waferspace/shuttle/gf180/2026/04/22/shuttle_ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1_receive_sampledie.html"
+        },
+        {
+          "name": "Run 1",
+          "url": "https://wafer.space/news/run1-wafers-arrived"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "finish",
+      "category": "Measurement / A return visit",
+      "title": "BRING BACK THE WAVEFORM",
+      "intro": "The first session can end with a drawing. The more revealing meeting happens months later, when someone sets a board down beside the computer that holds the prediction.",
+      "images": [
+        {
+          "key": "slide-35-297",
+          "caption": "A result shared at a measurement session.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "slide-35-296",
+          "caption": "Returned parts in the group’s archive.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A second lesson",
+          "text": "Imamura describes meetings where participants compare the returned circuit with their simulations. The group then revisits the theory that might explain what they saw. In its 2026 review, ISHI-KAI says about twenty people tried the inverter exercise at Kyushu University and all completed it."
+        },
+        {
+          "sub": "Around the world",
+          "text": "One earlier entry in Tiny Tapeout’s archive credits ISHI-KAI with an i4004 project. A group that started with thirteen people had found more than one route to a chip. The next time you open a layout, try following a single line from an idea on paper to a measurement you could repeat."
+        }
+      ],
+      "refs": [
+        {
+          "name": "Measurement notes",
+          "url": "https://github.com/ishi-kai/OpenSourceSiliconMagazine/blob/142b84b298ee5e7402eea36babec51c444aaf0f8/Vol.1/book/contents/90-epi.re"
+        },
+        {
+          "name": "2026 diary",
+          "url": "https://ishi-kai.org/information/2026/12/24/ISHI-KAI_2026_report.html"
+        },
+        {
+          "name": "TT06",
+          "url": "https://tinytapeout.com/chips/tt06/"
+        }
+      ],
+      "metrics": []
+    }
+  ]
+}

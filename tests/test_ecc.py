@@ -24,6 +24,9 @@ class CompilerFeature(TestCase):
         marks = dict(expected_marks(self.issue))
         self.assertEqual([marks["ECC / From RTL to GDS"], marks["ECC / Inside the Compiler"]], [44, 50])
         stories = self.issue["articles"]
+        from tour_fixture import before_tour
+        before_tour(self.issue)
+        check_plan(self.issue)
         # Drop the group opening before checking the earlier editions.
         entry = next(r for r in stories if r["id"] == "ecc")
         pages = entry.pop("project_guide")["pages"]

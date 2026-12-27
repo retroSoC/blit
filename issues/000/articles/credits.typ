@@ -119,6 +119,6 @@
   #block(width:100%,fill:black,inset:4mm)[
     #label([For a complete source trail],color:acid)
     #v(1.5mm)
-    #text(fill:white)[See #code[credits.json] for assets, #code[issue.json] for reporting sources and #code[LICENSING.md] for reuse. #if proof [Private source proof. Do not distribute.]]
+    #text(fill:white)[See #code[credits.json], #code[issue.json] and #code[LICENSING.md]. #jump(tour.first(),strong[World Tour]) photos link to their sources and retain their original terms. #if proof [Private source proof. Do not distribute.]]
   ]
 ]

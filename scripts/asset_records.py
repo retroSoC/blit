@@ -23,6 +23,110 @@ PROFILE_MEDIA = {
     "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/userFiles/1355904/1774166625408/38d8d896f52ba2e0cd445db14c677e5b.png":
         ("c950-architecture", "xuantie/web/c950-architecture.png"),
 }
+# World Tour media use exact source and filename pairs. Do not open up a whole host.
+ISHI_SLIDES = "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+ISHI_DIGEST = "797454f23dfc058542fcd166c368c2a89980b63be6a0a34d19304599753c039b"
+ISHI_IMAGES = {16: {116}, 17: {120}, 35: {296, 297}, 38: {312, 314, 315}}
+TOUR_FILES = {
+    "asiasg-00.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/d/da/Aerial_view_of_the_Civic_District%2C_Singapore_River_and_Central_Business_District%2C_Singapore_-_20080518.jpg",
+    "es-04.webp":
+        "https://openecos.com/en/res/img/web/news/20261208/02.webp",
+    "ez-19.webp":
+        "https://openecos.com/en/res/img/web/news/20260227/16.webp",
+    "gf1-i.jpg":
+        "https://www.goodfreephotos.com/albums/switzerland/zurich/skyline-over-zurich-switzerland.jpg",
+    "gf17-i.jpg":
+        "https://www.goodfreephotos.com/albums/japan/tokyo/cityscape-view-of-tokyo-with-all-the-buildings-japan.jpg",
+    "i24-03.png":
+        "https://raw.githubusercontent.com/ishi-kai/ISHI-KAI_Multiple_Projects_OpenMPW_PTC06-1/0c9eec2799fbf4f19529e0bb261a8041a536de12/Submitted/all_members_layout_using.png",
+    "idie-01.jpg":
+        "https://raw.githubusercontent.com/ishi-kai/ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1/ae2164f4467793373d5fd351330a96c95ceb744c/chip_photo/sample_die_01.jpg",
+    "idie-03.jpg":
+        "https://raw.githubusercontent.com/ishi-kai/ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1/ae2164f4467793373d5fd351330a96c95ceb744c/chip_photo/File_158.JPG",
+    "ifaire-02.jpg":
+        "https://ishi-kai.org/assets/images/MFT2023/InverterPuzzle.jpg",
+    "ifaire-03.jpg":
+        "https://ishi-kai.org/assets/images/MFT2023/InverterPuzzle3D.jpg",
+    "itbig-02.jpg":
+        "https://www.ospn.jp/press/wp-content/uploads/2024/10/20241026_104239.jpeg",
+    "p13-01.jpg":
+        "https://asic.ethz.ch/2013/pulp_v1.jpg",
+    "p13-06.jpg":
+        "https://asic.ethz.ch/2013/pulp_die1.jpg",
+    "pg-124.jpg":
+        "https://pulp-platform.org/img/gallery/orconf/orconf_gapuino.jpg",
+    "pg-14.jpg":
+        "https://pulp-platform.org/img/gallery/efclsummer2024/luca.jpg",
+    "pg-158.jpg":
+        "https://pulp-platform.org/img/gallery/nips/gapuino.jpg",
+    "pg-72.jpg":
+        "https://pulp-platform.org/img/gallery/bologna/bolognaN1.jpg",
+    "pg-84.jpg":
+        "https://pulp-platform.org/img/gallery/hackathon/gal1.jpg",
+    "pg-92.jpg":
+        "https://pulp-platform.org/img/gallery/hackathon/gal5.jpg",
+    "pimp-01.png":
+        "https://pulp-platform.org/img/impl/IoTProc.png",
+    "pimp-02.png":
+        "https://pulp-platform.org/img/impl/cluster.png",
+    "t1-01.png":
+        "https://tinytapeout.com/images/whole_die.png",
+    "t1-02.png":
+        "https://tinytapeout.com/images/render.png",
+    "t8-02.jpg":
+        "https://tinytapeout.com/news/tt08-arrives/images/tt08.jpg",
+    "t8-03.png":
+        "https://tinytapeout.com/news/tt08-arrives/images/figure%20884.1.png",
+    "tkit-02.jpg":
+        "https://tinytapeout.com/news/tt-lending-library/images/fpga-kit.jpg",
+    "tstart-01.jpg":
+        "https://tinytapeout.com/news/tt02-silicon-bringup/images/Live.jpg",
+    "tv-04.jpg":
+        "https://fossi-foundation.org/blog/2025-09-21-orconf-2025-review/orconf-2025-groupphoto.jpg",
+    "tw-01.jpg":
+        "https://tinytapeout.com/news/bsc-workshop/images/matt.jpg",
+    "tw-03.jpg":
+        "https://tinytapeout.com/news/bsc-workshop/images/workshop.jpg",
+    "tw-04.jpg":
+        "https://tinytapeout.com/news/bsc-workshop/images/bcs.jpg",
+    "va-09.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/1/1e/Ciutat_vella_vista.jpg",
+    "w1-04.jpg":
+        "https://wafer.space/assets/images/news/run1-wafers-arrived/tim-wafer-box.jpg",
+    "w1-05.jpg":
+        "https://wafer.space/assets/images/news/run1-wafers-arrived/wafer-first-look.jpg",
+    "w1-07.jpg":
+        "https://wafer.space/assets/images/news/run1-wafers-arrived/wafer-closeup.jpg",
+    "wc-08.jpg":
+        "https://wafer.space/assets/images/news/chip-on-board-progress/cob-on-vacuum-chuck.jpg",
+    "wc-12.jpg":
+        "https://wafer.space/assets/images/news/chip-on-board-progress/wirebonder-operator.jpg",
+    "wc-14.jpg":
+        "https://wafer.space/assets/images/news/chip-on-board-progress/cob-bonded-side-view.jpg",
+    "wcoll-07.jpg":
+        "https://wafer.space/assets/images/news/ws-tt-hackaday-collab-2026/mounted-breakout.jpg",
+    "wcoll-13.jpg":
+        "https://wafer.space/assets/images/news/ws-tt-hackaday-collab-2026/wirebond-done-close.jpg",
+    "wh-13.jpg":
+        "https://wafer.space/assets/images/products/gf180mcu-wafer-edge-1.jpg",
+    "wki-07.png":
+        "https://wafer.space/assets/images/news/kianv-riscv-soc/chip_top_white.png",
+    "wolf-06.jpg":
+        "https://asic.ethz.ch/2017/wolf_no_logo_sml.jpg",
+    "wsort-05.png":
+        "https://wafer.space/assets/images/news/sorting-bare-dies/robot-picking-up-die.png",
+    "wsort-06.jpg":
+        "https://wafer.space/assets/images/news/sorting-bare-dies/wafer-progress-0.jpg",
+    "wsort-10.jpg":
+        "https://wafer.space/assets/images/news/sorting-bare-dies/wafer-progress-4.jpg",
+    "wtest-07.jpg":
+        "https://wafer.space/assets/images/news/testing-dies/tt-prototype-chip-under-test.jpg",
+    "wtest-08.jpg":
+        "https://wafer.space/assets/images/news/testing-dies/ws-prototype-breadboard.jpg",
+}
+TOUR_URLS = frozenset(TOUR_FILES.values()) | {ISHI_SLIDES}
+
 # The university newspaper permits this credited photograph. Pin only that file.
 USP_JPEG = "https://jornal.usp.br/wp-content/uploads/2026/12/20261207_00_placa_programacao_poodletoy_usp.jpg"
 USP_PAGE = "https://jornal.usp.br/universidade/placa-de-programacao-desenvolvida-na-usp-com-tecnologia-nacional-pode-ter-aplicacao-industrial-e-educacional/"
@@ -78,7 +182,8 @@ def kind(asset, *, historical=False):
 def origin(url):
     parts = urlsplit(url)
     require(parts.scheme == "https" and not parts.fragment
-            and (parts.netloc in WEB_HOSTS or url in PROFILE_MEDIA or url in (EDITOR_PHOTO, USP_JPEG)),
+            and (parts.netloc in WEB_HOSTS or url in PROFILE_MEDIA or url in TOUR_URLS
+                 or url in (EDITOR_PHOTO, USP_JPEG)),
             f"Unsupported public asset origin: {url}")
     return parts
 
@@ -104,6 +209,32 @@ def photo_windows(asset):
         yield path.with_name(f"view-{name}.svg"), view
 
 
+def check_tour_file(number, asset, path):
+    """Check the precise tour site, local cache slot and approved reuse."""
+    url = asset["download_url"]
+    require(number in ("000", "123", "999") and path.parts[3:5] == ("tour", "web")
+            and asset["id"] == "tour-" + path.stem and asset.get("creator")
+            and asset.get("credit_text") and asset.get("license") and asset.get("accessed")
+            and (asset["license"] in ("CC0-1.0", "Public domain") or asset.get("permission", "").strip())
+            and type(asset.get("size_bytes")) is int and 0 < asset["size_bytes"] <= WEB_LIMIT,
+            "Check the World Tour placement and permission")
+    dimensions = asset.get("dimensions")
+    # One verified microscope photograph has a 9280-pixel long side.
+    limit = 9280 if path.name == "idie-03.jpg" else 8192
+    require(isinstance(dimensions, list) and len(dimensions) == 2
+            and all(type(i) is int and 0 < i <= limit for i in dimensions),
+            "Check tour dimensions")
+    if url == ISHI_SLIDES:
+        spec = asset.get("extract", {})
+        page, obj = spec.get("page"), spec.get("object")
+        require(type(page) is int and type(obj) is int and obj in ISHI_IMAGES.get(page, ())
+                and path.name == f"slide-{page}-{obj}.jpg" and spec.get("pdf_sha256") == ISHI_DIGEST
+                and asset["source_url"] == f"{url}#page={page}", "Check ISHI-KAI source and image number")
+    else:
+        require(TOUR_FILES.get(path.name) == url and "extract" not in asset, "Check the tour image source")
+    return WEB_LIMIT
+
+
 def check_download(number, asset):
     """Check both permission and exact destination before any network or cache I/O."""
     mode = kind(asset)
@@ -119,6 +250,8 @@ def check_download(number, asset):
     if mode == "web":
         url = asset["download_url"]
         origin(url)
+        if path.parts[3] == "tour" or name.startswith("tour-") or url in TOUR_URLS:
+            return check_tour_file(number, asset, path)
         if name == "brief-usp" or url == USP_JPEG:
             require(name == "brief-usp" and url == USP_JPEG
                     and asset["path"] == f"issues/{number}/assets/briefs/web/poodle-toy.jpg"

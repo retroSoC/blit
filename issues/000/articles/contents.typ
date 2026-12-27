@@ -1,6 +1,4 @@
 #import "../layout.typ": *
-#import "/templates/sections/spotlight.typ": window
-#import "../assets/tools/geometry.typ": chip
 #let feature = item(issue.cover_story)
 #let r1 = item("retrosoc")
 #let projects = stories.filter(s => s.at("toc_group",default:none) == "projects")
@@ -24,13 +22,7 @@
   set par(spacing:0pt)
   let colors = (factory:(rgb("#101536"),rgb("#ffdf48")),studio:(rgb("#114bd7"),white),ecc:(rgb("#252628"),rgb("#ff924e")),ics55:(rgb("#ffe6e1"),rgb("#b8222a")),retrosoc:(acid,tints.spotlight),osoc:(rgb("#dceaff"),rgb("#1354b6")))
   let hints = (factory:item("factory").deck,studio:item("studio").deck,ecc:[From RTL to GDS],ics55:[Inside a process kit],retrosoc:[Six designs, two profiles],osoc:[Students build their own CPUs])
-  let others = entries.filter(p => p.project_group == "external")
-  for (i,project) in (official + others).enumerate() {
-    if i == official.len() {
-      v(1.5mm)
-      label([External projects],color:tints.spotlight,size:10pt)
-      v(1.25mm)
-    }
+  for (i,project) in official.enumerate() {
     let (paper, tone) = colors.at(project.id,default:(ink,white))
     if i > 0 {v(.69mm)}
     jump(project,grid(columns:(15mm,1fr,auto),gutter:2.5mm,align:horizon,
@@ -110,19 +102,22 @@
 ]
 #pagebreak(weak:true)
 #page-body([Front Matter], [From silicon to the bench],tint:black)[
-  #display(28pt,[BUILD THE CIRCUIT],color:black)
-  #v(2.5mm)
-  #let badge = supplement.figures.first()
-  #grid(columns:(1fr,1fr,1fr,1fr),gutter:2mm,
-    block(width:100%,height:26mm,fill:ink,align(center+horizon,picture("ecos-board",width:28mm))),
-    window(badge,8.1,26.9,26.5,26.5,26mm),
-    block(width:32mm,height:26mm,fill:black,align(center+horizon,picture("ecos-robot",width:28mm))),
-    chip(width:26mm))
-  #v(1mm)
-  #grid(columns:(1fr,1fr,1fr,1fr),gutter:2mm,
-    small[© #byline("ecos-board")],
-    small[#link(supplement.repository+"/blob/"+supplement.commit+"/"+badge.source,[retroSoC / ECOS Team])],
-    small[© #byline("ecos-robot")],small[Blit / SKY130])
+  #let orange = rgb("#b53c13")
+  #grid(columns:(1fr,auto),align:horizon,
+    display(21pt,[OPEN SILICON WORLD TOUR],color:black),
+    label([External projects],size:9.4pt,color:orange))
+  #v(1.55mm)
+  #grid(columns:(1fr,)*4,gutter:2mm,..tour.map(stop => jump(stop,block(width:100%)[
+    #block(width:100%,height:21.67mm,clip:true)[
+      #let a=photo(stop.photo)
+      #let w=calc.max(32.5,21.67*a.width/a.height)
+      #point((32.5 - w)/2,0,box(width:w*1mm,height:w*a.height/a.width*1mm,field-image(stop.photo,width:w*1mm)))
+    ]
+    #v(1.1mm)
+    #display(10.8pt,str(stop.page),color:orange)#h(1.2mm)#display(10.8pt,stop.title,color:black)
+  ])))
+  #v(.85mm)
+  #grid(columns:(1fr,)*4,gutter:2mm,..tour.map(stop => photo-line(stop.photo,[#stop.city  /  #photo(stop.photo).by],size:8.1pt)))
   #v(1.15mm)
   #let tail = stories.slice(split)
   #let school = tail.filter(s => s.at("toc_group",default:none) == "classroom")

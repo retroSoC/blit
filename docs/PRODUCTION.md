@@ -20,7 +20,8 @@ The [Classroom series](reviews/Classroom-167.md) brought the issue to 167 pages.
 The [ECC feature](reviews/ECC-185.md) opens the 185-page edition’s four-story Project Spotlight.
 [ECOS Studio and Factory](reviews/Studio-Factory-197.md) follow ECC in the 197-page proof.
 The [IP Library tour](reviews/Factory-IP-201.md) extends Factory in the 201-page edition.
-The [ECOS opening pair](reviews/ECOS-Official-203.md) brings the issue to 203 pages.
+The [ECOS opening pair](reviews/ECOS-Official-203.md) brought the issue to 203 pages.
+The [Open Silicon World Tour](reviews/World-Tour-235.md) adds four eight-page profiles.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -72,7 +73,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-203-page budget. Do not change `expected_pages` simply to pass an incomplete
+235-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -89,8 +90,8 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 Single-page PNGs use the digit count of the actual page total. This edition
-runs from `page-001.png` to `page-203.png`. Facing pairs use a minimum of
-two digits, from `02-03.png` to `202-203.png`. Folios retain their natural
+runs from `page-001.png` to `page-235.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `234-235.png`. Folios retain their natural
 two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
@@ -166,7 +167,7 @@ The optional `--out-dir` selects the verified build. Under `review/` the tool
 writes `building-a-city-in-miniature.pdf`, `astar-map-and-lesson.pdf` and
 `classroom-complete.pdf` with local destinations. It also writes `blit-000-facing.pdf`
 and a verification record. Open the latter PDF in single-page mode.
-Its 103 sheets preserve all 203 original page streams, links, bookmarks and notices.
+Its 119 sheets preserve all 235 original page streams, links, bookmarks and notices.
 The covers and the route map appear individually. The default PDF and PNG
 previews use consecutive physical numbering, so ordinary two-up viewers
 pair the map with the first lesson page. Use the facing reader for layout review.
@@ -217,9 +218,9 @@ optional files stay outside the CI review package.
 The [ECOS poster and interactive map](../issues/000/articles/ecos-projects.typ)
 occupy 42–43. The first official story carries the two-page `project_guide`
 record. Its own budget excludes these pages. Keep the guide distinct from
-the eight department openings and the standalone A* map on 122.
+the eight department openings and the standalone A* map on 154.
 The group link on page 2 and Next on 41 open the poster. Test all six map
-links and all six return links in the full proof and the 74-page reader.
+links and all six return links in the full proof and the 106-page reader.
 Retain the printed folios in individual articles and omit destinations
 outside the extracted range.
 
@@ -246,7 +247,7 @@ figure sources and every R1 page for raster images. Only the pinned 460 × 460
 JPEG can appear in the first leaf’s author strip. Verify its digest, size,
 placement and links. All technical figures, the other 35 leaves and the
 38 separate plates remain vector-only. Find
-`ics55-pdk.pdf`, `project-spotlight.pdf`, `one-student-one-chip.pdf`, `retrosoc-feature.pdf`,
+`ics55-pdk.pdf`, `project-spotlight.pdf`, `open-silicon-world-tour.pdf`, `one-student-one-chip.pdf`, `retrosoc-feature.pdf`,
 `retrosoc-plates.pdf` and two JSON records under `build/000/review/`. Regenerate
 them after rebuilding. These optional files are outside the CI allowlist.
 See [technical review](reviews/2026-12-18-retrosoc.md).
@@ -274,9 +275,25 @@ and the link from Studio to Factory before the handoff to ICsprout.
 
 Run `python scripts/osoc_review.py --json` after both the Classroom and Project Spotlight exports.
 Use the same `--out-dir` for every step. The tool checks the six OSOC images against
-the pinned files and checks destinations in the six-page and 74-page readers.
+the pinned files and checks destinations in the six-page and 106-page readers.
 It writes `osoc-source-inventory.json`, `osoc-verification.json` and three 300 ppi
 spread previews to `review/`. Keep the earlier PDK and R1 credit checks intact.
+
+### Open Silicon World Tour
+
+The four stops start on pages 116, 124, 132 and 140, directly after OSOC.
+Edit their seven story pages in the four JSON manuscripts under
+[articles/tour](../issues/000/articles/tour). The opener and page 3 index
+use the same article metadata. The shared layout lives in world.typ.
+Run the Spotlight review to export both open-silicon-world-tour.pdf
+and project-spotlight.pdf. The standalone readers keep the print folios
+and omit links beyond their boundaries.
+
+The downloader pairs each approved file with its exact URL. Seven photos
+come from one ISHI-KAI presentation. Verify its digest once before extracting
+the identified images. Check each output against its separate size and digest.
+The two ECOS WebP photographs come from the original news articles. All 55
+files stay under the ignored tour/web directory, outside both Git histories.
 
 ### Public third-party assets
 
@@ -297,7 +314,7 @@ to web photos and other public third-party material regardless of file format.
 
 The downloader accepts registered JPEG and PNG files from
 `upload.wikimedia.org` and `raw.githubusercontent.com`, plus the editor portrait
-listed above, one credited Jornal da USP photograph, the SpacemiT license notice and the specific product artwork below.
+listed above, one credited Jornal da USP photograph, the SpacemiT license notice and the specific product artwork below and the World Tour sources above.
 Review any new origin or format before changing the allowlist.
 Keep the HTTPS, 16 MiB, hash and no-redirect checks.
 
@@ -329,12 +346,12 @@ Pass the same `--out-dir` as the build when reviewing a separate proof.
 The tool writes `review/in-brief.pdf` and `review/in-brief-verification.json`.
 The four-page PDF keeps the printed issue folios, news bookmark, chapter
 timestamps, credits and Apache notice. The two board references open the
-manufacturer guides in the excerpt. In the full issue they jump to 188 and
-189. These local extracts stay outside the CI review package.
+manufacturer guides in the excerpt. In the full issue they jump to 220 and
+221. These local extracts stay outside the CI review package.
 
 ### Annual guide photographs
 
-The 175 pinned public inputs include 15 annual photographs, six Espressif board images and the In Brief workshop photograph. An optional `views` map on a photograph in `credits.json` describes
+The 230 pinned public inputs include 15 annual photographs, six Espressif board images and the In Brief workshop photograph. An optional `views` map on a photograph in `credits.json` describes
 local clips. Each record gives the coordinate width, view box, contour and
 SHA-256. The opener also stores the reference axis, nominal body dimensions,
 linked specification and placement. The original bitmap remains intact inside
@@ -378,7 +395,7 @@ The six Espressif board images use the existing GitHub download path.
 Their [documentation license](https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing)
 covers the photographs and diagrams. Keep the originals in the ignored
 web cache and retain CC BY-SA 4.0 on crops. Keep the linked attribution
-beside each use, including both details on page 198. The two data paths
+beside each use, including both details on page 230. The two data paths
 and three gesture prompts are original Blit vector artwork.
 
 After a strict public build run `python scripts/profile_review.py --json`.
@@ -507,9 +524,9 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 203 | Public control |
-| `replacement/` | 203 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 205 | The ECOS guide moves to 44–45. ECC begins on 46, Studio on 58, Factory on 64, ICsprout on 74, R1 on 76 and OSOC on 112. The masthead on 203 points to the waveform on 152 |
+| `baseline/` | 235 | Public control |
+| `replacement/` | 235 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 237 | The ECOS guide moves to 44–45. ECC begins on 46, Studio on 58, Factory on 64, ICsprout on 74, R1 on 76 and OSOC on 112. The masthead on 235 points to the waveform on 184 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
@@ -599,11 +616,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 307 required files to a fresh directory. The
+proof, then copies only the 355 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 203 pages, 101 physical pairs, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 235 pages, 117 physical pairs, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

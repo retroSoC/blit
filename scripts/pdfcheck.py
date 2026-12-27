@@ -117,9 +117,9 @@ def planned_links(issue, actual=None):
     rows = [row for row in issue["articles"] if row["in_toc"]]
     plan = actual if actual is not None else {row["id"]: row["page"] for row in rows}
     result = [plan[issue["cover_story"]]]
-    # The chapter strip follows the last project, even when R1 is in the middle.
+    # The R1 chapter strip follows the last ECOS project on the first contents page.
     feature = next((r for r in rows if r["id"] == "retrosoc"), None)
-    group = [r for r in rows if r.get("toc_group") == "projects"]
+    group = [r for r in rows if r.get("toc_group") == "projects" and r.get("project_group") != "external"]
     anchor = group[-1] if group else feature
     for item in rows:
         if "project_guide" in item:
@@ -183,6 +183,10 @@ def check_navigation(issue, pages):
             span = f'{first["page"]:02}–{row["page"] + row["pages"] - 1:02}'
             require(span in index and compact(index).count("milestones/" + number) == 1,
                     "Check the founders range and milestone shortcut")
+            continue
+        if row.get("project_group") == "external":
+            require(number + compact(row["title"]) in compact(pages[2]["text"]),
+                    f"Check the photo index for {row['id']}")
             continue
         if group:
             header = row["section"]
@@ -479,6 +483,43 @@ def check_osoc_pages(issue, row, pages):
             "The OSOC entry should open from the project group")
 
 
+def check_tour(issue, pages):
+    directory = Path("issues") / issue["id"]
+    photos = {a["id"].removeprefix("tour-"): a for a in read_json(directory / "credits.json")["assets"]
+              if a["id"].startswith("tour-")}
+    tour = [a for a in issue["articles"] if a.get("project_group") == "external"]
+    starts = [r["page"] for r in tour]
+
+    def destinations(n):
+        return [t["page"] for t in pages[n-1]["links"] if "page" in t]
+
+    def urls(n):
+        return {t.get("url") for t in pages[n-1]["links"]}
+
+    def credited(n, key):
+        asset = photos[key]
+        require(asset["source_url"] in urls(n) and compact(asset["credit_text"]) in compact(pages[n-1]["text"]),
+                f"Check photograph {key} and visible credit on {n}")
+
+    require(destinations(3)[:4] == starts and starts[0] in destinations(starts[0]-1), "Check four-stop index")
+    for stop in tour:
+        n = stop["page"]
+        story = read_json(directory / "articles/tour" / (stop["id"] + ".json"))
+        require(set(destinations(n)) == set(starts + [3, n + 1])
+                and "bybliteditorialteam" in compact(pages[n-1]["text"]), f"Check stop {n}")
+        for f, leaf in enumerate(story["pages"], n + 1):
+            text = compact(pages[f-1]["text"])
+            require(3 in destinations(f) and (f < n + 7 or n + 8 in destinations(f))
+                    and all(r["url"] in urls(f) for r in leaf["refs"]), f"Check tour links on {f}")
+            for fragment in [leaf["title"], leaf["intro"], *(a["text"] for a in leaf["blocks"]),
+                             *(a["caption"] for a in leaf["images"])]:
+                require(compact(fragment) in text, f"Incomplete tour text on {f}: {fragment[:36]}")
+            for art in leaf["images"]:
+                credited(f, art["key"])
+        credited(3, stop["photo"])
+        credited(n, stop["photo"])
+
+
 def check_pdf(path, issue):
     doc = inspect_pdf(path)
     pages = doc["pages"]
@@ -501,6 +542,8 @@ def check_pdf(path, issue):
                 check_factory(issue, rows, pages)
             if "osoc" in rows:
                 check_osoc_pages(issue, rows["osoc"], pages)
+            if "pulp" in rows:
+                check_tour(issue, pages)
             if "physical-design" in rows:
                 series = rows["physical-design"]
                 directory = Path("issues") / issue["id"]
