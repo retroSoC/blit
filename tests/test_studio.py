@@ -22,13 +22,13 @@ class StudioEdition(unittest.TestCase):
 
     def test_spread_order(self):
         check_plan(self.issue)
-        self.assertEqual(self.issue["expected_pages"], 201)
+        self.assertEqual(self.issue["expected_pages"], 203)
         projects = [a["page"] for a in self.rows.values() if a.get("toc_group") == "projects"]
-        self.assertEqual(projects, [42, 54, 60, 70, 72, 108])
+        self.assertEqual(projects, [44, 56, 62, 72, 74, 110])
         self.assertEqual(self.rows["studio"]["pages"], 6)
-        self.assertEqual(len(list(expected_marks(self.issue))), 54)
-        self.assertEqual(dict(expected_marks(self.issue))["Project Spotlight / ECOS Studio"], 54)
-        self.assertEqual(planned_links(self.issue).count(54), 1)
+        self.assertEqual(len(list(expected_marks(self.issue))), 56)
+        self.assertEqual(dict(expected_marks(self.issue))["Project Spotlight / ECOS Studio"], 56)
+        self.assertEqual(planned_links(self.issue).count(56), 1)
         self.rows["studio"]["page"] += 2
         with self.assertRaises(ValueError):
             check_plan(self.issue)
@@ -55,19 +55,19 @@ class StudioEdition(unittest.TestCase):
                 check_studio_art(art)
 
     def test_handoffs_and_source_links(self):
-        pages = [dict(text="ECOS Team", links=[]) for _ in range(201)]
-        pages[1]["links"] = [dict(page=54)]
-        pages[53]["text"] += " By Blit Editorial Team"
-        pages[58]["text"] += " 02:01 02:07 02:11"
-        for n in range(54, 59):
-            pages[n]["links"].append(dict(page=54))
-        pages[53]["links"] = [dict(page=n) for n in (55, 56, 57, 58)]
-        pages[58]["links"].append(dict(page=60))
+        pages = [dict(text="ECOS Team", links=[]) for _ in range(203)]
+        pages[1]["links"] = [dict(page=56)]
+        pages[55]["text"] += " By Blit Editorial Team"
+        pages[60]["text"] += " 02:01 02:07 02:11"
+        for n in range(56, 61):
+            pages[n]["links"].append(dict(page=56))
+        pages[55]["links"] = [dict(page=n) for n in (57, 58, 59, 60)]
+        pages[60]["links"].append(dict(page=62))
         for a in self.art:
-            pages[53 + a["offset"]]["links"].extend(
+            pages[55 + a["offset"]]["links"].extend(
                 [dict(url=a["source_url"]), dict(url=a["reference_url"])])
         check_studio(self.issue, self.rows, pages)
-        for page, index in [(1, 0), (53, 0), (58, 1), (56, -1), (55, 0), (53, -2)]:
+        for page, index in [(1, 0), (55, 0), (60, 1), (58, -1), (57, 0), (55, -2)]:
             with self.subTest(page=page, index=index), self.assertRaises(ValueError):
                 missing = deepcopy(pages)
                 del missing[page]["links"][index]

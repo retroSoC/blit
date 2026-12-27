@@ -84,7 +84,8 @@ def review(args):
     story = next(a for a in issue["articles"] if a["id"] == "osoc")
     first = story["page"]
     last = first + story["pages"] - 1
-    project = next(a["page"] for a in issue["articles"] if a.get("toc_group") == "projects")
+    lead = next(a for a in issue["articles"] if a.get("toc_group") == "projects")
+    project = lead["page"] - lead.get("project_guide", {}).get("pages", 0)
     dest = out / "review"
     pdf = out / "blit-000.pdf"
     full = PdfReader(pdf, strict=True)

@@ -24,17 +24,17 @@ class FactoryEdition(unittest.TestCase):
     def test_reader(self):
         check_plan(self.issue)
         self.assertEqual([r['page'] for r in self.rows.values() if r.get('toc_group') == 'projects'],
-                         [42, 54, 60, 70, 72, 108])
-        self.assertEqual(dict(expected_marks(self.issue))['Project Spotlight / ECOS Factory'], 60)
-        self.assertEqual(len(list(expected_marks(self.issue))), 54)
+                         [44, 56, 62, 72, 74, 110])
+        self.assertEqual(dict(expected_marks(self.issue))['Project Spotlight / ECOS Factory'], 62)
+        self.assertEqual(len(list(expected_marks(self.issue))), 56)
         self.assertEqual(planned_links(self.issue).count(self.first), 1)
-        self.assertEqual(len(sheets(self.issue)), 102)
-        self.assertIn((120,), sheets(self.issue))
+        self.assertEqual(len(sheets(self.issue)), 103)
+        self.assertIn((122,), sheets(self.issue))
         self.assertEqual(self.issue['status'], 'prototype')
         self.assertFalse(self.issue['publication_date'])
 
     def test_bad_allocation(self):
-        for key, wrong in [('page', 62), ('pages', 8), ('author', 'yuchi-miao')]:
+        for key, wrong in [('page', 64), ('pages', 8), ('author', 'yuchi-miao')]:
             issue = deepcopy(self.issue)
             next(r for r in issue['articles'] if r['id'] == 'factory')[key] = wrong
             with self.subTest(key=key), self.assertRaises(ValueError):
@@ -88,27 +88,27 @@ class FactoryEdition(unittest.TestCase):
         self.assertEqual([a["words"] * a["bits"] for a in self.board["memory"]], [32768, 32768])
 
     def test_every_citation_and_exit(self):
-        pages = [dict(links=[], text='Blit ECOS Team') for _ in range(201)]
-        pages[1]['links'].append(dict(page=60))
-        pages[59]['links'] = [dict(page=n) for n in (59, 61, 62, 66, 68)]
-        pages[59]['text'] += ' By Blit Editorial Team'
-        for n in range(60, 69):
-            pages[n]['links'].append(dict(page=60))
-        pages[68]["links"].append(dict(page=70))
-        for n in range(60, 67):
+        pages = [dict(links=[], text='Blit ECOS Team') for _ in range(203)]
+        pages[1]['links'].append(dict(page=62))
+        pages[61]['links'] = [dict(page=n) for n in (61, 63, 64, 68, 70)]
+        pages[61]['text'] += ' By Blit Editorial Team'
+        for n in range(62, 71):
+            pages[n]['links'].append(dict(page=62))
+        pages[70]["links"].append(dict(page=72))
+        for n in range(62, 69):
             pages[n]["links"].append(dict(page=n + 2))
-        for n, m in enumerate(self.board["memory"], 63):
+        for n, m in enumerate(self.board["memory"], 65):
             pages[n]["text"] += " ".join([m["instance"], "4 KiB", self.board["corner"],
-                f"{m['area']:,}", str(m["access_ps"] / 1000), "A[9:0]", "Q[31:0]", "GWEB" if n == 63 else ".romcode"])
+                f"{m['area']:,}", str(m["access_ps"] / 1000), "A[9:0]", "Q[31:0]", "GWEB" if n == 65 else ".romcode"])
         for row in self.board['shuttles']:
-            pages[60]['text'] += ' '.join(row[k] for k in ('code', 'state', 'deadline'))
-            pages[60]["text"] += " / ".join(row["templates"])
+            pages[62]['text'] += ' '.join(row[k] for k in ('code', 'state', 'deadline'))
+            pages[62]["text"] += " / ".join(row["templates"])
         for photo in self.art:
-            links = pages[59 + photo["offset"]]["links"]
+            links = pages[61 + photo["offset"]]["links"]
             links.append(dict(url=photo["reference_url"]))
             links.append(dict(url=photo["source_url"]))
         check_factory(self.issue, self.rows, pages)
-        for n, i in [(1, 0), (59, 0), (59, 1), (60, -2), (63, 0), (64, 1), (68, 1)]:
+        for n, i in [(1, 0), (61, 0), (61, 1), (62, -2), (65, 0), (66, 1), (70, 1)]:
             bad = deepcopy(pages)
             del bad[n]['links'][i]
             with self.subTest(page=n), self.assertRaises(ValueError):

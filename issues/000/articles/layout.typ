@@ -201,8 +201,10 @@
   Record the cell name, the layer and datatype pairs, a pair of endpoints and the particular crossing you inspected. For a real design also record the revision, the process layer map and the connectivity rules. A second reader should be able to retrace your steps.
   #v(1fr)
   #block(fill:black,inset:4mm,width:100%)[
-    #label([Next   /   #page-ref("ecc")],color:acid,size:11pt)
-    #v(1.8mm)
-    #text(fill:white)[#footlink("ecc")[#item("ecc").title]   /   How does a circuit become a layout?]
+    #open-guide(block(width:100%)[
+      #label([Next   /   #guide-start],color:acid,size:11pt)
+      #v(1.8mm)
+      #text(fill:white)[#text(size:9pt,weight:700,guide.title)   /   How do six projects fit together?]
+    ])
   ]
 ]

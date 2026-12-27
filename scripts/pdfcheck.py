@@ -122,6 +122,9 @@ def planned_links(issue, actual=None):
     group = [r for r in rows if r.get("toc_group") == "projects"]
     anchor = group[-1] if group else feature
     for item in rows:
+        if "project_guide" in item:
+            start = plan[item["id"]]
+            result.append(start - item["project_guide"]["pages"] if start is not None else None)
         result.append(plan[item["id"]])
         if feature and item is anchor and plan[feature["id"]] is not None:
             result.extend(plan[feature["id"]] + c["offset"] for c in feature.get("chapters", []))
@@ -130,6 +133,10 @@ def planned_links(issue, actual=None):
 
 def expected_marks(issue):
     for row in issue["articles"][1:]:
+        if "project_guide" in row:
+            guide = row["project_guide"]
+            for i, key in enumerate(("title", "map_title")):
+                yield row["section"] + " / " + guide[key], row["page"] - guide["pages"] + i
         if "opener" in row:
             yield row["section"] + " / Section opener", row["page"] - row["opener"]["pages"]
         if "prelude" in row:
@@ -178,7 +185,12 @@ def check_navigation(issue, pages):
                     "Check the founders range and milestone shortcut")
             continue
         if group:
-            require(sum(compact(line) == compact(row["section"]) for line in index.splitlines()) == 1,
+            header = row["section"]
+            if group == "projects" and row.get("project_group") == "ecos":
+                first = next(r for r in rows if "project_guide" in r)
+                guide = first["project_guide"]
+                header += guide["title"] + "/" + str(first["page"] - guide["pages"])
+            require(sum(compact(line) == compact(header) for line in index.splitlines()) == 1,
                     f"Expected a single heading for the {group} group")
         label = compact(row["title"] if group in ("projects", "classroom") else row["section"] + row["title"])
         require(any(compact(s).startswith(number + label) for s in re.split(r"(?m)(?=^\d)", index)),
@@ -327,11 +339,44 @@ def check_cover(issue, page):
         require(f'{issue["expected_pages"]} PAGES' in lines, "Check the cover page count")
 
 
+def check_project_guide(rows, pages, assets):
+    """The map is a spread in its own right, with six round trips and no extra story."""
+    entry = rows["ecc"]
+    guide = entry["project_guide"]
+    lead = entry["page"] - guide["pages"]
+    atlas = lead + 1
+    poster, diagram = pages[lead - 1:atlas]
+    def targets(page):
+        return [l["page"] for l in page["links"] if "page" in l]
+    def urls(page):
+        return {l.get("url") for l in page["links"]}
+    require(lead in targets(pages[lead - 2]) and targets(poster) == [atlas]
+            and compact(guide["title"]) in compact(poster["text"])
+            and compact(guide["map_title"]) in compact(diagram["text"]),
+            "Check the previous story, poster and ecosystem map")
+    art = {a["id"]: a for a in assets}
+    mark, image = (art[k] for k in guide["art"])
+    require(mark["source_url"] in urls(pages[1])
+            and {mark["source_url"], image["source_url"], image["reference_url"]} <= urls(poster)
+            and "ecosteam" in compact(poster["text"]) and "ecost1" in compact(poster["text"]),
+            "Missing ECOS credit or source")
+    group = [r for r in rows.values() if r.get("project_group") == "ecos"]
+    require(len(group) == 6, "The ECOS map needs six project nodes")
+    for row in group:
+        n = row["page"]
+        home = pages[n - 1]
+        require(n in targets(diagram) and atlas in targets(home)
+                and f"ecosmap/{atlas}" in compact(home["text"])
+                and f"p.{n}→" in compact(diagram["text"]), f"Check map round trip to {n}")
+
+
 def check_ecc_pages(issue, rows, pages):
     story = rows["ecc"]
     start = story["page"]
     leaves = pages[start-1:start-1+story["pages"]]
     art = read_json(Path("issues") / issue["id"] / "credits.json")["assets"]
+    if "project_guide" in story:
+        check_project_guide(rows, pages, art)
     require(any(a.get("page") == start for a in pages[start-2]["links"]), "Check the handoff to ECC")
     for j, page in enumerate(leaves):
         targets = {a.get("page") for a in page["links"]}

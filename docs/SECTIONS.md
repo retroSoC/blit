@@ -20,12 +20,15 @@ selection](reviews/In-Brief-000.md) records the eight stories and the leads held
 
 ## Project Spotlight
 
-[ECOS Chip Compiler](../issues/000/articles/ecc.typ) leads on pages 42–53.
+The [ECOS opening pair](../issues/000/articles/ecos-projects.typ) on 42–43
+introduces six projects. The diagram links each student, tool, process or
+service example to the corresponding story. Keep all six returns to 43.
+[ECOS Chip Compiler](../issues/000/articles/ecc.typ) begins on page 44 and runs through 55.
 Keep the GCD walkthrough and the architecture chapter under the same byline.
-[ECOS Studio](../issues/000/articles/studio.typ) follows on pages 54–59. Its screenshots and replay frames show the product workflow. The separate ECC run has its own evidence.
-[ECOS Factory](../issues/000/articles/factory.typ) covers the shuttle board, IP catalog, memory compilers, templates, order preview and historical silicon on pages 60–69.
+[ECOS Studio](../issues/000/articles/studio.typ) follows on pages 56–61. Its screenshots and replay frames show the product workflow. The separate ECC run has its own evidence.
+[ECOS Factory](../issues/000/articles/factory.typ) covers the shuttle board, IP catalog, memory compilers, templates, order preview and historical silicon on pages 62–71.
 The indexed [R1 manuscript](../issues/000/articles/retrosoc/main.typ)
-occupies pages 72–107, following the [ICsprout PDK](../issues/000/articles/ics55.typ) on 70–71. It is a special
+occupies pages 74–109, following the [ICsprout PDK](../issues/000/articles/ics55.typ) on 72–73. It is a special
 feature outside the eight recurring departments. Its [template](../templates/sections/spotlight.typ)
 provides the page treatment and proportional crops. The article owns
 its selectors, panel boundaries and complete figure references.
@@ -33,7 +36,7 @@ Maintain the original planning conditions when enlarging a detail. The
 [full plates](../issues/000/articles/retrosoc/plates.typ) follow figure order.
 
 [One Student One Chip](../issues/000/articles/osoc.typ) closes the group
-on pages 108–113. Keep the R1 chapter strip after all six project links.
+on pages 110–115. Keep the R1 chapter strip after all six project links.
 Edit the seven stages in [osoc.json](../issues/000/osoc.json).
 
 ## Working examples
@@ -46,12 +49,12 @@ remain the source for the cover, main index, chapter links and cross-references.
 | --- | --- | --- | --- | --- |
 | [In Brief](../templates/sections/briefs.typ) | 26–27 | 28–31 | [Roundup](../issues/000/articles/briefs.typ) | Pair one illustrated feature with three dispatches on each spread. Label every date, link to the primary record and identify teaching diagrams. |
 | [Cover Story](../templates/sections/feature.typ) | 32–33 | 34–41 | [Inside the Chip](../issues/000/articles/layout.typ) | Pair an Anton headline with a close photograph. Give the facing page to a complete object. Return to the same image with enlarged regions and explicitly distinguish observed features from proposed functions. |
-| [Classroom](../templates/sections/classroom.typ) | 114–115 | 116–126 | [City preview](../issues/000/articles/physical-design.typ) and [A*](../issues/000/articles/classroom.typ) | Give the lesson a number, a goal and prerequisites. Follow the initial picture with a worked example, a series of frames and an exercise. Use `lesson` for continuation headings and `task` for prompts. |
-| [Tool Bench](../templates/sections/tools.typ) | 127–128 | 129–134 | [From RTL to GDS](../issues/000/articles/tools.typ) | A dark overview establishes the stages. On light pages use `tool` to pair a tool with a file, then `takeaway` for the result or caveat. Distinguish local output from upstream instructions. |
-| [Deep Dive](../templates/sections/deep-dive.typ) | 135–136 | 137–142 | [Verification harness](../issues/000/articles/deep-dive.typ) | Start with a question and a system diagram on navy. Use `chapter` for the argument, `band` for a definition or reproduction note. Show a failure and the limit of the evidence. |
-| [Workshop](../templates/sections/workshop.typ) | 143–144 | 145–150 | [LED lab](../issues/000/articles/blink.typ) | Put the object and `kit` on the first page. Use `instruction` for ordered steps and lettered captions for nearby images. Keep the listing with its step. End with observations and troubleshooting. |
-| [Hardware Tour](../templates/sections/hardware.typ) | 151–152 | 153–160 | [ECOS and Pico](../issues/000/articles/hardware.typ) | Show the full product before a numbered `key`. Use `heading` above the internal map and interface guide. Keep all signals and claims tied to a named board revision. |
-| [Community Builds](../templates/sections/community.typ) | 161–162 | 163–168 | [Robots](../issues/000/articles/community.typ) | Reserve a tall photograph for the lead. Pair two `maker` entries with contrasting illustrations. Distinguish public profiles, contributed reports and interviews. |
+| [Classroom](../templates/sections/classroom.typ) | 116–117 | 118–128 | [City preview](../issues/000/articles/physical-design.typ) and [A*](../issues/000/articles/classroom.typ) | Give the lesson a number, a goal and prerequisites. Follow the initial picture with a worked example, a series of frames and an exercise. Use `lesson` for continuation headings and `task` for prompts. |
+| [Tool Bench](../templates/sections/tools.typ) | 129–130 | 131–136 | [From RTL to GDS](../issues/000/articles/tools.typ) | A dark overview establishes the stages. On light pages use `tool` to pair a tool with a file, then `takeaway` for the result or caveat. Distinguish local output from upstream instructions. |
+| [Deep Dive](../templates/sections/deep-dive.typ) | 137–138 | 139–144 | [Verification harness](../issues/000/articles/deep-dive.typ) | Start with a question and a system diagram on navy. Use `chapter` for the argument, `band` for a definition or reproduction note. Show a failure and the limit of the evidence. |
+| [Workshop](../templates/sections/workshop.typ) | 145–146 | 147–152 | [LED lab](../issues/000/articles/blink.typ) | Put the object and `kit` on the first page. Use `instruction` for ordered steps and lettered captions for nearby images. Keep the listing with its step. End with observations and troubleshooting. |
+| [Hardware Tour](../templates/sections/hardware.typ) | 153–154 | 155–162 | [ECOS and Pico](../issues/000/articles/hardware.typ) | Show the full product before a numbered `key`. Use `heading` above the internal map and interface guide. Keep all signals and claims tied to a named board revision. |
+| [Community Builds](../templates/sections/community.typ) | 163–164 | 165–170 | [Robots](../issues/000/articles/community.typ) | Reserve a tall photograph for the lead. Pair two `maker` entries with contrasting illustrations. Distinguish public profiles, contributed reports and interviews. |
 
 ### A shared Classroom opening
 
@@ -153,6 +156,6 @@ Run `python scripts/layout_stress.py --rehearsal --json`. The [replacement](../t
 uses the first four Cover Story pages for a different question and a landscape drawing.
 The [extension](../tests/fixtures/reflow/extension.typ) adds a paper exercise.
 Check the two independent views of X and Y on page 35 and the new spread
-on pages 38–39. Look for the lab on page 147, the listing on 149,
-the trace on 150, profiles on 173–184 and the masthead reference on 201. Preserve these results
+on pages 38–39. Look for the lab on page 149, the listing on 151,
+the trace on 152, profiles on 175–186 and the masthead reference on 203. Preserve these results
 locally and keep the regular issue inputs unchanged.

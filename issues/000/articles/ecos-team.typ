@@ -24,16 +24,7 @@
   target(f.offset, tag(f.code,size:8.5pt))
 }
 #let by-team = credit-line("team-mark")
-// The original mark is self-contained. A browser isolates its bottom circle
-// from the page. A PDF Overlay blend would instead darken it on graphite.
-// Keep the pinned file and every paint and path. Composite normally here.
-#let brand-mark = {
-  let f = find-art("team-mark")
-  let raw = read("/" + f.path)
-  let css = "mix-blend-mode:overlay;"
-  assert(raw.matches(css).len() == 1 and raw.contains("fill:#ff710d"))
-  image(bytes(raw.replace(css,"")),width:19mm,alt:f.title)
-}
+#let brand-mark = ecos-mark(19mm)
 #let wall-head = context {
   let cap = measure(big("Anton",64pt,[ECOS TEAM])).height
   block(width:frame,height:cap,align(horizon,

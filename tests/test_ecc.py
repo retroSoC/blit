@@ -22,8 +22,17 @@ class CompilerFeature(TestCase):
     def test_layout_and_earlier_edition(self):
         check_plan(self.issue)
         marks = dict(expected_marks(self.issue))
-        self.assertEqual([marks["ECC / From RTL to GDS"], marks["ECC / Inside the Compiler"]], [42, 48])
+        self.assertEqual([marks["ECC / From RTL to GDS"], marks["ECC / Inside the Compiler"]], [44, 50])
         stories = self.issue["articles"]
+        # Drop the group opening before checking the earlier editions.
+        entry = next(r for r in stories if r["id"] == "ecc")
+        pages = entry.pop("project_guide")["pages"]
+        for r in stories[stories.index(entry):]:
+            r["page"] -= pages
+            r.pop("project_group", None)
+        self.issue["expected_pages"] -= pages
+        self.assertEqual(self.issue["expected_pages"], 201)
+        check_plan(self.issue)
         factory = next(r for r in stories if r["id"] == "factory")
         for row in stories[stories.index(factory) + 1:]:
             row["page"] -= factory["pages"]

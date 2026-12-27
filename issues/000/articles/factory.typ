@@ -56,7 +56,7 @@
     dark:not light,fill:base,tint:key)[
     #set text(font:sans,size:10pt,fill:high)
     #set par(leading:4.85pt,spacing:4pt)
-    #if n==0 {bookmark(story)}
+    #if n==0 {bookmark(story); map-return(signal)}
     #block(width:frame,height:215mm,above:0pt,below:0pt)[
       #hair(0,0,136,col:key,wt:1.1pt)
       #at(0,3.6,109,badge(category,c:key))

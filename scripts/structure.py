@@ -28,6 +28,14 @@ def check_plan(issue, *, before_inserts=False, legacy_factory=False):
     openers = set()
     shift = 0
     for index_in_issue, row in enumerate(rows):
+        if "project_guide" in row:
+            guide = row["project_guide"]
+            require(row["id"] == "ecc" and row.get("project_group") == "ecos"
+                    and cursor % 2 == 0 and not {"opener", "prelude"} & row.keys()
+                    and guide["pages"] == 2 and guide["id"] == "ecos-projects"
+                    and guide["file"] == "articles/ecos-projects.typ" and guide["title"] and guide["map_title"]
+                    and guide["art"] == ["team-mark", "factory-t1"], "Check the two ECOS guide pages")
+            cursor += guide["pages"]
         if "prelude" in row:
             plate = row["prelude"]
             require(not shift and row["id"] == "classroom" and row["template"] == "classroom" and
@@ -385,6 +393,10 @@ def check_editorial(issue, *, legacy_factory=False):
         expected = [kit, feature]
         if "ecc" in by_id:
             ecc = by_id["ecc"]
+            if "project_guide" in ecc:
+                following += ecc["project_guide"]["pages"]
+                require(all(p.get("project_group") == "ecos" for p in projects),
+                        "Check the six current ECOS project assignments")
             require(ecc["page"] == following and ecc["pages"] == 12 and ecc["author"] == "editors"
                     and [p["offset"] for p in ecc["chapters"]] == [0, 6], "Check ECC after the cover story")
             expected.insert(0, ecc)
@@ -551,6 +563,7 @@ def records(number, edition, *, historical=False):
         require("ecos-milestones" in ids, "Missing ECOS milestones")
         require("people" in ids, "Missing team and contributor directory")
         require("ecc" in ids, "Missing ECOS Chip Compiler in Project Spotlight")
+        require(any("project_guide" in row for row in articles), "Missing ECOS project guide")
         require({"studio", "factory"} <= ids, "Missing ECOS product tour in Project Spotlight")
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
         require("osoc" in ids, "Missing One Student One Chip in Project Spotlight")
@@ -664,6 +677,14 @@ def records(number, edition, *, historical=False):
         article = file(directory / entry["file"], directory / "articles")
         require(article not in required, f"Duplicate article file: {article}")
         required.add(article)
+        if "project_guide" in entry:
+            guide = entry["project_guide"]
+            path = file(directory / guide["file"], directory / "articles")
+            require(path not in required and guide["id"] not in ids
+                    and "contents" in credited["team-mark"]
+                    and all(guide["id"] in credited.get(key, []) for key in guide["art"]),
+                    "Check ECOS guide sources and artwork credits")
+            required.add(path)
         if "prelude" in entry:
             folder = directory / "articles/openers"
             plate = file(directory / entry["prelude"]["file"], folder)
@@ -688,8 +709,9 @@ def records(number, edition, *, historical=False):
         if "example" in entry:
             for key in ("rtl", "testbench"):
                 required.add(file(entry["example"][key], "examples"))
+    use_sites = ids | {row["project_guide"]["id"] for row in articles if "project_guide" in row}
     for record in issue["sources"] + credits["assets"]:
-        require(record["used_in"] and set(record["used_in"]) <= ids,
+        require(record["used_in"] and set(record["used_in"]) <= use_sites,
                 f"Invalid article reference: {record['id']}")
     for source in issue["sources"]:
         url = urlsplit(source["url"])

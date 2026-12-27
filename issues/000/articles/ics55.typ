@@ -57,6 +57,7 @@
 }
 #leaf[
   #bookmark(kit)
+  #map-return(cherry)
   #set text(fill:coal)
   #set par(leading:4.6pt,spacing:5pt)
   #head(kit.title)

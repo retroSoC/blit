@@ -47,7 +47,16 @@ class AnnualPicks(TestCase):
     def test_previous_nine_board_guide(self):
         # The comparison tool applies the current validator to the 122-page base.
         rows = self.issue["articles"]
-        # First restore the approved 173-page plan, before ECC.
+        # Reconstruct the 201-page edition before removing its six project stories.
+        first = next(row for row in rows if "project_guide" in row)
+        pages = first.pop("project_guide")["pages"]
+        for row in rows[rows.index(first):]:
+            row["page"] -= pages
+            row.pop("project_group", None)
+        self.issue["expected_pages"] -= pages
+        self.assertEqual(self.issue["expected_pages"], 201)
+        check_plan(self.issue)
+        # Restore the approved 173-page plan before ECC.
         factory = next(r for r in rows if r["id"] == "factory")
         for row in rows[rows.index(factory) + 1:]:
             row["page"] -= factory["pages"]
