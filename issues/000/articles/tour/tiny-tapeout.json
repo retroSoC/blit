@@ -1,0 +1,337 @@
+{
+  "station": "tiny-tapeout",
+  "pages": [
+    {
+      "type": "opening",
+      "category": "People / Valencia, Spain",
+      "title": "A CLASSROOM ON ONE CHIP",
+      "intro": "Among the local hosts of ORConf in Valencia was a chip designer who had spent three years putting hundreds of people’s experiments on shared silicon.",
+      "images": [
+        {
+          "key": "tv-04",
+          "caption": "The ORConf community at the Universitat Politècnica de València, September 2025.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.4
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "The local connection",
+          "text": "In his account of ORConf 2025, organizer Julius Baxter singled out Carles Hernandez Luz, Matt Venn and the volunteers who helped bring the gathering to Valencia. It was an open hardware conference. Venn’s own project, Tiny Tapeout, had already given newcomers an unusual way to join that conversation."
+        },
+        {
+          "sub": "A square to fill",
+          "text": "A newcomer could build a circuit in a browser and send it away to be made. Many such circuits would sit beside one another on a single chip. Instead of asking every contributor to design the package, the connections and a board, the organizers took on the job of making everyone’s circuit accessible from the outside."
+        }
+      ],
+      "refs": [
+        {
+          "name": "ORConf 2025",
+          "url": "https://fossi-foundation.org/blog/2025-09-21-orconf-2025-review"
+        },
+        {
+          "name": "Matt Venn",
+          "url": "https://mattvenn.net/"
+        },
+        {
+          "name": "TT01 data",
+          "url": "https://tinytapeout.com/chips/tt01/"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "dates",
+      "category": "Field notes / Four milestones",
+      "title": "FROM A FORM TO A FIRST BLINK",
+      "intro": "Tiny Tapeout’s early records show two different kinds of work. Someone had to collect the designs. Someone also had to discover what they did when power reached the pins.",
+      "images": [
+        {
+          "key": "t1-02",
+          "caption": "A rendered view of TT01.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "tstart-01",
+          "caption": "The live TT02 test session.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "AUG 2022",
+          "text": "The first call opened on 17 August. Entries closed on 1 September. A few weeks separated an invitation on the web from a set of files ready to go to a foundry."
+        },
+        {
+          "sub": "SEP 2022",
+          "text": "TT01 joined the Google-sponsored MPW7 run through Efabless on SkyWater’s 130 nm process. The pilot collected 152 projects, most built with a graphical editor."
+        },
+        {
+          "sub": "OCT 2023",
+          "text": "Matt Venn, Uri Shaked and Pat Deegan tested the returned TT02 chip on a live stream. Among the early successes was a circuit that simply inverted its input."
+        },
+        {
+          "sub": "NOV 2025",
+          "text": "The project announced that TT06 would ride on HUNITY, a PocketQube satellite. The team’s year-end review later confirmed the launch into low Earth orbit."
+        }
+      ],
+      "refs": [
+        {
+          "name": "TT01 data",
+          "url": "https://tinytapeout.com/chips/tt01/"
+        },
+        {
+          "name": "TT02 live",
+          "url": "https://tinytapeout.com/news/tt02-silicon-bringup/"
+        },
+        {
+          "name": "HUNITY",
+          "url": "https://tinytapeout.com/news/tt06-orbit/"
+        },
+        {
+          "name": "2025 review",
+          "url": "https://tinytapeout.com/news/2025-review/"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "focus",
+      "category": "Inside TT01 / The first shared layout",
+      "title": "HOW SMALL IS A PROJECT?",
+      "intro": "Start with the repeating shapes on the first chip. A large part of the experiment lay in giving very different circuits the same amount of space and a common way to talk.",
+      "images": [
+        {
+          "key": "t1-01",
+          "caption": "The complete TT01 layout. Its repeated sites held independent submissions.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Several languages",
+          "text": "The remaining projects arrived through quite different routes. The archive counts 31 written in Verilog, three in XLS, two in Chisel and one in Amaranth. After synthesis, the organizers could place them inside the same physical plan. The largest entry used 600 standard cells. The smallest used just 14."
+        },
+        {
+          "sub": "One way out",
+          "text": "Each square needed a route to the outside world. The first chip used a scan chain to pass bits between the pins and the projects. Think about a single inverter. To see that one output change, the test must first move the right input to the right place and then bring the answer back."
+        }
+      ],
+      "refs": [
+        {
+          "name": "TT01 data",
+          "url": "https://tinytapeout.com/chips/tt01/"
+        },
+        {
+          "name": "Repository fixes",
+          "url": "https://tinytapeout.com/news/tt01-update/"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "152",
+          "label": "Projects submitted to TT01"
+        },
+        {
+          "value": "100 µm",
+          "label": "Side of one project square"
+        },
+        {
+          "value": "115",
+          "label": "Entries made with Wokwi"
+        }
+      ]
+    },
+    {
+      "type": "sequence",
+      "category": "Teaching / A day in Barcelona",
+      "title": "THE FIRST DESIGN DECISION",
+      "intro": "On 30 October 2026, a room at the Polytechnic University of Catalonia filled with people ready to try chip design. The workshop was in Barcelona, a second Spanish stop in this story.",
+      "images": [
+        {
+          "key": "tw-01",
+          "caption": "Matt Venn leading the workshop.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "tw-03",
+          "caption": "Participants working at their laptops.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "tw-04",
+          "caption": "The Barcelona group outside.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Start together",
+          "text": "Barcelona Supercomputing Center and the city council brought the session to the university. The organizers counted 64 participants. Students at several stages of their degrees worked alongside teachers and professors."
+        },
+        {
+          "sub": "Choose an input",
+          "text": "Try framing the problem as a visitor might. If a button changes state, what should an LED do next? A drawing can describe the connections. A test has to say exactly which observations count as success."
+        },
+        {
+          "sub": "Leave a test",
+          "text": "The event report documents a design workshop. A submission, a manufactured die and a working board are later steps. A good record of the first day gives the next person a way to test the idea months later."
+        }
+      ],
+      "refs": [
+        {
+          "name": "Workshop",
+          "url": "https://tinytapeout.com/news/bsc-workshop/"
+        },
+        {
+          "name": "Design FAQ",
+          "url": "https://tinytapeout.com/faq/"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "wide",
+      "category": "At the bench / TT08",
+      "title": "THE GOLDEN THREADS",
+      "intro": "Follow a single wire from the grey die to the white circuit board. A microscopic strip of metal has to meet a pad that a board designer placed long before the wafer arrived.",
+      "images": [
+        {
+          "key": "t8-02",
+          "caption": "The TT08 die bonded directly to its small carrier. The report credits Tamas for the board and Stuart for bonding.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.53
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "The second layout",
+          "text": "TT08 carried 135 designs. At the board shop, the layout that mattered was a ring of contact points. A fixture held the carrier still, a die was glued in place and a wire bonder joined the chip to copper traces. The November 2025 arrival photographs show the wires before they disappear under protective material."
+        },
+        {
+          "sub": "An imperfect count",
+          "text": "An earlier run offers a lesson in testing. On TT02, one counter ran from four to nine instead of starting at zero. The team raised timing as a possible cause. Another design worked on the same chip. Getting a signal through the shared interface and verifying each contributor’s design were separate achievements."
+        }
+      ],
+      "refs": [
+        {
+          "name": "TT08 report",
+          "url": "https://tinytapeout.com/news/tt08-arrives/"
+        },
+        {
+          "name": "Wire bonding",
+          "url": "https://tinytapeout.com/news/wirebonding-bts/"
+        },
+        {
+          "name": "TT02 live",
+          "url": "https://tinytapeout.com/news/tt02-silicon-bringup/"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "pairs",
+      "category": "Experiments / Two kinds of feedback",
+      "title": "A PICTURE FROM A CIRCUIT",
+      "intro": "Some projects have a particularly generous output. Plug in a display and the circuit can show thousands of decisions in a single frame.",
+      "images": [
+        {
+          "key": "t8-03",
+          "caption": "Mike Bell’s Mandelbrot image, reproduced in the TT08 report.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "tkit-02",
+          "caption": "The FPGA option in the lending kit.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Draw it again",
+          "text": "Mike Bell built a real-time Mandelbrot renderer on TT08. The picture has a second use for a designer. If the output goes blank, try to separate the circuit that generates screen timing from the arithmetic that picks a colour. A single failed display can conceal either problem."
+        },
+        {
+          "sub": "A borrowed board",
+          "text": "Tiny Tapeout described a lending library in October 2026. The kit pairs an FPGA breakout with a real TTSKY25B chip and plug-in peripherals. A borrower can change logic on the FPGA between attempts. Swapping in the manufactured chip gives the class another kind of lesson. This time the circuit stays fixed."
+        }
+      ],
+      "refs": [
+        {
+          "name": "TT08 report",
+          "url": "https://tinytapeout.com/news/tt08-arrives/"
+        },
+        {
+          "name": "Lending library",
+          "url": "https://tinytapeout.com/news/tt-lending-library/"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "type": "finish",
+      "category": "Crossing paths / A shared carrier",
+      "title": "A CHIP IN A CONFERENCE BAG",
+      "intro": "At Hackaday Europe in 2026, visitors found a breakout in their conference bags. On its face, a little square of silicon was open to the air.",
+      "images": [
+        {
+          "key": "wcoll-07",
+          "caption": "A die on its breakout board.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.52
+        },
+        {
+          "key": "wcoll-13",
+          "caption": "Fine bonds around the shared die.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A different process",
+          "text": "The TTGF0p2 experiment brought together 52 open designs, including a ring oscillator, TinyQV and video demonstrations. Tiny Tapeout worked with wafer.space to move its infrastructure to the GF180MCU process. The two groups had to agree on the pad frame and how the die would connect to its carrier."
+        },
+        {
+          "sub": "A different scale",
+          "text": "Tiny Tapeout’s 2025 review counts twelve chips sent to three fabs and eight workshops reaching 500 people. For the next stop, change the question. Once a prototype works, how does someone get enough copies to put a board in every participant’s hands?"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Joint run",
+          "url": "https://wafer.space/news/ws-tt-hackaday-collab-2026"
+        },
+        {
+          "name": "GF180 port",
+          "url": "https://wafer.space/news/tinytapeout-feature"
+        },
+        {
+          "name": "2025 review",
+          "url": "https://tinytapeout.com/news/2025-review/"
+        }
+      ],
+      "metrics": []
+    }
+  ]
+}

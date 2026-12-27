@@ -24,6 +24,9 @@ class StudentFeature(TestCase):
         self.assertEqual(self.story["author"], "editors")
         self.assertEqual(dict(expected_marks(self.issue))["Project Spotlight / One Student One Chip"], 110)
         self.assertEqual(planned_links(self.issue)[7:20], [42, 44, 56, 62, 72, 74, 110, 74, 80, 92, 98, 106, 108])
+        from tour_fixture import before_tour
+        before_tour(self.issue)
+        check_plan(self.issue)
         self.rows.remove(self.story)
         self.issue["expected_pages"] -= self.story["pages"]
         for other in self.rows:

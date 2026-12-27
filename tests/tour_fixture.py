@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+"""Construct the last pre-tour plan for compatibility checks."""
+
+
+def before_tour(issue):
+    rows = issue["articles"]
+    group = [r for r in rows if r.get("project_group") == "external"]
+    count = sum(row["pages"] for row in group)
+    end = group[-1]["page"] + group[-1]["pages"]
+    rows[:] = [row for row in rows if row not in group]
+    for row in rows:
+        if row["page"] >= end:
+            row["page"] -= count
+    issue["expected_pages"] -= count

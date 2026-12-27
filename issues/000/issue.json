@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 203,
+  "expected_pages": 235,
   "publication_date": null,
   "authors": [
     {
@@ -437,9 +437,109 @@
       "project_group": "ecos"
     },
     {
+      "id": "pulp",
+      "file": "articles/tour/pulp.typ",
+      "template": "spotlight",
+      "title": "PULP Platform",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Zürich",
+      "country": "Switzerland",
+      "photo": "gf1-i",
+      "deck": "A laboratory in two cities",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "page": 116,
+      "topics": [
+        "Open silicon",
+        "PULP Platform",
+        "Zürich"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "tour_accent": "#a43d19"
+    },
+    {
+      "id": "tiny-tapeout",
+      "file": "articles/tour/tiny-tapeout.typ",
+      "template": "spotlight",
+      "title": "Tiny Tapeout",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Valencia",
+      "country": "Spain",
+      "photo": "va-09",
+      "deck": "A piece of a shared chip",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "page": 124,
+      "topics": [
+        "Open silicon",
+        "Tiny Tapeout",
+        "Valencia"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "tour_accent": "#056763"
+    },
+    {
+      "id": "wafer-space",
+      "file": "articles/tour/wafer-space.typ",
+      "template": "spotlight",
+      "title": "wafer.space",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Singapore",
+      "country": "Singapore",
+      "photo": "asiasg-00",
+      "deck": "A thousand copies of one design",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "page": 132,
+      "topics": [
+        "Open silicon",
+        "wafer.space",
+        "Singapore"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "tour_accent": "#264b89"
+    },
+    {
+      "id": "ishi-kai",
+      "file": "articles/tour/ishi-kai.typ",
+      "template": "spotlight",
+      "title": "ISHI-KAI",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Tokyo",
+      "country": "Japan",
+      "photo": "gf17-i",
+      "deck": "A chip across many benches",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "page": 140,
+      "topics": [
+        "Open silicon",
+        "ISHI-KAI",
+        "Tokyo"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "tour_accent": "#9d283c"
+    },
+    {
       "id": "physical-design",
       "file": "articles/physical-design.typ",
-      "page": 118,
+      "page": 150,
       "pages": 4,
       "title": "Building a City in Miniature",
       "section": "Classroom",
@@ -469,7 +569,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 123,
+      "page": 155,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -502,7 +602,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 131,
+      "page": 163,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -535,7 +635,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 139,
+      "page": 171,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -564,7 +664,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 147,
+      "page": 179,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -598,7 +698,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 155,
+      "page": 187,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -624,7 +724,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 165,
+      "page": 197,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -666,7 +766,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 171,
+      "page": 203,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -676,7 +776,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 173,
+      "page": 205,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -694,7 +794,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 177,
+      "page": 209,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -712,7 +812,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 181,
+      "page": 213,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -1064,7 +1164,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 185
+      "page": 217
     },
     {
       "id": "selector",
@@ -1082,7 +1182,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 199
+      "page": 231
     },
     {
       "id": "credits",
@@ -1095,7 +1195,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 201,
+      "page": 233,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -1104,7 +1204,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 203,
+      "page": 235,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",

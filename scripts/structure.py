@@ -126,6 +126,7 @@ def check_plan(issue, *, before_inserts=False, legacy_factory=False):
                 "Check the cover caption and both story targets")
 
 
+TOUR = ("pulp", "tiny-tapeout", "wafer-space", "ishi-kai")
 STAGES = ("draft", "edited", "technically-reviewed", "layout-reviewed", "approved", "frozen")
 
 
@@ -387,6 +388,15 @@ def check_editorial(issue, *, legacy_factory=False):
     feature = by_id["retrosoc"]
     # Earlier editions put R1 directly after the cover story.
     projects = [row for row in issue["articles"] if row.get("toc_group") == "projects"]
+    external = [r for r in projects if r.get("project_group") == "external"]
+    projects = [r for r in projects if r not in external]
+    if external:
+        require("osoc" in by_id and [a["id"] for a in external] == list(TOUR)
+                and [a["city"] for a in external] == ["Zürich", "Valencia", "Singapore", "Tokyo"]
+                and all(a["template"] == "spotlight" and a["in_toc"] and a["author"] == "editors"
+                        and a["section"] == "Project Spotlight" and a["pages"] == 8
+                        and a["page"] == by_id["osoc"]["page"] + by_id["osoc"]["pages"] + 8 * i
+                        for i, a in enumerate(external)), "Check the four external stops after OSOC")
     following = lead["page"] + lead["pages"]
     if "ics55" in by_id:
         kit = by_id["ics55"]
@@ -415,7 +425,7 @@ def check_editorial(issue, *, legacy_factory=False):
             expected.append(osoc)
             require(osoc["author"] == "editors" and osoc["pages"] == 6
                     and osoc["page"] == feature["page"] + feature["pages"]
-                    and by_id["physical-design"]["page"] == osoc["page"] + osoc["pages"] + 2,
+                    and by_id["physical-design"]["page"] == osoc["page"] + osoc["pages"] + sum(a["pages"] for a in external) + 2,
                     "Keep the OSOC feature between R1 and the Classroom opener")
         require(projects == expected and kit["page"] == following and kit["pages"] == 2
                 and all(a["section"] == "Project Spotlight" and a["template"] == "spotlight"
@@ -566,6 +576,7 @@ def records(number, edition, *, historical=False):
         require(any("project_guide" in row for row in articles), "Missing ECOS project guide")
         require({"studio", "factory"} <= ids, "Missing ECOS product tour in Project Spotlight")
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
+        require(set(TOUR) <= ids, "Missing World Tour stop")
         require("osoc" in ids, "Missing One Student One Chip in Project Spotlight")
         require(any("opener" in a for a in articles), "Missing section openers")
         require("layout_caption" in articles[0], "Missing cover layout caption")
@@ -667,6 +678,24 @@ def records(number, edition, *, historical=False):
                 and all(kind(a) == "release" and a["creator"] == "ECOS Team"
                         and "credits" in a["used_in"] for a in gallery.values()),
                 "Check founders release pins and attribution")
+    external = [a for a in articles if a.get("project_group") == "external"]
+    if external:
+        folder = directory / "articles/tour"
+        required.add(file(folder / "world.typ", folder))
+        uses = {}
+        for entry in external:
+            path = file(folder / (entry["id"] + ".json"), folder)
+            required.add(path)
+            story = read_json(path)
+            require(story["station"] == entry["id"] and len(story["pages"]) == 7, "Incomplete tour")
+            uses["tour-" + entry["photo"]] = ["contents", entry["id"]]
+            for leaf in story["pages"]:
+                require(leaf["images"] and leaf["refs"] and leaf["blocks"], "Check tour story and links")
+                for pic in leaf["images"]:
+                    uses["tour-" + pic["key"]] = [entry["id"]]
+        require(len(uses) == 55 and uses == {a["id"]: a["used_in"] for a in credits["assets"]
+                                             if a["id"].startswith("tour-")},
+                "Check the external project photographs against the manuscripts")
     credited = {a["id"]: a["used_in"] for a in credits["assets"]}
     previous = 0
     for entry in articles:

@@ -41,6 +41,9 @@ class Guide(unittest.TestCase):
             check_plan(self.issue)
 
     def test_prior_edition_still_has_six_direct_links(self):
+        from tour_fixture import before_tour
+        before_tour(self.issue)
+        check_plan(self.issue)
         del self.story["project_guide"]
         for r in self.rows.values():
             r.pop("project_group", None)
@@ -52,7 +55,7 @@ class Guide(unittest.TestCase):
         self.assertEqual(planned_links(self.issue)[7:13], [42, 54, 60, 70, 72, 108])
 
     def test_map_and_returns(self):
-        pages = [dict(links=[], text="") for _ in range(203)]
+        pages = [dict(links=[], text="") for _ in range(235)]
         art = {a["id"]: a for a in self.art}
         mark, photo = art["team-mark"], art["factory-t1"]
         pages[1]["links"].append(dict(url=mark["source_url"]))

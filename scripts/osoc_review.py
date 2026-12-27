@@ -90,7 +90,8 @@ def review(args):
     pdf = out / "blit-000.pdf"
     full = PdfReader(pdf, strict=True)
     assets = check_photos(full, story, read_json("issues/000/credits.json")["assets"])
-    readers = [audit_reader(full, issue, dest / name, start, last)
+    end = max(a["page"] + a["pages"] - 1 for a in issue["articles"] if a.get("toc_group") == "projects")
+    readers = [audit_reader(full, issue, dest / name, start, last if start == first else end)
                for name, start in (("one-student-one-chip.pdf", first), ("project-spotlight.pdf", project))]
     facing = dest / "blit-000-facing.pdf"
     record = read_json(dest / "classroom-verification.json")

@@ -53,6 +53,14 @@
 // The two guide pages belong to the ECOS collection, outside the six story budgets.
 #let official = stories.filter(x => x.at("project_group",default:none) == "ecos")
 #let gateway = official.first()
+#let tour = stories.filter(x => x.at("project_group",default:none) == "external")
+#let photo(key) = {
+  let pic = find-art("tour-" + key)
+  (width:pic.dimensions.first(), height:pic.dimensions.last(), by:pic.credit_text,
+   credit:if pic.license=="CC0-1.0" {"CC0"} else {pic.license}, source:pic.source_url)
+}
+#let photo-line(key, body, c:ink, size:8.3pt) = link(photo(key).source,
+  text(font:sans, weight:600, size:size, fill:c, body))
 #let guide = gateway.project_guide
 #let guide-start = gateway.page - guide.pages
 #let open-guide(body, map:false) = link((page:guide-start + (if map {1} else {0}), x:0pt, y:0pt),body)
@@ -63,6 +71,7 @@
   let art = find-art(id)
   image("/" + art.path, alt: art.title, ..options)
 }
+#let field-image(key, ..options) = picture("tour-" + key, ..options)
 #let author-bio(story) = author-strip(story,author-of(story),picture,find-art)
 #let cite(id, body) = source(id, text(fill: sea, weight: 700, body))
 // Compact, linked attributions for the small crops. Full notices are in the masthead.
