@@ -154,11 +154,12 @@ def make_review(args):
         for a, b in zip(chapter, proof):
             require(a["text"] == b["text"], "Article text changed during extraction")
             links = [dict(link, page=link["page"]-start+1) if "page" in link else link
-                     for link in a["links"]]
+                     for link in a["links"] if "page" not in link or start <= link["page"] < start + count]
             require(links == b["links"], "Extracted link or destination changed")
 
         # Keep the PDK reader independent of the first article in the group.
-        first_project = next(a["page"] for a in issue["articles"] if a.get("toc_group") == "projects")
+        lead = next(a for a in issue["articles"] if a.get("toc_group") == "projects")
+        first_project = lead["page"] - lead.get("project_guide", {}).get("pages", 0)
         handouts = {}
         osoc = next((r for r in issue["articles"] if r["id"] == "osoc"), None)
         end = osoc["page"] + osoc["pages"] if osoc else start + count

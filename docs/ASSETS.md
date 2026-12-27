@@ -82,7 +82,7 @@ Issue 000 pins 139 first-party exports across eleven active releases, including 
 [ICsprout JPEGs](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4) credited to Yuyang Miao / ECOS Team. The [milestone batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.5)
 adds 25 lossless PNGs with original credits.
 The [Classroom artwork](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.7)
-used on pages 116 and 199 is Yuchi Miao’s AI-assisted illustration under CC BY 4.0.
+used on pages 118 and 201 is Yuchi Miao’s AI-assisted illustration under CC BY 4.0.
 Only the selected image belongs in the active issue credits. Keep the
 [earlier artwork](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.6)
 and alternatives in the archive so they remain available without an extra download.
@@ -95,6 +95,9 @@ adds 15 ECOS Team exports. The 201-page proof keeps eight earlier Factory
 images. The original template thumbnail remains available in the previous
 release. The new official illustrations replace three Blit diagrams.
 Keep the recording and its local identifiers out of the public files.
+The [ECOS guide](reviews/ECOS-Official-203.md) reuses the original mark
+from the founders batch on 2 and 42, and the T1 image from the Factory
+batch on 42 and 71. The existing ECOS Team release pins remain unchanged.
 The 36 third-party inputs follow the [reviewed host and path rules](PRODUCTION.md#public-third-party-assets)
 and retain the 16 MiB limit.
 
@@ -234,4 +237,4 @@ temporary checkout. It must fail if either release is unavailable. It restores
 the first version into a third checkout without networking and checks the
 page pixels. The ordinary PR workflow runs the local exercise, which cannot
 substitute for anonymous hosted verification. Neither mode changes Issue 000
-or adds files to its 304-file package.
+or adds files to its 307-file package.

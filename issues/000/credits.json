@@ -2240,7 +2240,9 @@
       "title": "ECOS Open Silicon logo",
       "used_in": [
         "ecos-team",
-        "credits"
+        "credits",
+        "contents",
+        "ecos-projects"
       ],
       "creator": "ECOS Team",
       "credit_text": "ECOS Team",
@@ -5507,7 +5509,8 @@
       "accessed": "2026-12-26",
       "used_in": [
         "factory",
-        "credits"
+        "credits",
+        "ecos-projects"
       ],
       "rights_status": "cleared",
       "repository_and_pdf": true,

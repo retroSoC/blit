@@ -1,5 +1,6 @@
 #import "style.typ": *
 #sheet-r(1,[01   /   The family],dark:true,reading:("docs/soc-family-positioning.md",[Family positioning]))[
+  #map-return(orchid)
   #signpost([Six designs   /   two build profiles], color:orchid)
   #v(4mm)
   #chapter-mark(0)[#deck([The retroSoC \ R1 Family],size:56pt,color:white)]

@@ -43,6 +43,7 @@
 // The opening photograph is documentary. The student exercise is a separate example.
 #page-body(story.section,[Open education],fill:blue,dark:true,tint:bright)[
   #bookmark(story)
+  #map-return(bright)
   #pos(-16,-1.2,168,cut("zurich",168,120,168,0,3))
   #pos(0,110.3,110,box(fill:bright,inset:(x:2.7mm,y:1.8mm),tag([ZURICH   /   FEB 2026],c:navy)))
   #pos(0,123.1,136,note([Undergraduates explain their work at the EFCL Winter School. #h(1fr)#origin("zurich",strong[Photo © ECOS Team])],c:white))

@@ -110,6 +110,7 @@
 }
 // 42
 #leaf(0,"The design",(("ecos-ecc","ECOS Chip Compiler"),("ecc-rtl","GCD RTL"),("ecc-kit","ICsprout55 v2")))[
+  #map-return(rgb("#ff924e"))
   #place-it(0,8,136,cap(44pt,[ECOS CHIP #text(fill:flare)[COMPILER]]))
   #place-it(0,26.4,133,deck([How does a question as simple as “What’s the largest number that divides both 12 and 8?” turn into a pattern of metal?],s:13.5pt))
   #pict("gcd",0,44,108)

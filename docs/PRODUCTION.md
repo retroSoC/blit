@@ -20,6 +20,7 @@ The [Classroom series](reviews/Classroom-167.md) brought the issue to 167 pages.
 The [ECC feature](reviews/ECC-185.md) opens the 185-page edition’s four-story Project Spotlight.
 [ECOS Studio and Factory](reviews/Studio-Factory-197.md) follow ECC in the 197-page proof.
 The [IP Library tour](reviews/Factory-IP-201.md) extends Factory in the 201-page edition.
+The [ECOS opening pair](reviews/ECOS-Official-203.md) brings the issue to 203 pages.
 Check the actual Actions run for a revision.
 
 ## 1. Repository conventions
@@ -71,7 +72,7 @@ python scripts/build.py 000 --draft
 Draft mode reports a mismatch with `expected_pages` without failing solely on
 that mismatch. It must not suppress missing inputs, font errors, or compilation
 failures. The default command and final acceptance require the declared
-201-page budget. Do not change `expected_pages` simply to pass an incomplete
+203-page budget. Do not change `expected_pages` simply to pass an incomplete
 prototype build.
 
 The build performs the following checks and exports.
@@ -88,8 +89,8 @@ The build performs the following checks and exports.
 pypdf counts physical PDF pages. Pillow assembles the overview and even–odd
 spreads from the new 120 PPI PNGs. Staging keeps stale pages out of the count.
 Single-page PNGs use the digit count of the actual page total. This edition
-runs from `page-001.png` to `page-201.png`. Facing pairs use a minimum of
-two digits, from `02-03.png` to `200-201.png`. Folios retain their natural
+runs from `page-001.png` to `page-203.png`. Facing pairs use a minimum of
+two digits, from `02-03.png` to `202-203.png`. Folios retain their natural
 two-digit minimum. The script compares PDF and PNG input hashes and rejects
 private inputs in a default build. A manifest records the hash of every
 managed output. Readers must check these hashes and the exit status.
@@ -165,7 +166,7 @@ The optional `--out-dir` selects the verified build. Under `review/` the tool
 writes `building-a-city-in-miniature.pdf`, `astar-map-and-lesson.pdf` and
 `classroom-complete.pdf` with local destinations. It also writes `blit-000-facing.pdf`
 and a verification record. Open the latter PDF in single-page mode.
-Its 102 sheets preserve all 201 original page streams, links, bookmarks and notices.
+Its 103 sheets preserve all 203 original page streams, links, bookmarks and notices.
 The covers and the route map appear individually. The default PDF and PNG
 previews use consecutive physical numbering, so ordinary two-up viewers
 pair the map with the first lesson page. Use the facing reader for layout review.
@@ -213,11 +214,20 @@ optional files stay outside the CI review package.
 
 ### Project Spotlight
 
-[ECOS Chip Compiler](../issues/000/articles/ecc.typ) on 42–53,
-[ECOS Studio](../issues/000/articles/studio.typ) on 54–59,
-[ECOS Factory](../issues/000/articles/factory.typ) on 60–69,
-the [ICsprout article](../issues/000/articles/ics55.typ) on pages 70–71,
-R1 on pages 72–107 and [One Student One Chip](../issues/000/articles/osoc.typ) on pages 108–113 share the `projects` contents group. Keep each entry
+The [ECOS poster and interactive map](../issues/000/articles/ecos-projects.typ)
+occupy 42–43. The first official story carries the two-page `project_guide`
+record. Its own budget excludes these pages. Keep the guide distinct from
+the eight department openings and the standalone A* map on 122.
+The group link on page 2 and Next on 41 open the poster. Test all six map
+links and all six return links in the full proof and the 74-page reader.
+Retain the printed folios in individual articles and omit destinations
+outside the extracted range.
+
+[ECOS Chip Compiler](../issues/000/articles/ecc.typ) on 44–55,
+[ECOS Studio](../issues/000/articles/studio.typ) on 56–61,
+[ECOS Factory](../issues/000/articles/factory.typ) on 62–71,
+the [ICsprout article](../issues/000/articles/ics55.typ) on pages 72–73,
+R1 on pages 74–109 and [One Student One Chip](../issues/000/articles/osoc.typ) on pages 110–115 share the `projects` contents group. Keep each entry
 clickable and anchor all six chapter offsets at the start of R1.
 Both ICsprout JPEGs come from the [approved batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4).
 Keep the complete files in the first-party cache. Their visible credits
@@ -264,7 +274,7 @@ and the link from Studio to Factory before the handoff to ICsprout.
 
 Run `python scripts/osoc_review.py --json` after both the Classroom and Project Spotlight exports.
 Use the same `--out-dir` for every step. The tool checks the six OSOC images against
-the pinned files and checks destinations in the six-page and 72-page readers.
+the pinned files and checks destinations in the six-page and 74-page readers.
 It writes `osoc-source-inventory.json`, `osoc-verification.json` and three 300 ppi
 spread previews to `review/`. Keep the earlier PDK and R1 credit checks intact.
 
@@ -319,8 +329,8 @@ Pass the same `--out-dir` as the build when reviewing a separate proof.
 The tool writes `review/in-brief.pdf` and `review/in-brief-verification.json`.
 The four-page PDF keeps the printed issue folios, news bookmark, chapter
 timestamps, credits and Apache notice. The two board references open the
-manufacturer guides in the excerpt. In the full issue they jump to 186 and
-187. These local extracts stay outside the CI review package.
+manufacturer guides in the excerpt. In the full issue they jump to 188 and
+189. These local extracts stay outside the CI review package.
 
 ### Annual guide photographs
 
@@ -368,7 +378,7 @@ The six Espressif board images use the existing GitHub download path.
 Their [documentation license](https://github.com/espressif/esp-dev-kits/blob/558e2c3691bb8740c2ad486629e4beeaf096efc5/README.md#open-source-licensing)
 covers the photographs and diagrams. Keep the originals in the ignored
 web cache and retain CC BY-SA 4.0 on crops. Keep the linked attribution
-beside each use, including both details on page 196. The two data paths
+beside each use, including both details on page 198. The two data paths
 and three gesture prompts are original Blit vector artwork.
 
 After a strict public build run `python scripts/profile_review.py --json`.
@@ -497,9 +507,9 @@ display an unversioned source. Keep these runs local.
 
 | Folder | Pages | Inspection |
 | --- | ---: | --- |
-| `baseline/` | 201 | Public control |
-| `replacement/` | 201 | Four replacement opening pages, a landscape diagram and two crossing crops |
-| `rehearsal/` | 203 | ECC begins on 44, Studio on 56, Factory on 62, ICsprout on 72, R1 on 74 and OSOC on 110. The masthead on 201 points to the waveform on 150 |
+| `baseline/` | 203 | Public control |
+| `replacement/` | 203 | Four replacement opening pages, a landscape diagram and two crossing crops |
+| `rehearsal/` | 205 | The ECOS guide moves to 44–45. ECC begins on 46, Studio on 58, Factory on 64, ICsprout on 74, R1 on 76 and OSOC on 112. The masthead on 203 points to the waveform on 152 |
 
 The [fixture](../tests/fixtures/reflow/edit.json) supplies an alternate
 heading, deck and credits. It replaces the first four pages in a disposable copy
@@ -589,11 +599,11 @@ and the same strict CLI as local review. No model or publishing token is
 needed. Keep actions pinned to reviewed full commit IDs.
 
 `python scripts/package_proof.py 000 --json` first verifies the selected public
-proof, then copies only the 304 required files to a fresh directory. The
+proof, then copies only the 307 required files to a fresh directory. The
 exported report omits local paths, command arguments and raw logs. The
 runner records the head, base and tested revision separately. Private
 proofs, comparison files and review scratch space never belong in an
-upload path. Retention is 14 days. Expect one PDF, 201 pages, 100 physical pairs, one overview and one sanitized manifest.
+upload path. Retention is 14 days. Expect one PDF, 203 pages, 101 physical pairs, one overview and one sanitized manifest.
 
 The main ruleset requires a current PR, resolved conversations and the
 `blit/verify` check from GitHub Actions. Recheck the live rules, bypass

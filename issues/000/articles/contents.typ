@@ -12,18 +12,31 @@
 #let project-group(entries) = {
   rule(color:rgb("#807e82"),weight:.48pt)
   v(1.2mm)
-  label(entries.first().section,color:tints.spotlight,size:10pt)
-  v(1.4mm)
+  grid(columns:(auto,1fr,auto,auto),gutter:2mm,align:horizon,
+    label(entries.first().section,color:tints.spotlight,size:10pt),
+    line(length:100%,stroke:.45pt + rgb("#c9c6c3")),
+    link(find-art("team-mark").source_url,ecos-mark(5.2mm)),
+    open-guide(box[
+      #label(guide.title,color:rgb("#a43c09"),size:10.3pt)
+      #h(.7mm)#label([#"/"  #guide-start],color:black,size:10.3pt)
+    ]))
+  v(1.25mm)
   set par(spacing:0pt)
   let colors = (factory:(rgb("#101536"),rgb("#ffdf48")),studio:(rgb("#114bd7"),white),ecc:(rgb("#252628"),rgb("#ff924e")),ics55:(rgb("#ffe6e1"),rgb("#b8222a")),retrosoc:(acid,tints.spotlight),osoc:(rgb("#dceaff"),rgb("#1354b6")))
   let hints = (factory:item("factory").deck,studio:item("studio").deck,ecc:[From RTL to GDS],ics55:[Inside a process kit],retrosoc:[Six designs, two profiles],osoc:[Students build their own CPUs])
-  for (i,project) in entries.enumerate() {
-    let (paper, tone) = colors.at(project.id)
+  let others = entries.filter(p => p.project_group == "external")
+  for (i,project) in (official + others).enumerate() {
+    if i == official.len() {
+      v(1.5mm)
+      label([External projects],color:tints.spotlight,size:10pt)
+      v(1.25mm)
+    }
+    let (paper, tone) = colors.at(project.id,default:(ink,white))
     if i > 0 {v(.69mm)}
     jump(project,grid(columns:(15mm,1fr,auto),gutter:2.5mm,align:horizon,
       block(width:15mm,inset:(y:.91mm),fill:paper,align(center,display(16pt,page-number(project.page),color:tone))),
       display(14pt,project.title,color:black),
-      text(size:9.1pt,fill:rgb("#49434d"),hints.at(project.id))))
+      text(size:9.1pt,fill:rgb("#49434d"),hints.at(project.id,default:project.deck))))
   }
   v(1mm)
 }

@@ -42,7 +42,7 @@
   page-body(story.section,if n==0 {"By "+editorial} else {"ECOS Studio   /   "+name},tint:cobalt)[
     #set text(size:10pt,fill:navy)
     #set par(leading:5.1pt,spacing:5pt)
-    #if n==0 {bookmark(story)}
+    #if n==0 {bookmark(story); map-return(cobalt)}
     #block(width:frame,height:215mm,above:0pt,below:0pt)[
       #rule-at(0,0,136,colour:navy,weight:.9pt)
       #body

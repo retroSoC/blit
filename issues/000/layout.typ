@@ -39,6 +39,26 @@
   let origin = if proof {asset.at("reference_url", default:none)} else {asset.source_url}
   if origin == none {body} else {link(origin,body)}
 }
+// The original mark is self-contained. A browser isolates its bottom circle
+// from the page. A PDF Overlay blend would instead darken it on graphite.
+// Keep the pinned file and every paint and path. Composite normally here.
+#let ecos-mark(width) = {
+  let f = find-art("team-mark")
+  let raw = read("/" + f.path)
+  let css = "mix-blend-mode:overlay;"
+  assert(raw.matches(css).len() == 1 and raw.contains("fill:#ff710d"))
+  image(bytes(raw.replace(css,"")),width:width,alt:f.title)
+}
+
+// The two guide pages belong to the ECOS collection, outside the six story budgets.
+#let official = stories.filter(x => x.at("project_group",default:none) == "ecos")
+#let gateway = official.first()
+#let guide = gateway.project_guide
+#let guide-start = gateway.page - guide.pages
+#let open-guide(body, map:false) = link((page:guide-start + (if map {1} else {0}), x:0pt, y:0pt),body)
+#let map-return(tone) = place(top + right, dx:-24mm, dy:-11.65mm,
+  open-guide(map:true, box(inset:(x:1.45mm,y:1.0mm),stroke:.55pt + tone,
+    label([ECOS MAP  /  #(guide-start + 1)],color:tone,size:8.3pt))))
 #let picture(id, ..options) = {
   let art = find-art(id)
   image("/" + art.path, alt: art.title, ..options)

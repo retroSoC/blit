@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 201,
+  "expected_pages": 203,
   "publication_date": null,
   "authors": [
     {
@@ -265,7 +265,7 @@
       "author": "editors",
       "in_toc": true,
       "pages": 12,
-      "page": 42,
+      "page": 44,
       "chapters": [
         {
           "offset": 0,
@@ -282,7 +282,19 @@
         "Physical design"
       ],
       "stage": "draft",
-      "technical_review": null
+      "technical_review": null,
+      "project_group": "ecos",
+      "project_guide": {
+        "id": "ecos-projects",
+        "file": "articles/ecos-projects.typ",
+        "pages": 2,
+        "title": "ECOS Official Projects",
+        "map_title": "ECOS Open Silicon Ecosystem",
+        "art": [
+          "team-mark",
+          "factory-t1"
+        ]
+      }
     },
     {
       "id": "studio",
@@ -295,14 +307,15 @@
       "author": "editors",
       "in_toc": true,
       "pages": 6,
-      "page": 54,
+      "page": 56,
       "topics": [
         "Open silicon",
         "EDA",
         "Graphical design tools"
       ],
       "stage": "draft",
-      "technical_review": null
+      "technical_review": null,
+      "project_group": "ecos"
     },
     {
       "id": "factory",
@@ -315,7 +328,7 @@
       "author": "editors",
       "in_toc": true,
       "pages": 10,
-      "page": 60,
+      "page": 62,
       "topics": [
         "Open silicon",
         "Shared tapeouts",
@@ -324,7 +337,8 @@
         "Memory compilers"
       ],
       "stage": "draft",
-      "technical_review": null
+      "technical_review": null,
+      "project_group": "ecos"
     },
     {
       "id": "ics55",
@@ -337,14 +351,15 @@
       "author": "yuyang-miao",
       "in_toc": true,
       "pages": 2,
-      "page": 70,
+      "page": 72,
       "topics": [
         "Open silicon",
         "PDK",
         "Design libraries"
       ],
       "stage": "draft",
-      "technical_review": null
+      "technical_review": null,
+      "project_group": "ecos"
     },
     {
       "id": "retrosoc",
@@ -362,7 +377,7 @@
         "Linux",
         "Packaging"
       ],
-      "page": 72,
+      "page": 74,
       "stage": "draft",
       "technical_review": null,
       "chapters": [
@@ -397,7 +412,8 @@
           "label": "Start"
         }
       ],
-      "toc_group": "projects"
+      "toc_group": "projects",
+      "project_group": "ecos"
     },
     {
       "id": "osoc",
@@ -410,19 +426,20 @@
       "author": "editors",
       "in_toc": true,
       "pages": 6,
-      "page": 108,
+      "page": 110,
       "topics": [
         "Processor education",
         "Open silicon",
         "RISC-V"
       ],
       "stage": "draft",
-      "technical_review": null
+      "technical_review": null,
+      "project_group": "ecos"
     },
     {
       "id": "physical-design",
       "file": "articles/physical-design.typ",
-      "page": 116,
+      "page": 118,
       "pages": 4,
       "title": "Building a City in Miniature",
       "section": "Classroom",
@@ -452,7 +469,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 121,
+      "page": 123,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -485,7 +502,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 129,
+      "page": 131,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -518,7 +535,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 137,
+      "page": 139,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -547,7 +564,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 145,
+      "page": 147,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -581,7 +598,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 153,
+      "page": 155,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -607,7 +624,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 163,
+      "page": 165,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -649,7 +666,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 169,
+      "page": 171,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -659,7 +676,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 171,
+      "page": 173,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -677,7 +694,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 175,
+      "page": 177,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -695,7 +712,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 179,
+      "page": 181,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -1047,7 +1064,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 183
+      "page": 185
     },
     {
       "id": "selector",
@@ -1065,7 +1082,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 197
+      "page": 199
     },
     {
       "id": "credits",
@@ -1078,7 +1095,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 199,
+      "page": 201,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -1087,7 +1104,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 201,
+      "page": 203,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",

@@ -88,9 +88,11 @@ def review(args):
     require(previous["pdf_sha256"] == info["pdf_sha256"]
             and previous["outputs"][face.name] == digest(face), "Refresh the facing reader")
     links = {str(i): dict(internal=jumps(source, p), external=urls(p)) for i, p in enumerate(source.pages, 1)}
-    require(len(marks) == 54 and len(pairs) == 102 and (120,) in pairs, "Check the standalone A* plate")
+    plate = articles["classroom"]["page"] - 1
+    require((plate,) in pairs and len(pairs) == (info["pages"] + 3) // 2, "Check the standalone A* plate")
     require(not any("IP Library" in name for name in marks), "Keep IP Library within Factory")
-    for leaf, target in [(59, 60), (60, 59), (61, 62), (64, 65), (65, 66), (69, 70)]:
+    for leaf, target in [(first-1, first), (first, first-1), (first+1, first+2),
+                         (first+4, first+5), (first+5, first+6), (last, last+1)]:
         require(target in links[str(leaf)]["internal"], f"Check handoff at {leaf}")
     readers, previews = [], {}
     with TemporaryDirectory(dir=out) as temp:
