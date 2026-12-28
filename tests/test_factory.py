@@ -24,12 +24,12 @@ class FactoryEdition(unittest.TestCase):
     def test_reader(self):
         check_plan(self.issue)
         self.assertEqual([r['page'] for r in self.rows.values() if r.get('toc_group') == 'projects'],
-                         [44, 56, 62, 72, 74, 110, 116, 124, 132, 140, 148, 156])
+                         [44, 56, 62, 72, 74, 110, 116, 124, 132, 140, 148, 156, 164, 172, 180, 188, 196, 204, 212, 220])
         self.assertEqual(dict(expected_marks(self.issue))['Project Spotlight / ECOS Factory'], 62)
-        self.assertEqual(len(list(expected_marks(self.issue))), 62)
+        self.assertEqual(len(list(expected_marks(self.issue))), 70)
         self.assertEqual(planned_links(self.issue).count(self.first), 1)
-        self.assertEqual(len(sheets(self.issue)), 127)
-        self.assertIn((170,), sheets(self.issue))
+        self.assertEqual(len(sheets(self.issue)), 159)
+        self.assertIn((234,), sheets(self.issue))
         self.assertEqual(self.issue['status'], 'prototype')
         self.assertFalse(self.issue['publication_date'])
 
@@ -88,7 +88,7 @@ class FactoryEdition(unittest.TestCase):
         self.assertEqual([a["words"] * a["bits"] for a in self.board["memory"]], [32768, 32768])
 
     def test_every_citation_and_exit(self):
-        pages = [dict(links=[], text='Blit ECOS Team') for _ in range(251)]
+        pages = [dict(links=[], text='Blit ECOS Team') for _ in range(315)]
         pages[1]['links'].append(dict(page=62))
         pages[61]['links'] = [dict(page=n) for n in (61, 63, 64, 68, 70)]
         pages[61]['text'] += ' By Blit Editorial Team'

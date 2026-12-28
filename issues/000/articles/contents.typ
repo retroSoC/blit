@@ -109,15 +109,18 @@
     line(length:100%,stroke:.45pt+rgb("#c9c6c3")),
     label([External Projects],color:accent,size:10.3pt))
   #v(1.5mm)
-  #for (i,stop) in tour.enumerate() {
-    if i>0 {v(.85mm)}
-    let tone=rgb(stop.tour_accent)
-    jump(stop,grid(columns:(15mm,1fr,auto),gutter:2.5mm,align:horizon,
-      block(width:15mm,inset:(y:.85mm),fill:tone,align(center,display(15pt,page-number(stop.page),color:white))),
-      display(14pt,stop.title,color:black),
-      text(size:9.5pt,weight:550,fill:rgb("#46404b"),if stop.id=="lowrisc" {[Cambridge, UK]}else{stop.city})))
-  }
-  #v(1.7mm)
+  #let stations(group) = block(width:100%,above:0pt,below:0pt)[
+    #for (i, stop) in group.enumerate() {
+      if i>0 {v(.48mm)}
+      let tone=rgb(stop.tour_accent)
+      jump(stop,grid(columns:(13mm,1fr,auto),gutter:2mm,align:horizon,
+        block(width:13mm,inset:(y:.57mm),fill:tone,align(center,display(15pt,page-number(stop.page),color:white))),
+        display(14pt,stop.at("short",default:stop.title),color:black),
+        text(size:9.5pt,weight:550,fill:rgb("#46404b"),if stop.id=="lowrisc" {[Cambridge, UK]}else{stop.city})))
+    }
+  ]
+  #grid(columns:(1fr,1fr),gutter:4mm,stations(tour.slice(0,7)),stations(tour.slice(7)))
+  #v(1.45mm)
   #let tail = stories.slice(split)
   #let school = tail.filter(s => s.at("toc_group",default:none) == "classroom")
   #for entry in tail {

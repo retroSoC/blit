@@ -1,0 +1,336 @@
+{
+  "station": "chipyard",
+  "pages": [
+    {
+      "type": "panorama",
+      "category": "Architecture / Berkeley",
+      "title": "WHAT CAME BACK IN THE BOX?",
+      "intro": "When a chip arrives from a factory, the students who designed it may have graduated. At Berkeley a new class can inherit their most interesting question.",
+      "images": [
+        {
+          "key": "b4-7",
+          "caption": "The Berkeley Wireless Research Center’s view of tapeout work.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Two semesters meet",
+          "text": "One group hands over files. Another receives parts. The Fall 2026 bring-up course at Berkeley asks students to test integrated circuits designed in earlier classes. Near the top of the schedule, before a long list of measurements, sits a session on the spring chips and Chipyard."
+        },
+        {
+          "sub": "The design behind the part",
+          "text": "Chipyard gives a class a way to describe a whole system, including the pieces a student has no reason to reinvent. The challenge for the next group is to recover which of the many possible systems the designers actually made."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Design",
+          "label": "Decide what to build"
+        },
+        {
+          "value": "Generate",
+          "label": "Produce an implementation"
+        },
+        {
+          "value": "Bring up",
+          "label": "Find out what works"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Bring-up class",
+          "url": "https://ucb-ee290c.github.io/semesters/fa26/"
+        },
+        {
+          "name": "BWRC",
+          "url": "https://bwrc.berkeley.edu/"
+        },
+        {
+          "name": "Components",
+          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "Origins / A generator",
+      "title": "WHY SAVE THE RECIPE?",
+      "intro": "A processor drawing records one decision. A generator keeps the decisions that would let another engineer build a different version.",
+      "images": [
+        {
+          "key": "b10-8",
+          "caption": "Berkeley professor Krste Asanović.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ber-7",
+          "caption": "A processor view from the Berkeley tutorial.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A changing question",
+          "text": "Krste Asanović and colleagues at Berkeley wanted to explore different computer architectures. The 2016 Rocket Chip report describes a way to combine generators written in Chisel. A researcher could change a component and regenerate a system instead of maintaining a separate copy of every wire."
+        },
+        {
+          "sub": "The cost of choice",
+          "text": "A parameter looks harmless on a screen. Add a second processor and several questions return at once. How will both processors see the same memory? Who handles a request when both ask together? The surrounding system has to change along with the core."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Rocket Chip report",
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-17.html"
+        },
+        {
+          "name": "Faculty",
+          "url": "https://www2.eecs.berkeley.edu/Faculty/Homepages/asanovic.html"
+        },
+        {
+          "name": "Tutorial",
+          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Chipyard / Parts of a system",
+      "title": "ROOM FOR AN EXPERIMENT",
+      "intro": "Suppose your idea fits in one small block. How much of a computer do you have to build before you can try it?",
+      "images": [
+        {
+          "key": "ber-5",
+          "caption": "A system view from the 2022 Chipyard tutorial.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A place to plug in",
+          "text": "Chipyard brings processor cores, memory systems, interconnect and peripherals into a common environment. A new accelerator needs a source of work, a path to its data and a way to announce completion. Each of those jobs crosses the boundary of the block."
+        },
+        {
+          "sub": "The rest of the machine",
+          "text": "A program must know how to reach the new device. A simulator needs a model of the world around the chip. A configuration ties these choices together. Keep that configuration beside a result and a second researcher has a chance of building the same machine."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Components",
+          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/"
+        },
+        {
+          "name": "System view",
+          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf"
+        },
+        {
+          "name": "Documentation",
+          "url": "https://chipyard.readthedocs.io/en/latest/"
+        }
+      ]
+    },
+    {
+      "type": "focus",
+      "category": "Under the hood / Core choice",
+      "title": "HOW MUCH CAN WAIT?",
+      "intro": "Two computers can run the same instructions and differ in what they do when a load takes a long time. The choice starts inside the core.",
+      "images": [
+        {
+          "key": "ber-6",
+          "caption": "The stages in a Rocket pipeline, from the Berkeley tutorial.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A queue forms",
+          "text": "Picture a load followed by an addition that needs its result. The sum must wait. Farther along is another addition whose inputs are ready. Can that one go ahead? Rocket and the Berkeley Out-of-Order Machine give a researcher two different places to investigate that question."
+        },
+        {
+          "sub": "Keeping the books",
+          "text": "Doing useful work early brings a bookkeeping cost. A machine may discover that it followed the wrong branch. It must know which results it can safely keep. Comparing the two designs means tracking that extra hardware as well as counting the cycles a program saved."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Rocket",
+          "label": "In-order execution"
+        },
+        {
+          "value": "BOOM",
+          "label": "Out-of-order execution"
+        },
+        {
+          "value": "Chisel",
+          "label": "Hardware construction"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Core catalogue",
+          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/"
+        },
+        {
+          "name": "Architecture",
+          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Tools / FireSim",
+      "title": "A MACHINE BEFORE SILICON",
+      "intro": "A short test might finish quickly in a software simulator. Waiting for a complete operating system to start can change the scale of an experiment.",
+      "images": [
+        {
+          "key": "b5-0",
+          "caption": "FireSim’s illustration of a hardware simulation environment.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Borrow some hardware",
+          "text": "FireSim uses configurable hardware to simulate a target system. To understand the picture, separate the computer being studied from the machinery doing the simulation. One has the architecture under investigation. The other provides the resources needed to run the experiment."
+        },
+        {
+          "sub": "Two clocks to watch",
+          "text": "Measure how many target cycles the workload consumes. Then measure how long a person waited for the answer. A faster simulator can shorten the second interval while leaving the first untouched. That distinction matters when a lab wants to explore many configurations."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "FireSim",
+          "url": "https://fires.im/"
+        },
+        {
+          "name": "Project notes",
+          "url": "https://fires.im/blog/"
+        },
+        {
+          "name": "Simulation",
+          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/"
+        }
+      ]
+    },
+    {
+      "type": "dates",
+      "category": "Education / Spring 2021",
+      "title": "THE SEMESTER DEADLINE",
+      "intro": "A single academic term put a hard limit on the number of times a class could change its mind. The final handoff had to work for a factory.",
+      "images": [
+        {
+          "key": "c1-3",
+          "caption": "The layout published by Berkeley Engineering.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ber-20",
+          "caption": "A spring 2022 design from the ISCA tutorial.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "2016",
+          "text": "The Rocket Chip technical report sets out an approach to constructing systems from reusable generators. It gives later classes something substantial to start from."
+        },
+        {
+          "sub": "Spring 2021",
+          "text": "Berkeley puts students with no previous chip design experience on a semester schedule. Professors and graduate instructors divide a large undertaking into tasks that can meet again."
+        },
+        {
+          "sub": "June 2021",
+          "text": "The university reports tapeout. Engineers have delivered the final manufacturing description. A finished layout alone cannot tell the class whether the part will run."
+        },
+        {
+          "sub": "2022",
+          "text": "Another class tackles two chips, including a heterogeneous RISC-V system. The ISCA slides give both years the same time budget, sixteen weeks to tapeout."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Class report",
+          "url": "https://engineering.berkeley.edu/news/2021/06/berkeley-engineering-students-design-novel-chip-in-semester-long-course/"
+        },
+        {
+          "name": "ISCA slides",
+          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf"
+        },
+        {
+          "name": "Origins",
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-17.html"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "Return trip / Laboratory",
+      "title": "THE TEST THAT FAILED",
+      "intro": "A record from Berkeley’s wireless lab lists a function that did not work. That single qualification makes the report particularly useful to the next designer.",
+      "images": [
+        {
+          "key": "b4-2",
+          "caption": "Faculty at the Berkeley Wireless Research Center.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "b4-3",
+          "caption": "A BWRC retreat gathering.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A radio on the same die",
+          "text": "In spring 2023, twenty students worked on SCµM-V. Their design combined a 32-bit Rocket processor generated with Chipyard with a radio and other circuits. The researchers wanted to dispense with an external crystal. Their progress report explicitly identified a problem with the 2.4 GHz transceiver."
+        },
+        {
+          "sub": "Where to begin",
+          "text": "A student reading the record can separate several questions. Was a processor generated? Was the radio designed for a particular standard? Did it work on silicon? The answers belong to different parts of the same project. Keep each one with its evidence."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Wireless report",
+          "url": "https://bwrc.berkeley.edu/node/210"
+        },
+        {
+          "name": "Research centre",
+          "url": "https://bwrc.berkeley.edu/"
+        },
+        {
+          "name": "Class schedule",
+          "url": "https://ucb-ee290c.github.io/semesters/fa26/"
+        }
+      ]
+    }
+  ]
+}

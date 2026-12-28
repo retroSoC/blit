@@ -231,6 +231,293 @@ TOUR_FILES = {
         "https://wafer.space/assets/images/news/chip-on-board-progress/cob-bonded-top-view.jpg",
     "wsort-08.jpg":
         "https://wafer.space/assets/images/news/sorting-bare-dies/wafer-progress-2.jpg",
+    # Images from the eight additional profiles.
+    "a7-5.jpg":
+        "https://auc-connect.aucegypt.edu/upload/auc/2026/image_upload_300273004_231014_5253_copy_1jpg_65d3589d-6451-4f88-bee6-7b7fedf769c2_102110652.jpeg",
+    "b10-8.jpg":
+        "https://www2.eecs.berkeley.edu/Faculty/Photos/Fullsize/asanovic.jpg",
+    "b4-2.jpg":
+        "https://bwrc.berkeley.edu/sites/default/files/styles/openberkeley_widgets_spotlight_full/public/general/img_0229.jpg?itok=fWkJZXul&c=429a6638bd8e2fb66814a6856b5bda38",
+    "b4-3.png":
+        "https://bwrc.berkeley.edu/sites/default/files/styles/openberkeley_widgets_spotlight_full/public/general/screenshot_2026-09-22_at_9.09.01_pm.png?itok=pXeUnRde",
+    "b4-7.jpg":
+        "https://bwrc.berkeley.edu/sites/default/files/styles/openberkeley_widgets_spotlight_full/public/general/wireless-25yr-anniversary-dschmitz-240223-7270.jpg?itok=5kWMhJvg",
+    "b5-0.png":
+        "https://fires.im/assets/images/firesim_env.png",
+    "beijing.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Views_of_Beijing_from_Jingshan_Park.jpg/3840px-Views_of_Beijing_from_Jingshan_Park.jpg",
+    "ber-20.jpg":
+        "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+    "ber-5.png":
+        "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+    "ber-6.png":
+        "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+    "ber-7.png":
+        "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+    "berkeley.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/d/d2/View_of_the_Berkeley_and_San_Francisco_Bay_from_Sather_Tower_(The_Campanile)_in_UC_Berkeley.jpg",
+    "c1-3.png":
+        "https://engineering.berkeley.edu/wp-content/uploads/2021/06/Layout.png",
+    "ca1-0.png":
+        "https://www.aucegypt.edu/sites/default/files/2021-10/mshalan.png",
+    "cairo.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cairo_tower_view.jpg/3840px-Cairo_tower_view.jpg",
+    "ch1-1.jpg":
+        "https://ac3e.usm.cl/sites/default/files/styles/ac3e_hero/public/2026-12/Foto%2023-11-26%2C%204%2013%2000%20pm.jpg?itok=4DrBUeZK",
+    "ch10-1.webp":
+        "https://ac3e.usm.cl/sites/default/files/styles/ac3e_portrait/public/2026-11/jorge-marin.png.webp?itok=CrbSs9UO",
+    "ch11-1.webp":
+        "https://ac3e.usm.cl/sites/default/files/styles/ac3e_portrait/public/2026-11/christian-rojas.png.webp?itok=RyExtOiv",
+    "ch5-0.jpg":
+        "https://riscv.org/wp-content/uploads/2024/10/DSC_0099-2-scaled-1.jpg",
+    "ch6-1.jpg":
+        "https://ac3e.usm.cl/sites/default/files/styles/ac3e_hero/public/wp/2026/07/WhatsApp-Image-2026-07-28-at-13.59.39.jpeg?itok=pGPTlwma",
+    "ch7-1.jpg":
+        "https://ac3e.usm.cl/sites/default/files/styles/ac3e_hero/public/wp/2024/07/Foto-12-12-23-14-56-01-scaled.jpg?itok=ZT1Zq6-H",
+    "ch9-1.png":
+        "https://ac3e.usm.cl/sites/default/files/styles/ac3e_hero/public/wp/2022/01/seminario_herramientas.png?itok=chLpgTgC",
+    "chennai.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Chennai-Skyline-from-Mount.jpg/3840px-Chennai-Skyline-from-Mount.jpg",
+    "css-5.jpg":
+        "https://eie.pucv.cl/wp-content/uploads/2026/04/IMG_5715-1-scaled.jpg",
+    "f26-1.jpg":
+        "https://fossi-foundation.org/orconf/2026/orconf_2026_group_photo.jpg?w=640&nf_resize=fit",
+    "fp-2.jpg":
+        "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+    "fp-4.jpg":
+        "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+    "fp-5.jpg":
+        "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+    "fp-7.jpg":
+        "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+    "fr4-1.jpg":
+        "https://fossi-foundation.org/blog/2017-09-14-orconf_2017_roundup/orconf-2017-group-photo.jpg",
+    "frankfurt-oder.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/5/59/01_Luftbild_Frankfurt_oder_Slubice_09072011.jpg",
+    "ft2-10.jpg":
+        "https://fossi-foundation.org/about-us/people/MohamedGaber.jpg",
+    "ft2-3.jpg":
+        "https://fossi-foundation.org/about-us/people/JuliusBaxter.jpg",
+    "ft2-7.jpg":
+        "https://fossi-foundation.org/about-us/people/OlofKindgren.jpg",
+    "i5-10.jpg":
+        "https://www.ihp-microelectronics.com/fileadmin/_processed_/a/1/csm_2025-07-07_FSiC_Networking_122a3fa49b.jpg",
+    "i5-8.jpg":
+        "https://www.ihp-microelectronics.com/fileadmin/_processed_/a/6/csm_2025-07-07_FSiC_Vortrag_0b3fd37351.jpg",
+    "i7-6.jpg":
+        "https://www.ihp-microelectronics.com/fileadmin/images/header/Ihpfront-history-1920.jpg",
+    "ihpa-10.png":
+        "https://www.ihp-microelectronics.com/fileadmin/images/news/2026/fig1_chiplet_studio_3d2d__1_.png",
+    "ihpa-8.jpg":
+        "https://www.ihp-microelectronics.com/fileadmin/_processed_/8/8/csm_ADK_Research_Group_-_IHP_7760333ace.jpg",
+    "ihpd-6.jpg":
+        "https://www.ihp-microelectronics.com/fileadmin/_processed_/d/c/csm_Chip10_42a6aeabea.jpg",
+    "ihpd-8.png":
+        "https://www.ihp-microelectronics.com/fileadmin/images/SG13G2.png",
+    "ihpp-7.jpg":
+        "https://www.ihp-microelectronics.com/fileadmin/images/about-us/DJI_0789.JPG",
+    "ipht-6.jpg":
+        "https://www.ihp-microelectronics.com/fileadmin/user_upload/180315_IHP_Ffo27.jpg",
+    "mod1-4.png":
+        "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/floorplan.png",
+    "mod2-2.png":
+        "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/Placement_Density_heat_map.png",
+    "mod2-6.png":
+        "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/Global_Placement_state.png",
+    "mod3-4.png":
+        "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/Solution2_Layer_Jumping.png",
+    "mod4-8.webp":
+        "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/LVS.webp",
+    "mod5-0.png":
+        "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/user_project_wrapper.png",
+    "mod5-6.webp":
+        "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/user_project_layout.webp",
+    "mod6-2.png":
+        "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/floorplan_3x4.svg",
+    "o1-8.webp":
+        "https://today.ucsd.edu/news_uploads/_webp/2021728-Kahng_Andrew_705x_.jpg_webp_91872ddeba7f56b5526a1f82f75cff9b.webp",
+    "oc-5.webp":
+        "https://openroad.readthedocs.io/en/latest/_images/ibex_floorplan.webp",
+    "oc-6.webp":
+        "https://openroad.readthedocs.io/en/latest/_images/ariane133_mpl2.webp",
+    "oc-7.webp":
+        "https://openroad.readthedocs.io/en/latest/_images/pl_congestion.webp",
+    "opg2-2.jpg":
+        "https://openroad.org/_astro/chiffre_chip.DF8fJjWf.jpg",
+    "opg2-5.jpg":
+        "https://openroad.org/_astro/hati_chip.CrheBk_8.jpg",
+    "orh-2.jpg":
+        "https://openroad.org/_astro/eth-chips.kRmf-e5j.jpg",
+    "ort-3.webp":
+        "https://openroad-flow-scripts.readthedocs.io/en/latest/_images/ibex_clock_tree.webp",
+    "ort-4.webp":
+        "https://openroad-flow-scripts.readthedocs.io/en/latest/_images/placement_heatmap.webp",
+    "ort-9.png":
+        "https://openroad-flow-scripts.readthedocs.io/en/latest/_images/ruler_tool.png",
+    "osd-8.webp":
+        "https://today.ucsd.edu/news_uploads/_webp/Andrew-Kahng-OpenROAD-design_.jpg_webp_91872ddeba7f56b5526a1f82f75cff9b.webp",
+    "rac3-4.webp":
+        "https://wafer.space/ws-run1/renders/GD03_full.webp",
+    "sa-2.png":
+        "https://shakti.org.in/img/moushik1.png",
+    "sa-3.jpg":
+        "https://shakti.org.in/img/processors/risecreek.jpg",
+    "sa-4.jpg":
+        "https://shakti.org.in/img/processors/rimo.jpg",
+    "san-diego-leonardi.jpg":
+        "https://images.pexels.com/photos/18353678/pexels-photo-18353678.jpeg",
+    "sg-1.jpg":
+        "https://shakti.org.in/img/team/IMG_0233-min.jpg",
+    "sg-11.jpg":
+        "https://shakti.org.in/img/team/team4.jpeg",
+    "sg-13.jpg":
+        "https://shakti.org.in/img/team/team_twitter2.jpeg",
+    "sg-5.jpg":
+        "https://shakti.org.in/img/team/team7.jpeg",
+    "sg-9.jpg":
+        "https://shakti.org.in/img/team/team5.jpeg",
+    "shm-2.jpg":
+        "https://www.iitm.ac.in/sites/default/files/styles/img_m4/public/pressrelease24_09_2020_16_51.jpg?itok=CJ52rCZi",
+    "si1-2.jpg":
+        "https://www.iitm.ac.in/sites/default/files/styles/img_m4/public/happenings/press_release/pressrelease11_02_2025_15_18.jpg?itok=EXY_3r83",
+    "sydney.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Aerial_views_of_Sydney_CBD%2C_2023%2C_01.jpg/3840px-Aerial_views_of_Sydney_CBD%2C_2023%2C_01.jpg",
+    "valparaiso.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/a/a9/La_ciudad_de_Valpara%C3%ADso_desde_el_Cerro_Artiller%C3%ADa%2C_Chile_2019.jpg",
+    "x7-2.png":
+        "https://www.ict.ac.cn/xwgg/jssxw/202607/W020260706429942443308.png",
+    "xian-0.png":
+        "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/yqh-layout.png",
+    "xian-10.jpg":
+        "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/kmh2-spacemit-v100-server.jpg",
+    "xian-2.png":
+        "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/yqh-board.jpg",
+    "xian-3.png":
+        "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/yqh-boot.png",
+    "xian-4.png":
+        "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/nh2-layout.png",
+    "xian-6.png":
+        "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/nh3-inno-f3-module.png",
+    "xian-7.png":
+        "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/nh5-layout.png",
+    "xian-9.jpg":
+        "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/kmh2-spacemit-v100-chip.jpg",
+    "xs-41.jpg":
+        "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf",
+}
+TOUR_FIGURES = {
+    "ber-7.png": {
+        "method": "pdf",
+        "pins": [
+            "82ea013b1572462f6e06e002df6b6afe6a15c1f4c87ab93a820c696cab3df00f"
+        ],
+        "page": 7,
+        "object": "/Im8"
+    },
+    "ber-5.png": {
+        "method": "pdf",
+        "pins": [
+            "82ea013b1572462f6e06e002df6b6afe6a15c1f4c87ab93a820c696cab3df00f"
+        ],
+        "page": 3,
+        "object": "/Im6"
+    },
+    "ber-6.png": {
+        "method": "pdf",
+        "pins": [
+            "82ea013b1572462f6e06e002df6b6afe6a15c1f4c87ab93a820c696cab3df00f"
+        ],
+        "page": 7,
+        "object": "/Im7"
+    },
+    "ber-20.jpg": {
+        "method": "pdf",
+        "pins": [
+            "82ea013b1572462f6e06e002df6b6afe6a15c1f4c87ab93a820c696cab3df00f"
+        ],
+        "page": 37,
+        "object": "/Im23"
+    },
+    "fp-2.jpg": {
+        "method": "pdf",
+        "pins": [
+            "33dd64971a37b3d7474fec3b3dece77b02991265b8e9606ec8df55fcc624fbd4"
+        ],
+        "page": 3,
+        "object": "/Image7"
+    },
+    "fp-4.jpg": {
+        "method": "pdf",
+        "pins": [
+            "33dd64971a37b3d7474fec3b3dece77b02991265b8e9606ec8df55fcc624fbd4"
+        ],
+        "page": 16,
+        "object": "/Image12"
+    },
+    "fp-5.jpg": {
+        "method": "pdf",
+        "pins": [
+            "33dd64971a37b3d7474fec3b3dece77b02991265b8e9606ec8df55fcc624fbd4"
+        ],
+        "page": 16,
+        "object": "/Image13"
+    },
+    "fp-7.jpg": {
+        "method": "pdf",
+        "pins": [
+            "33dd64971a37b3d7474fec3b3dece77b02991265b8e9606ec8df55fcc624fbd4"
+        ],
+        "page": 16,
+        "object": "/Image15"
+    },
+    "xian-2.png": {
+        "method": "orientation",
+        "pins": [
+            "8bcecfae20f027ee40af0888dc5c865560dcdbb4c40aea4f8ea81299c1ef5492"
+        ]
+    },
+    "xs-41.jpg": {
+        "method": "pdf",
+        "pins": [
+            "7d9ca5c18931ba12d315536fbc679dc8745225c9e7b6dd6c0d45835e73d6b93d"
+        ],
+        "page": 19,
+        "object": "/Image319"
+    },
+    "mod2-6.png": {
+        "method": "png",
+        "pins": [
+            "90aa7d56d69618212f86a4edace6a229b0b811ae72a5819b15a3377661237138",
+            "b5a0810ed95ff4c0e8b64e41e1b867b3c60aa45c94f2a47ccc3837d5b3aba654"
+        ]
+    },
+    "mod6-2.png": {
+        "method": "openframe",
+        "pins": [
+            "807b942d24db545c7805f8d83bc8d8714f40efff77aae4adb06f0495c8965a22"
+        ]
+    },
+    "mod1-4.png": {
+        "method": "png",
+        "pins": [
+            "10364e254b57a0f4f0fd5b55199f8878502ea1905298741e19f0d0b9bff38d5c",
+            "234f49cb6b83436c20bba31541c5297e6faf7fb339ae0d422c42a42099a4422a"
+        ]
+    },
+    "mod2-2.png": {
+        "method": "png",
+        "pins": [
+            "ee8ff2a72f1bbb8caee1d65fdac1bee04b2ef5282b48cb5cb14b698c151facce",
+            "766a24b55e55fc4ea951a104b7321aba2fe952ed9176781ed5124703c2ed43ae"
+        ]
+    },
+    "mod5-0.png": {
+        "method": "png",
+        "pins": [
+            "1639216ffb2aa376c0649b1bd3adf334138e79060430fbc3a08fbd62f8d02b5d",
+            "92e6ee46a45f701e6e5b55b24e7c2eaeaf2757fc9fcc15404822f201122706a4"
+        ]
+    }
 }
 TOUR_URLS = frozenset(TOUR_FILES.values()) | {ISHI_SLIDES, OPENHW_SLIDES}
 
@@ -329,7 +616,8 @@ def matches_pin(asset, size, sha):
 def check_tour_file(number, asset, path):
     """Check the precise tour site, local cache slot and approved reuse."""
     url = asset["download_url"]
-    licenses = {"CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
+    licenses = {"Pexels": "https://www.pexels.com/license/",
+                "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
                 "CC-BY-SA-4.0": "https://creativecommons.org/licenses/by-sa/4.0/"}
     if asset.get("license") in licenses:
         require(asset["license_url"] == licenses[asset["license"]] and asset.get("modifications"),
@@ -355,6 +643,7 @@ def check_tour_file(number, asset, path):
                 and 0 < alt["size_bytes"] <= WEB_LIMIT
                 and re.fullmatch("[0-9a-f]{64}", alt.get("sha256", ""))
                 and alt["sha256"] != asset["sha256"], "Invalid lowRISC JPEG pin")
+    require(asset.get("tour_figure") == TOUR_FIGURES.get(path.name), "Check the pinned figure recipe")
     if url == OPENHW_SLIDES:
         require(path.name == "rick12-277.png" and asset.get("extract") == OPENHW_FIGURE
                 and asset["source_url"] == url + "#page=12", "Check the OpenHW slide figure")
@@ -381,6 +670,9 @@ def check_download(number, asset):
             and len(path.parts) == 6 and path.parts[:3] == ("issues", number, "assets")
             and re.fullmatch(SLUG, path.parts[3])
             and asset["path"] == path.as_posix(), f"Invalid public download record: {name}")
+    if "tour_figure" in asset:
+        require(mode == "web" and path.parts[3:5] == ("tour", "web") and path.name in TOUR_FIGURES,
+                "Only named World Tour files have figure recipes")
     if "alternate_jpeg" in asset:
         require(mode == "web" and path.parts[3] == "tour", "Only approved tour photos allow a second pin")
     if mode == "web":

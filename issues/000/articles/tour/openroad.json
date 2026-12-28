@@ -1,0 +1,328 @@
+{
+  "station": "openroad",
+  "pages": [
+    {
+      "type": "notebook",
+      "category": "Software / San Diego",
+      "title": "A DAY TO DRAW A CHIP",
+      "intro": "At UC San Diego, Andrew Kahng and colleagues set themselves a deadline that sounded more like a dare. Could a tool take a digital circuit through layout in a day?",
+      "images": [
+        {
+          "key": "osd-8",
+          "caption": "Andrew Kahng at UC San Diego.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A deadline with teeth",
+          "text": "Suppose placement takes a morning. A congested corner sends the design back to placement after lunch. The next run finishes overnight. A team aiming for a day has to do more than hurry the placer. It has to give earlier stages a way to anticipate trouble."
+        },
+        {
+          "sub": "A common experiment",
+          "text": "In 2018 the OpenROAD collaboration took on that problem under DARPA’s IDEA programme. Researchers who had spent years improving separate algorithms now needed them to work together. Each stage would inherit the decisions of the one before it."
+        }
+      ],
+      "metrics": [],
+      "aside": "The 24-hour goal concerned the trip from a digital design to a layout. The foundry still needed its own time to turn those files into working parts.",
+      "refs": [
+        {
+          "name": "UC San Diego",
+          "url": "https://today.ucsd.edu/story/open-source-semiconductor-chip-design-tool-celebrates-success"
+        },
+        {
+          "name": "Project history",
+          "url": "https://openroad.org/about/history"
+        },
+        {
+          "name": "People",
+          "url": "https://today.ucsd.edu/story/uc-san-diego-is-strengthening-u.s-semiconductor-innovation-and-workforce-development"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "Origins / Collaboration",
+      "title": "THE HANDOFF PROBLEM",
+      "intro": "A fast algorithm can spend much of its day waiting for somebody to convert files. OpenROAD brought the stages closer together.",
+      "images": [
+        {
+          "key": "o1-8",
+          "caption": "Andrew B. Kahng, principal investigator.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "oc-5",
+          "caption": "An Ibex floorplan in the project guide.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Different laboratories",
+          "text": "A university research group can demonstrate a new method on a few circuits. Another group can improve a different step using its own software and assumptions. Put the two programs in sequence and even the meaning of a coordinate matters. Does it mark the origin of a block or its centre?"
+        },
+        {
+          "sub": "A common design record",
+          "text": "OpenROAD uses a shared design database, OpenDB. Tools can operate on the same representation of instances, pins and connections. That gives the next researcher a practical option. Change one step, run the rest again and see whether the improvement survives all the way to the end."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Origins",
+          "url": "https://openroad.org/about/history"
+        },
+        {
+          "name": "Tool guide",
+          "url": "https://openroad.readthedocs.io/en/latest/main/README.html"
+        },
+        {
+          "name": "Team",
+          "url": "https://today.ucsd.edu/story/open-source-semiconductor-chip-design-tool-celebrates-success"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Layout / Placement",
+      "title": "THE COST OF A SHORT WIRE",
+      "intro": "A few large rectangles determine how much room thousands of smaller objects will have. Empty space has a job to do.",
+      "images": [
+        {
+          "key": "oc-6",
+          "caption": "Macro placement in the OpenROAD documentation.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Start with the obstacles",
+          "text": "Memory blocks occupy space in a design before the rows of logic cells fill up. Moving two memories closer can make a connection between them shorter. It can also leave a narrow passage for signals travelling from one side of the block to the other."
+        },
+        {
+          "sub": "Look past the rectangle",
+          "text": "The pins make the problem directional. Turn a block around and its area stays the same, but the pins may now face a crowded channel. A useful placement experiment carries both alternatives far enough to see which routes the chip can actually accommodate."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Macro placement",
+          "url": "https://openroad.readthedocs.io/en/latest/main/README.html"
+        },
+        {
+          "name": "Flow tutorial",
+          "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html"
+        }
+      ]
+    },
+    {
+      "type": "focus",
+      "category": "Evidence / Routing",
+      "title": "WHAT THE HOT SPOTS MEAN",
+      "intro": "A design can have enough room for every cell and still run short of space for wires. The first warning often comes as a patch of colour.",
+      "images": [
+        {
+          "key": "oc-7",
+          "caption": "A congestion view published by OpenROAD.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Reading the colour",
+          "text": "A global router estimates where groups of wires will travel. It divides the design into regions and accounts for routing resources between them. If more wires want to cross a boundary than the estimate allows, the problem has a location. It may be far from either end of a connection."
+        },
+        {
+          "sub": "Follow the change",
+          "text": "A designer can spread cells out to relieve local pressure. Longer connections may then take more time. To judge the change, keep the original constraints and inspect timing alongside the new congestion view. The map can improve while the circuit gets slower."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Demand",
+          "label": "Connections seeking a path"
+        },
+        {
+          "value": "Capacity",
+          "label": "Tracks available nearby"
+        },
+        {
+          "value": "Overflow",
+          "label": "Demand beyond capacity"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Routing",
+          "url": "https://openroad.readthedocs.io/en/latest/main/README.html"
+        },
+        {
+          "name": "Heat maps",
+          "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html"
+        }
+      ]
+    },
+    {
+      "type": "sequence",
+      "category": "Workbench / Clock distribution",
+      "title": "THREE VIEWS OF ONE RUN",
+      "intro": "One layout can answer several questions. The Ibex tutorial gives readers a way to change the view while keeping the design in place.",
+      "images": [
+        {
+          "key": "ort-4",
+          "caption": "Placement density.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ort-3",
+          "caption": "Clock tree view.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ort-9",
+          "caption": "Measuring a distance in the viewer.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "How full is the neighbourhood?",
+          "text": "A density view shows how much space the cells occupy. Compare adjacent regions. A sharp transition might be explained by a large fixed block, even where the logic itself is fairly uniform."
+        },
+        {
+          "sub": "Where does the clock split?",
+          "text": "Trace a branch from the clock source towards the registers. Buffers along the way help distribute the load. The timing report can tell you how closely the arrivals match."
+        },
+        {
+          "sub": "How far apart are they?",
+          "text": "Use a ruler to put a distance on a picture. A ruler measures geometry. A signal follows its routed path through wires and devices, so its delay belongs in a separate report."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Ibex tutorial",
+          "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html"
+        },
+        {
+          "name": "Documentation",
+          "url": "https://openroad.readthedocs.io/en/latest/main/README.html"
+        }
+      ]
+    },
+    {
+      "type": "panorama",
+      "category": "Silicon / Zürich connections",
+      "title": "A GALLERY WITH A PURPOSE",
+      "intro": "The names underneath finished chips can be as revealing as the patterns on top. One university’s tool can become another university’s laboratory equipment.",
+      "images": [
+        {
+          "key": "orh-2",
+          "caption": "ETH Zürich research chips shown by OpenROAD.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Why keep the samples?",
+          "text": "The gallery puts a series of ETH Zürich designs together. It is a useful counterweight to a single showcase layout. Each project brings its own memories, interfaces and constraints. A change that helps a small controller may do very little for a machine dominated by large memories."
+        },
+        {
+          "sub": "Read the fine print",
+          "text": "A die photograph records an object. It cannot identify the exact tool revision or tell you which parts of a flow needed human help. For that, look for an implementation account alongside the photograph. A lab keeping both gives the next team a much better starting point."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Basilisk",
+          "label": "Research SoC"
+        },
+        {
+          "value": "Chiffre",
+          "label": "Gallery entry"
+        },
+        {
+          "value": "Hati",
+          "label": "Gallery entry"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Chip gallery",
+          "url": "https://openroad.org/gallery"
+        },
+        {
+          "name": "OpenROAD",
+          "url": "https://openroad.org/"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "Maintenance / After the grant",
+      "title": "WHO KEEPS IT RUNNING?",
+      "intro": "A research milestone has a date. A user trying to rebuild a design years later has a different deadline, usually the end of the working day.",
+      "images": [
+        {
+          "key": "opg2-2",
+          "caption": "Chiffre in the project gallery.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "opg2-5",
+          "caption": "Hati, another ETH Zürich design.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A second life",
+          "text": "OpenROAD’s history traces the transition from the DARPA research programme to work supported by the US National Science Foundation. Maintaining a public tool brings another kind of engineering. An installation problem can stop a class before anyone sees a single cell."
+        },
+        {
+          "sub": "What to send back",
+          "text": "Save a failing command, the smallest input that triggers it and the revision that ran it. Show what happened and what you expected. A student who can explain a repeatable failure has already made a contribution to the next version of the tool."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Project history",
+          "url": "https://openroad.org/about/history"
+        },
+        {
+          "name": "Gallery",
+          "url": "https://openroad.org/gallery"
+        },
+        {
+          "name": "Try the flow",
+          "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html"
+        }
+      ]
+    }
+  ]
+}

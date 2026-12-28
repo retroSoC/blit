@@ -1,0 +1,339 @@
+{
+  "station": "auc",
+  "pages": [
+    {
+      "type": "panorama",
+      "category": "Open hardware / Cairo",
+      "title": "WHO GETS THE PINS?",
+      "intro": "In Cairo, a classroom can design a dozen circuits for one chip. The package has one set of connections. Which student gets to use them?",
+      "images": [
+        {
+          "key": "a7-5",
+          "caption": "The American University in Cairo, pictured by its Afretec programme.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "One footprint each",
+          "text": "The American University in Cairo’s Silicon Sprint material gives students an unusual design brief. Their circuits will have neighbours. The area, power connections and route out to the pins belong to a common plan. One team can draw its block only after finding out where that block has to fit."
+        },
+        {
+          "sub": "One at a time",
+          "text": "In the workshop’s OpenFrame design, up to twelve independent projects can share the die. A selection circuit gives one project at a time access to the general-purpose pins. The drawing makes a useful first puzzle. Follow a signal from the middle of the grid to the outside."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "4 rows",
+          "label": "Student project grid"
+        },
+        {
+          "value": "3 columns",
+          "label": "Slots in each row"
+        },
+        {
+          "value": "38 GPIOs",
+          "label": "Shared external signals"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Silicon Sprint",
+          "url": "https://www.asic-hub.org/silicon-sprint"
+        },
+        {
+          "name": "Shared chip",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html"
+        },
+        {
+          "name": "Afretec",
+          "url": "https://sse.aucegypt.edu/academics/auc-afretec-network"
+        }
+      ]
+    },
+    {
+      "type": "portraits",
+      "category": "People / The open hardware lab",
+      "title": "THE TOOLMAKERS IN CAIRO",
+      "intro": "The classroom’s software has a history at the university itself. Two names in the record turn up in very different parts of the open design flow.",
+      "images": [
+        {
+          "key": "ca1-0",
+          "caption": "Mohamed Shalan, AUC.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ft2-10",
+          "caption": "Mohamed Gaber, in the foundation directory.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "From algorithms to a flow",
+          "text": "Mohamed Shalan’s laboratory lists work on CloudV, Fault and DFFRAM. With Tim Edwards, Shalan described an early OpenLane flow built around OpenROAD in 2020. The practical question was whether open tools could carry a design through the many steps needed for fabrication."
+        },
+        {
+          "sub": "From one user to the next",
+          "text": "The lab records Mohamed Gaber’s contributions to several of its projects. The FOSSi directory follows his later work maintaining OpenLane and writing its successor. His name appears again on the Silicon Sprint programme, introducing open chip design and LibreLane to a new group."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Lab projects",
+          "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html"
+        },
+        {
+          "name": "Publications",
+          "url": "https://www.aucegypt.edu/fac/mohamed-shalan"
+        },
+        {
+          "name": "Maintainers",
+          "url": "https://fossi-foundation.org/about-us/core-team/"
+        },
+        {
+          "name": "Programme",
+          "url": "https://www.asic-hub.org/silicon-sprint"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Design for test / Fault",
+      "title": "A WAY INTO THE MIDDLE",
+      "intro": "After fabrication the wires in a designer’s waveform viewer disappear under layers of material. A test engineer needs another way to reach the state inside.",
+      "images": [
+        {
+          "key": "mod2-6",
+          "caption": "A placement view from the workshop. Each cell occupies a physical site.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A second way to connect",
+          "text": "A register normally receives the value a circuit has computed. In a test mode, registers can form a chain. An external tester shifts in a known pattern, lets the circuit respond and shifts the result out. The arrangement has to be planned while the design can still change."
+        },
+        {
+          "sub": "A project in its own right",
+          "text": "Manar Abdelatty, Mohamed Gaber and Mohamed Shalan described Fault, an open toolchain for design for test. Its jobs include creating test patterns and connecting scan chains. A scan chain may also carry configuration bits. The Cairo workshop uses that idea for another purpose."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Fault",
+          "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html"
+        },
+        {
+          "name": "Research record",
+          "url": "https://www.aucegypt.edu/fac/mohamed-shalan"
+        },
+        {
+          "name": "Placement",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html"
+        }
+      ]
+    },
+    {
+      "type": "focus",
+      "category": "Physical design / OpenFrame",
+      "title": "THE EDGE IS ALREADY DRAWN",
+      "intro": "Pick one blue rectangle. A student controls what goes inside it. The coloured strips around it already have a job to do.",
+      "images": [
+        {
+          "key": "mod6-2",
+          "caption": "The four-by-three grid and its shared connections.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Begin outside",
+          "text": "A pad frame brings signals to physical contacts around the edge of the chip. The apparent blank space inside is where a designer would normally build a system. For Silicon Sprint the organisers divided that space again, reserving room for the infrastructure that lets the designs coexist."
+        },
+        {
+          "sub": "A fixed destination",
+          "text": "A student receives a footprint and a pin arrangement. The job includes making a physical block that fits the opening and connects in the expected places. A design that simulates perfectly but presents a signal at the wrong edge still has a problem."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "12",
+          "label": "Maximum project slots"
+        },
+        {
+          "value": "38",
+          "label": "Usable GPIOs"
+        },
+        {
+          "value": "1",
+          "label": "Selected project"
+        }
+      ],
+      "refs": [
+        {
+          "name": "OpenFrame",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html"
+        },
+        {
+          "name": "Workshop guide",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/"
+        }
+      ]
+    },
+    {
+      "type": "sequence",
+      "category": "Workshop / A physical block",
+      "title": "A DESIGN CHANGES SHAPE",
+      "intro": "On the way to the shared die, a project acquires a boundary, a set of locations and a network of wires. The workshop materials preserve those changes.",
+      "images": [
+        {
+          "key": "mod1-4",
+          "caption": "Core and die boundaries.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "mod2-2",
+          "caption": "Placement density.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "mod3-4",
+          "caption": "A routing example from the antenna lesson.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Draw the boundary",
+          "text": "Leave room for the connections that serve the cells. An area figure for the logic alone cannot tell you how much room remains for power and signals."
+        },
+        {
+          "sub": "Place the cells",
+          "text": "A dense area can leave a router few choices. Compare it with a neighbouring patch. Does the concentration come from the logic itself or from the shape of the available space?"
+        },
+        {
+          "sub": "Follow a wire",
+          "text": "The workshop shows a change of metal layer to address charge collection during processing. A connection that works in a finished circuit still has to survive the steps that make it."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Floorplan",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE1.html"
+        },
+        {
+          "name": "Placement",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html"
+        },
+        {
+          "name": "Routing",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE3.html"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Integration / Two wrappers",
+      "title": "READ THE BOUNDARY TWICE",
+      "intro": "There is another shared-chip drawing in the course. Before borrowing a pin name, check which of the two platforms is on the screen.",
+      "images": [
+        {
+          "key": "mod5-0",
+          "caption": "The Caravel user area in Module 5. OpenFrame follows in Module 6.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "The first drawing",
+          "text": "The Caravel exercise puts a project into a user wrapper. The surrounding system supplies an interface with its own rules. A student has to recognise the fixed structures before deciding where to place the project. The purple shape in the illustration sets the scale of that decision."
+        },
+        {
+          "sub": "The second drawing",
+          "text": "The OpenFrame exercise introduces the four-by-three grid. A tree of multiplexers connects a selected block to the pads. A scan chain loads the settings that control the selection. Two exercises can teach the same habit of reading a boundary while requiring different wiring."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Caravel",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html"
+        },
+        {
+          "name": "OpenFrame",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "Handoff / A test to leave behind",
+      "title": "ONE DESIGN AT A TIME",
+      "intro": "A small experiment would make a good final entry in a student notebook. Write down how another person could tell that the right circuit was selected.",
+      "images": [
+        {
+          "key": "mod4-8",
+          "caption": "The course’s layout and schematic comparison.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "mod5-6",
+          "caption": "A project placed in the Caravel exercise.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Before the handoff",
+          "text": "Comparing a layout with a schematic checks whether the connections agree. The final handoff also needs a record of the block, its expected pins and a short test. The workshop guide describes a design target. A count of working chips would require measurements."
+        },
+        {
+          "sub": "After selection",
+          "text": "Imagine that two projects can blink the same lamp. Give one a distinctive rhythm and the other a different one. Now someone at a bench can test both the circuit and the selection mechanism. A few lines in a notebook give a classmate a way into your work."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Signoff",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE4.html"
+        },
+        {
+          "name": "Integration",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html"
+        },
+        {
+          "name": "Project selection",
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html"
+        }
+      ]
+    }
+  ]
+}
