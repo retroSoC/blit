@@ -126,6 +126,30 @@ Keep the ignored `first-party/` directories separate from upstream `web/`
 files. CI checks new blobs and runs a local [998 exercise](ASSETS.md#issue-998-trial).
 The optional public check needs two separately approved test releases.
 
+### Local history cleanup
+
+In a checkout with an existing Issue 000 build, enable retention once with
+`python -c "from pathlib import Path; Path('build/000/.auto-clean').touch(exist_ok=False)"`.
+Remove that marker to disable cleanup. Its modification time sets the start
+of the policy. Older batches stay untouched. A successful warning-free
+default `python scripts/build.py 000` runs cleanup locally. CI, drafts,
+private proofs and custom output builds do not trigger it.
+
+Preview with `python scripts/cleanup.py --json`. Add `--apply` to run it
+immediately. Put a `.keep` file in any batch directory before it expires,
+for example `build/000/runs/editor-check/.keep`. Pin any batch needed for
+an outstanding review, audit or recovery. Reports can refer to expired
+renderings. Exact recovery of a dirty working copy is not guaranteed.
+
+Keep seven days and at least the newest two reports in each category
+(runs, delivery, comparisons, synthetic stress tests and editorial
+rehearsals). Only complete batches with matching output hashes qualify.
+Cleanup permanently removes generated PDFs, page PNGs, managed spreads
+and build overviews. It leaves manifests, reports, review excerpts,
+difference images, the default proof, private work and sources in place.
+See `build/000/cleanup.jsonl` for local removal records. Interrupted
+cleanup can leave partial batches. Inspect skipped batches manually.
+
 ### Editorial directory
 
 The two-page [directory](../issues/000/people.json) follows the letter. Its

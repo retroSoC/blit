@@ -71,6 +71,34 @@ class RenderOrder(unittest.TestCase):
         self.mutate = True
         self.rejected("Source changed", ["pdf", "png"])
 
+    def test_cleanup_only_after_opted_in_local_strict_build(self):
+        from PIL import Image
+
+        def render(cmd, **kwargs):
+            path = Path(cmd[-1].replace("{0p}", "1"))
+            if path.suffix == ".png":
+                Image.new("RGB", (10, 15)).save(path)
+            else:
+                path.write_bytes(b"proof")
+            return self.compile(cmd, **kwargs)
+
+        self.count = 1
+        self.args.issue = "000"
+        with patch("build.subprocess.run", side_effect=render), patch("cleanup.cleanup") as clean, \
+                patch.dict(build.os.environ, CI=""):
+            clean.return_value = {"message": "Retention checked"}
+            build.build(self.args)
+            Path("build/000/.auto-clean").touch()
+            self.args.draft = True
+            build.build(self.args)
+            self.args.draft = False
+            with patch.dict(build.os.environ, CI="true"):
+                build.build(self.args)
+            clean.assert_not_called()
+            result = build.build(self.args)
+            clean.assert_called_once_with(apply=True)
+            self.assertIn("Retention checked", result["message"])
+
 
 class SpreadPairs(unittest.TestCase):
     def test_pairs_checked_once_including_right_side_and_unpaired_last_page(self):
