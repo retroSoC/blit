@@ -8,7 +8,7 @@
       "intro": "On the screen, a clock face appears beside a line of text. It is a modest ending to a long journey for a team building a high-performance processor.",
       "images": [
         {
-          "key": "xian-3",
+          "key": "xian-3-src",
           "caption": "The Yanqihu boot record in the XiangShan archive.",
           "fit": "full",
           "x": 0.5,
@@ -57,14 +57,14 @@
       "intro": "A chip package carries few hints about the computer it can become. The surrounding board gives the first real clues.",
       "images": [
         {
-          "key": "xian-2",
+          "key": "xian-2-src",
           "caption": "The Yanqihu board, as documented by the team.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
-          "key": "xian-0",
+          "key": "xian-0-src",
           "caption": "The first generation floorplan and block key.",
           "fit": "full",
           "x": 0.5,
@@ -141,7 +141,7 @@
       "intro": "A frequency figure can travel much farther than its footnote. Follow one number back to the test chip named in the engineering record.",
       "images": [
         {
-          "key": "xian-4",
+          "key": "xian-4-src",
           "caption": "The team’s annotated Nanhu V2 layout.",
           "fit": "full",
           "x": 0.5,
@@ -190,7 +190,7 @@
       "intro": "The next place to look for a CPU core might be a graphics product. Integration can put an open processor in an unexpected working environment.",
       "images": [
         {
-          "key": "xian-6",
+          "key": "xian-6-src",
           "caption": "The XiangShan archive illustrates the Fenghua 3 integration.",
           "fit": "full",
           "x": 0.5,
@@ -226,7 +226,7 @@
       "intro": "A small change in a name can conceal a new instruction set profile, a different interface and a fresh verification problem.",
       "images": [
         {
-          "key": "xian-7",
+          "key": "xian-7-src",
           "caption": "Nanhu V5 with major areas marked.",
           "fit": "full",
           "x": 0.5,
@@ -269,14 +269,14 @@
       "intro": "A server can carry several kinds of processor. The photograph tells us what the team chose to show. Its integration notes tell us what to count.",
       "images": [
         {
-          "key": "xian-9",
+          "key": "xian-9-src",
           "caption": "The V100 exhibit in the project record.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
-          "key": "xian-10",
+          "key": "xian-10-src",
           "caption": "The corresponding server photograph.",
           "fit": "full",
           "x": 0.5,

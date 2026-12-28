@@ -112,7 +112,7 @@
       "intro": "After fabrication the wires in a designer’s waveform viewer disappear under layers of material. A test engineer needs another way to reach the state inside.",
       "images": [
         {
-          "key": "mod2-6",
+          "key": "mod2-6-src",
           "caption": "A placement view from the workshop. Each cell occupies a physical site.",
           "fit": "full",
           "x": 0.5,
@@ -152,7 +152,7 @@
       "intro": "Pick one blue rectangle. A student controls what goes inside it. The coloured strips around it already have a job to do.",
       "images": [
         {
-          "key": "mod6-2",
+          "key": "mod6-2-src",
           "caption": "The four-by-three grid and its shared connections.",
           "fit": "full",
           "x": 0.5,
@@ -201,21 +201,21 @@
       "intro": "On the way to the shared die, a project acquires a boundary, a set of locations and a network of wires. The workshop materials preserve those changes.",
       "images": [
         {
-          "key": "mod1-4",
+          "key": "mod1-4-src",
           "caption": "Core and die boundaries.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
-          "key": "mod2-2",
+          "key": "mod2-2-src",
           "caption": "Placement density.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
-          "key": "mod3-4",
+          "key": "mod3-4-src",
           "caption": "A routing example from the antenna lesson.",
           "fit": "full",
           "x": 0.5,
@@ -259,7 +259,7 @@
       "intro": "There is another shared-chip drawing in the course. Before borrowing a pin name, check which of the two platforms is on the screen.",
       "images": [
         {
-          "key": "mod5-0",
+          "key": "mod5-0-src",
           "caption": "The Caravel user area in Module 5. OpenFrame follows in Module 6.",
           "fit": "full",
           "x": 0.5,
@@ -295,14 +295,14 @@
       "intro": "A small experiment would make a good final entry in a student notebook. Write down how another person could tell that the right circuit was selected.",
       "images": [
         {
-          "key": "mod4-8",
+          "key": "mod4-8-src",
           "caption": "The course’s layout and schematic comparison.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
-          "key": "mod5-6",
+          "key": "mod5-6-src",
           "caption": "A project placed in the Caravel exercise.",
           "fit": "full",
           "x": 0.5,

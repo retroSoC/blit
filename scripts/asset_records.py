@@ -404,8 +404,53 @@ TOUR_FILES = {
         "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/kmh2-spacemit-v100-chip.jpg",
     "xs-41.jpg":
         "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf",
+    # Immutable source revisions for the XiangShan and Silicon Sprint documentation.
+    "mod1-4-src.png":
+        "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/floorplan.png",
+    "mod2-2-src.png":
+        "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/Placement_Density_heat_map.png",
+    "mod2-6-src.png":
+        "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/Global_Placement_state.png",
+    "mod3-4-src.png":
+        "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/Solution2_Layer_Jumping.png",
+    "mod4-8-src.webp":
+        "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/LVS.webp",
+    "mod5-0-src.png":
+        "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/user_project_wrapper.png",
+    "mod5-6-src.webp":
+        "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/user_project_layout.webp",
+    "mod6-2-src.png":
+        "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/floorplan_3x4.svg",
+    "xian-0-src.png":
+        "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/yqh-layout.png",
+    "xian-10-src.jpg":
+        "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/blog/posts/figs/biweekly-99/server.jpg",
+    "xian-2-src.png":
+        "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/yqh-board.jpg",
+    "xian-3-src.png":
+        "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/yqh-boot.png",
+    "xian-4-src.png":
+        "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/nh2-layout.png",
+    "xian-6-src.png":
+        "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/nh3-inno-f3-module.png",
+    "xian-7-src.png":
+        "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/nh5-layout.png",
+    "xian-9-src.jpg":
+        "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/blog/posts/figs/biweekly-99/v100.jpg",
 }
 TOUR_FIGURES = {
+    "xian-2-src.png": {
+        "method": "orientation",
+        "pins": [
+            "323883b1b03a874d44387bd00fc6e852fe73b3031c048af3b19e94f088763310"
+        ]
+    },
+    "mod6-2-src.png": {
+        "method": "openframe",
+        "pins": [
+            "807b942d24db545c7805f8d83bc8d8714f40efff77aae4adb06f0495c8965a22"
+        ]
+    },
     "ber-7.png": {
         "method": "pdf",
         "pins": [

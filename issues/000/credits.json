@@ -9821,21 +9821,21 @@
       "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
     },
     {
-      "id": "tour-xian-3",
+      "id": "tour-xian-3-src",
       "title": "The Yanqihu boot record in the XiangShan archive.",
       "creator": "XiangShan",
       "credit_text": "XiangShan",
-      "path": "issues/000/assets/tour/web/xian-3.png",
+      "path": "issues/000/assets/tour/web/xian-3-src.png",
       "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "accessed": "2026-12-28",
-      "download_url": "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/yqh-boot.png",
-      "sha256": "32b16af014b92170fa44286080634e1ec906f9337e0dff08fa738a88ef10dcbe",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/yqh-boot.png",
+      "sha256": "90eb5ba2636274dd37a3beb1d6b8e75a4abef96f6ac14d15b1a89f769dbf1c07",
       "dimensions": [
         1031,
         312
       ],
-      "size_bytes": 28400,
+      "size_bytes": 40468,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -9847,15 +9847,15 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-xian-2",
+      "id": "tour-xian-2-src",
       "title": "The Yanqihu board, as documented by the team.",
       "creator": "XiangShan",
       "credit_text": "XiangShan",
-      "path": "issues/000/assets/tour/web/xian-2.png",
+      "path": "issues/000/assets/tour/web/xian-2-src.png",
       "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "accessed": "2026-12-28",
-      "download_url": "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/yqh-board.jpg",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/yqh-board.jpg",
       "sha256": "fb2aede563d9472e1bb8bdae584df166caa478f0afaa278212e58bbaa6a9fe1a",
       "dimensions": [
         1706,
@@ -9874,26 +9874,26 @@
       "tour_figure": {
         "method": "orientation",
         "pins": [
-          "8bcecfae20f027ee40af0888dc5c865560dcdbb4c40aea4f8ea81299c1ef5492"
+          "323883b1b03a874d44387bd00fc6e852fe73b3031c048af3b19e94f088763310"
         ]
       }
     },
     {
-      "id": "tour-xian-0",
+      "id": "tour-xian-0-src",
       "title": "The first generation floorplan and block key.",
       "creator": "XiangShan",
       "credit_text": "XiangShan",
-      "path": "issues/000/assets/tour/web/xian-0.png",
+      "path": "issues/000/assets/tour/web/xian-0-src.png",
       "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "accessed": "2026-12-28",
-      "download_url": "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/yqh-layout.png",
-      "sha256": "3b4108a01cc8486af3104a55e8c1fffea58859041da157b0fb954707cb0627f8",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/yqh-layout.png",
+      "sha256": "9dff6104fa8c1a609d531bb4f7e22678b06728ad743fc807e8add3de8d14efa0",
       "dimensions": [
         940,
         663
       ],
-      "size_bytes": 864241,
+      "size_bytes": 1097947,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -9939,21 +9939,21 @@
       }
     },
     {
-      "id": "tour-xian-4",
+      "id": "tour-xian-4-src",
       "title": "The team’s annotated Nanhu V2 layout.",
       "creator": "XiangShan",
       "credit_text": "XiangShan",
-      "path": "issues/000/assets/tour/web/xian-4.png",
+      "path": "issues/000/assets/tour/web/xian-4-src.png",
       "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "accessed": "2026-12-28",
-      "download_url": "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/nh2-layout.png",
-      "sha256": "682723ba2dab3d75e07b3664dadd44fd112fbcbf55788037bb440f6b65ee21cc",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/nh2-layout.png",
+      "sha256": "91bdb19779cfc0b0181c19c570d89843e3c493730819b4045b387fbda1af2f26",
       "dimensions": [
         633,
         813
       ],
-      "size_bytes": 486901,
+      "size_bytes": 611508,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -9965,21 +9965,21 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-xian-6",
+      "id": "tour-xian-6-src",
       "title": "The XiangShan archive illustrates the Fenghua 3 integration.",
       "creator": "XiangShan",
       "credit_text": "XiangShan",
-      "path": "issues/000/assets/tour/web/xian-6.png",
+      "path": "issues/000/assets/tour/web/xian-6-src.png",
       "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "accessed": "2026-12-28",
-      "download_url": "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/nh3-inno-f3-module.png",
-      "sha256": "3be237c162a1fad53763ca1164edfd32af1feb7f0169df2550b047bb2add824c",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/nh3-inno-f3-module.png",
+      "sha256": "64bec1d28ff93813a6885e45550824805b17cc63f84e3160f04fc7182429a313",
       "dimensions": [
         2556,
         1093
       ],
-      "size_bytes": 3530669,
+      "size_bytes": 5329113,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -9991,21 +9991,21 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-xian-7",
+      "id": "tour-xian-7-src",
       "title": "Nanhu V5 with major areas marked.",
       "creator": "XiangShan",
       "credit_text": "XiangShan",
-      "path": "issues/000/assets/tour/web/xian-7.png",
+      "path": "issues/000/assets/tour/web/xian-7-src.png",
       "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "accessed": "2026-12-28",
-      "download_url": "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/nh5-layout.png",
-      "sha256": "2ca4ddeea336bcb608f526c42311118427649d45896945bd7a8d53327d2d37b3",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/nh5-layout.png",
+      "sha256": "c685def20c26ea6627686ca71bf88db0726890de2538dd306258d9a35079e7b6",
       "dimensions": [
         1335,
         1285
       ],
-      "size_bytes": 1140325,
+      "size_bytes": 1467446,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -10043,21 +10043,21 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-xian-9",
+      "id": "tour-xian-9-src",
       "title": "The V100 exhibit in the project record.",
       "creator": "XiangShan",
       "credit_text": "XiangShan",
-      "path": "issues/000/assets/tour/web/xian-9.jpg",
+      "path": "issues/000/assets/tour/web/xian-9-src.jpg",
       "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "accessed": "2026-12-28",
-      "download_url": "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/kmh2-spacemit-v100-chip.jpg",
-      "sha256": "aa8058878b27c9db515f8460d3f62f0017a8de11cc92321464ac0fe93fceb885",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/blog/posts/figs/biweekly-99/v100.jpg",
+      "sha256": "a48483313c2e7f42da3d4eba49c3f99b9e710960518e34fc2f52528518713907",
       "dimensions": [
         1173,
         650
       ],
-      "size_bytes": 317029,
+      "size_bytes": 340036,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -10069,21 +10069,21 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-xian-10",
+      "id": "tour-xian-10-src",
       "title": "The corresponding server photograph.",
       "creator": "XiangShan",
       "credit_text": "XiangShan",
-      "path": "issues/000/assets/tour/web/xian-10.jpg",
+      "path": "issues/000/assets/tour/web/xian-10-src.jpg",
       "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
       "accessed": "2026-12-28",
-      "download_url": "https://docs.xiangshan.cc/zh-cn/latest/figs/tapeout/kmh2-spacemit-v100-server.jpg",
-      "sha256": "e26f7b2361567d4e5aafaf64f0322497d78d1c809ce41a601fc7ae498ff08183",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/blog/posts/figs/biweekly-99/server.jpg",
+      "sha256": "672093d5a27a213b55eb61a6b94efd9404d6f09c638a46a8b53e59edffeef6dd",
       "dimensions": [
         2969,
         4096
       ],
-      "size_bytes": 3005596,
+      "size_bytes": 3236764,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -10485,21 +10485,21 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-mod2-6",
+      "id": "tour-mod2-6-src",
       "title": "A placement view from the workshop. Each cell occupies a physical site.",
       "creator": "Silicon Sprint / AUC",
       "credit_text": "Silicon Sprint / AUC",
-      "path": "issues/000/assets/tour/web/mod2-6.png",
+      "path": "issues/000/assets/tour/web/mod2-6-src.png",
       "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
       "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
       "accessed": "2026-12-28",
-      "download_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/Global_Placement_state.png",
-      "sha256": "d2a1782699aa4fa20744e58ccab0b42636b2fcc2652444d824113ae7bb668599",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/Global_Placement_state.png",
+      "sha256": "90aa7d56d69618212f86a4edace6a229b0b811ae72a5819b15a3377661237138",
       "dimensions": [
         1846,
         816
       ],
-      "size_bytes": 438530,
+      "size_bytes": 456758,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -10508,25 +10508,18 @@
       ],
       "tour_offset": 3,
       "license": "Rights-holder permission for Blit public PDFs and previews",
-      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
-      "tour_figure": {
-        "method": "png",
-        "pins": [
-          "90aa7d56d69618212f86a4edace6a229b0b811ae72a5819b15a3377661237138",
-          "b5a0810ed95ff4c0e8b64e41e1b867b3c60aa45c94f2a47ccc3837d5b3aba654"
-        ]
-      }
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-mod6-2",
+      "id": "tour-mod6-2-src",
       "title": "The four-by-three grid and its shared connections.",
       "creator": "Silicon Sprint / AUC",
       "credit_text": "Silicon Sprint / AUC",
-      "path": "issues/000/assets/tour/web/mod6-2.png",
+      "path": "issues/000/assets/tour/web/mod6-2-src.png",
       "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html",
       "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html",
       "accessed": "2026-12-28",
-      "download_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/floorplan_3x4.svg",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/floorplan_3x4.svg",
       "sha256": "c9895a8773435d0832582687f1932ae16da94b97386efdfaef6c85f9646874f8",
       "dimensions": [
         1800,
@@ -10550,87 +10543,21 @@
       }
     },
     {
-      "id": "tour-mod1-4",
+      "id": "tour-mod1-4-src",
       "title": "Core and die boundaries.",
       "creator": "Silicon Sprint / AUC",
       "credit_text": "Silicon Sprint / AUC",
-      "path": "issues/000/assets/tour/web/mod1-4.png",
+      "path": "issues/000/assets/tour/web/mod1-4-src.png",
       "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE1.html",
       "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE1.html",
       "accessed": "2026-12-28",
-      "download_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/floorplan.png",
-      "sha256": "dc61cd45054af186db4679845d03ee2a04fa95a3a74e38dc1acb4948244f9efd",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/floorplan.png",
+      "sha256": "10364e254b57a0f4f0fd5b55199f8878502ea1905298741e19f0d0b9bff38d5c",
       "dimensions": [
         734,
         768
       ],
-      "size_bytes": 51846,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours.",
-      "used_in": [
-        "auc"
-      ],
-      "tour_offset": 5,
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
-      "tour_figure": {
-        "method": "png",
-        "pins": [
-          "10364e254b57a0f4f0fd5b55199f8878502ea1905298741e19f0d0b9bff38d5c",
-          "234f49cb6b83436c20bba31541c5297e6faf7fb339ae0d422c42a42099a4422a"
-        ]
-      }
-    },
-    {
-      "id": "tour-mod2-2",
-      "title": "Placement density.",
-      "creator": "Silicon Sprint / AUC",
-      "credit_text": "Silicon Sprint / AUC",
-      "path": "issues/000/assets/tour/web/mod2-2.png",
-      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
-      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
-      "accessed": "2026-12-28",
-      "download_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/Placement_Density_heat_map.png",
-      "sha256": "c8857e20f72cabd599499f96067d0e496917640d8b2ecbf658345066b08970e7",
-      "dimensions": [
-        1851,
-        843
-      ],
-      "size_bytes": 1207474,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours.",
-      "used_in": [
-        "auc"
-      ],
-      "tour_offset": 5,
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
-      "tour_figure": {
-        "method": "png",
-        "pins": [
-          "ee8ff2a72f1bbb8caee1d65fdac1bee04b2ef5282b48cb5cb14b698c151facce",
-          "766a24b55e55fc4ea951a104b7321aba2fe952ed9176781ed5124703c2ed43ae"
-        ]
-      }
-    },
-    {
-      "id": "tour-mod3-4",
-      "title": "A routing example from the antenna lesson.",
-      "creator": "Silicon Sprint / AUC",
-      "credit_text": "Silicon Sprint / AUC",
-      "path": "issues/000/assets/tour/web/mod3-4.png",
-      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE3.html",
-      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE3.html",
-      "accessed": "2026-12-28",
-      "download_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/Solution2_Layer_Jumping.png",
-      "sha256": "1c88a376a01c20c58f872fb7ce9612830d8dcb2400b38a5d280e61796835fe7f",
-      "dimensions": [
-        1346,
-        847
-      ],
-      "size_bytes": 92672,
+      "size_bytes": 64217,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -10642,21 +10569,73 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-mod5-0",
+      "id": "tour-mod2-2-src",
+      "title": "Placement density.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod2-2-src.png",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/Placement_Density_heat_map.png",
+      "sha256": "ee8ff2a72f1bbb8caee1d65fdac1bee04b2ef5282b48cb5cb14b698c151facce",
+      "dimensions": [
+        1851,
+        843
+      ],
+      "size_bytes": 1028227,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-mod3-4-src",
+      "title": "A routing example from the antenna lesson.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod3-4-src.png",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE3.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE3.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/Solution2_Layer_Jumping.png",
+      "sha256": "4107bfd1da6643ec73fc72cc33adddfef960a80db6e676b272a40d841fb902a2",
+      "dimensions": [
+        1346,
+        847
+      ],
+      "size_bytes": 136021,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-mod5-0-src",
       "title": "The Caravel user area in Module 5. OpenFrame follows in Module 6.",
       "creator": "Silicon Sprint / AUC",
       "credit_text": "Silicon Sprint / AUC",
-      "path": "issues/000/assets/tour/web/mod5-0.png",
+      "path": "issues/000/assets/tour/web/mod5-0-src.png",
       "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html",
       "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html",
       "accessed": "2026-12-28",
-      "download_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/user_project_wrapper.png",
-      "sha256": "f7ed5047cc07796c63a1ff38ddfe914eb6a275668769bfdaf23013988a975532",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/user_project_wrapper.png",
+      "sha256": "1639216ffb2aa376c0649b1bd3adf334138e79060430fbc3a08fbd62f8d02b5d",
       "dimensions": [
         1683,
         944
       ],
-      "size_bytes": 1159174,
+      "size_bytes": 1120476,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Proportional framing. Original colours.",
@@ -10665,25 +10644,18 @@
       ],
       "tour_offset": 6,
       "license": "Rights-holder permission for Blit public PDFs and previews",
-      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
-      "tour_figure": {
-        "method": "png",
-        "pins": [
-          "1639216ffb2aa376c0649b1bd3adf334138e79060430fbc3a08fbd62f8d02b5d",
-          "92e6ee46a45f701e6e5b55b24e7c2eaeaf2757fc9fcc15404822f201122706a4"
-        ]
-      }
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-mod4-8",
+      "id": "tour-mod4-8-src",
       "title": "The course’s layout and schematic comparison.",
       "creator": "Silicon Sprint / AUC",
       "credit_text": "Silicon Sprint / AUC",
-      "path": "issues/000/assets/tour/web/mod4-8.webp",
+      "path": "issues/000/assets/tour/web/mod4-8-src.webp",
       "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE4.html",
       "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE4.html",
       "accessed": "2026-12-28",
-      "download_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/LVS.webp",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/LVS.webp",
       "sha256": "ec7e25c5a52a85533e3d30ade5fa2f5ddac211ce208708c971d60c8108e7c3d3",
       "dimensions": [
         1044,
@@ -10701,15 +10673,15 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-mod5-6",
+      "id": "tour-mod5-6-src",
       "title": "A project placed in the Caravel exercise.",
       "creator": "Silicon Sprint / AUC",
       "credit_text": "Silicon Sprint / AUC",
-      "path": "issues/000/assets/tour/web/mod5-6.webp",
+      "path": "issues/000/assets/tour/web/mod5-6-src.webp",
       "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html",
       "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html",
       "accessed": "2026-12-28",
-      "download_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/_images/user_project_layout.webp",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/user_project_layout.webp",
       "sha256": "3c84efa9893f35d466a917f4f5d25f867f80c203d90f7c9bdbbec8566e8d71b3",
       "dimensions": [
         1812,

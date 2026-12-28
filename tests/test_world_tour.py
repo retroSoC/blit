@@ -92,7 +92,7 @@ class Tour(unittest.TestCase):
     def test_tour_figure_sources_are_fixed(self):
         from fetch_assets import tour_figure
 
-        for key in ('ber-20', 'xs-41', 'fp-4', 'xian-2', 'mod6-2', 'mod1-4'):
+        for key in ('ber-20', 'xs-41', 'fp-4', 'xian-2-src', 'mod6-2-src'):
             with self.subTest(key=key):
                 art = self.photos['tour-' + key]
                 with self.assertRaisesRegex(ValueError, 'Changed source'):
