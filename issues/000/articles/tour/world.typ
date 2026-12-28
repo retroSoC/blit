@@ -102,7 +102,7 @@
   let col=if night {chalk} else {gray}
   let pigment=if night {rgb("#ffc299")} else {red}
   let title=[#text(weight:600)[#pic.caption]#std.h(1.1mm)#photo-line(pic.key,a.by,c:pigment,size:8.35pt)]
-  point(x,y,link(a.source,block(width:w*1mm,height:h*1mm,clip:true,fill:if pic.key in ("xian-3","b4-7","f26-1","orh-2","b4-2","b4-3","sg-1","shm-2","sg-11","a7-5","mod4-8","mod5-6","fp-2") {paper} else if night {rgb("#262c2a")} else {rgb("#ebe9e1")})[
+  point(x,y,link(a.source,block(width:w*1mm,height:h*1mm,clip:true,fill:if pic.key in ("xian-3-src","b4-7","f26-1","orh-2","b4-2","b4-3","sg-1","shm-2","sg-11","a7-5","mod4-8-src","mod5-6-src","fp-2") {paper} else if night {rgb("#262c2a")} else {rgb("#ebe9e1")})[
     #let ideal=if pic.fit=="full" {calc.min(w/a.width,h/a.height)} else {calc.max(w/a.width,h/a.height)}
     #let scale=calc.min(size-limit,ideal)
     #let wide=scale*a.width
