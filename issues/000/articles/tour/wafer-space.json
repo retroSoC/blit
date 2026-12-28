@@ -4,60 +4,60 @@
     {
       "type": "opening",
       "category": "Manufacturing / Singapore",
-      "title": "THE BOX FROM THE FOUNDRY",
-      "intro": "The photograph catches the first wafer partway out of its packaging. Hands hold the protective cover clear. A pattern of tiny rectangles comes into focus.",
+      "title": "THE LAST MILLIMETRE",
+      "intro": "Under a microscope, a wire hangs between a silicon die and its carrier. It crosses a gap smaller than a fingernail. Closing that gap is one reason a company in Singapore took on much more than a group order.",
       "images": [
         {
-          "key": "w1-05",
-          "caption": "The first look inside the shipment of Run 1 wafers from GlobalFoundries, reported in May 2026.",
+          "key": "w25-14",
+          "caption": "Bond wires around a mounted die, before the protective coating.",
           "fit": "cover",
           "x": 0.5,
-          "y": 0.56
+          "y": 0.52
         }
       ],
       "blocks": [
         {
-          "sub": "A service takes shape",
-          "text": "When Efabless closed in 2025, designers who had learned to use open tools faced a practical problem. Where could they send a finished layout? Tim Ansell founded wafer.space in Singapore to offer another route. The idea borrowed something familiar from circuit boards. Several customers could divide the cost of one manufacturing run."
+          "sub": "The missing service",
+          "text": "In 2025 the closure of Efabless left many chip designers looking for a way to manufacture their work. They could draw transistors, inspect the layout and ask other people to review it. They still had to find a factory, buy enough space and arrange to get the pieces home."
         },
         {
-          "sub": "The first return",
-          "text": "On 27 May 2026, Ansell reported that the first wafers had arrived after twelve weeks at GlobalFoundries. He could finally show the surface of the run. Yet the people waiting for their designs needed something rather smaller. Each wafer still had to be divided into individual pieces, sorted and, for some orders, attached to carriers."
+          "sub": "A pooled order",
+          "text": "Tim Ansell founded wafer.space to bridge that gap. His reference point was the business of making printed circuit boards. Pool a number of small orders, book a larger manufacturing job and divide the result among the customers. With silicon, the most interesting parts of that arrangement happen after the factory has finished."
         }
       ],
+      "metrics": [],
       "refs": [
         {
           "name": "Team",
           "url": "https://wafer.space/about"
         },
         {
-          "name": "Shenzhen",
-          "url": "https://openecos.com/en/news/20261209_szoss_2026/"
+          "name": "Launch",
+          "url": "https://wafer.space/news/gf180mcu-run1-live"
         },
         {
-          "name": "Run 1",
-          "url": "https://wafer.space/news/run1-wafers-arrived"
+          "name": "Assembly",
+          "url": "https://wafer.space/news/chip-on-board-progress"
         }
-      ],
-      "metrics": []
+      ]
     },
     {
       "type": "dates",
-      "category": "Field notes / A manufacturing calendar",
-      "title": "THE DAYS BETWEEN ORDERS",
-      "intro": "The campaign, the returned wafers and the first test results belong to different dates. The service’s public dispatches let a reader follow what changed between them.",
+      "category": "Dispatches / Run 1",
+      "title": "A DIARY OF THE FIRST RUN",
+      "intro": "Follow four dispatches and the word “finished” keeps changing meaning. The service had something different to show its customers at each step.",
       "images": [
         {
-          "key": "es-04",
-          "caption": "Tim Ansell speaking in Shenzhen.",
+          "key": "w1-04",
+          "caption": "Tim Ansell with the shipment.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
-          "key": "w1-07",
-          "caption": "Run 1 before individual dies were separated.",
-          "fit": "cover",
+          "key": "es-04",
+          "caption": "Ansell at the Shenzhen meetup.",
+          "fit": "full",
           "x": 0.5,
           "y": 0.5
         }
@@ -65,111 +65,103 @@
       "blocks": [
         {
           "sub": "OCT 2025",
-          "text": "On 2 October, the first GF180MCU campaign opened on Crowd Supply. The headline offer was a thousand bare dies for a full slot. Packaging was a separate choice."
+          "text": "The first campaign opened on Crowd Supply on 2 October. The offer paired space on a shared GF180MCU run with a thousand copies of a customer’s design."
         },
         {
-          "sub": "NOV 2025",
-          "text": "The team described its work with Tiny Tapeout on a shared pad frame. A common arrangement around the die gave the packaging team a repeatable starting point."
+          "sub": "MAY 2026",
+          "text": "On 27 May, Ansell reported the wafers back from GlobalFoundries after twelve weeks. A wafer at the packaging shop was still several steps away from a parcel for a designer."
         },
         {
           "sub": "JUN 2026",
-          "text": "A workshop report showed individual dies being glued onto small boards and wired to the traces. The team ran Tiny Tapeout’s factory test on a bonded TTGF0p2 device."
+          "text": "On 3 June the team reported shipping both bare dies and assembled boards. Its illustrated account followed the work from an empty carrier to a protected chip."
         },
         {
           "sub": "SEP 2026",
-          "text": "A new test fixture addressed the bonds themselves. A missed connection can look like a broken circuit. A good test must be able to tell the difference."
+          "text": "On 25 September the service described a way to check the wire bonds across many different projects. Sorting a shipment by eye had its limits."
         }
       ],
+      "metrics": [],
       "refs": [
         {
           "name": "Launch",
           "url": "https://wafer.space/news/gf180mcu-run1-live"
         },
         {
-          "name": "GF180 port",
-          "url": "https://wafer.space/news/tinytapeout-feature"
+          "name": "Run 1",
+          "url": "https://wafer.space/news/run1-wafers-arrived"
         },
         {
-          "name": "Packaging",
+          "name": "Assembly",
           "url": "https://wafer.space/news/chip-on-board-progress"
         },
         {
-          "name": "Testing dies",
+          "name": "Test fixture",
           "url": "https://wafer.space/news/testing-dies"
         }
-      ],
-      "metrics": []
+      ]
     },
     {
-      "type": "pairs",
-      "category": "People / The economics of sharing",
-      "title": "A THOUSAND OF THE SAME THING",
-      "intro": "Two designers can share the same fabrication run and receive entirely different chips. Look for the boundary between the designs on the wafer.",
+      "type": "focus",
+      "category": "Economics / A smaller slot",
+      "title": "THE PRICE OF A CORNER",
+      "intro": "In a photograph from the third campaign, a small yellow rectangle sits on a much larger die. It marks a change in what the organisers were willing to put on one order form.",
       "images": [
         {
-          "key": "w1-04",
-          "caption": "Tim Ansell with the Run 1 shipment.",
+          "key": "w19-05",
+          "caption": "The team marked the quarter slot on a full die for comparison.",
           "fit": "full",
-          "x": 0.5,
-          "y": 0.5
-        },
-        {
-          "key": "wh-13",
-          "caption": "A close look at a GF180MCU wafer.",
-          "fit": "cover",
           "x": 0.5,
           "y": 0.5
         }
       ],
       "blocks": [
         {
-          "sub": "One pooled order",
-          "text": "At launch the team quoted US$7,000 for a full Run 1 slot and 1,000 dies. Divide one number by the other and the result is seven dollars per bare die. That historical calculation leaves out the circuit board, assembly and the work of finding out which devices function."
+          "sub": "A different denominator",
+          "text": "The October 2025 launch advertised a thousand bare dies for seven thousand US dollars. In August 2026 the team announced a smaller option. Dividing the new offer by the quantity gives two dollars a die. The change bought less area per copy. The two offers describe different pieces of silicon."
         },
         {
-          "sub": "Two ways to share",
-          "text": "A wafer carries many copies of a pattern. A customer can reserve space in that pattern for a whole design. Tiny Tapeout adds another level of sharing by putting many contributors’ circuits on one die. Counting copies of a die answers a different question from counting the designs inside it."
+          "sub": "Who could use it?",
+          "text": "A team characterising a transistor, testing a memory cell or trying a compact controller might fill only a corner of the old footprint. The smaller slot cut the entry cost for such an experiment. Both prices belong to their launch announcements. Neither calculation includes the designer’s time or a finished product."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "4.9 mm²",
+          "label": "Quarter-slot area"
+        },
+        {
+          "value": "1,000",
+          "label": "Dies in the launch offer"
+        },
+        {
+          "value": "US$2,000",
+          "label": "Run 3 quarter-slot offer"
         }
       ],
       "refs": [
+        {
+          "name": "Slot sizes",
+          "url": "https://wafer.space/news/run3-announcement"
+        },
         {
           "name": "Launch",
           "url": "https://wafer.space/news/gf180mcu-run1-live"
         },
         {
-          "name": "wafer.space",
-          "url": "https://wafer.space/"
-        },
-        {
-          "name": "GF180 port",
-          "url": "https://wafer.space/news/tinytapeout-feature"
+          "name": "FAQ",
+          "url": "https://wafer.space/faq"
         }
-      ],
-      "metrics": []
+      ]
     },
     {
-      "type": "sequence",
-      "category": "Factory floor / Die sorting",
-      "title": "THE WAFER THAT STAYS TOGETHER",
-      "intro": "After the saw has finished, the wafer still looks round. What keeps its thousands of separate pieces from sliding across the table?",
+      "type": "wide",
+      "category": "The sorting room / Dicing",
+      "title": "A WAFER FULL OF HOLES",
+      "intro": "There is a moment when the wafer has been sawn into thousands of pieces and still looks like a perfect circle. Then a robot begins to take it apart.",
       "images": [
         {
-          "key": "wsort-06",
-          "caption": "The diced wafer rests on tape.",
-          "fit": "cover",
-          "x": 0.5,
-          "y": 0.5
-        },
-        {
-          "key": "wsort-05",
-          "caption": "A robot picks one die at a time.",
-          "fit": "cover",
-          "x": 0.5,
-          "y": 0.5
-        },
-        {
-          "key": "wsort-10",
-          "caption": "Sorting leaves a visible pattern.",
+          "key": "wsort-08",
+          "caption": "Run 1 during die sorting. The pale shapes are places where silicon has already been removed.",
           "fit": "cover",
           "x": 0.5,
           "y": 0.5
@@ -177,18 +169,15 @@
       ],
       "blocks": [
         {
-          "sub": "Keep the grid",
-          "text": "Adhesive tape supports the array while the cuts take away its mechanical strength. A photograph of the ring still looks like a wafer because the pieces retain their original positions."
+          "sub": "An invisible support",
+          "text": "The thin layer of tape underneath the silicon holds the pieces in their original positions. The saw has taken away the rigidity of the wafer. The tape preserves the grid. A sorting head can now return to a position in that grid, lift an individual die and move it for inspection."
         },
         {
-          "sub": "Lift one piece",
-          "text": "The sorting head moves between sites. Each die must be lifted, inspected and placed for shipment. If two neighbouring sites belong to different customers, a tiny positional mistake could send the right circuit to the wrong person."
-        },
-        {
-          "sub": "Follow the gaps",
-          "text": "In the team’s sequence of photographs, the white backing becomes more visible with each pass. The missing pieces have moved to a reel. An empty site tells you that a die moved. It cannot tell you if the circuit worked."
+          "sub": "A different kind of map",
+          "text": "Several projects may look almost identical from above. The operator needs to know which position belongs to which customer. Each new gap in the photograph marks a physical transfer. The destination might be a shipment of bare parts on tape or a bench where a technician is waiting with an empty circuit board."
         }
       ],
+      "metrics": [],
       "refs": [
         {
           "name": "Sorting",
@@ -198,154 +187,147 @@
           "name": "Run 1",
           "url": "https://wafer.space/news/run1-wafers-arrived"
         }
-      ],
-      "metrics": []
-    },
-    {
-      "type": "focus",
-      "category": "A customer design / KianV",
-      "title": "A MONTH TO REACH LOGIN",
-      "intro": "Hirosh Dabui described a Linux boot that took a month. The machine keeping him waiting was a gate-level simulation of his design.",
-      "images": [
-        {
-          "key": "wki-07",
-          "caption": "The KianV system submitted to Run 1. Layout from Hirosh Dabui’s engineering account.",
-          "fit": "full",
-          "x": 0.5,
-          "y": 0.5
-        }
-      ],
-      "blocks": [
-        {
-          "sub": "A bigger machine",
-          "text": "Earlier Tiny Tapeout versions of KianV ran without a memory management unit. For this system, Dabui wanted a processor that could run a conventional Linux kernel. Sv32 provides the translation between the virtual addresses that software sees and the physical places where data resides."
-        },
-        {
-          "sub": "Read the date",
-          "text": "Dabui’s June account describes a Linux 6.19 boot with a simulated SDRAM device. The returned chips had a later chapter. The ECOS report from Shenzhen in November describes Ansell showing KianV running Linux on a board. Those two observations belong in different columns of an engineer’s notebook."
-        }
-      ],
-      "refs": [
-        {
-          "name": "KianV",
-          "url": "https://wafer.space/news/kianv-riscv-soc"
-        },
-        {
-          "name": "Shenzhen",
-          "url": "https://openecos.com/en/news/20261209_szoss_2026/"
-        }
-      ],
-      "metrics": [
-        {
-          "value": "32 bits",
-          "label": "RV32IMA processor"
-        },
-        {
-          "value": "32 MiB",
-          "label": "External SDRAM in the system"
-        },
-        {
-          "value": "Sv32",
-          "label": "Virtual address translation"
-        }
       ]
     },
     {
       "type": "sequence",
-      "category": "Packaging / Inside the bond shop",
-      "title": "THE LAST FEW MILLIMETRES",
-      "intro": "A die comes back with pads. A maker wants something that plugs into a board. Chip-on-board assembly bridges that distance with glue, wire and a small connector.",
+      "category": "Assembly / Chip on board",
+      "title": "TWENTY BOARDS, ONE CHUCK",
+      "intro": "Andrew Wingate helped develop the service’s chip-on-board approach. The first problem in the team’s workshop account was wonderfully mundane. The boards were too big for the machine.",
       "images": [
         {
           "key": "wc-08",
-          "caption": "Half a panel held on a vacuum chuck.",
+          "caption": "Half a panel on the vacuum chuck.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "w25-10",
+          "caption": "Placing a die by hand.",
           "fit": "cover",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "wc-12",
-          "caption": "An operator sets up the wire bonder.",
+          "caption": "Setting up the wire bonder.",
           "fit": "full",
-          "x": 0.5,
-          "y": 0.5
-        },
-        {
-          "key": "wc-14",
-          "caption": "The loops between pads and traces.",
-          "fit": "cover",
           "x": 0.5,
           "y": 0.5
         }
       ],
       "blocks": [
         {
-          "sub": "Hold it still",
-          "text": "The carrier boards arrived in panels of twenty, too large for the vacuum chuck. The shop divided the panels in two. Vacuum held the boards in place while adhesive fixed each die."
+          "sub": "Break the panel",
+          "text": "Twenty little carriers arrived joined together. The panel would not fit the bonder’s vacuum chuck, so the team snapped it in half. Vacuum kept the smaller assembly from shifting as the tool touched it."
         },
         {
-          "sub": "Find the pads",
-          "text": "The operator used a bond diagram to program the machine. The position of each hand-placed die could vary slightly. A vision system let the machine correct the bond locations against what it actually saw."
+          "sub": "Find the landing point",
+          "text": "The die had to be fixed in the middle of each board. A human could place it close to the intended position. The machine’s vision system could then account for small differences from one placement to another."
         },
         {
-          "sub": "Make the connection",
-          "text": "A short loop of wire joins each pair of contacts. A connector underneath the little board carries signals into a larger circuit. Andrew Wingate helped develop this packaging approach so builders could work with a bonded part."
+          "sub": "Give the operator a map",
+          "text": "A drawing specified where each connection should end. The operator translated the drawing into settings for the bonder. Only after the last loop of wire was in place could the team protect the assembly with epoxy."
         }
       ],
+      "metrics": [],
       "refs": [
         {
-          "name": "Packaging",
+          "name": "Assembly",
           "url": "https://wafer.space/news/chip-on-board-progress"
         },
         {
           "name": "Team",
           "url": "https://wafer.space/about"
         }
-      ],
-      "metrics": []
+      ]
     },
     {
-      "type": "finish",
-      "category": "Quality control / One contact at a time",
-      "title": "WHAT DOES “PASS” MEAN?",
-      "intro": "The blue lever is part of an electrical experiment. A loose connector can make a perfectly good die appear to have a broken bond.",
+      "type": "pairs",
+      "category": "Test engineering / BondTest72",
+      "title": "A LOOSE CONNECTION",
+      "intro": "A different circuit sits in almost every customer’s order. Lauri Mihkels helped the group build a fixture around something those circuits did have in common.",
       "images": [
         {
           "key": "wtest-07",
-          "caption": "A lever seats a device during jig development.",
+          "caption": "A blue lever holds the device in place.",
           "fit": "cover",
           "x": 0.5,
           "y": 0.5
         },
         {
-          "key": "wtest-08",
-          "caption": "A prototype bench with a Pico 2 and microscope.",
-          "fit": "cover",
+          "key": "w14-10",
+          "caption": "The published pad-test display.",
+          "fit": "full",
           "x": 0.5,
           "y": 0.5
         }
       ],
       "blocks": [
         {
-          "sub": "A common test",
-          "text": "Lauri Mihkels helped turn this work into BondTest72. The fixture checks neighbouring connections for shorts and uses the protection circuitry at the pads to look for missing bonds. Those checks can be shared across very different designs. They cannot establish that a processor executes its instructions correctly."
+          "sub": "An everyday problem",
+          "text": "A loose contact in the tester can make a good device look bad. The team tried ways of seating the chip and settled on a blue lever. With the mechanical problem under control, the engineers could turn to the much less visible question of whether each pad was connected."
         },
         {
-          "sub": "The parcel changes hands",
-          "text": "For the designers, the next test is their own. One such delivery reached a community in Japan. In April 2026, ISHI-KAI posted photographs of its early GF180 sample dies. Seen through a microscope, the markings carry a clue to who shared the space."
+          "sub": "What a pass means",
+          "text": "BondTest72 uses the protection circuits at the pads to look for missing connections and shorts between neighbours. A map of the results gives an operator somewhere to look again. A clean map answers a packaging question. The customer who designed a radio or a processor still has an entirely different set of tests to run."
         }
       ],
+      "metrics": [],
       "refs": [
         {
-          "name": "Testing dies",
+          "name": "Test fixture",
           "url": "https://wafer.space/news/testing-dies"
         },
         {
-          "name": "Run 1 samples",
-          "url": "https://ishi-kai.org/waferspace/shuttle/gf180/2026/04/22/shuttle_ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1_receive_sampledie.html"
+          "name": "Assembly",
+          "url": "https://wafer.space/news/chip-on-board-progress"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "A customer’s bench / Memory",
+      "title": "THE EXPERIMENT GOES HOME",
+      "intro": "In November 2022 a forum user complained that the memory blocks took up too much room. Tim Edwards set out to shrink them. Run 1 gave him a chance to put it on a bench.",
+      "images": [
+        {
+          "key": "w11-00",
+          "caption": "The 1 KiB SRAM macro in a GDS3D rendering.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "w11-09",
+          "caption": "The memory test setup.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
         }
       ],
-      "metrics": []
+      "blocks": [
+        {
+          "sub": "Making room",
+          "text": "Memory can absorb much of a small die. Edwards wanted an alternative to the existing 5 V blocks in the GF180MCU design kit. He worked on a family of 3.3 V memories and included test structures in the first run. The useful output of the pooled order was now a component another designer might reuse."
+        },
+        {
+          "sub": "A result with limits",
+          "text": "The October account reports that the test part ran at 100 MHz or more in preliminary checks. A second logic analyser had not arrived in time for exhaustive tests. Full characterisation was still ahead. Of all the quantities in the order, that one carefully qualified result may be the most useful to the next person deciding how to spend a few square millimetres."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "SRAM report",
+          "url": "https://wafer.space/news/srams-on-open-source-silicon"
+        },
+        {
+          "name": "Launch",
+          "url": "https://wafer.space/news/gf180mcu-run1-live"
+        }
+      ]
     }
   ]
 }

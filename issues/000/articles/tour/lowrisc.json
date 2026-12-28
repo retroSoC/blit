@@ -1,0 +1,362 @@
+{
+  "station": "lowrisc",
+  "pages": [
+    {
+      "type": "panorama",
+      "category": "Organisation / Cambridge",
+      "title": "A CHIP WITH MANY AUTHORS",
+      "intro": "Six partners launched an open chip together. Which of them would still be looking after its design when the first laptops reached their owners?",
+      "images": [
+        {
+          "key": "ld-m3",
+          "caption": "The lowRISC team, pictured in its ten-year retrospective.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "An unusual job",
+          "text": "A Cambridge team took on a long assignment. It would look after open chip designs as engineers joined, employers changed and products came to market. Formed in 2014 as a spin-off from the University of Cambridge, lowRISC became a community interest company. Its work includes both engineering and the daily business of keeping a shared project moving."
+        },
+        {
+          "sub": "The test of time",
+          "text": "OpenTitan, a chip that helps a computer decide which software it can trust at startup, would put that arrangement to the test. At one end of the story stands a university processor. At the other is a component inside a laptop. A great deal of coordination fits between those two objects."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "2014",
+          "label": "Founded in Cambridge"
+        },
+        {
+          "value": "2019",
+          "label": "OpenTitan launch"
+        },
+        {
+          "value": "2026",
+          "label": "Chromebooks ship"
+        }
+      ],
+      "refs": [
+        {
+          "name": "History",
+          "url": "https://lowrisc.org/history/"
+        },
+        {
+          "name": "Ten years",
+          "url": "https://lowrisc.org/news/lowrisc-a-decade-of-bringing-open-silicon-to-reality/"
+        },
+        {
+          "name": "Google",
+          "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "People / A Cambridge company",
+      "title": "THE PEOPLE WHO STAY",
+      "intro": "Who will answer a question about a design five years from now? For a team building hardware to go inside someone else’s product, that question is part of the engineering.",
+      "images": [
+        {
+          "key": "lw-84",
+          "caption": "Robert Mullins, a lowRISC founder.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "lw-87",
+          "caption": "Gavin Ferris, a lowRISC founder.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A compiler comes first",
+          "text": "Robert Mullins and Gavin Ferris are among the founders listed by the organisation. One early contribution began with software. In 2016 co-founder Alex Bradbury proposed a RISC-V back end for LLVM. Three years later that compiler work graduated from experimental status, giving programmers a durable way to target the architecture."
+        },
+        {
+          "sub": "Changing hands",
+          "text": "Ferris served for five years as chief executive without pay. In 2025 the organisation named Javier Orensanz Martinez to succeed him from 2 June. Ferris stayed on the board. The handover came as the team was moving from engineering samples to the demands of supporting production hardware."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Team",
+          "url": "https://lowrisc.org/team/"
+        },
+        {
+          "name": "History",
+          "url": "https://lowrisc.org/history/"
+        },
+        {
+          "name": "Leadership",
+          "url": "https://lowrisc.org/news/lowrisc-welcomes-javier-orensanz-martinez-as-ceo/"
+        }
+      ]
+    },
+    {
+      "type": "dates",
+      "category": "Archive / OpenTitan",
+      "title": "A LONG WAY TO THE SOCKET",
+      "intro": "One date records when the partners went public. Another records when people could buy a computer containing their work. The gap between the two is where the design acquired a history.",
+      "images": [
+        {
+          "key": "lt-12",
+          "caption": "The component, socket and test setup.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "lc-m3",
+          "caption": "The silicon test shield.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "2018",
+          "text": "ETH Zürich contributed its zero-riscy processor to the emerging OpenTitan project. The core would take a new name, Ibex."
+        },
+        {
+          "sub": "2019",
+          "text": "Google, G+D, Western Digital, ETH Zürich, Nuvoton and lowRISC launched OpenTitan together. Ibex also had a public release that year."
+        },
+        {
+          "sub": "2024",
+          "text": "The project reported validated chips in hand and commercial availability. A chip supplier could now point to physical parts as well as the design files."
+        },
+        {
+          "sub": "2026",
+          "text": "On 4 March, Google reported that OpenTitan was shipping in commercially available Chromebooks. It identified Nuvoton as the producer of the first part."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "History",
+          "url": "https://lowrisc.org/history/"
+        },
+        {
+          "name": "Ten years",
+          "url": "https://lowrisc.org/news/lowrisc-a-decade-of-bringing-open-silicon-to-reality/"
+        },
+        {
+          "name": "Google",
+          "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html"
+        }
+      ]
+    },
+    {
+      "type": "focus",
+      "category": "Processor / Ibex",
+      "title": "THE CODE THAT GOES FIRST",
+      "intro": "Long before a user opens a browser, the computer has to make a decision about the code it is about to run. A small processor has a part in that decision.",
+      "images": [
+        {
+          "key": "lt-m0",
+          "caption": "The Earl Grey system, with Ibex among its on-chip blocks. Follow the link for the full diagram.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "An inherited design",
+          "text": "The processor that arrived from ETH already had users. The lowRISC engineers had to make it possible for others to depend on a particular version. They describe a job that stretched from specifying the design to checking its behaviour and writing down the assumptions an integrator would need."
+        },
+        {
+          "sub": "An adjustable core",
+          "text": "Ibex executes instructions in order. Designers can choose a shorter or longer pipeline and decide whether to include an instruction cache. That freedom makes the name alone a poor description of a finished chip. A project using Ibex must also identify the configuration it has built and tested."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "32 bits",
+          "label": "Ibex integer registers"
+        },
+        {
+          "value": "2 or 3",
+          "label": "Pipeline stages by configuration"
+        },
+        {
+          "value": "1 core",
+          "label": "Inside a larger system"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Ibex",
+          "url": "https://lowrisc.org/ibex/"
+        },
+        {
+          "name": "Core story",
+          "url": "https://lowrisc.org/news/ibex-inside-how-and-why-we-built-opentitans-risc-v-core/"
+        },
+        {
+          "name": "OpenTitan",
+          "url": "https://lowrisc.org/opentitan/"
+        }
+      ]
+    },
+    {
+      "type": "sequence",
+      "category": "Lab notebook / Validation",
+      "title": "ONE TEST, THREE MACHINES",
+      "intro": "For a software project, a test might run on another computer by lunchtime. A silicon project has a problem. Its computer may still be months away from the factory.",
+      "images": [
+        {
+          "key": "lc-m2",
+          "caption": "The red FPGA board and HyperDebug interface.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ld-m2",
+          "caption": "A sample, its socket and a board.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "lw-57",
+          "caption": "A laboratory setup from the OpenTitan project.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A software model",
+          "text": "At lowRISC, a simulator can exercise an unfinished design. Engineers can look at internal signals that would be difficult to reach with a probe. The price is speed. A long software test can occupy a simulator for hours."
+        },
+        {
+          "sub": "A temporary machine",
+          "text": "A programmable FPGA can run a version of that circuit much faster. On the team’s rig a separate controller talks to the board. The scarce resource is now a physical slot on the test bench."
+        },
+        {
+          "sub": "A piece of silicon",
+          "text": "When samples arrive, the team can run tests from the FPGA suite on manufactured parts. Differences are valuable. A program, a board revision and an observed output give two engineers in different places a way to discuss the same failure."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Test lab",
+          "url": "https://lowrisc.org/news/how-we-run-ci-for-our-open-source-silicon-projects/"
+        },
+        {
+          "name": "Ten years",
+          "url": "https://lowrisc.org/news/lowrisc-a-decade-of-bringing-open-silicon-to-reality/"
+        },
+        {
+          "name": "Lab notes",
+          "url": "https://lowrisc.org/news/opentitans-physical-security-testing-framework/"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Workshop / Sonata",
+      "title": "A RED BOARD IN CAMBRIDGE",
+      "intro": "In May 2024, people gathered at the University of Cambridge for a hackathon with a different sort of development board. A new processor idea had to make sense to someone writing an ordinary embedded program.",
+      "images": [
+        {
+          "key": "lx-02",
+          "caption": "The Sonata board. A hardware platform for experimenting with CHERIoT.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A second line of work",
+          "text": "Sonata brings research on memory safety to an FPGA board. Its processor grew out of work at Microsoft using Ibex. The aim is to help software describe which regions of memory different parts of a program are entitled to use. Developers can try the idea on a small system with real connectors and peripherals."
+        },
+        {
+          "sub": "Getting started",
+          "text": "For the first stable Sonata release, the team documented how to load software by dragging a file onto a drive that appears when the board is plugged into a computer. There is a practical lesson in that detail. A short route to a working program buys more of a workshop afternoon for the idea the board is meant to explore."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Sonata",
+          "url": "https://lowrisc.org/news/sonata-v1-0-release/"
+        },
+        {
+          "name": "Board launch",
+          "url": "https://lowrisc.org/news/unveiling-sonata-affordable-cheri-hardware-for-embedded-systems/"
+        },
+        {
+          "name": "Hardware",
+          "url": "https://lowrisc.org/tools/"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "Dispatch / March 2026",
+      "title": "INSIDE A SHIPPING COMPUTER",
+      "intro": "The photograph in the announcement is easy to miss. A black package sits among blue traces and solder joints. It is a small place to look for seven years of collaboration.",
+      "images": [
+        {
+          "key": "lo22-00",
+          "caption": "The part shown in lowRISC’s shipping report.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ltwo-00",
+          "caption": "Javier Orensanz Martinez.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "The buyer’s evidence",
+          "text": "A product announcement answers one question the earlier team photograph could not. Did the design make its way into a machine that people could buy? The Chromebook report names the component supplier and the product category. It is specific evidence for that deployment, with no implication that every Chromebook uses the same device."
+        },
+        {
+          "sub": "Life after launch",
+          "text": "For lowRISC a shipping part adds another constituency. A manufacturer has a product to support, while contributors are already proposing changes to the design. Keeping an older implementation understandable alongside a newer one is a lasting responsibility. That is where the Cambridge organisation’s original choice of a long-term role earns its keep."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "lowRISC",
+          "url": "https://lowrisc.org/news/opentitan-ships-in-chromebooks-first-production-deployment/"
+        },
+        {
+          "name": "Google",
+          "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html"
+        },
+        {
+          "name": "Leadership",
+          "url": "https://lowrisc.org/news/lowrisc-welcomes-javier-orensanz-martinez-as-ceo/"
+        },
+        {
+          "name": "History",
+          "url": "https://lowrisc.org/history/"
+        }
+      ]
+    }
+  ]
+}

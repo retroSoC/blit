@@ -1,0 +1,349 @@
+{
+  "station": "openhw",
+  "pages": [
+    {
+      "type": "opening",
+      "category": "Consortium / Ottawa",
+      "title": "WHO SIGNS OFF A CORE?",
+      "intro": "A company can download a processor design in minutes. Before it can put that design into a product, somebody has to account for what was tested, which version passed and who will fix the next problem.",
+      "images": [
+        {
+          "key": "op-13",
+          "caption": "The OpenHW table in the foundation’s OpenChain and Friends announcement.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.26
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "One awkward result",
+          "text": "An ambitious test of an open processor turned up a problem in the very instrument used to watch it run. The account survives in the verification record for a core called CV32E40P. A prospective user can see how the engineers classified the issue and which release the work covered. Making those records public was a choice."
+        },
+        {
+          "sub": "A proposal from Ottawa",
+          "text": "In June 2019, a launch statement from Ottawa and Zürich announced the OpenHW Group. Founder Rick O’Connor had previously led the RISC-V Foundation. His new organisation would bring companies and universities together around actual processor designs. It called the family CORE-V. It would need a common way to review the work of designers from many different firms."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Launch",
+          "url": "https://www.prnewswire.com/news-releases/openhw-group-created-and-announces-core-v-family-of-open-source-cores-for-use-in-high-volume-production-socs-300862693.html"
+        },
+        {
+          "name": "Eclipse",
+          "url": "https://newsroom.eclipse.org/eclipse-newsletter/2022/january/openhw-group-open-approach-microprocessor-design"
+        },
+        {
+          "name": "Verification",
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+        },
+        {
+          "name": "Event notice",
+          "url": "https://openhwfoundation.org/visit-the-openhw-foundation-at-the-open-chain-and-friends-event/"
+        }
+      ]
+    },
+    {
+      "type": "faces",
+      "category": "People / Working in public",
+      "title": "THE COST OF A QUESTION",
+      "intro": "A new contributor knows which circuit needs attention. The hard part may be finding out whom to ask, what evidence to attach and how long the answer will take.",
+      "images": [
+        {
+          "key": "orick-44",
+          "caption": "Rick O’Connor.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "orvo-04",
+          "caption": "Mike Thompson.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "op-14",
+          "caption": "OpenHW’s photograph for Latch-Up 2026 in Waterloo, Canada.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.46
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Thirteen backers",
+          "text": "At launch, O’Connor’s group named thirteen sponsor organisations. Eclipse later described a membership model in which engineers from different employers contributed to the same projects. That arrangement put some unglamorous work in the foreground. A change had to make sense to a reviewer who might never have sat in the designer’s office."
+        },
+        {
+          "sub": "A committer remembers",
+          "text": "Jérôme Quevremont came to the collaboration from Thales in 2020. In an April 2026 interview he recalled learning the mechanics of public development while trying to guide newcomers. As the CVA6 community grew, the problem changed. A promising academic extension and a company’s need for a stable design could now arrive in the same queue."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Launch",
+          "url": "https://www.prnewswire.com/news-releases/openhw-group-created-and-announces-core-v-family-of-open-source-cores-for-use-in-high-volume-production-socs-300862693.html"
+        },
+        {
+          "name": "Profile",
+          "url": "https://openhwfoundation.org/april-committer-profile-jerome-quevremont/"
+        },
+        {
+          "name": "Eclipse",
+          "url": "https://newsroom.eclipse.org/eclipse-newsletter/2022/january/openhw-group-open-approach-microprocessor-design"
+        },
+        {
+          "name": "Latch-Up",
+          "url": "https://openhwfoundation.org/blog-post-title-3/"
+        }
+      ]
+    },
+    {
+      "type": "dates",
+      "category": "Archive / A change of scale",
+      "title": "FROM GROUP TO FOUNDATION",
+      "intro": "A processor release and a change of governance leave different paper trails. One has a version number. The other has announcements, charters and minutes.",
+      "images": [
+        {
+          "key": "oa-03",
+          "caption": "Eclipse colleagues at OCX, from OpenHW’s organisation page.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "op-11",
+          "caption": "The OCX 2026 story image.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "FEB 2020",
+          "text": "The PULP team contributed its RI5CY core to OpenHW. Work continued under the name CV32E40P. Its public verification environment went live on 27 February."
+        },
+        {
+          "sub": "EARLY 2021",
+          "text": "The engineers reached a functional freeze for version 1.0.0. The record ties that milestone to the checks in a specific verification plan."
+        },
+        {
+          "sub": "OCT 2024",
+          "text": "On 1 October, Eclipse and OpenHW announced their intention to bring the group into the Eclipse Foundation. The announcement outlined a future arrangement."
+        },
+        {
+          "sub": "MAY 2025",
+          "text": "On 26 May the new foundation’s steering committee held its first official meeting. The committee approved the charter separately, on 6 June."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Core history",
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/intro.html"
+        },
+        {
+          "name": "Verification",
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+        },
+        {
+          "name": "Announcement",
+          "url": "https://newsroom.eclipse.org/news/announcements/openhw-group-join-eclipse-foundation-expanding-open-source-risc-v-innovation"
+        },
+        {
+          "name": "Minutes",
+          "url": "https://www.eclipse.org/lists/openhw/msg00013.html"
+        }
+      ]
+    },
+    {
+      "type": "focus",
+      "category": "Evidence / CV32E40P v1.0.0",
+      "title": "THE MANUAL HAD BUGS TOO",
+      "intro": "A result that disagrees with the manual can mean the circuit is wrong. Sometimes it means two readers have been given different instructions.",
+      "images": [
+        {
+          "key": "ov-00",
+          "caption": "An earlier RI5CY test setup, documented as background to the verification work.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Two records",
+          "text": "The CV32E40P team kept separate counts for the register-transfer level (RTL) design and its user manual. An engineer integrating the core relies on both. If the written contract leaves two possible readings, a second team can implement a perfectly reasonable interface that behaves differently from the first."
+        },
+        {
+          "sub": "How they found them",
+          "text": "Of the 47 RTL issues, the project attributes 18 to simulation, 13 to inspection, 13 to formal methods and two to automated style and consistency checks. One has an unknown origin. The log even includes changes to the behavioural tracer, a tool for watching execution. The count covers much more than defects in a CPU."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "47",
+          "label": "RTL issues resolved"
+        },
+        {
+          "value": "38",
+          "label": "Manual issues resolved"
+        },
+        {
+          "value": "13",
+          "label": "RTL issues found by inspection"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Verification",
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+        },
+        {
+          "name": "Test benches",
+          "url": "https://docs.openhwgroup.org/projects/core-v-verif/en/latest/pulp_verif.html"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "Engineering / Two kinds of evidence",
+      "title": "THE TEST AND THE MODEL",
+      "intro": "One group wants to know whether a processor returns the right answer. Another wants to know where it loses time. The experiments look similar until the results come back.",
+      "images": [
+        {
+          "key": "rick12-277",
+          "caption": "Tracking verification work in a 2021 OpenHW presentation.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "op-16",
+          "caption": "OpenHW presents the CVA6 study.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A second opinion",
+          "text": "The verification team could run a program on the design and compare its progress with an independent instruction set simulator. The version 1.0.0 report also lists ten issues found by directed, self-checking tests. Those tests encode an expectation in the program itself. They give the next contributor a specific behaviour to try again."
+        },
+        {
+          "sub": "Trying an idea early",
+          "text": "In a study reported by OpenHW, a Thales team modelled the larger CVA6 processor cycle by cycle in Python. The model helped the designers investigate delays before changing the hardware to issue two instructions together. A close match on a benchmark is evidence about that workload. It leaves the functional tests with a job to do."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Verification",
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+        },
+        {
+          "name": "CVA6 study",
+          "url": "https://openhwfoundation.org/blog-post-title-5/"
+        },
+        {
+          "name": "Design review",
+          "url": "https://open-src-soc.org/2021-03/media/slides/3rd-RISC-V-Meeting-2021-03-31-17h00-Rick-O%27Connor.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Hardware / CORE-V MCU",
+      "title": "A CORE YOU CAN PLUG IN",
+      "intro": "The gold contacts on a USB cable are a very long way from the description of a processor. OpenHW’s MCU kit puts the intervening hardware in view.",
+      "images": [
+        {
+          "key": "od-01",
+          "caption": "Official top-view rendering of the 75 × 100 mm development board.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Beyond the CPU",
+          "text": "The chip at the centre incorporates the CV32E40P version 1.0 core. The team added on-chip memory, peripheral controllers and a region of programmable logic from QuickLogic. The manual makes an important distinction for builders who want to reproduce the design. The embedded FPGA has its own terms and falls outside the publicly supplied MCU logic."
+        },
+        {
+          "sub": "Six memory banks",
+          "text": "The 512 KB of static memory is divided into two 32 KB banks and four 112 KB banks. The former typically hold code. The latter can serve data to the processor and peripherals. The socket for expansion modules and the onboard debugger bring that internal arrangement within reach of an experiment on a bench."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Board guide",
+          "url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html"
+        },
+        {
+          "name": "DevKit",
+          "url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "Field notes / A public record",
+      "title": "THE NEXT MAINTAINER",
+      "intro": "At a booth, a visitor can ask an engineer what changed. Back at the office, a new member of the same project needs to find the answer without knowing who was there.",
+      "images": [
+        {
+          "key": "oo-00",
+          "caption": "The Ottawa speaker announcement.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "od-02",
+          "caption": "CORE-V MCU DevKit, official render.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "The Ottawa connection",
+          "text": "An Ottawa community notice in June 2026 introduced Mike Thompson as one of the speakers for its launch meeting. OpenHW used the occasion to explain how hardware developers, tool builders and users participate in the same project. The notice gives a sense of whom the group wanted in the room."
+        },
+        {
+          "sub": "A usable handover",
+          "text": "In his interview, Quevremont asks newcomers to read a project’s contribution guidelines. The CV32E40P record shows what that habit can buy. A future engineer can name the exact release, find the test plan and trace which method uncovered a problem. That engineer can add the next observation without starting the investigation over."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Ottawa",
+          "url": "https://openhwfoundation.org/unlocking-the-open-source-hardware-ecosystem-at-risc-v-ottawa-rvo/"
+        },
+        {
+          "name": "Profile",
+          "url": "https://openhwfoundation.org/april-committer-profile-jerome-quevremont/"
+        },
+        {
+          "name": "Verification",
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+        },
+        {
+          "name": "Board guide",
+          "url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html"
+        }
+      ]
+    }
+  ]
+}

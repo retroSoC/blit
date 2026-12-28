@@ -57,7 +57,9 @@
 #let photo(key) = {
   let pic = find-art("tour-" + key)
   (width:pic.dimensions.first(), height:pic.dimensions.last(), by:pic.credit_text,
-   credit:if pic.license=="CC0-1.0" {"CC0"} else {pic.license}, source:pic.source_url)
+   credit:("CC0-1.0":"CC0", "CC-BY-4.0":"CC BY 4.0", "CC-BY-SA-4.0":"CC BY-SA 4.0").at(
+     pic.license, default:pic.license),
+   source:pic.source_url, terms_url:pic.license_url)
 }
 #let photo-line(key, body, c:ink, size:8.3pt) = link(photo(key).source,
   text(font:sans, weight:600, size:size, fill:c, body))

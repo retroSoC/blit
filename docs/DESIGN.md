@@ -39,7 +39,7 @@ from the upper left of the unmodified image.
 These labels follow editorial identification. The supplied PNG alone
 cannot establish physical connectivity or confirm macro functions.
 Crop the same ECOS plate on pages 34–39. Keep the independent metal
-lesson on page 40 and the sky130hd evidence on pages 163–168 distinct.
+lesson on page 40 and the sky130hd evidence on pages 179–184 distinct.
 
 Set the one-line headline in 64 pt Barlow Semi Condensed Black. Reduce
 the point size proportionally for longer rehearsal headlines. Link the
@@ -85,7 +85,7 @@ from `teasers`. The R1 family is reached through the contents and outline.
   diagrams, letters identify lab figures and numbered circles sequence steps.
 - A colored square starts the running section line. A fine rule separates
   the bottom folio, with the number on the outside. Physical page 1 stands
-  alone. Pair 2–153, display the map on 154 alone, then pair 155–234. The back cover is 235. Read each page from top to bottom, left to
+  alone. Pair 2–169, display the map on 170 alone, then pair 171–250. The back cover is 251. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
@@ -194,7 +194,7 @@ Keep the last event explicitly labeled as a preview.
 
 Keep the Project Spotlight heading on page 2. Pair the original orange ECOS
 mark with a single **ECOS Official Projects** link to the poster. The six
-story titles still link directly to their stories. Set the four-stop photographic index for external projects on page 3.
+story titles still link directly to their stories. Give the six external projects one text link each on page 3.
 
 On 42, set the orange ECOS name and the warm white title on graphite.
 Show the T1 layout and package together, preserving the original proportions,
@@ -246,14 +246,17 @@ explanatory note next to it and label past student work by cohort.
 
 ### Open Silicon World Tour
 
-Give each of the four external projects eight pages. Start with the same
-168 × 112 mm city window, a thin orange rule and an ivory title panel.
-Use elevated daylight views that show near roofs and a distant skyline.
-Apply the matching crop to each thumbnail on page 3. Keep the station
-selector, story link, byline and credit in the same positions across all four.
-Use original documentary photographs and project materials. Link the
-visible credit on each occurrence, including thumbnails. The final stop
-hands the reader to the Classroom opener.
+Give each external project an eight-page documentary profile. The opening
+page uses a 168 × 112 mm high-angle city view, an orange rule and an ivory
+title panel. Retain the skyline, sky and foreground streets. Credit the
+photographer, link the terms and mark crops under the applicable license.
+Give all six cities a place in the 144 mm navigation strip. The final stop
+leads to Classroom on page 164.
+
+Use a text-only list on page 3. Mirror the official project group on page 2
+with a coloured folio, project name and right-aligned city. Make each
+complete row clickable. Keep individual stories self-contained and place
+the next destination in the navigation area.
 
 ## In Brief
 
@@ -276,7 +279,7 @@ in the 5 ± 0.3 mm gaps. Correct camera roll with rotation alone. Keep the
 smallest effective density at or above 300 ppi.
 
 Put the three RP2350 boards together. The two SparkFun photographs illustrate
-scale only. Retain the badge on pages 205–230 and omit it on the guide and
+scale only. Retain the badge on pages 221–246 and omit it on the guide and
 selector leaves. Give each board its own palette. Read the specifications,
 project prompts and comparison rows from the same chapter records.
 
@@ -292,20 +295,20 @@ Use a 0.5 pt black outline on light pages. It marks an
 editorial selection. Keep the independence and sponsorship statements
 visible in `profile-foot` on every leaf.
 
-- On 205–206 and 207–208, pair black (`#080B09`) and lime (`#B5E600`)
+- On 221–222 and 223–224, pair black (`#080B09`) and lime (`#B5E600`)
   with Anton model names. Each left page pairs the package rendering
   and reflection with a product title. Preserve the full K3 carrier
   photograph and V100 count key. Use matching 140 mm white-backed
   diagram panels at right. Keep the K3x series designation.
-- On 209–212, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
+- On 225–228, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
   C950 banner spans the trim. The architecture figure is 128 mm wide.
   Place the eight-wide decode illustration and worked example on the
   following leaf. Keep the comparison and TH1520 photograph together.
-- On 213–216, place the Espressif evaluation boards against charcoal and
+- On 229–232, place the Espressif evaluation boards against charcoal and
   red. Pair each board with a warm white explanation of a data path.
   Keep module and package labels distinct. Identify the simplified
   illustrations as Blit artwork. Carry the red into the ESP-Mosaico
-  spread on 229–230. Keep the board revision and feedback together.
+  spread on 245–246. Keep the board revision and feedback together.
 - Link every picture caption to its official source and distinguish the
   manufacturer's illustration from a measured device. Scan the QR codes
   on 208, 212 and 216 in both the PDF and single-page previews.

@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlsplit
 
 from common import check_issue, confined, digest, read_json
-from asset_records import check_download, kind, photo_windows, require
+from asset_records import check_download, kind, matches_pin, photo_windows, require
 
 
 def index(entries, kind):
@@ -22,7 +22,7 @@ def file(path, directory):
     return checked.as_posix()
 
 
-def check_plan(issue, *, before_inserts=False, legacy_factory=False):
+def check_plan(issue, *, before_inserts=False, legacy_factory=False, four_stops=False):
     cursor = 1
     rows = issue["articles"]
     openers = set()
@@ -100,7 +100,7 @@ def check_plan(issue, *, before_inserts=False, legacy_factory=False):
         check_annual(rows, order)
     sections = [r for r in rows if r["in_toc"] and r["template"] not in extras]
     if "editorial" in issue:
-        check_editorial(issue, legacy_factory=legacy_factory)
+        check_editorial(issue, legacy_factory=legacy_factory, four_stops=four_stops)
     kinds = {"briefs", "feature", "classroom", "tools", "deep-dive", "workshop", "hardware", "community"}
     require({r["template"] for r in sections} == kinds, "Expected the eight distinct Issue 000 sections")
     for kind in kinds:
@@ -126,7 +126,9 @@ def check_plan(issue, *, before_inserts=False, legacy_factory=False):
                 "Check the cover caption and both story targets")
 
 
-TOUR = ("pulp", "tiny-tapeout", "wafer-space", "ishi-kai")
+TOUR = {"pulp": "Zürich", "openhw": "Ottawa", "lowrisc": "Cambridge",
+        "tiny-tapeout": "Valencia", "wafer-space": "Singapore", "ishi-kai": "Tokyo"}
+FOUR_STOPS = ("pulp", "tiny-tapeout", "wafer-space", "ishi-kai")
 STAGES = ("draft", "edited", "technically-reviewed", "layout-reviewed", "approved", "frozen")
 
 
@@ -351,7 +353,7 @@ def check_osoc(course, sources, assets):
                 f"Check OSOC provenance for {art['id']}")
 
 
-def check_editorial(issue, *, legacy_factory=False):
+def check_editorial(issue, *, legacy_factory=False, four_stops=False):
     desk = issue["editorial"]
     require(desk["stage"] in STAGES, "Invalid desk stage")
     by_id = {a["id"]: a for a in issue["articles"]}
@@ -391,12 +393,12 @@ def check_editorial(issue, *, legacy_factory=False):
     external = [r for r in projects if r.get("project_group") == "external"]
     projects = [r for r in projects if r not in external]
     if external:
-        require("osoc" in by_id and [a["id"] for a in external] == list(TOUR)
-                and [a["city"] for a in external] == ["Zürich", "Valencia", "Singapore", "Tokyo"]
-                and all(a["template"] == "spotlight" and a["in_toc"] and a["author"] == "editors"
-                        and a["section"] == "Project Spotlight" and a["pages"] == 8
-                        and a["page"] == by_id["osoc"]["page"] + by_id["osoc"]["pages"] + 8 * i
-                        for i, a in enumerate(external)), "Check the four external stops after OSOC")
+        order = FOUR_STOPS if four_stops else tuple(TOUR)
+        require("osoc" in by_id and tuple(a["id"] for a in external) == order
+                and all(a["city"] == TOUR[a["id"]] and a["template"] == "spotlight" and a["in_toc"]
+                        and a["author"] == "editors" and a["section"] == "Project Spotlight"
+                        and a["pages"] == 8 and a["page"] == by_id["osoc"]["page"] + by_id["osoc"]["pages"] + 8 * i
+                        for i, a in enumerate(external)), "Check external project order, cities and article budgets")
     following = lead["page"] + lead["pages"]
     if "ics55" in by_id:
         kit = by_id["ics55"]
@@ -548,6 +550,7 @@ def records(number, edition, *, historical=False):
     legacy = historical and count == 8 and "cover_story" not in issue
     before_inserts = historical and count == 32
     legacy_factory = historical and count == 197
+    four_stops = historical and count == 235
     has_spotlight = any(row.get("id") == "retrosoc" for row in issue["articles"])
     if number == "000" and not legacy:
         prior = historical and "editorial" not in issue
@@ -555,7 +558,7 @@ def records(number, edition, *, historical=False):
                 issue["language"] == "en" and issue["status"] in ("prototype", "reviewed"),
                 "Issue 000 requires an English plan and the R1 spotlight")
     if "cover_story" in issue or (number == "000" and not legacy):
-        check_plan(issue, before_inserts=before_inserts, legacy_factory=legacy_factory)
+        check_plan(issue, before_inserts=before_inserts, legacy_factory=legacy_factory, four_stops=four_stops)
     articles = issue["articles"]
     if number == "000" and not historical:
         require(any(a["template"] == "founders" and "collections" in a for a in articles),
@@ -687,15 +690,30 @@ def records(number, edition, *, historical=False):
             path = file(folder / (entry["id"] + ".json"), folder)
             required.add(path)
             story = read_json(path)
-            require(story["station"] == entry["id"] and len(story["pages"]) == 7, "Incomplete tour")
-            uses["tour-" + entry["photo"]] = ["contents", entry["id"]]
-            for leaf in story["pages"]:
-                require(leaf["images"] and leaf["refs"] and leaf["blocks"], "Check tour story and links")
+            require(story["station"] == entry["id"] and len(story["pages"]) == entry["pages"] - 1,
+                    "Incomplete tour article")
+            starts = ["contents", entry["id"]] if four_stops else [entry["id"]]
+            uses["tour-" + entry["photo"]] = (starts, 0)
+            for offset, leaf in enumerate(story["pages"], 1):
+                require(leaf["images"] and leaf["refs"] and leaf["blocks"]
+                        and all(q["url"].startswith("https://") for q in leaf["refs"]),
+                        "Check tour story and links")
                 for pic in leaf["images"]:
-                    uses["tour-" + pic["key"]] = [entry["id"]]
-        require(len(uses) == 55 and uses == {a["id"]: a["used_in"] for a in credits["assets"]
-                                             if a["id"].startswith("tour-")},
+                    key = "tour-" + pic["key"]
+                    require(key not in uses and pic["caption"] and pic["fit"] in ("full", "cover")
+                            and 0 <= pic["x"] <= 1 and 0 <= pic["y"] <= 1, "Check photo framing and identity")
+                    uses[key] = ([entry["id"]], offset)
+        gallery = {a["id"]: a for a in credits["assets"] if a["id"].startswith("tour-")}
+        require(len(uses) == (55 if four_stops else 80) and set(uses) == set(gallery)
+                and len({a["sha256"] for a in gallery.values()}) == len(uses),
                 "Check the external project photographs against the manuscripts")
+        for key, (where, offset) in uses.items():
+            art = gallery[key]
+            require(art["used_in"] == where and (four_stops or art["tour_offset"] == offset),
+                    f"Check the tour placement of {key}")
+            if offset == 0:
+                require(art["license"] in ("CC0-1.0", "Public domain", "CC-BY-4.0", "CC-BY-SA-4.0")
+                        and art["license_url"].startswith("https://"), "Check the city terms")
     credited = {a["id"]: a["used_in"] for a in credits["assets"]}
     previous = 0
     for entry in articles:
@@ -785,10 +803,10 @@ def records(number, edition, *, historical=False):
         if asset.get("source_url"):
             require(asset.get("repository_and_pdf") is True and asset.get("accessed") and asset.get("sha256"),
                     f"Missing distribution evidence for {name}")
-        if "size_bytes" in asset:
+        if "size_bytes" in asset and "alternate_jpeg" not in asset:
             require(Path(path).stat().st_size == asset["size_bytes"], f"Asset size mismatch: {name}")
         if "sha256" in asset:
-            require(digest(path) == asset["sha256"], f"Asset checksum mismatch: {name}")
+            require(matches_pin(asset, Path(path).stat().st_size, digest(path)), f"Asset checksum mismatch: {name}")
         if mode == "release" and path.endswith(".svg"):
             from svg_asset import inspect_svg
             details = inspect_svg(path)

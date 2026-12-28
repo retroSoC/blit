@@ -102,23 +102,22 @@
 ]
 #pagebreak(weak:true)
 #page-body([Front Matter], [From silicon to the bench],tint:black)[
-  #let orange = rgb("#b53c13")
-  #grid(columns:(1fr,auto),align:horizon,
-    display(21pt,[OPEN SILICON WORLD TOUR],color:black),
-    label([External projects],size:9.4pt,color:orange))
-  #v(1.55mm)
-  #grid(columns:(1fr,)*4,gutter:2mm,..tour.map(stop => jump(stop,block(width:100%)[
-    #block(width:100%,height:21.67mm,clip:true)[
-      #let a=photo(stop.photo)
-      #let w=calc.max(32.5,21.67*a.width/a.height)
-      #point((32.5 - w)/2,0,box(width:w*1mm,height:w*a.height/a.width*1mm,field-image(stop.photo,width:w*1mm)))
-    ]
-    #v(1.1mm)
-    #display(10.8pt,str(stop.page),color:orange)#h(1.2mm)#display(10.8pt,stop.title,color:black)
-  ])))
-  #v(.85mm)
-  #grid(columns:(1fr,)*4,gutter:2mm,..tour.map(stop => photo-line(stop.photo,[#stop.city  /  #photo(stop.photo).by],size:8.1pt)))
-  #v(1.15mm)
+  #set par(spacing: 4.9pt, leading: 4.2pt)
+  #let accent = rgb("#aa4119")
+  #grid(columns:(auto,1fr,auto),gutter:2mm,align:horizon,
+    label([Project Spotlight],color:tints.spotlight,size:10pt),
+    line(length:100%,stroke:.45pt+rgb("#c9c6c3")),
+    label([External Projects],color:accent,size:10.3pt))
+  #v(1.5mm)
+  #for (i,stop) in tour.enumerate() {
+    if i>0 {v(.85mm)}
+    let tone=rgb(stop.tour_accent)
+    jump(stop,grid(columns:(15mm,1fr,auto),gutter:2.5mm,align:horizon,
+      block(width:15mm,inset:(y:.85mm),fill:tone,align(center,display(15pt,page-number(stop.page),color:white))),
+      display(14pt,stop.title,color:black),
+      text(size:9.5pt,weight:550,fill:rgb("#46404b"),if stop.id=="lowrisc" {[Cambridge, UK]}else{stop.city})))
+  }
+  #v(1.7mm)
   #let tail = stories.slice(split)
   #let school = tail.filter(s => s.at("toc_group",default:none) == "classroom")
   #for entry in tail {

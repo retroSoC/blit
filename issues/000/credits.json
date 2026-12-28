@@ -6237,17 +6237,16 @@
     },
     {
       "id": "tour-gf1-i",
-      "title": "Zurich rooftops and spires above the old town",
+      "title": "Zürich skyline seen from above",
       "creator": "strecosa",
       "credit_text": "strecosa",
       "path": "issues/000/assets/tour/web/gf1-i.jpg",
       "used_in": [
-        "contents",
         "pulp"
       ],
       "license": "CC0-1.0",
       "source_url": "https://www.goodfreephotos.com/switzerland/zurich/skyline-over-zurich-switzerland.jpg.php",
-      "license_url": "https://www.goodfreephotos.com/switzerland/zurich/skyline-over-zurich-switzerland.jpg.php",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "accessed": "2026-12-27",
       "download_url": "https://www.goodfreephotos.com/albums/switzerland/zurich/skyline-over-zurich-switzerland.jpg",
       "sha256": "af402b2b566cb84e684bc75a39156e60e2c513718dcc860a66fcbc9bab038fd8",
@@ -6258,11 +6257,90 @@
       "size_bytes": 5762975,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels."
+      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
+      "tour_offset": 0
+    },
+    {
+      "id": "tour-pg-12",
+      "creator": "PULP Platform",
+      "credit_text": "PULP Platform",
+      "path": "issues/000/assets/tour/web/pg-12.jpg",
+      "source_url": "https://pulp-platform.org/gallery.html",
+      "license_url": "https://pulp-platform.org/gallery.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://pulp-platform.org/img/gallery/efclsummer2024/audience.jpg",
+      "sha256": "ab0e5e2ff7c6b79e7bdb34d8e2c8a836c64abbe4baa72f900fee6018c9f6fb0a",
+      "dimensions": [
+        1692,
+        1127
+      ],
+      "size_bytes": 396544,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "In the audience at the 2024 EFCL Summer School.",
+      "used_in": [
+        "pulp"
+      ],
+      "tour_offset": 1
+    },
+    {
+      "id": "tour-team-00",
+      "creator": "PULP Platform",
+      "credit_text": "PULP Platform",
+      "path": "issues/000/assets/tour/web/team-00.jpg",
+      "source_url": "https://pulp-platform.org/team.html",
+      "license_url": "https://pulp-platform.org/team.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://pulp-platform.org/img/team/luca2.jpeg",
+      "sha256": "2d0c0006ada2337913d3a3c1ef9b19697f68b380202993c9743aef60b8777c27",
+      "dimensions": [
+        320,
+        320
+      ],
+      "size_bytes": 15974,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Luca Benini.",
+      "used_in": [
+        "pulp"
+      ],
+      "tour_offset": 2
+    },
+    {
+      "id": "tour-team-01",
+      "creator": "PULP Platform",
+      "credit_text": "PULP Platform",
+      "path": "issues/000/assets/tour/web/team-01.jpg",
+      "source_url": "https://pulp-platform.org/team.html",
+      "license_url": "https://pulp-platform.org/team.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://pulp-platform.org/img/team/davide3.jpeg",
+      "sha256": "75d55b2311457e2ad7b3d5e06900460ceb961e2baceb7b8144d79c071118de0d",
+      "dimensions": [
+        320,
+        320
+      ],
+      "size_bytes": 14850,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Davide Rossi.",
+      "used_in": [
+        "pulp"
+      ],
+      "tour_offset": 2
     },
     {
       "id": "tour-pg-72",
-      "title": "An afternoon at the Bologna get-together, 2021. The PULP group shared this view of the lab.",
+      "title": "A view across the benches at the Bologna gathering in 2021.",
       "creator": "PULP Platform",
       "credit_text": "PULP Platform",
       "path": "issues/000/assets/tour/web/pg-72.jpg",
@@ -6283,11 +6361,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 2
     },
     {
       "id": "tour-p13-06",
-      "title": "Early Pulp die, 2013.",
+      "title": "Pulp, the 2013 test chip.",
       "creator": "IIS, ETH Zürich",
       "credit_text": "IIS, ETH Zürich",
       "path": "issues/000/assets/tour/web/p13-06.jpg",
@@ -6308,86 +6387,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-pg-124",
-      "title": "GAPUINO boards at ORConf, Gdańsk.",
-      "creator": "PULP Platform",
-      "credit_text": "PULP Platform",
-      "path": "issues/000/assets/tour/web/pg-124.jpg",
-      "used_in": [
-        "pulp"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://pulp-platform.org/gallery.html",
-      "license_url": "https://pulp-platform.org/gallery.html",
-      "accessed": "2026-12-27",
-      "download_url": "https://pulp-platform.org/img/gallery/orconf/orconf_gapuino.jpg",
-      "sha256": "5e9304bb40ec48a7821e40c0c9dcff8f5b238de17b939c033ed5b30dd896b3a4",
-      "dimensions": [
-        1280,
-        917
-      ],
-      "size_bytes": 196485,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-p13-01",
-      "title": "The original Pulp die and its bond wires.",
-      "creator": "IIS, ETH Zürich",
-      "credit_text": "IIS, ETH Zürich",
-      "path": "issues/000/assets/tour/web/p13-01.jpg",
-      "used_in": [
-        "pulp"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://asic.ethz.ch/2013/Pulp.html",
-      "license_url": "https://asic.ethz.ch/2013/Pulp.html",
-      "accessed": "2026-12-27",
-      "download_url": "https://asic.ethz.ch/2013/pulp_v1.jpg",
-      "sha256": "113b7fa7ae7e1f70cf89c3d320112357549215e88e9b115da505690d72217601",
-      "dimensions": [
-        1500,
-        1502
-      ],
-      "size_bytes": 792408,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-pg-14",
-      "title": "A lecturer at the EFCL Summer School in 2024.",
-      "creator": "PULP Platform",
-      "credit_text": "PULP Platform",
-      "path": "issues/000/assets/tour/web/pg-14.jpg",
-      "used_in": [
-        "pulp"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://pulp-platform.org/gallery.html",
-      "license_url": "https://pulp-platform.org/gallery.html",
-      "accessed": "2026-12-27",
-      "download_url": "https://pulp-platform.org/img/gallery/efclsummer2024/luca.jpg",
-      "sha256": "c7dd5858b12080f6d61b092c589ce474433f4389ea91430c5c1c4ae995bd5995",
-      "dimensions": [
-        1692,
-        1269
-      ],
-      "size_bytes": 740894,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 3
     },
     {
       "id": "tour-wolf-06",
-      "title": "Mr. Wolf layout without the decorative overlay, from the ETH chip archive.",
+      "title": "The Mr. Wolf layout.",
       "creator": "IIS, ETH Zürich",
       "credit_text": "IIS, ETH Zürich",
       "path": "issues/000/assets/tour/web/wolf-06.jpg",
@@ -6408,11 +6413,38 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 3
+    },
+    {
+      "id": "tour-p13-01",
+      "title": "The early Pulp die with fine bond wires around its edges.",
+      "creator": "IIS, ETH Zürich",
+      "credit_text": "IIS, ETH Zürich",
+      "path": "issues/000/assets/tour/web/p13-01.jpg",
+      "used_in": [
+        "pulp"
+      ],
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "source_url": "https://asic.ethz.ch/2013/Pulp.html",
+      "license_url": "https://asic.ethz.ch/2013/Pulp.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://asic.ethz.ch/2013/pulp_v1.jpg",
+      "sha256": "113b7fa7ae7e1f70cf89c3d320112357549215e88e9b115da505690d72217601",
+      "dimensions": [
+        1500,
+        1502
+      ],
+      "size_bytes": 792408,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 4
     },
     {
       "id": "tour-pimp-01",
-      "title": "A controller and a compute cluster.",
+      "title": "One controller and a cluster.",
       "creator": "PULP Platform",
       "credit_text": "PULP Platform",
       "path": "issues/000/assets/tour/web/pimp-01.png",
@@ -6433,11 +6465,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 5
     },
     {
       "id": "tour-pimp-02",
-      "title": "Clusters attached to a host.",
+      "title": "Several clusters on one system.",
       "creator": "PULP Platform",
       "credit_text": "PULP Platform",
       "path": "issues/000/assets/tour/web/pimp-02.png",
@@ -6458,11 +6491,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 5
     },
     {
       "id": "tour-pg-158",
-      "title": "A GAPUINO development board.",
+      "title": "A GAPUINO board from the team archive.",
       "creator": "PULP Platform",
       "credit_text": "PULP Platform",
       "path": "issues/000/assets/tour/web/pg-158.jpg",
@@ -6483,186 +6517,927 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 5
     },
     {
-      "id": "tour-pg-84",
-      "title": "Hanna, the winner, with Bianca.",
-      "creator": "PULP Platform",
-      "credit_text": "PULP Platform",
-      "path": "issues/000/assets/tour/web/pg-84.jpg",
-      "used_in": [
-        "pulp"
+      "id": "tour-bas-04",
+      "creator": "IIS, ETH Zürich",
+      "credit_text": "IIS, ETH Zürich",
+      "path": "issues/000/assets/tour/web/bas-04.jpg",
+      "source_url": "https://asic.ethz.ch/2024/Basilisk.html",
+      "license_url": "https://asic.ethz.ch/2024/Basilisk.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://asic.ethz.ch/2024/basilisk_layout_sml.jpg",
+      "sha256": "60cd86e686361b583cd489a4b7eb2acd9d3137c9463221673d2074f94f9ba745",
+      "dimensions": [
+        1800,
+        1583
       ],
+      "size_bytes": 1902730,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
       "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://pulp-platform.org/gallery.html",
-      "license_url": "https://pulp-platform.org/gallery.html",
-      "accessed": "2026-12-27",
-      "download_url": "https://pulp-platform.org/img/gallery/hackathon/gal1.jpg",
-      "sha256": "9f2bad4454152eb65a0a9c2616053eb2aaa1fadfb0e1a8cf2eefda8d9d932007",
-      "dimensions": [
-        989,
-        712
-      ],
-      "size_bytes": 160118,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-pg-92",
-      "title": "Tibor at the hackathon.",
-      "creator": "PULP Platform",
-      "credit_text": "PULP Platform",
-      "path": "issues/000/assets/tour/web/pg-92.jpg",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Basilisk in the layout view.",
       "used_in": [
         "pulp"
       ],
+      "tour_offset": 6
+    },
+    {
+      "id": "tour-bas-01",
+      "creator": "IIS, ETH Zürich",
+      "credit_text": "IIS, ETH Zürich",
+      "path": "issues/000/assets/tour/web/bas-01.jpg",
+      "source_url": "https://asic.ethz.ch/2024/Basilisk.html",
+      "license_url": "https://asic.ethz.ch/2024/Basilisk.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://asic.ethz.ch/2024/basilisk_chip.jpg",
+      "sha256": "dfa63ba0a12be5e874dfaf7eaae45b88fe3577b6b46af114191762e306852419",
+      "dimensions": [
+        1600,
+        1403
+      ],
+      "size_bytes": 574346,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
       "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://pulp-platform.org/gallery.html",
-      "license_url": "https://pulp-platform.org/gallery.html",
-      "accessed": "2026-12-27",
-      "download_url": "https://pulp-platform.org/img/gallery/hackathon/gal5.jpg",
-      "sha256": "33a0e44e04ae280bbf2a7d0e3e55e9ed878bfdfcd90449cc8752f5be6549d858",
-      "dimensions": [
-        1280,
-        730
-      ],
-      "size_bytes": 115876,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-ez-19",
-      "title": "Members of ECOS and PULP after the board exchange at the 2026 winter school.",
-      "creator": "ECOS Team",
-      "credit_text": "ECOS Team",
-      "path": "issues/000/assets/tour/web/ez-19.webp",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "A photograph of the fabricated die.",
       "used_in": [
         "pulp"
       ],
-      "license": "ECOS project permission",
-      "source_url": "https://openecos.com/en/news/20260227_efcl_winter_school_2026/",
-      "license_url": "https://openecos.com/en/news/20260227_efcl_winter_school_2026/",
-      "accessed": "2026-12-27",
-      "download_url": "https://openecos.com/en/res/img/web/news/20260227/16.webp",
-      "sha256": "c35de6959fc0627dfb5f800123aedda8882e017c960140bca0130eeea409162e",
-      "dimensions": [
-        2938,
-        2204
-      ],
-      "size_bytes": 210168,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "ECOS permission for Blit. Retain the blog and photographer credit."
+      "tour_offset": 6
     },
     {
-      "id": "tour-va-09",
-      "title": "High view of the old town in Valencia",
-      "creator": "Felivet",
-      "credit_text": "Felivet",
-      "path": "issues/000/assets/tour/web/va-09.jpg",
+      "id": "tour-flam-01",
+      "creator": "IIS, ETH Zürich",
+      "credit_text": "IIS, ETH Zürich",
+      "path": "issues/000/assets/tour/web/flam-01.jpg",
+      "source_url": "https://asic.ethz.ch/2025/Flamingo.html",
+      "license_url": "https://asic.ethz.ch/2025/Flamingo.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://asic.ethz.ch/2025/flamingo_die.jpg",
+      "sha256": "c089e2d75316d597e3da5ee005ca4268899e96cec0b89fd5deb92526c1b15c24",
+      "dimensions": [
+        2229,
+        1869
+      ],
+      "size_bytes": 2310437,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Flamingo, seen from the contact side.",
       "used_in": [
-        "contents",
+        "pulp"
+      ],
+      "tour_offset": 7
+    },
+    {
+      "id": "tour-flam-04",
+      "creator": "IIS, ETH Zürich",
+      "credit_text": "IIS, ETH Zürich",
+      "path": "issues/000/assets/tour/web/flam-04.jpg",
+      "source_url": "https://asic.ethz.ch/2025/Flamingo.html",
+      "license_url": "https://asic.ethz.ch/2025/Flamingo.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://asic.ethz.ch/2025/flamingo.jpg",
+      "sha256": "65a9f158a149541dfc80331c62d767345afef27f9efdc108e3c48c862171aa73",
+      "dimensions": [
+        2070,
+        1750
+      ],
+      "size_bytes": 1538584,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The corresponding layout.",
+      "used_in": [
+        "pulp"
+      ],
+      "tour_offset": 7
+    },
+    {
+      "id": "tour-ott-07",
+      "creator": "Salwa Farwaneh Dameh",
+      "credit_text": "Salwa Farwaneh Dameh",
+      "path": "issues/000/assets/tour/web/ott-07.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Skyline_view_of_Downtown_Ottawa_from_Parliament_Hill_-_July_2010.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "accessed": "2026-12-27",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Skyline_view_of_Downtown_Ottawa_from_Parliament_Hill_-_July_2010.jpg",
+      "sha256": "eef3129822a9075064c72916cb34511cf6cbda0a2b927d175f3edf081e0e6e68",
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "size_bytes": 1021550,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "CC0-1.0",
+      "title": "Ottawa skyline seen from above",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 0
+    },
+    {
+      "id": "tour-op-13",
+      "creator": "OpenHW",
+      "credit_text": "OpenHW",
+      "path": "issues/000/assets/tour/web/op-13.jpg",
+      "source_url": "https://openhwfoundation.org/visit-the-openhw-foundation-at-the-open-chain-and-friends-event/",
+      "license_url": "https://openhwfoundation.org/visit-the-openhw-foundation-at-the-open-chain-and-friends-event/",
+      "accessed": "2026-12-27",
+      "download_url": "https://openhwfoundation.org/wp-content/uploads/2026/05/Open-Chain-2026.jpeg",
+      "sha256": "0e5eb3e2b07e2b14669cbeef747794e17f592e58712183c16d451d36e2dea750",
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "size_bytes": 328808,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The OpenHW table in the foundation’s OpenChain and Friends announcement.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 1
+    },
+    {
+      "id": "tour-orick-44",
+      "creator": "RISC-V International",
+      "credit_text": "RISC-V International",
+      "path": "issues/000/assets/tour/web/orick-44.webp",
+      "source_url": "https://riscv.org/10-years-of-risc-v/",
+      "license_url": "https://riscv.org/10-years-of-risc-v/",
+      "accessed": "2026-12-27",
+      "download_url": "https://riscv.org/wp-content/uploads/2024/11/Rick_OConnor-sq-300x300-1.webp",
+      "sha256": "c348af647d2e9727fbdee33d091e35ec0a5993f9184ef576e15b7a6cfce4680a",
+      "dimensions": [
+        300,
+        300
+      ],
+      "size_bytes": 10396,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Rick O’Connor.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 2
+    },
+    {
+      "id": "tour-orvo-04",
+      "creator": "RISC-V Ottawa",
+      "credit_text": "RISC-V Ottawa",
+      "path": "issues/000/assets/tour/web/orvo-04.jpg",
+      "source_url": "https://riscvottawa.ca/events/september-2026",
+      "license_url": "https://riscvottawa.ca/events/september-2026",
+      "accessed": "2026-12-27",
+      "download_url": "https://riscvottawa.ca/people/mike-thompson.jpg",
+      "sha256": "fd2f628c0713ee8b6afa1d3549f5a1e6af5dfdadc4d110082b801b1f81312bb7",
+      "dimensions": [
+        293,
+        293
+      ],
+      "size_bytes": 15659,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Mike Thompson.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 2
+    },
+    {
+      "id": "tour-op-14",
+      "creator": "OpenHW",
+      "credit_text": "OpenHW",
+      "path": "issues/000/assets/tour/web/op-14.jpg",
+      "source_url": "https://openhwfoundation.org/blog-post-title-3/",
+      "license_url": "https://openhwfoundation.org/blog-post-title-3/",
+      "accessed": "2026-12-27",
+      "download_url": "https://openhwfoundation.org/wp-content/uploads/2026/05/LatchUp-2026.jpeg",
+      "sha256": "427d2b271660555aca127abbcb73cd84439cba4e1393faa165a4096010e820c7",
+      "dimensions": [
+        832,
+        615
+      ],
+      "size_bytes": 53733,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "OpenHW’s photograph for Latch-Up 2026 in Waterloo, Canada.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 2
+    },
+    {
+      "id": "tour-oa-03",
+      "creator": "Eclipse / OpenHW",
+      "credit_text": "Eclipse / OpenHW",
+      "path": "issues/000/assets/tour/web/oa-03.jpg",
+      "source_url": "https://openhwfoundation.org/about/",
+      "license_url": "https://openhwfoundation.org/about/",
+      "accessed": "2026-12-27",
+      "download_url": "https://openhwfoundation.org/wp-content/uploads/2026/05/EF-at-ocx.jpg",
+      "sha256": "6a27ec95a4dcd15bf858e6aa9796ab6e12c4a2fb02c46e9cf1930b2194d58166",
+      "dimensions": [
+        900,
+        506
+      ],
+      "size_bytes": 103527,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Eclipse colleagues at OCX, from OpenHW’s organisation page.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 3
+    },
+    {
+      "id": "tour-op-11",
+      "creator": "OpenHW Foundation",
+      "credit_text": "OpenHW Foundation",
+      "path": "issues/000/assets/tour/web/op-11.jpg",
+      "source_url": "https://openhwfoundation.org/eclipse-threadx-and-risc-v-advance-the-open-embedded-stack/",
+      "license_url": "https://openhwfoundation.org/eclipse-threadx-and-risc-v-advance-the-open-embedded-stack/",
+      "accessed": "2026-12-27",
+      "download_url": "https://openhwfoundation.org/wp-content/uploads/2026/05/ocxteam.jpeg",
+      "sha256": "81ad2201f5470b5947d7ee0ba4b1ebdc39127737ef2f809baf2f74536244fa93",
+      "dimensions": [
+        1200,
+        627
+      ],
+      "size_bytes": 105033,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The OCX 2026 story image.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 3
+    },
+    {
+      "id": "tour-ov-00",
+      "creator": "OpenHW",
+      "credit_text": "OpenHW",
+      "path": "issues/000/assets/tour/web/ov-00.png",
+      "source_url": "https://docs.openhwgroup.org/projects/core-v-verif/en/latest/pulp_verif.html",
+      "license_url": "https://docs.openhwgroup.org/projects/core-v-verif/en/latest/pulp_verif.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://docs.openhwgroup.org/projects/core-v-verif/en/latest/_images/ri5cy_tb.png",
+      "sha256": "a522824355ee0e48bf84814d6df8183cbf15a5e0c3a6140752478a31e2e7d9a7",
+      "dimensions": [
+        1258,
+        799
+      ],
+      "size_bytes": 140328,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "An earlier RI5CY test setup, documented as background to the verification work.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 4
+    },
+    {
+      "id": "tour-rick12-277",
+      "creator": "Rick O’Connor / OpenHW",
+      "credit_text": "Rick O’Connor / OpenHW",
+      "path": "issues/000/assets/tour/web/rick12-277.png",
+      "source_url": "https://open-src-soc.org/2021-03/media/slides/3rd-RISC-V-Meeting-2021-03-31-17h00-Rick-O%27Connor.pdf#page=12",
+      "license_url": "https://open-src-soc.org/2021-03/media/slides/3rd-RISC-V-Meeting-2021-03-31-17h00-Rick-O%27Connor.pdf#page=12",
+      "accessed": "2026-12-27",
+      "download_url": "https://open-src-soc.org/2021-03/media/slides/3rd-RISC-V-Meeting-2021-03-31-17h00-Rick-O%27Connor.pdf",
+      "sha256": "02cd965845886ac91f30de3166d829cca9aac575d97633ceae65f5a9820813de",
+      "dimensions": [
+        2874,
+        1719
+      ],
+      "size_bytes": 688171,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Lossless extraction from slide 12, original RGBA samples. Scaled proportionally.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "extract": {
+        "page": 12,
+        "object": "/Im66",
+        "pdf_sha256": "4a0c6120a87eb5cba44c9555a958e208d917a83ff59759dfff8de9738ecc3976",
+        "pages": 22
+      },
+      "title": "Tracking verification work in a 2021 OpenHW presentation.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 5
+    },
+    {
+      "id": "tour-op-16",
+      "creator": "OpenHW Foundation",
+      "credit_text": "OpenHW Foundation",
+      "path": "issues/000/assets/tour/web/op-16.jpg",
+      "source_url": "https://openhwfoundation.org/blog-post-title-5/",
+      "license_url": "https://openhwfoundation.org/blog-post-title-5/",
+      "accessed": "2026-12-27",
+      "download_url": "https://openhwfoundation.org/wp-content/uploads/2026/05/1774350980193.jpeg",
+      "sha256": "05395c7bcab36b5de4fbe64676240a98e7de0698126b2bcbca44685f923f12ae",
+      "dimensions": [
+        1200,
+        627
+      ],
+      "size_bytes": 95760,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "OpenHW presents the CVA6 study.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 5
+    },
+    {
+      "id": "tour-od-01",
+      "creator": "OpenHW",
+      "credit_text": "OpenHW",
+      "path": "issues/000/assets/tour/web/od-01.png",
+      "source_url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html",
+      "license_url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/_images/20230829_Core-V-Dev-Kit-Render-top.png",
+      "sha256": "8bea985821afb0121e2a0ccda621936af0bef0c4f3b601b9730a21a4cc51ee9c",
+      "dimensions": [
+        2162,
+        1537
+      ],
+      "size_bytes": 1141381,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Official top-view rendering of the 75 × 100 mm development board.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 6
+    },
+    {
+      "id": "tour-oo-00",
+      "creator": "OpenHW",
+      "credit_text": "OpenHW",
+      "path": "issues/000/assets/tour/web/oo-00.jpg",
+      "source_url": "https://openhwfoundation.org/unlocking-the-open-source-hardware-ecosystem-at-risc-v-ottawa-rvo/",
+      "license_url": "https://openhwfoundation.org/unlocking-the-open-source-hardware-ecosystem-at-risc-v-ottawa-rvo/",
+      "accessed": "2026-12-27",
+      "download_url": "https://openhwfoundation.org/wp-content/uploads/2026/06/rvo.jpeg",
+      "sha256": "cfd3461ec291fe8b97ac8b1b76caad66393de1bac2935e45d6812225b14df77a",
+      "dimensions": [
+        800,
+        1066
+      ],
+      "size_bytes": 67017,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The Ottawa speaker announcement.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 7
+    },
+    {
+      "id": "tour-od-02",
+      "creator": "OpenHW",
+      "credit_text": "OpenHW",
+      "path": "issues/000/assets/tour/web/od-02.png",
+      "source_url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html",
+      "license_url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html",
+      "accessed": "2026-12-27",
+      "download_url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/_images/20230829_Core-V-Dev-Kit-Render-GG-Main.png",
+      "sha256": "3d0121dd5807ad35b03b0a1052d0580c66b17c4147bb706c0da406e8d01786b1",
+      "dimensions": [
+        3000,
+        3000
+      ],
+      "size_bytes": 1722345,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "CORE-V MCU DevKit, official render.",
+      "used_in": [
+        "openhw"
+      ],
+      "tour_offset": 7
+    },
+    {
+      "id": "tour-cam-07",
+      "creator": "Jean-Christophe BENOIST",
+      "credit_text": "Jean-Christophe BENOIST",
+      "path": "issues/000/assets/tour/web/cam-07.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_King%27s_College_-_View_from_Great_St_Mary.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "accessed": "2026-12-27",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Cambridge_-_King%27s_College_-_View_from_Great_St_Mary.jpg",
+      "sha256": "2460643175c98699edd2a509677f93da9dc1abca5552269eca23a19360d10040",
+      "dimensions": [
+        4898,
+        3265
+      ],
+      "size_bytes": 2559031,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Cropped to the horizontal city window and uniformly scaled. Original colours retained.",
+      "license": "CC-BY-4.0",
+      "title": "Cambridge skyline seen from above",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 0
+    },
+    {
+      "id": "tour-ld-m3",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/ld-m3.jpg",
+      "source_url": "https://lowrisc.org/news/lowrisc-a-decade-of-bringing-open-silicon-to-reality/",
+      "license_url": "https://lowrisc.org/news/lowrisc-a-decade-of-bringing-open-silicon-to-reality/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2024/11/2024-01-30-Team-Photograph.jpg",
+      "sha256": "5b43934b5dae680bc41cd48a27260e1fabcd3b2155fbb532857751ee0c560522",
+      "dimensions": [
+        4877,
+        2027
+      ],
+      "size_bytes": 1305570,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "alternate_jpeg": {
+        "size_bytes": 1299355,
+        "sha256": "910ceade02f8859e461193873c1059b19eb501c0b34b0f4214a81516b4e3c7ff"
+      },
+      "title": "The lowRISC team, pictured in its ten-year retrospective.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 1
+    },
+    {
+      "id": "tour-lw-84",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/lw-84.jpg",
+      "source_url": "https://lowrisc.org/team/",
+      "license_url": "https://lowrisc.org/team/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2024/06/Rob-Mullins.bak-scaled.jpg",
+      "sha256": "5d25a04242f30010884cc304f7dca0c36eb2461c250c05dbb9f6359de963d337",
+      "dimensions": [
+        2560,
+        1707
+      ],
+      "size_bytes": 333201,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "alternate_jpeg": {
+        "size_bytes": 328176,
+        "sha256": "23d03c07a98c0e31c709c7c12a71fa546d88e384064dcb8a25927e80183514b9"
+      },
+      "title": "Robert Mullins, a lowRISC founder.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 2
+    },
+    {
+      "id": "tour-lw-87",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/lw-87.jpg",
+      "source_url": "https://lowrisc.org/team/",
+      "license_url": "https://lowrisc.org/team/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2024/06/Gavin-Ferris.bak.jpg",
+      "sha256": "081a501f9d4e96925cde4e7f87acc8e63ccc7f65c5683fdedd9bafe1041b6b99",
+      "dimensions": [
+        1200,
+        800
+      ],
+      "size_bytes": 64889,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "alternate_jpeg": {
+        "size_bytes": 63181,
+        "sha256": "ac0b17511ce0b5fb50e7d88686b7e2b5b5c6d4add05e4fdb60e7ef424fc93989"
+      },
+      "title": "Gavin Ferris, a lowRISC founder.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 2
+    },
+    {
+      "id": "tour-lt-12",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/lt-12.png",
+      "source_url": "https://lowrisc.org/opentitan/",
+      "license_url": "https://lowrisc.org/opentitan/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2024/05/silicon_hu4b2861fa5fa60a78493b7fe668e40391_2184605_2000x0_resize_box_2.png",
+      "sha256": "2bf6f329d9b552187277e91bcdfd10092f92c2a8697803bb9c7f2243f1042c69",
+      "dimensions": [
+        2000,
+        1104
+      ],
+      "size_bytes": 822709,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The component, socket and test setup.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 3
+    },
+    {
+      "id": "tour-lc-m3",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/lc-m3.jpg",
+      "source_url": "https://lowrisc.org/news/how-we-run-ci-for-our-open-source-silicon-projects/",
+      "license_url": "https://lowrisc.org/news/how-we-run-ci-for-our-open-source-silicon-projects/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2025/12/shield.jpg",
+      "sha256": "3ff5f79b9c2e1da70a421fec560d4a64380f7c407e2c1352535fcd66896ae919",
+      "dimensions": [
+        1841,
+        1299
+      ],
+      "size_bytes": 305047,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "alternate_jpeg": {
+        "size_bytes": 301512,
+        "sha256": "30801dd9e0dc9a250ae810dcc022fbcb18d1207385515938ef32e460d03157a7"
+      },
+      "title": "The silicon test shield.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 3
+    },
+    {
+      "id": "tour-lt-m0",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/lt-m0.png",
+      "source_url": "https://lowrisc.org/opentitan/",
+      "license_url": "https://lowrisc.org/opentitan/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2026/01/earl_grey.png",
+      "sha256": "ab5150b55f12466bec897f698a78865a4cac437e6d6b3b5bfeb320380b345c82",
+      "dimensions": [
+        2177,
+        1452
+      ],
+      "size_bytes": 71577,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The Earl Grey system, with Ibex among its on-chip blocks. Follow the link for the full diagram.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 4
+    },
+    {
+      "id": "tour-lc-m2",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/lc-m2.jpg",
+      "source_url": "https://lowrisc.org/news/how-we-run-ci-for-our-open-source-silicon-projects/",
+      "license_url": "https://lowrisc.org/news/how-we-run-ci-for-our-open-source-silicon-projects/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2025/12/cw340_hyperdebug.jpg",
+      "sha256": "4cae4b1600a420bb2799435b63ee9dafa4b77232c4c58befb6c240bc45dcaa5a",
+      "dimensions": [
+        2579,
+        1290
+      ],
+      "size_bytes": 600685,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "alternate_jpeg": {
+        "size_bytes": 597033,
+        "sha256": "8d5dbc84700ad252372d2fc206f01bfd0ec43f28f57495c72451c8d2236b37bc"
+      },
+      "title": "The red FPGA board and HyperDebug interface.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 5
+    },
+    {
+      "id": "tour-ld-m2",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/ld-m2.jpg",
+      "source_url": "https://lowrisc.org/news/lowrisc-a-decade-of-bringing-open-silicon-to-reality/",
+      "license_url": "https://lowrisc.org/news/lowrisc-a-decade-of-bringing-open-silicon-to-reality/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2024/11/OT-ES-Triptych-2-RELEASED-1.jpg",
+      "sha256": "75148feadc1cd81d066b71d056e1f594b2e9beef8188cd6477cb1579077c84c5",
+      "dimensions": [
+        6750,
+        3372
+      ],
+      "size_bytes": 1976170,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "alternate_jpeg": {
+        "size_bytes": 1961699,
+        "sha256": "4a6244409904d809eedcd125f115a378a604ddf739506597b85400d5fed91b84"
+      },
+      "title": "A sample, its socket and a board.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 5
+    },
+    {
+      "id": "tour-lw-57",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/lw-57.jpg",
+      "source_url": "https://lowrisc.org/news/opentitans-physical-security-testing-framework/",
+      "license_url": "https://lowrisc.org/news/opentitans-physical-security-testing-framework/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2026/04/PXL_20260414_080558235-scaled.jpg",
+      "sha256": "78a981c611cb75e230e7dbe0f05460068e652f425f0921713b1abca386dd00a6",
+      "dimensions": [
+        2560,
+        1928
+      ],
+      "size_bytes": 382454,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "alternate_jpeg": {
+        "size_bytes": 375779,
+        "sha256": "59b1a6c8f0a8d95f226d114bba35b45ee69997211b69a9f0961c824753d58046"
+      },
+      "title": "A laboratory setup from the OpenTitan project.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 5
+    },
+    {
+      "id": "tour-lx-02",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/lx-02.png",
+      "source_url": "https://lowrisc.org/ibex/",
+      "license_url": "https://lowrisc.org/ibex/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2024/11/IMG_4014_transparent-edits-scaled.png",
+      "sha256": "e860ff1b1fbdc516028d80abc54a9073fa7c952ec86948f79835974b00a9b18a",
+      "dimensions": [
+        2560,
+        1586
+      ],
+      "size_bytes": 1534625,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The Sonata board. A hardware platform for experimenting with CHERIoT.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 6
+    },
+    {
+      "id": "tour-lo22-00",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/lo22-00.png",
+      "source_url": "https://lowrisc.org/news/opentitan-ships-in-chromebooks-first-production-deployment/",
+      "license_url": "https://lowrisc.org/news/opentitan-ships-in-chromebooks-first-production-deployment/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2026/03/6b6cUfEMUcXHJLu.png",
+      "sha256": "4a29c446f5addbfb1610ca001d24dc5619cc419248e4b78a3d655e2155cb5bc0",
+      "dimensions": [
+        703,
+        450
+      ],
+      "size_bytes": 185004,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The part shown in lowRISC’s shipping report.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 7
+    },
+    {
+      "id": "tour-ltwo-00",
+      "creator": "lowRISC",
+      "credit_text": "lowRISC",
+      "path": "issues/000/assets/tour/web/ltwo-00.jpg",
+      "source_url": "https://lowrisc.org/news/lowrisc-welcomes-javier-orensanz-martinez-as-ceo/",
+      "license_url": "https://lowrisc.org/news/lowrisc-welcomes-javier-orensanz-martinez-as-ceo/",
+      "accessed": "2026-12-27",
+      "download_url": "https://lowrisc.org/wp-content/uploads/2025/05/43A0392-scaled-1.jpg",
+      "sha256": "1f1ea5eec287fc6c65c44cef9ce8252dbac494d15129a22fd850c0b393526161",
+      "dimensions": [
+        2560,
+        1707
+      ],
+      "size_bytes": 327982,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Javier Orensanz Martinez.",
+      "used_in": [
+        "lowrisc"
+      ],
+      "tour_offset": 7
+    },
+    {
+      "id": "tour-c17-07",
+      "creator": "Francesc Fort",
+      "credit_text": "Francesc Fort",
+      "path": "issues/000/assets/tour/web/c17-07.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Skyline_Val%C3%A8ncia.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "accessed": "2026-12-27",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Skyline_Val%C3%A8ncia.jpg",
+      "sha256": "12ba67bafe5b6df92cd6fee19dbb42deb45f9de934e4ea453a7b873cba950b76",
+      "dimensions": [
+        4624,
+        3472
+      ],
+      "size_bytes": 7737423,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Cropped to the horizontal city window and uniformly scaled. The crop retains CC BY-SA 4.0.",
+      "license": "CC-BY-SA-4.0",
+      "title": "Valencia skyline seen from above",
+      "used_in": [
         "tiny-tapeout"
       ],
-      "license": "Public domain",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Ciutat_vella_vista.jpg",
-      "license_url": "https://commons.wikimedia.org/wiki/File:Ciutat_vella_vista.jpg",
-      "accessed": "2026-12-27",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Ciutat_vella_vista.jpg",
-      "sha256": "fc751c7ba139918773dcda8bf2a6e40e2b9a38318f7f15c2959f7f5a4a75709a",
-      "dimensions": [
-        3072,
-        2304
-      ],
-      "size_bytes": 2275790,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels."
+      "tour_offset": 0
     },
     {
-      "id": "tour-tv-04",
-      "title": "The ORConf community at the Universitat Politècnica de València, September 2025.",
-      "creator": "FOSSi Foundation",
-      "credit_text": "FOSSi Foundation",
-      "path": "issues/000/assets/tour/web/tv-04.jpg",
-      "used_in": [
-        "tiny-tapeout"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://fossi-foundation.org/blog/2025-09-21-orconf-2025-review",
-      "license_url": "https://fossi-foundation.org/blog/2025-09-21-orconf-2025-review",
-      "accessed": "2026-12-27",
-      "download_url": "https://fossi-foundation.org/blog/2025-09-21-orconf-2025-review/orconf-2025-groupphoto.jpg",
-      "sha256": "28f196c64d8cefaed579a47108ba0319364a41d43f04cf1b3972672d366908c7",
-      "dimensions": [
-        2251,
-        1266
-      ],
-      "size_bytes": 721081,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-t1-02",
-      "title": "A rendered view of TT01.",
+      "id": "tour-t123-02",
       "creator": "Tiny Tapeout",
       "credit_text": "Tiny Tapeout",
-      "path": "issues/000/assets/tour/web/t1-02.png",
+      "path": "issues/000/assets/tour/web/t123-02.jpg",
+      "source_url": "https://tinytapeout.com/news/chipathon-rtu/",
+      "license_url": "https://tinytapeout.com/news/chipathon-rtu/",
+      "accessed": "2026-12-27",
+      "download_url": "https://tinytapeout.com/news/chipathon-rtu/images/matt.jpg",
+      "sha256": "591cc6ec8024df70160609fe1d9041758943d9fe477536e89ad0ecda03d57006",
+      "dimensions": [
+        2048,
+        1366
+      ],
+      "size_bytes": 474229,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Tiny Tapeout founder Matt Venn at Riga Technical University, October 2026.",
       "used_in": [
         "tiny-tapeout"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://tinytapeout.com/chips/tt01/",
-      "license_url": "https://tinytapeout.com/chips/tt01/",
-      "accessed": "2026-12-27",
-      "download_url": "https://tinytapeout.com/images/render.png",
-      "sha256": "dacf727cae15e67f9794a007d43aff47ea2700992e230e89e3bb8d44c5485d95",
-      "dimensions": [
-        1920,
-        1080
-      ],
-      "size_bytes": 4225560,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "tour_offset": 1
     },
     {
-      "id": "tour-tstart-01",
-      "title": "The live TT02 test session.",
-      "creator": "Tiny Tapeout",
-      "credit_text": "Tiny Tapeout",
-      "path": "issues/000/assets/tour/web/tstart-01.jpg",
+      "id": "tour-mv-02",
+      "creator": "Matt Venn",
+      "credit_text": "Matt Venn",
+      "path": "issues/000/assets/tour/web/mv-02.jpg",
+      "source_url": "https://mattvenn.net/",
+      "license_url": "https://mattvenn.net/",
+      "accessed": "2026-12-27",
+      "download_url": "https://www.mattvenn.net/matt_photo.jpg",
+      "sha256": "5e17dd891b93d3b8f68ae15182e7f263020d79fde6ab4a7822c478c618fe11ca",
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "size_bytes": 328278,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Venn with a chip layout.",
       "used_in": [
         "tiny-tapeout"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://tinytapeout.com/news/tt02-silicon-bringup/",
-      "license_url": "https://tinytapeout.com/news/tt02-silicon-bringup/",
+      "tour_offset": 2
+    },
+    {
+      "id": "tour-tr-01",
+      "creator": "Tiny Tapeout",
+      "credit_text": "Tiny Tapeout",
+      "path": "issues/000/assets/tour/web/tr-01.jpg",
+      "source_url": "https://tinytapeout.com/news/2025-review/",
+      "license_url": "https://tinytapeout.com/news/2025-review/",
       "accessed": "2026-12-27",
-      "download_url": "https://tinytapeout.com/news/tt02-silicon-bringup/images/Live.jpg",
-      "sha256": "c361c55a39fca0dea45cfc5a77faa67214c78705c15c339c07093e61ed50108c",
+      "download_url": "https://tinytapeout.com/news/2025-review/images/header.jpeg",
+      "sha256": "b223469481046322318f8d0ac45b6192c7822c3613d5027838ec95430757e894",
       "dimensions": [
-        2880,
-        1616
+        800,
+        450
       ],
-      "size_bytes": 314095,
+      "size_bytes": 45503,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "A packaged part in the 2025 review.",
+      "used_in": [
+        "tiny-tapeout"
+      ],
+      "tour_offset": 2
     },
     {
       "id": "tour-t1-01",
-      "title": "The complete TT01 layout. Its repeated sites held independent submissions.",
+      "title": "The original TT01 layout. Each repeated site gave a contributor a small area to fill.",
       "creator": "Tiny Tapeout",
       "credit_text": "Tiny Tapeout",
       "path": "issues/000/assets/tour/web/t1-01.png",
@@ -6683,86 +7458,142 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 3
     },
     {
-      "id": "tour-tw-01",
-      "title": "Matt Venn leading the workshop.",
+      "id": "tour-t123-04",
       "creator": "Tiny Tapeout",
       "credit_text": "Tiny Tapeout",
-      "path": "issues/000/assets/tour/web/tw-01.jpg",
+      "path": "issues/000/assets/tour/web/t123-04.jpg",
+      "source_url": "https://tinytapeout.com/news/chipathon-rtu/",
+      "license_url": "https://tinytapeout.com/news/chipathon-rtu/",
+      "accessed": "2026-12-27",
+      "download_url": "https://tinytapeout.com/news/chipathon-rtu/images/b.jpg",
+      "sha256": "672561f6beb81fcbf13ca43dfba928baca34e6e96b81dc4569c015a9856593a0",
+      "dimensions": [
+        800,
+        534
+      ],
+      "size_bytes": 145640,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "At the laptop in Riga.",
       "used_in": [
         "tiny-tapeout"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://tinytapeout.com/news/bsc-workshop/",
-      "license_url": "https://tinytapeout.com/news/bsc-workshop/",
-      "accessed": "2026-12-27",
-      "download_url": "https://tinytapeout.com/news/bsc-workshop/images/matt.jpg",
-      "sha256": "9eb13b1f9ff43bca97b72dedd2aaf8d52e27ddbf4dbb61cf6b5fd19fd192d90b",
-      "dimensions": [
-        1600,
-        1200
-      ],
-      "size_bytes": 156530,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "tour_offset": 4
     },
     {
-      "id": "tour-tw-03",
-      "title": "Participants working at their laptops.",
+      "id": "tour-t123-07",
       "creator": "Tiny Tapeout",
       "credit_text": "Tiny Tapeout",
-      "path": "issues/000/assets/tour/web/tw-03.jpg",
+      "path": "issues/000/assets/tour/web/t123-07.jpg",
+      "source_url": "https://tinytapeout.com/news/chipathon-rtu/",
+      "license_url": "https://tinytapeout.com/news/chipathon-rtu/",
+      "accessed": "2026-12-27",
+      "download_url": "https://tinytapeout.com/news/chipathon-rtu/images/e.jpg",
+      "sha256": "51523f1eee79ed44842c01383f1142841f500b51648b704e15068ad7838b01b7",
+      "dimensions": [
+        800,
+        534
+      ],
+      "size_bytes": 112147,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Boards and leads on a workshop table.",
       "used_in": [
         "tiny-tapeout"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://tinytapeout.com/news/bsc-workshop/",
-      "license_url": "https://tinytapeout.com/news/bsc-workshop/",
-      "accessed": "2026-12-27",
-      "download_url": "https://tinytapeout.com/news/bsc-workshop/images/workshop.jpg",
-      "sha256": "a00265ed725a748af961e1b4266501a2d6bff59f88c50a82b82a821880d18e7d",
-      "dimensions": [
-        1600,
-        1200
-      ],
-      "size_bytes": 194607,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "tour_offset": 4
     },
     {
-      "id": "tour-tw-04",
-      "title": "The Barcelona group outside.",
+      "id": "tour-t123-08",
       "creator": "Tiny Tapeout",
       "credit_text": "Tiny Tapeout",
-      "path": "issues/000/assets/tour/web/tw-04.jpg",
+      "path": "issues/000/assets/tour/web/t123-08.jpg",
+      "source_url": "https://tinytapeout.com/news/chipathon-rtu/",
+      "license_url": "https://tinytapeout.com/news/chipathon-rtu/",
+      "accessed": "2026-12-27",
+      "download_url": "https://tinytapeout.com/news/chipathon-rtu/images/f.jpg",
+      "sha256": "d2b5230e3fe51b410c1151a3e9bd12cb884e5bcabed3c0fc297d1d62e9b75c8b",
+      "dimensions": [
+        800,
+        534
+      ],
+      "size_bytes": 101032,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Participants at Chipathon.",
       "used_in": [
         "tiny-tapeout"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://tinytapeout.com/news/bsc-workshop/",
-      "license_url": "https://tinytapeout.com/news/bsc-workshop/",
+      "tour_offset": 4
+    },
+    {
+      "id": "tour-t119-03",
+      "creator": "Tiny Tapeout",
+      "credit_text": "Tiny Tapeout",
+      "path": "issues/000/assets/tour/web/t119-03.jpg",
+      "source_url": "https://tinytapeout.com/news/ieee-guatemala/",
+      "license_url": "https://tinytapeout.com/news/ieee-guatemala/",
       "accessed": "2026-12-27",
-      "download_url": "https://tinytapeout.com/news/bsc-workshop/images/bcs.jpg",
-      "sha256": "8bf895c9bc36b44ec758c2e06bd453821100a0db32edadeba62518595fa8c240",
+      "download_url": "https://tinytapeout.com/news/ieee-guatemala/images/pat.jpg",
+      "sha256": "fa57967ae10ff688bf15a0a6ef0b6f01715b651acc97bff2536a04bb0ca40e39",
       "dimensions": [
-        1600,
-        1200
+        1552,
+        1033
       ],
-      "size_bytes": 274294,
+      "size_bytes": 633889,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Pat Deegan, IEEE Guatemala workshop.",
+      "used_in": [
+        "tiny-tapeout"
+      ],
+      "tour_offset": 5
+    },
+    {
+      "id": "tour-t116-12",
+      "creator": "Tiny Tapeout",
+      "credit_text": "Tiny Tapeout",
+      "path": "issues/000/assets/tour/web/t116-12.jpg",
+      "source_url": "https://tinytapeout.com/news/vensa-sg-nov-dec-2026/",
+      "license_url": "https://tinytapeout.com/news/vensa-sg-nov-dec-2026/",
+      "accessed": "2026-12-27",
+      "download_url": "https://tinytapeout.com/news/vensa-sg-nov-dec-2026/images/7.jpg",
+      "sha256": "54ff90f9b5eaae6a3aed6a245a7835f3ff4944ab46971d3bdbe1570ca581a8b8",
+      "dimensions": [
+        2600,
+        1732
+      ],
+      "size_bytes": 2992458,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "A work session at ArtScience Museum.",
+      "used_in": [
+        "tiny-tapeout"
+      ],
+      "tour_offset": 5
     },
     {
       "id": "tour-t8-02",
-      "title": "The TT08 die bonded directly to its small carrier. The report credits Tamas for the board and Stuart for bonding.",
+      "title": "TT08 before encapsulation. The team credits Tamas for the board and Stuart for the bonding.",
       "creator": "Tiny Tapeout",
       "credit_text": "Tiny Tapeout",
       "path": "issues/000/assets/tour/web/t8-02.jpg",
@@ -6783,36 +7614,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-t8-03",
-      "title": "Mike Bell’s Mandelbrot image, reproduced in the TT08 report.",
-      "creator": "Tiny Tapeout",
-      "credit_text": "Tiny Tapeout",
-      "path": "issues/000/assets/tour/web/t8-03.png",
-      "used_in": [
-        "tiny-tapeout"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://tinytapeout.com/news/tt08-arrives/",
-      "license_url": "https://tinytapeout.com/news/tt08-arrives/",
-      "accessed": "2026-12-27",
-      "download_url": "https://tinytapeout.com/news/tt08-arrives/images/figure%20884.1.png",
-      "sha256": "1dabc8f0e0230ce842d6c11e46c11d0b0034692dde756281cc94ae8bf1e82bd3",
-      "dimensions": [
-        2425,
-        1617
-      ],
-      "size_bytes": 112610,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 6
     },
     {
       "id": "tour-tkit-02",
-      "title": "The FPGA option in the lending kit.",
+      "title": "FPGA breakout on the demo board.",
       "creator": "Tiny Tapeout",
       "credit_text": "Tiny Tapeout",
       "path": "issues/000/assets/tour/web/tkit-02.jpg",
@@ -6833,66 +7640,42 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 7
     },
     {
-      "id": "tour-wcoll-07",
-      "title": "A die on its breakout board.",
-      "creator": "wafer.space",
-      "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/wcoll-07.jpg",
+      "id": "tour-tkit-07",
+      "creator": "Tiny Tapeout",
+      "credit_text": "Tiny Tapeout",
+      "path": "issues/000/assets/tour/web/tkit-07.jpg",
+      "source_url": "https://tinytapeout.com/news/tt-lending-library/",
+      "license_url": "https://tinytapeout.com/news/tt-lending-library/",
+      "accessed": "2026-12-27",
+      "download_url": "https://tinytapeout.com/news/tt-lending-library/images/7segment-pmod.jpg",
+      "sha256": "0e0b8a50bf1915628518bd6b2cdaa8af0e69dcb187dab98489f7f4829b13463a",
+      "dimensions": [
+        1080,
+        1080
+      ],
+      "size_bytes": 132079,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "A plug-in display from the kit.",
       "used_in": [
         "tiny-tapeout"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://wafer.space/news/ws-tt-hackaday-collab-2026",
-      "license_url": "https://wafer.space/news/ws-tt-hackaday-collab-2026",
-      "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/ws-tt-hackaday-collab-2026/mounted-breakout.jpg",
-      "sha256": "c046938ea0f8c16bdb7444915f0b1d731c90c751fca2ba42d5fe143d6cff12ee",
-      "dimensions": [
-        3072,
-        3191
-      ],
-      "size_bytes": 1144842,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-wcoll-13",
-      "title": "Fine bonds around the shared die.",
-      "creator": "wafer.space",
-      "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/wcoll-13.jpg",
-      "used_in": [
-        "tiny-tapeout"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://wafer.space/news/ws-tt-hackaday-collab-2026",
-      "license_url": "https://wafer.space/news/ws-tt-hackaday-collab-2026",
-      "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/ws-tt-hackaday-collab-2026/wirebond-done-close.jpg",
-      "sha256": "41f287586aec5012f5691e9f92394c23fffae55ac3e589c9cc3e3e9298cc1254",
-      "dimensions": [
-        4080,
-        3072
-      ],
-      "size_bytes": 737078,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "tour_offset": 7
     },
     {
       "id": "tour-asiasg-00",
-      "title": "Singapore River and the Civic District from above, 2008",
+      "title": "Singapore skyline seen from above",
       "creator": "Jxcacsi",
       "credit_text": "Jxcacsi",
       "path": "issues/000/assets/tour/web/asiasg-00.jpg",
       "used_in": [
-        "contents",
         "wafer-space"
       ],
       "license": "Public domain",
@@ -6908,86 +7691,38 @@
       "size_bytes": 1741290,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels."
+      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
+      "tour_offset": 0
     },
     {
-      "id": "tour-w1-05",
-      "title": "The first look inside the shipment of Run 1 wafers from GlobalFoundries, reported in May 2026.",
+      "id": "tour-w25-14",
       "creator": "wafer.space",
       "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/w1-05.jpg",
-      "used_in": [
-        "wafer-space"
+      "path": "issues/000/assets/tour/web/w25-14.jpg",
+      "source_url": "https://wafer.space/news/chip-on-board-progress",
+      "license_url": "https://wafer.space/news/chip-on-board-progress",
+      "accessed": "2026-12-27",
+      "download_url": "https://wafer.space/assets/images/news/chip-on-board-progress/cob-bonded-top-view.jpg",
+      "sha256": "b99c42ce79123dd83490be3b3ad72054b67f6ff9b6f6ed9b1364676c5b49a3b1",
+      "dimensions": [
+        4096,
+        3072
       ],
+      "size_bytes": 1837347,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
       "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://wafer.space/news/run1-wafers-arrived",
-      "license_url": "https://wafer.space/news/run1-wafers-arrived",
-      "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/run1-wafers-arrived/wafer-first-look.jpg",
-      "sha256": "6af12c9753bdb34cb2a62eec22c5a96a2e8ae50de4f52cd67c1bf2cf5f5cbf98",
-      "dimensions": [
-        4000,
-        2252
-      ],
-      "size_bytes": 1764399,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-es-04",
-      "title": "Tim Ansell speaking in Shenzhen.",
-      "creator": "Outerfab",
-      "credit_text": "Outerfab",
-      "path": "issues/000/assets/tour/web/es-04.webp",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Bond wires around a mounted die, before the protective coating.",
       "used_in": [
         "wafer-space"
       ],
-      "license": "ECOS project permission",
-      "source_url": "https://openecos.com/en/news/20261209_szoss_2026/",
-      "license_url": "https://openecos.com/en/news/20261209_szoss_2026/",
-      "accessed": "2026-12-27",
-      "download_url": "https://openecos.com/en/res/img/web/news/20261208/02.webp",
-      "sha256": "2139e49df203c5167175b3f756013258803d238ce73be41e81c99b455ee1e8a9",
-      "dimensions": [
-        1280,
-        720
-      ],
-      "size_bytes": 46054,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "ECOS permission for Blit. Retain the blog and photographer credit."
-    },
-    {
-      "id": "tour-w1-07",
-      "title": "Run 1 before individual dies were separated.",
-      "creator": "wafer.space",
-      "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/w1-07.jpg",
-      "used_in": [
-        "wafer-space"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://wafer.space/news/run1-wafers-arrived",
-      "license_url": "https://wafer.space/news/run1-wafers-arrived",
-      "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/run1-wafers-arrived/wafer-closeup.jpg",
-      "sha256": "4b74644d4f5a37be4a4fc17448edc344c50b1445cb9c6bfa1d7b84ee29dcaf0a",
-      "dimensions": [
-        4000,
-        2252
-      ],
-      "size_bytes": 1970646,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "tour_offset": 1
     },
     {
       "id": "tour-w1-04",
-      "title": "Tim Ansell with the Run 1 shipment.",
+      "title": "Tim Ansell with the shipment.",
       "creator": "wafer.space",
       "credit_text": "wafer.space",
       "path": "issues/000/assets/tour/web/w1-04.jpg",
@@ -7008,136 +7743,90 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 2
     },
     {
-      "id": "tour-wh-13",
-      "title": "A close look at a GF180MCU wafer.",
-      "creator": "wafer.space",
-      "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/wh-13.jpg",
+      "id": "tour-es-04",
+      "title": "Ansell at the Shenzhen meetup.",
+      "creator": "Outerfab",
+      "credit_text": "Outerfab",
+      "path": "issues/000/assets/tour/web/es-04.webp",
       "used_in": [
         "wafer-space"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://wafer.space/",
-      "license_url": "https://wafer.space/",
+      "license": "ECOS project permission",
+      "source_url": "https://openecos.com/en/news/20261209_szoss_2026/",
+      "license_url": "https://openecos.com/en/news/20261209_szoss_2026/",
       "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/products/gf180mcu-wafer-edge-1.jpg",
-      "sha256": "c141aef5d7fe748f76b89779bc60f204e8ab7add18f113122cce7ec210059a93",
+      "download_url": "https://openecos.com/en/res/img/web/news/20261208/02.webp",
+      "sha256": "2139e49df203c5167175b3f756013258803d238ce73be41e81c99b455ee1e8a9",
       "dimensions": [
-        5617,
-        3157
+        1280,
+        720
       ],
-      "size_bytes": 2246998,
+      "size_bytes": 46054,
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "ECOS permission for Blit. Retain the blog and photographer credit.",
+      "tour_offset": 2
     },
     {
-      "id": "tour-wsort-06",
-      "title": "The diced wafer rests on tape.",
+      "id": "tour-w19-05",
       "creator": "wafer.space",
       "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/wsort-06.jpg",
+      "path": "issues/000/assets/tour/web/w19-05.jpg",
+      "source_url": "https://wafer.space/news/run3-announcement",
+      "license_url": "https://wafer.space/news/run3-announcement",
+      "accessed": "2026-12-27",
+      "download_url": "https://wafer.space/assets/images/slots/0p5x0p5_gelpack.jpg",
+      "sha256": "93434987440ff7ca60ee45cccf23b492e91b2b10ab47d5eaed5b3411907f06eb",
+      "dimensions": [
+        4377,
+        2460
+      ],
+      "size_bytes": 1696892,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The team marked the quarter slot on a full die for comparison.",
       "used_in": [
         "wafer-space"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "tour_offset": 3
+    },
+    {
+      "id": "tour-wsort-08",
+      "creator": "wafer.space",
+      "credit_text": "wafer.space",
+      "path": "issues/000/assets/tour/web/wsort-08.jpg",
       "source_url": "https://wafer.space/news/sorting-bare-dies",
       "license_url": "https://wafer.space/news/sorting-bare-dies",
       "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/sorting-bare-dies/wafer-progress-0.jpg",
-      "sha256": "280cb97cdb5b161d0871c4d6d31706407a78e1b7d6f8e88c1eb55308a4870229",
+      "download_url": "https://wafer.space/assets/images/news/sorting-bare-dies/wafer-progress-2.jpg",
+      "sha256": "0465a11a36d77199fe93505bdb80171353f0f2ce9e2f311f02c70fb1088edb95",
       "dimensions": [
         4000,
         2252
       ],
-      "size_bytes": 1641192,
+      "size_bytes": 1620051,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-wsort-05",
-      "title": "A robot picks one die at a time.",
-      "creator": "wafer.space",
-      "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/wsort-05.png",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Run 1 during die sorting. The pale shapes are places where silicon has already been removed.",
       "used_in": [
         "wafer-space"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://wafer.space/news/sorting-bare-dies",
-      "license_url": "https://wafer.space/news/sorting-bare-dies",
-      "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/sorting-bare-dies/robot-picking-up-die.png",
-      "sha256": "4d231da4a10440c24738cff185642b55d25df01e12e9af2c1d230ebfe2884b9a",
-      "dimensions": [
-        1920,
-        1080
-      ],
-      "size_bytes": 2370445,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-wsort-10",
-      "title": "Sorting leaves a visible pattern.",
-      "creator": "wafer.space",
-      "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/wsort-10.jpg",
-      "used_in": [
-        "wafer-space"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://wafer.space/news/sorting-bare-dies",
-      "license_url": "https://wafer.space/news/sorting-bare-dies",
-      "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/sorting-bare-dies/wafer-progress-4.jpg",
-      "sha256": "4f5c533d69b0fe1bd0ef1a156b7d8fecfa090c821fe77053cd671dcabdc8d91c",
-      "dimensions": [
-        4000,
-        2252
-      ],
-      "size_bytes": 1783344,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-wki-07",
-      "title": "The KianV system submitted to Run 1. Layout from Hirosh Dabui’s engineering account.",
-      "creator": "Hirosh Dabui / wafer.space",
-      "credit_text": "Hirosh Dabui / wafer.space",
-      "path": "issues/000/assets/tour/web/wki-07.png",
-      "used_in": [
-        "wafer-space"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://wafer.space/news/kianv-riscv-soc",
-      "license_url": "https://wafer.space/news/kianv-riscv-soc",
-      "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/kianv-riscv-soc/chip_top_white.png",
-      "sha256": "0816c92ef0118c8075ae76f72c39c694a60654c02de5a3928007ccf442d8ad2d",
-      "dimensions": [
-        2667,
-        2048
-      ],
-      "size_bytes": 3390916,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "tour_offset": 4
     },
     {
       "id": "tour-wc-08",
-      "title": "Half a panel held on a vacuum chuck.",
+      "title": "Half a panel on the vacuum chuck.",
       "creator": "wafer.space",
       "credit_text": "wafer.space",
       "path": "issues/000/assets/tour/web/wc-08.jpg",
@@ -7158,11 +7847,38 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 5
+    },
+    {
+      "id": "tour-w25-10",
+      "creator": "wafer.space",
+      "credit_text": "wafer.space",
+      "path": "issues/000/assets/tour/web/w25-10.jpg",
+      "source_url": "https://wafer.space/news/chip-on-board-progress",
+      "license_url": "https://wafer.space/news/chip-on-board-progress",
+      "accessed": "2026-12-27",
+      "download_url": "https://wafer.space/assets/images/news/chip-on-board-progress/die-glueing-to-cob.jpg",
+      "sha256": "908c4a11b6ccaecc15864b9985d4caac288dbd5cde2ef645440935a45e5e1c45",
+      "dimensions": [
+        4096,
+        3072
+      ],
+      "size_bytes": 1375993,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Placing a die by hand.",
+      "used_in": [
+        "wafer-space"
+      ],
+      "tour_offset": 5
     },
     {
       "id": "tour-wc-12",
-      "title": "An operator sets up the wire bonder.",
+      "title": "Setting up the wire bonder.",
       "creator": "wafer.space",
       "credit_text": "wafer.space",
       "path": "issues/000/assets/tour/web/wc-12.jpg",
@@ -7183,36 +7899,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-wc-14",
-      "title": "The loops between pads and traces.",
-      "creator": "wafer.space",
-      "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/wc-14.jpg",
-      "used_in": [
-        "wafer-space"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://wafer.space/news/chip-on-board-progress",
-      "license_url": "https://wafer.space/news/chip-on-board-progress",
-      "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/chip-on-board-progress/cob-bonded-side-view.jpg",
-      "sha256": "5a31f099e3b879eb2a5548cb87a243317cc195ce3cb67bf2c951df3dd7b42957",
-      "dimensions": [
-        4096,
-        3072
-      ],
-      "size_bytes": 2613467,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 5
     },
     {
       "id": "tour-wtest-07",
-      "title": "A lever seats a device during jig development.",
+      "title": "A blue lever holds the device in place.",
       "creator": "wafer.space",
       "credit_text": "wafer.space",
       "path": "issues/000/assets/tour/web/wtest-07.jpg",
@@ -7233,46 +7925,99 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 6
     },
     {
-      "id": "tour-wtest-08",
-      "title": "A prototype bench with a Pico 2 and microscope.",
+      "id": "tour-w14-10",
       "creator": "wafer.space",
       "credit_text": "wafer.space",
-      "path": "issues/000/assets/tour/web/wtest-08.jpg",
-      "used_in": [
-        "wafer-space"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "path": "issues/000/assets/tour/web/w14-10.png",
       "source_url": "https://wafer.space/news/testing-dies",
       "license_url": "https://wafer.space/news/testing-dies",
       "accessed": "2026-12-27",
-      "download_url": "https://wafer.space/assets/images/news/testing-dies/ws-prototype-breadboard.jpg",
-      "sha256": "53be393bcd4e6a2657860da0fe4a809b73f528c971a788f3789b7f32f0e329bf",
+      "download_url": "https://wafer.space/assets/images/news/testing-dies/tester-results-1.png",
+      "sha256": "adbb083285f707a68f946594b8c199cd0987b3fcee5cfd04409266642ee283dc",
       "dimensions": [
-        4000,
-        2252
+        998,
+        835
       ],
-      "size_bytes": 2455024,
+      "size_bytes": 312042,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The published pad-test display.",
+      "used_in": [
+        "wafer-space"
+      ],
+      "tour_offset": 6
+    },
+    {
+      "id": "tour-w11-00",
+      "creator": "Tim Edwards / wafer.space",
+      "credit_text": "Tim Edwards / wafer.space",
+      "path": "issues/000/assets/tour/web/w11-00.png",
+      "source_url": "https://wafer.space/news/srams-on-open-source-silicon",
+      "license_url": "https://wafer.space/news/srams-on-open-source-silicon",
+      "accessed": "2026-12-27",
+      "download_url": "https://wafer.space/assets/images/news/3v3-sram/sram-3v3-render.png",
+      "sha256": "9c15abb3c9309e6b9c4c879cec1b4053014b8d958ea774d982627c1231861b9e",
+      "dimensions": [
+        2400,
+        1254
+      ],
+      "size_bytes": 1866170,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The 1 KiB SRAM macro in a GDS3D rendering.",
+      "used_in": [
+        "wafer-space"
+      ],
+      "tour_offset": 7
+    },
+    {
+      "id": "tour-w11-09",
+      "creator": "Tim Edwards / wafer.space",
+      "credit_text": "Tim Edwards / wafer.space",
+      "path": "issues/000/assets/tour/web/w11-09.png",
+      "source_url": "https://wafer.space/news/srams-on-open-source-silicon",
+      "license_url": "https://wafer.space/news/srams-on-open-source-silicon",
+      "accessed": "2026-12-27",
+      "download_url": "https://wafer.space/assets/images/news/3v3-sram/sram_testbench.png",
+      "sha256": "0c812811288d20f74cd548a44473fe6a9b8039a75309b21b70e2d1a66c3f7a0d",
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "size_bytes": 3068555,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "The memory test setup.",
+      "used_in": [
+        "wafer-space"
+      ],
+      "tour_offset": 7
     },
     {
       "id": "tour-gf17-i",
-      "title": "A high view across the towers and blocks of Tokyo",
+      "title": "Tokyo skyline seen from above",
       "creator": "Cegoh",
       "credit_text": "Cegoh",
       "path": "issues/000/assets/tour/web/gf17-i.jpg",
       "used_in": [
-        "contents",
         "ishi-kai"
       ],
       "license": "CC0-1.0",
       "source_url": "https://www.goodfreephotos.com/japan/tokyo/cityscape-view-of-tokyo-with-all-the-buildings-japan.jpg.php",
-      "license_url": "https://www.goodfreephotos.com/japan/tokyo/cityscape-view-of-tokyo-with-all-the-buildings-japan.jpg.php",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "accessed": "2026-12-27",
       "download_url": "https://www.goodfreephotos.com/albums/japan/tokyo/cityscape-view-of-tokyo-with-all-the-buildings-japan.jpg",
       "sha256": "cd2ca883b720dfeb1e6fc9c7046a6429fe5655ffafb5c1c1bacc9cd1c06ccca2",
@@ -7283,11 +8028,12 @@
       "size_bytes": 2211400,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels."
+      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
+      "tour_offset": 0
     },
     {
       "id": "tour-itbig-02",
-      "title": "The ISHI-KAI exhibit at Open Source Conference 2024 Tokyo Fall. Organizers published the booth photograph.",
+      "title": "The ISHI-KAI exhibit at Open Source Conference Tokyo Fall, 26 October 2024.",
       "creator": "OSC / OSPN",
       "credit_text": "OSC / OSPN",
       "path": "issues/000/assets/tour/web/itbig-02.jpg",
@@ -7308,11 +8054,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 1
     },
     {
       "id": "tour-slide-16-116",
-      "title": "The founding workshop in May 2023.",
+      "title": "The first seminar, 7 May 2023.",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
       "path": "issues/000/assets/tour/web/slide-16-116.jpg",
@@ -7338,11 +8085,12 @@
         "object": 116,
         "pdf_sha256": "797454f23dfc058542fcd166c368c2a89980b63be6a0a34d19304599753c039b"
       },
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 2
     },
     {
       "id": "tour-slide-17-120",
-      "title": "A later meeting in the group’s archive.",
+      "title": "A regular meeting in the group’s archive.",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
       "path": "issues/000/assets/tour/web/slide-17-120.jpg",
@@ -7368,11 +8116,12 @@
         "object": 120,
         "pdf_sha256": "797454f23dfc058542fcd166c368c2a89980b63be6a0a34d19304599753c039b"
       },
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 2
     },
     {
       "id": "tour-ifaire-02",
-      "title": "The transparent acrylic puzzle.",
+      "title": "The transparent version of the puzzle.",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
       "path": "issues/000/assets/tour/web/ifaire-02.jpg",
@@ -7393,11 +8142,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 3
     },
     {
       "id": "tour-ifaire-03",
-      "title": "The same idea in a 3D-printed model.",
+      "title": "The same gate in three dimensions.",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
       "path": "issues/000/assets/tour/web/ifaire-03.jpg",
@@ -7418,11 +8168,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 3
     },
     {
       "id": "tour-i24-03",
-      "title": "The team’s published PTC06-1 submission plan. The original labels identify participating designs.",
+      "title": "The society’s annotated PTC06-1 plan. The labels identify the individual contributions.",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
       "path": "issues/000/assets/tour/web/i24-03.png",
@@ -7443,11 +8194,12 @@
       "repository_and_pdf": true,
       "rights_status": "cleared",
       "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 4
     },
     {
       "id": "tour-slide-38-315",
-      "title": "A bonding station in the group’s slides.",
+      "title": "At the bonding station.",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
       "path": "issues/000/assets/tour/web/slide-38-315.jpg",
@@ -7473,11 +8225,12 @@
         "object": 315,
         "pdf_sha256": "797454f23dfc058542fcd166c368c2a89980b63be6a0a34d19304599753c039b"
       },
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 5
     },
     {
       "id": "tour-slide-38-312",
-      "title": "The carrier and its central die site.",
+      "title": "The carrier with a central die site.",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
       "path": "issues/000/assets/tour/web/slide-38-312.jpg",
@@ -7503,11 +8256,12 @@
         "object": 312,
         "pdf_sha256": "797454f23dfc058542fcd166c368c2a89980b63be6a0a34d19304599753c039b"
       },
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 5
     },
     {
       "id": "tour-slide-38-314",
-      "title": "A close look at a bond.",
+      "title": "A close view of the bond wires.",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
       "path": "issues/000/assets/tour/web/slide-38-314.jpg",
@@ -7533,117 +8287,96 @@
         "object": 314,
         "pdf_sha256": "797454f23dfc058542fcd166c368c2a89980b63be6a0a34d19304599753c039b"
       },
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution.",
+      "tour_offset": 5
     },
     {
-      "id": "tour-idie-01",
-      "title": "Display samples from the first wafer.",
+      "id": "tour-jp-2011",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
-      "path": "issues/000/assets/tour/web/idie-01.jpg",
-      "used_in": [
-        "ishi-kai"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://ishi-kai.org/waferspace/shuttle/gf180/2026/04/22/shuttle_ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1_receive_sampledie.html",
-      "license_url": "https://ishi-kai.org/waferspace/shuttle/gf180/2026/04/22/shuttle_ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1_receive_sampledie.html",
+      "path": "issues/000/assets/tour/web/jp-2011.png",
+      "source_url": "https://github.com/ishi-kai/OpenSourceSiliconMagazine/blob/142b84b298ee5e7402eea36babec51c444aaf0f8/Vol.1/book/contents/90-epi.re",
+      "license_url": "https://github.com/ishi-kai/OpenSourceSiliconMagazine/blob/142b84b298ee5e7402eea36babec51c444aaf0f8/Vol.1/book/contents/90-epi.re",
       "accessed": "2026-12-27",
-      "download_url": "https://raw.githubusercontent.com/ishi-kai/ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1/ae2164f4467793373d5fd351330a96c95ceb744c/chip_photo/sample_die_01.jpg",
-      "sha256": "a76e79cbc44c6e939bab15918d19fcc7811bab6743328c3f9b82732d23dea58d",
+      "download_url": "https://raw.githubusercontent.com/ishi-kai/OpenSourceSiliconMagazine/142b84b298ee5e7402eea36babec51c444aaf0f8/Vol.1/book/images/90-epi/measure.png",
+      "sha256": "5e0a97af3fe320bdc0450c52fd1c733f81b28d045db1d0448122bb9183e70a36",
       "dimensions": [
-        4080,
-        2296
+        1219,
+        686
       ],
-      "size_bytes": 2103346,
+      "size_bytes": 1461384,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-idie-03",
-      "title": "The ISHI lettering under magnification.",
-      "creator": "ISHI-KAI",
-      "credit_text": "ISHI-KAI",
-      "path": "issues/000/assets/tour/web/idie-03.jpg",
+      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
+      "title": "Measurement sessions, as documented in the society’s Open Source Silicon Magazine.",
       "used_in": [
         "ishi-kai"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://ishi-kai.org/waferspace/shuttle/gf180/2026/04/22/shuttle_ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1_receive_sampledie.html",
-      "license_url": "https://ishi-kai.org/waferspace/shuttle/gf180/2026/04/22/shuttle_ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1_receive_sampledie.html",
-      "accessed": "2026-12-27",
-      "download_url": "https://raw.githubusercontent.com/ishi-kai/ISHI-KAI_Multiple_Projects_WaferSapce-GF180-1/ae2164f4467793373d5fd351330a96c95ceb744c/chip_photo/File_158.JPG",
-      "sha256": "6708251299bb18c817f478f14254946b1074e156c9c15c2ed23cb07525c4ebf6",
-      "dimensions": [
-        9280,
-        5220
-      ],
-      "size_bytes": 11764445,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "tour_offset": 6
     },
     {
-      "id": "tour-slide-35-297",
-      "title": "A result shared at a measurement session.",
+      "id": "tour-slide-39-319",
       "creator": "ISHI-KAI",
       "credit_text": "ISHI-KAI",
-      "path": "issues/000/assets/tour/web/slide-35-297.jpg",
-      "used_in": [
-        "ishi-kai"
-      ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf#page=35",
-      "license_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf#page=35",
+      "path": "issues/000/assets/tour/web/slide-39-319.jpg",
+      "source_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf#page=39",
+      "license_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf#page=39",
       "accessed": "2026-12-27",
       "download_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf",
-      "sha256": "3e757a044af74ee87f25a0d30a8eb1b02e140b99a94bc860a7a28888f94ae18a",
+      "sha256": "6c2bee9c89e6d478c62aa1bfd4aa1e5fd6647b07f098a51a57ff00bb03c0e9d1",
       "dimensions": [
-        884,
-        1029
+        1052,
+        547
       ],
-      "size_bytes": 186696,
+      "size_bytes": 108333,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Photograph extracted from the credited ISHI-KAI presentation with pypdf and scaled proportionally in the layout.",
+      "modifications": "Original slide photograph extracted with pypdf, proportionally scaled in print.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
       "extract": {
-        "page": 35,
-        "object": 297,
+        "page": 39,
+        "object": 319,
         "pdf_sha256": "797454f23dfc058542fcd166c368c2a89980b63be6a0a34d19304599753c039b"
       },
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
-    },
-    {
-      "id": "tour-slide-35-296",
-      "title": "Returned parts in the group’s archive.",
-      "creator": "ISHI-KAI",
-      "credit_text": "ISHI-KAI",
-      "path": "issues/000/assets/tour/web/slide-35-296.jpg",
+      "title": "A group review of a waveform.",
       "used_in": [
         "ishi-kai"
       ],
-      "license": "Rights-holder permission for Blit public PDFs and previews",
-      "source_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf#page=35",
-      "license_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf#page=35",
+      "tour_offset": 7
+    },
+    {
+      "id": "tour-slide-39-320",
+      "creator": "ISHI-KAI",
+      "credit_text": "ISHI-KAI",
+      "path": "issues/000/assets/tour/web/slide-39-320.jpg",
+      "source_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf#page=39",
+      "license_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf#page=39",
       "accessed": "2026-12-27",
       "download_url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf",
-      "sha256": "83e2997b5083deabbca13a177edaedfe782252dec386ace5ced8606ccbc66250",
+      "sha256": "baa1ffb831d515d0c6f4aef73aa935d377f1ff25e2afc2f1875bd8fa239f9408",
       "dimensions": [
-        892,
-        1120
+        804,
+        547
       ],
-      "size_bytes": 245062,
+      "size_bytes": 123783,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Photograph extracted from the credited ISHI-KAI presentation with pypdf and scaled proportionally in the layout.",
+      "modifications": "Original slide photograph extracted with pypdf, proportionally scaled in print.",
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, six-stop World Tour. The rights holder permits use in public Blit PDFs and previews. The repository holds attribution and fetch instructions only. No separate image redistribution.",
       "extract": {
-        "page": 35,
-        "object": 296,
+        "page": 39,
+        "object": 320,
         "pdf_sha256": "797454f23dfc058542fcd166c368c2a89980b63be6a0a34d19304599753c039b"
       },
-      "permission": "Blit editorial confirmation, 2026-12-27, Issue 000 World Tour. Public PDFs and previews only. The repository contains attribution and retrieval instructions. No standalone redistribution."
+      "title": "Instruments at the test bench.",
+      "used_in": [
+        "ishi-kai"
+      ],
+      "tour_offset": 7
     }
   ]
 }
