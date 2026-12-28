@@ -141,6 +141,13 @@ def build(args):
     message = f"{version} | {edition} | {count} pages | {actual / pdf.name}"
     if actual != out:
         message = f"Output busy at {out}. Previous proof retained. New proof: {actual}"
+    elif (args.issue == "000" and not args.private_cover and not args.draft and not args.out_dir
+          and not report["warnings"] and not os.getenv("CI") and (out / ".auto-clean").is_file()):
+        try:
+            from cleanup import cleanup
+            message += "\n" + cleanup(apply=True)["message"]
+        except (ImportError, OSError, ValueError, RuntimeError) as error:
+            message += f"\nCleanup stopped: {error}"
     return dict(message=message, requested=str(out), output=str(actual), pages=count,
                 warnings=report["warnings"], exit_code=3 if actual != out else 0)
 

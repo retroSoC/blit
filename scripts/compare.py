@@ -208,6 +208,7 @@ def compare(args):
                   tested=head, head=os.getenv("BLIT_HEAD_SHA") or head,
                   dirty=dirty, label=label, epoch=epoch, compiler=digest(binary),
                   raster=digest(raster), ppi=120,
+                  pdf_sha256={"base": digest(before[0]), "candidate": digest(after[0])},
                   images={name: [digest(p) for p in value[1]]
                           for name, value in (("base", prior), ("candidate", current))})
     path = out / "report.json"
