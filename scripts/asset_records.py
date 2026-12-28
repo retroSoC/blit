@@ -519,7 +519,9 @@ TOUR_FIGURES = {
         ]
     }
 }
-TOUR_URLS = frozenset(TOUR_FILES.values()) | {ISHI_SLIDES, OPENHW_SLIDES}
+# The initial review commit cited the university redirect for the same pinned photo.
+AUC_ORIGINAL = "https://auc-connect.aucegypt.edu/upload/auc/2026/image_upload_300273004_231014_5253_copy_1jpg_65d3589d-6451-4f88-bee6-7b7fedf769c2_102110652.jpeg"
+TOUR_URLS = frozenset(TOUR_FILES.values()) | {ISHI_SLIDES, OPENHW_SLIDES, AUC_ORIGINAL}
 
 # The university newspaper permits this credited photograph. Pin only that file.
 USP_JPEG = "https://jornal.usp.br/wp-content/uploads/2026/12/20261207_00_placa_programacao_poodletoy_usp.jpg"
@@ -644,7 +646,11 @@ def check_tour_file(number, asset, path):
                 and re.fullmatch("[0-9a-f]{64}", alt.get("sha256", ""))
                 and alt["sha256"] != asset["sha256"], "Invalid lowRISC JPEG pin")
     require(asset.get("tour_figure") == TOUR_FIGURES.get(path.name), "Check the pinned figure recipe")
-    if url == OPENHW_SLIDES:
+    if url == AUC_ORIGINAL:
+        require(path.name == "a7-5.jpg" and "extract" not in asset
+                and asset["sha256"] == "6b6d3da1e0d80d79039a3ad65eb2b71973c8098bd12d93975323eb97bd2de7a4",
+                "Check the original AUC campus photograph")
+    elif url == OPENHW_SLIDES:
         require(path.name == "rick12-277.png" and asset.get("extract") == OPENHW_FIGURE
                 and asset["source_url"] == url + "#page=12", "Check the OpenHW slide figure")
     elif url == ISHI_SLIDES:
