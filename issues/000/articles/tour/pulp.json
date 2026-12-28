@@ -3,61 +3,115 @@
   "pages": [
     {
       "type": "opening",
-      "category": "Research / Switzerland + Italy",
-      "title": "HOW MUCH CAN A MILLIWATT BUY?",
-      "intro": "In a lab split between Zürich and Bologna, a deceptively simple question kept coming back. Could several small processors spend less energy on a job than one fast one?",
+      "category": "Research / Zürich + Bologna",
+      "title": "A LAB ACROSS THE ALPS",
+      "intro": "At a summer school in Zürich, an audience looks up from its laptops. Much of what brought people to that room began with a question about how little electricity a processor could live on.",
       "images": [
         {
-          "key": "pg-72",
-          "caption": "An afternoon at the Bologna get-together, 2021. The PULP group shared this view of the lab.",
+          "key": "pg-12",
+          "caption": "In the audience at the 2024 EFCL Summer School.",
           "fit": "cover",
           "x": 0.5,
-          "y": 0.52
+          "y": 0.46
         }
       ],
       "blocks": [
         {
-          "sub": "One reading at a time",
-          "text": "A sensor can spend a long time waiting for something to happen. Then, in a fraction of a second, a burst of sound or a frame from a camera needs attention. A designer has two bills to pay. One comes from doing that work. The other arrives while the device appears to be doing nothing."
+          "sub": "A small allowance",
+          "text": "A field sensor might listen all day for a few seconds of useful sound. Sending everything it hears over a radio would spend precious battery power. Could a processor do enough work beside the microphone to decide what was worth sending? That question gave two research groups a reason to share a lab across a mountain range."
         },
         {
-          "sub": "A shared question",
-          "text": "In 2013, the Integrated Systems Laboratory at ETH Zürich and the University of Bologna’s energy-efficient embedded systems group joined forces. PULP stands for Parallel Ultra Low Power. Its researchers built chips to find out when dividing work among several cores could justify the expense of moving data between them."
+          "sub": "Two addresses",
+          "text": "In 2013 the Integrated Systems Laboratory at ETH Zürich and the University of Bologna’s energy-efficient embedded systems group started PULP. The initials stand for Parallel Ultra Low Power. Their starting budget was a few milliwatts. Their way of spending it was surprising. They would put several processors on the same job."
         }
       ],
+      "metrics": [],
       "refs": [
         {
           "name": "Origins",
           "url": "https://pulp-platform.org/projectinfo.html"
         },
         {
-          "name": "First chip",
-          "url": "https://asic.ethz.ch/2013/Pulp.html"
+          "name": "Gallery",
+          "url": "https://pulp-platform.org/gallery.html"
         },
         {
-          "name": "Team album",
-          "url": "https://pulp-platform.org/gallery.html"
+          "name": "News archive",
+          "url": "https://pulp-platform.org/latestnews.html"
         }
-      ],
-      "metrics": []
+      ]
     },
     {
-      "type": "dates",
-      "category": "Origins / Two university labs",
-      "title": "A FAMILY TREE IN SILICON",
-      "intro": "One way to read the history of PULP is to follow the equipment on the desk, from a square of exposed silicon to a board that a class can program.",
+      "type": "faces",
+      "category": "People / The first chip",
+      "title": "NAMES UNDER THE DIE",
+      "intro": "A few square millimetres of silicon carry years of specialist knowledge. The ETH archive names six people behind the first Pulp chip.",
       "images": [
         {
-          "key": "p13-06",
-          "caption": "Early Pulp die, 2013.",
+          "key": "team-00",
+          "caption": "Luca Benini.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
-          "key": "pg-124",
-          "caption": "GAPUINO boards at ORConf, Gdańsk.",
+          "key": "team-01",
+          "caption": "Davide Rossi.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "pg-72",
+          "caption": "A view across the benches at the Bologna gathering in 2021.",
           "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A joint credit",
+          "text": "The first Pulp entry in the ETH chip gallery lists Davide Rossi, Antonio Pullini, Igor Loi, Michael Gautschi, Frank K. Gürkaynak and Luca Benini. The team describes Benini as the inspiration behind PULP and Rossi as the lead for architecture and physical implementation. Rossi also took responsibility for a piece of hardware designed to move data while the cores worked."
+        },
+        {
+          "sub": "A place to compare",
+          "text": "In the Bologna photograph, cables loop across desks crowded with screens and instruments. Gürkaynak’s responsibilities included the design tools and chip testing. A chip alone could tell another lab very little. The design, the software used to exercise it and a record of the operating conditions let collaborators ask why one approach used less energy than another."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "First chip",
+          "url": "https://asic.ethz.ch/2013/Pulp.html"
+        },
+        {
+          "name": "People",
+          "url": "https://pulp-platform.org/team.html"
+        },
+        {
+          "name": "Gallery",
+          "url": "https://pulp-platform.org/gallery.html"
+        }
+      ]
+    },
+    {
+      "type": "dates",
+      "category": "Field notes / A changing brief",
+      "title": "MORE THAN ONE KIND OF CORE",
+      "intro": "The family name stayed. The instruction set changed, and so did the jobs researchers expected a PULP chip to tackle.",
+      "images": [
+        {
+          "key": "p13-06",
+          "caption": "Pulp, the 2013 test chip.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "wolf-06",
+          "caption": "The Mr. Wolf layout.",
+          "fit": "full",
           "x": 0.5,
           "y": 0.5
         }
@@ -65,70 +119,77 @@
       "blocks": [
         {
           "sub": "2013",
-          "text": "The first entry in the ETH chip gallery describes a cluster of four OpenRISC cores. RISC-V came later in the family’s history."
+          "text": "Four modified OpenRISC cores shared data memory on the first test chip. A separate controller moved data. The early design predates the family’s move to RISC-V."
+        },
+        {
+          "sub": "2016",
+          "text": "RI5CY adopted the RISC-V instruction set. For researchers this choice opened a route to a growing body of compilers and software shared with other designers."
         },
         {
           "sub": "2017",
-          "text": "Mr. Wolf put eight RISC-V compute cores beside a small controller. That separation let the team ask which parts of a chip need to wake up for each task."
+          "text": "The Mr. Wolf chip put a small controller beside eight RI5CY cores. A low-cost watchkeeper could leave the larger cluster asleep between bursts of work."
         },
         {
-          "sub": "2018",
-          "text": "At ORConf in Gdańsk, a stack of GAPUINO boards put the architecture within reach of a roomful of people. GreenWaves based its GAP processors on PULP."
-        },
-        {
-          "sub": "2026",
-          "text": "In December the team reported the arrival of Flamingo, with LPDDR and PCIe interfaces. A project built for tiny power budgets was also tackling much larger systems."
+          "sub": "2025",
+          "text": "In May, the team reported that Basilisk could start Linux on its own. The research question had widened to include the tools that turn a design into a chip."
         }
       ],
+      "metrics": [],
       "refs": [
         {
           "name": "First chip",
           "url": "https://asic.ethz.ch/2013/Pulp.html"
         },
         {
-          "name": "ETH chip record",
+          "name": "Core history",
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/intro.html"
+        },
+        {
+          "name": "Mr. Wolf",
           "url": "https://asic.ethz.ch/2017/Mr.Wolf.html"
         },
         {
-          "name": "PULP news",
-          "url": "https://pulp-platform.org/"
-        },
-        {
-          "name": "Adopters",
-          "url": "https://pulp-platform.org/pulp_users.html"
+          "name": "News archive",
+          "url": "https://pulp-platform.org/latestnews.html"
         }
-      ],
-      "metrics": []
+      ]
     },
     {
-      "type": "pairs",
-      "category": "People / The early experiments",
-      "title": "WHEN THE PROCESSOR SLEEPS",
-      "intro": "The 2013 chip record lists six contributors, including Davide Rossi, Antonio Pullini, Frank Gürkaynak and Luca Benini. A telling detail sits beneath the logic.",
+      "type": "focus",
+      "category": "Silicon / The 2013 experiment",
+      "title": "A NUMBER WITH A FOOTNOTE",
+      "intro": "The first chip’s archive card lists a clock rate of 475 MHz. Read one row higher and a second frequency appears. Both numbers matter.",
       "images": [
         {
           "key": "p13-01",
-          "caption": "The original Pulp die and its bond wires.",
+          "caption": "The early Pulp die with fine bond wires around its edges.",
           "fit": "full",
-          "x": 0.5,
-          "y": 0.5
-        },
-        {
-          "key": "pg-14",
-          "caption": "A lecturer at the EFCL Summer School in 2024.",
-          "fit": "cover",
           "x": 0.5,
           "y": 0.5
         }
       ],
       "blocks": [
         {
-          "sub": "Six islands",
-          "text": "Even a transistor that is switched off can leak current. The team divided the test chip into six regions whose transistor bodies could switch between two externally supplied bias voltages. That arrangement gave the researchers a way to study how to cut the cost of waiting. Read the gallery’s voltage and frequency together when comparing its power numbers."
+          "sub": "Six regions",
+          "text": "The team divided the design into regions where the electrical bias applied to transistors could be adjusted separately. The appeal was local control. A block waiting for work might have quite different needs from a block in the middle of a calculation. The engineers could explore those differences on the same piece of silicon."
         },
         {
-          "sub": "A measured point",
-          "text": "ETH lists 8 mW at 0.7 V and 10 MHz for this 28 nm chip. The frequency printed elsewhere in the same record belongs to a different specification. Multiplying the two figures together would invent a measurement. This is a useful habit to take out of the lab. Carry the conditions along with the number."
+          "sub": "The complete entry",
+          "text": "ETH gives a power figure of eight milliwatts at 0.7 volts and ten megahertz. The clock field elsewhere on the card describes another specification. Pairing the power figure with that larger number would invent a result. The modest line in the archive preserves a condition that a headline might lose."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "4",
+          "label": "OpenRISC cores"
+        },
+        {
+          "value": "1.65 mm",
+          "label": "Length of one die edge"
+        },
+        {
+          "value": "8 mW",
+          "label": "At 0.7 V and 10 MHz"
         }
       ],
       "refs": [
@@ -139,86 +200,32 @@
         {
           "name": "Origins",
           "url": "https://pulp-platform.org/projectinfo.html"
-        },
-        {
-          "name": "Team album",
-          "url": "https://pulp-platform.org/gallery.html"
-        }
-      ],
-      "metrics": []
-    },
-    {
-      "type": "focus",
-      "category": "Case study / Mr. Wolf",
-      "title": "WHO WAKES THE CLUSTER?",
-      "intro": "A sensor has delivered another batch of samples. Should an entire processor cluster come to life just to receive them? Mr. Wolf gave the small jobs a place of their own.",
-      "images": [
-        {
-          "key": "wolf-06",
-          "caption": "Mr. Wolf layout without the decorative overlay, from the ETH chip archive.",
-          "fit": "full",
-          "x": 0.5,
-          "y": 0.5
-        }
-      ],
-      "blocks": [
-        {
-          "sub": "A lighter shift",
-          "text": "A small Zero-riscy core handles control work outside the cluster. Think of a stream of samples arriving at the edge of the chip. Receiving a batch and deciding that it is ready calls for little arithmetic. Filtering the batch can put many more execution units to work."
-        },
-        {
-          "sub": "Four to one",
-          "text": "In the compute cluster, four cores share each floating-point unit. Sharing can save space when demand is uneven. It can also make cores wait if their requests arrive together. A useful question for any parallel program is which operation will keep the largest number of workers waiting."
-        }
-      ],
-      "refs": [
-        {
-          "name": "ETH chip record",
-          "url": "https://asic.ethz.ch/2017/Mr.Wolf.html"
-        },
-        {
-          "name": "Architecture",
-          "url": "https://pulp-platform.org/implementation.html"
-        }
-      ],
-      "metrics": [
-        {
-          "value": "8",
-          "label": "RI5CY compute cores"
-        },
-        {
-          "value": "2",
-          "label": "Shared floating-point units"
-        },
-        {
-          "value": "512 KB",
-          "label": "Retentive memory"
         }
       ]
     },
     {
       "type": "sequence",
-      "category": "Architecture / Reading the diagrams",
-      "title": "FOLLOW A SAMPLE",
-      "intro": "The letters in PULP’s diagrams identify building blocks. Start at a peripheral, then follow the sample into memory before looking for the core that uses it.",
+      "category": "Architecture / Following the data",
+      "title": "THE COST OF A JOURNEY",
+      "intro": "A core can finish its share of a calculation and still spend much of the day waiting. The PULP diagrams tell a second story about where the data lives.",
       "images": [
         {
           "key": "pimp-01",
-          "caption": "A controller and a compute cluster.",
+          "caption": "One controller and a cluster.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "pimp-02",
-          "caption": "Clusters attached to a host.",
+          "caption": "Several clusters on one system.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "pg-158",
-          "caption": "A GAPUINO development board.",
+          "caption": "A GAPUINO board from the team archive.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -226,120 +233,123 @@
       ],
       "blocks": [
         {
-          "sub": "Movement",
-          "text": "PULPissimo is a single-core microcontroller. Its micro-DMA engine can transfer data between a peripheral and memory. A program can set up the transfer instead of copying every sample itself."
+          "sub": "Close to the source",
+          "text": "A sensor produces a stream of readings. A transfer engine can carry a block of samples into memory while the controller handles other work. Every handoff saves the processor a succession of individual copies."
         },
         {
-          "sub": "Sharing",
-          "text": "A compute cluster gives several processors direct access to a small shared scratchpad. A multi-cluster system repeats that arrangement. Each extra group brings a new question about which data belongs close to which workers."
+          "sub": "Across the banks",
+          "text": "A cluster lets several cores work on pieces of the same task. Local memory is split into banks. Two workers seeking different banks can make progress together. A queue forms if their requests converge on the same bank."
         },
         {
-          "sub": "At the connector",
-          "text": "A board makes that question tangible. Pick an input, follow the connection to a peripheral and ask where the first buffer lives. A diagram of the CPU alone cannot tell you how long it takes to fill that buffer."
+          "sub": "Out of the lab",
+          "text": "GreenWaves Technologies used PULP work in its GAP processors. A board such as GAPUINO gave developers a place to see whether a useful job, once divided among several cores, still spent too long moving samples."
         }
       ],
+      "metrics": [],
       "refs": [
         {
-          "name": "Architecture",
+          "name": "Systems",
           "url": "https://pulp-platform.org/implementation.html"
-        },
-        {
-          "name": "PULP FAQ",
-          "url": "https://pulp-platform.org/faq.html"
-        },
-        {
-          "name": "Team album",
-          "url": "https://pulp-platform.org/gallery.html"
-        }
-      ],
-      "metrics": []
-    },
-    {
-      "type": "pairs",
-      "category": "Community / PULP Hackathon 2020",
-      "title": "A BEAR AT THE WORKBENCH",
-      "intro": "There is a stuffed bear in the PULP photo archive. It turns up beside circuit boards, between people at conferences and, in 2020, next to the winner of a hackathon.",
-      "images": [
-        {
-          "key": "pg-84",
-          "caption": "Hanna, the winner, with Bianca.",
-          "fit": "full",
-          "x": 0.5,
-          "y": 0.5
-        },
-        {
-          "key": "pg-92",
-          "caption": "Tibor at the hackathon.",
-          "fit": "full",
-          "x": 0.5,
-          "y": 0.5
-        }
-      ],
-      "blocks": [
-        {
-          "sub": "A name in a caption",
-          "text": "The archive identifies the winner as Hanna and the bear as Bianca. In the next frames, teams lean over open laptops. There are mugs among the cables. A chip photograph records the end of an implementation. These pictures preserve something else, the small groups in which people first learned to work with the design."
-        },
-        {
-          "sub": "What travelled",
-          "text": "PULP’s public catalog gives the same core more than one name. RI5CY became CV32E40P. Zero-riscy led to Ibex. Ariane became CVA6. Those names help readers follow an idea from a university presentation to the project that now maintains the code. A familiar name alone cannot establish which revision is on a particular board."
-        }
-      ],
-      "refs": [
-        {
-          "name": "Team album",
-          "url": "https://pulp-platform.org/gallery.html"
-        },
-        {
-          "name": "PULP news",
-          "url": "https://pulp-platform.org/"
         },
         {
           "name": "Adopters",
           "url": "https://pulp-platform.org/pulp_users.html"
+        },
+        {
+          "name": "Gallery",
+          "url": "https://pulp-platform.org/gallery.html"
         }
-      ],
-      "metrics": []
+      ]
     },
     {
-      "type": "finish",
-      "category": "Exchange / From one team to another",
-      "title": "WHAT A BOARD CAN CARRY",
-      "intro": "At a winter school in Zürich, the ECOS team brought a stack of Starry-Sky boards. At the end of the course, one went to the PULP team.",
+      "type": "pairs",
+      "category": "Case file / Basilisk",
+      "title": "THE LIZARD IN THE LAYOUT",
+      "intro": "The same animal appears twice in the ETH archive. In one image it sits in a field of colours. In the other it catches the light on a manufactured die.",
       "images": [
         {
-          "key": "ez-19",
-          "caption": "Members of ECOS and PULP after the board exchange at the 2026 winter school.",
-          "fit": "cover",
+          "key": "bas-04",
+          "caption": "Basilisk in the layout view.",
+          "fit": "full",
           "x": 0.5,
-          "y": 0.14
+          "y": 0.5
+        },
+        {
+          "key": "bas-01",
+          "caption": "A photograph of the fabricated die.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
         }
       ],
       "blocks": [
         {
-          "sub": "A way in",
-          "text": "For a first encounter with PULP, choose a peripheral and compare how two systems move its data. The single-core PULPino is a useful starting point. Then open the PULPissimo description and look for the extra memory ports. What work has disappeared from the processor’s instruction stream?"
+          "sub": "A second attempt",
+          "text": "Philippe Sauter and colleagues followed an earlier chip called Iguana with another design for IHP’s open 130 nm process. This one combined a 64-bit CVA6 processor with the parts needed to run a complete system. Its size would put real pressure on the open design tools used to build it."
         },
         {
-          "sub": "The next recipients",
-          "text": "Tiny Tapeout also received a board at the school. Its founder, Matt Venn, had approached the question of access from the other end. Suppose a student could draw a circuit today. How small a piece of a manufactured chip would that student need to see it work?"
+          "sub": "Beyond the picture",
+          "text": "The team used Yosys for synthesis and OpenROAD for physical implementation. KLayout and KiCad also figured in the work. In May 2025 the researchers reported an autonomous Linux boot. That result joined the two pictures to a third piece of evidence, a machine capable of starting its own software."
         }
       ],
+      "metrics": [],
       "refs": [
         {
-          "name": "Winter school",
-          "url": "https://openecos.com/en/news/20260227_efcl_winter_school_2026/"
+          "name": "Basilisk",
+          "url": "https://asic.ethz.ch/2024/Basilisk.html"
         },
         {
-          "name": "Architecture",
-          "url": "https://pulp-platform.org/implementation.html"
+          "name": "News archive",
+          "url": "https://pulp-platform.org/latestnews.html"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "Field notes / A return to Zürich",
+      "title": "WHAT THE LAB GETS BACK",
+      "intro": "On 8 December 2026 the PULP team announced the arrival of Flamingo. The photograph shows a regular field of contacts. The design behind them is anything but uniform.",
+      "images": [
+        {
+          "key": "flam-01",
+          "caption": "Flamingo, seen from the contact side.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
         },
         {
-          "name": "2025 review",
-          "url": "https://tinytapeout.com/news/2025-review/"
+          "key": "flam-04",
+          "caption": "The corresponding layout.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
         }
       ],
-      "metrics": []
+      "blocks": [
+        {
+          "sub": "Several jobs at once",
+          "text": "Flamingo brings a Linux-capable host together with specialised computing resources. A robot is one reason to build such a system. It might process a camera image while another task has to finish on a strict schedule. The researchers now have to ask whose work gets delayed when the two compete."
+        },
+        {
+          "sub": "The next question",
+          "text": "The announcement establishes that silicon came back. It leaves the behaviour under competing loads for measurement. The lab that started with a few milliwatts still has a familiar decision to make. Which work should be done nearby, which work can wait, and what will it cost to move the data?"
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Flamingo",
+          "url": "https://asic.ethz.ch/2025/Flamingo.html"
+        },
+        {
+          "name": "News archive",
+          "url": "https://pulp-platform.org/latestnews.html"
+        },
+        {
+          "name": "Origins",
+          "url": "https://pulp-platform.org/projectinfo.html"
+        }
+      ]
     }
   ]
 }

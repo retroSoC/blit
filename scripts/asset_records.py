@@ -26,8 +26,14 @@ PROFILE_MEDIA = {
 # World Tour media use exact source and filename pairs. Do not open up a whole host.
 ISHI_SLIDES = "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
 ISHI_DIGEST = "797454f23dfc058542fcd166c368c2a89980b63be6a0a34d19304599753c039b"
-ISHI_IMAGES = {16: {116}, 17: {120}, 35: {296, 297}, 38: {312, 314, 315}}
+ISHI_IMAGES = {16: {116}, 17: {120}, 35: {296, 297}, 38: {312, 314, 315}, 39: {319, 320}}
+OPENHW_SLIDES = "https://open-src-soc.org/2021-03/media/slides/3rd-RISC-V-Meeting-2021-03-31-17h00-Rick-O%27Connor.pdf"
+OPENHW_FIGURE = {"page": 12, "object": "/Im66", "pages": 22,
+                  "pdf_sha256": "4a0c6120a87eb5cba44c9555a958e208d917a83ff59759dfff8de9738ecc3976"}
+# Seven lowRISC JPEGs also have a losslessly optimised CDN encoding.
+DUAL_JPEGS = frozenset(('lc-m2.jpg', 'lc-m3.jpg', 'ld-m2.jpg', 'ld-m3.jpg', 'lw-57.jpg', 'lw-84.jpg', 'lw-87.jpg'))
 TOUR_FILES = {
+    # The four-stop edition remains reproducible in historical comparisons.
     "asiasg-00.jpg":
         "https://upload.wikimedia.org/wikipedia/commons/d/da/Aerial_view_of_the_Civic_District%2C_Singapore_River_and_Central_Business_District%2C_Singapore_-_20080518.jpg",
     "es-04.webp":
@@ -124,8 +130,109 @@ TOUR_FILES = {
         "https://wafer.space/assets/images/news/testing-dies/tt-prototype-chip-under-test.jpg",
     "wtest-08.jpg":
         "https://wafer.space/assets/images/news/testing-dies/ws-prototype-breadboard.jpg",
+    # New images in the six-stop edition.
+    "bas-01.jpg":
+        "https://asic.ethz.ch/2024/basilisk_chip.jpg",
+    "bas-04.jpg":
+        "https://asic.ethz.ch/2024/basilisk_layout_sml.jpg",
+    "c17-07.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/8/8f/Skyline_Val%C3%A8ncia.jpg",
+    "cam-07.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/5/5a/Cambridge_-_King%27s_College_-_View_from_Great_St_Mary.jpg",
+    "flam-01.jpg":
+        "https://asic.ethz.ch/2025/flamingo_die.jpg",
+    "flam-04.jpg":
+        "https://asic.ethz.ch/2025/flamingo.jpg",
+    "jp-2011.png":
+        "https://raw.githubusercontent.com/ishi-kai/OpenSourceSiliconMagazine/142b84b298ee5e7402eea36babec51c444aaf0f8/Vol.1/book/images/90-epi/measure.png",
+    "lc-m2.jpg":
+        "https://lowrisc.org/wp-content/uploads/2025/12/cw340_hyperdebug.jpg",
+    "lc-m3.jpg":
+        "https://lowrisc.org/wp-content/uploads/2025/12/shield.jpg",
+    "ld-m2.jpg":
+        "https://lowrisc.org/wp-content/uploads/2024/11/OT-ES-Triptych-2-RELEASED-1.jpg",
+    "ld-m3.jpg":
+        "https://lowrisc.org/wp-content/uploads/2024/11/2024-01-30-Team-Photograph.jpg",
+    "lo22-00.png":
+        "https://lowrisc.org/wp-content/uploads/2026/03/6b6cUfEMUcXHJLu.png",
+    "lt-12.png":
+        "https://lowrisc.org/wp-content/uploads/2024/05/silicon_hu4b2861fa5fa60a78493b7fe668e40391_2184605_2000x0_resize_box_2.png",
+    "lt-m0.png":
+        "https://lowrisc.org/wp-content/uploads/2026/01/earl_grey.png",
+    "ltwo-00.jpg":
+        "https://lowrisc.org/wp-content/uploads/2025/05/43A0392-scaled-1.jpg",
+    "lw-57.jpg":
+        "https://lowrisc.org/wp-content/uploads/2026/04/PXL_20260414_080558235-scaled.jpg",
+    "lw-84.jpg":
+        "https://lowrisc.org/wp-content/uploads/2024/06/Rob-Mullins.bak-scaled.jpg",
+    "lw-87.jpg":
+        "https://lowrisc.org/wp-content/uploads/2024/06/Gavin-Ferris.bak.jpg",
+    "lx-02.png":
+        "https://lowrisc.org/wp-content/uploads/2024/11/IMG_4014_transparent-edits-scaled.png",
+    "mv-02.jpg":
+        "https://www.mattvenn.net/matt_photo.jpg",
+    "oa-03.jpg":
+        "https://openhwfoundation.org/wp-content/uploads/2026/05/EF-at-ocx.jpg",
+    "od-01.png":
+        "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/_images/20230829_Core-V-Dev-Kit-Render-top.png",
+    "od-02.png":
+        "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/_images/20230829_Core-V-Dev-Kit-Render-GG-Main.png",
+    "oo-00.jpg":
+        "https://openhwfoundation.org/wp-content/uploads/2026/06/rvo.jpeg",
+    "op-11.jpg":
+        "https://openhwfoundation.org/wp-content/uploads/2026/05/ocxteam.jpeg",
+    "op-13.jpg":
+        "https://openhwfoundation.org/wp-content/uploads/2026/05/Open-Chain-2026.jpeg",
+    "op-14.jpg":
+        "https://openhwfoundation.org/wp-content/uploads/2026/05/LatchUp-2026.jpeg",
+    "op-16.jpg":
+        "https://openhwfoundation.org/wp-content/uploads/2026/05/1774350980193.jpeg",
+    "orick-44.webp":
+        "https://riscv.org/wp-content/uploads/2024/11/Rick_OConnor-sq-300x300-1.webp",
+    "orvo-04.jpg":
+        "https://riscvottawa.ca/people/mike-thompson.jpg",
+    "ott-07.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/a/ab/Skyline_view_of_Downtown_Ottawa_from_Parliament_Hill_-_July_2010.jpg",
+    "ov-00.png":
+        "https://docs.openhwgroup.org/projects/core-v-verif/en/latest/_images/ri5cy_tb.png",
+    "pg-12.jpg":
+        "https://pulp-platform.org/img/gallery/efclsummer2024/audience.jpg",
+    "t116-12.jpg":
+        "https://tinytapeout.com/news/vensa-sg-nov-dec-2026/images/7.jpg",
+    "t119-03.jpg":
+        "https://tinytapeout.com/news/ieee-guatemala/images/pat.jpg",
+    "t123-02.jpg":
+        "https://tinytapeout.com/news/chipathon-rtu/images/matt.jpg",
+    "t123-04.jpg":
+        "https://tinytapeout.com/news/chipathon-rtu/images/b.jpg",
+    "t123-07.jpg":
+        "https://tinytapeout.com/news/chipathon-rtu/images/e.jpg",
+    "t123-08.jpg":
+        "https://tinytapeout.com/news/chipathon-rtu/images/f.jpg",
+    "team-00.jpg":
+        "https://pulp-platform.org/img/team/luca2.jpeg",
+    "team-01.jpg":
+        "https://pulp-platform.org/img/team/davide3.jpeg",
+    "tkit-07.jpg":
+        "https://tinytapeout.com/news/tt-lending-library/images/7segment-pmod.jpg",
+    "tr-01.jpg":
+        "https://tinytapeout.com/news/2025-review/images/header.jpeg",
+    "w11-00.png":
+        "https://wafer.space/assets/images/news/3v3-sram/sram-3v3-render.png",
+    "w11-09.png":
+        "https://wafer.space/assets/images/news/3v3-sram/sram_testbench.png",
+    "w14-10.png":
+        "https://wafer.space/assets/images/news/testing-dies/tester-results-1.png",
+    "w19-05.jpg":
+        "https://wafer.space/assets/images/slots/0p5x0p5_gelpack.jpg",
+    "w25-10.jpg":
+        "https://wafer.space/assets/images/news/chip-on-board-progress/die-glueing-to-cob.jpg",
+    "w25-14.jpg":
+        "https://wafer.space/assets/images/news/chip-on-board-progress/cob-bonded-top-view.jpg",
+    "wsort-08.jpg":
+        "https://wafer.space/assets/images/news/sorting-bare-dies/wafer-progress-2.jpg",
 }
-TOUR_URLS = frozenset(TOUR_FILES.values()) | {ISHI_SLIDES}
+TOUR_URLS = frozenset(TOUR_FILES.values()) | {ISHI_SLIDES, OPENHW_SLIDES}
 
 # The university newspaper permits this credited photograph. Pin only that file.
 USP_JPEG = "https://jornal.usp.br/wp-content/uploads/2026/12/20261207_00_placa_programacao_poodletoy_usp.jpg"
@@ -209,22 +316,49 @@ def photo_windows(asset):
         yield path.with_name(f"view-{name}.svg"), view
 
 
+def matches_pin(asset, size, sha):
+    """Match each byte length with its own reviewed digest. Never match on appearance."""
+    if size == asset.get("size_bytes", size) and sha == asset["sha256"]:
+        return True
+    alt = asset.get("alternate_jpeg")
+    return bool(alt and asset.get("id", "").startswith("tour-")
+                and Path(asset["path"]).name in DUAL_JPEGS
+                and (size, sha) == (alt["size_bytes"], alt["sha256"]))
+
+
 def check_tour_file(number, asset, path):
     """Check the precise tour site, local cache slot and approved reuse."""
     url = asset["download_url"]
+    licenses = {"CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
+                "CC-BY-SA-4.0": "https://creativecommons.org/licenses/by-sa/4.0/"}
+    if asset.get("license") in licenses:
+        require(asset["license_url"] == licenses[asset["license"]] and asset.get("modifications"),
+                "Check the city license and crop credit")
     require(number in ("000", "123", "999") and path.parts[3:5] == ("tour", "web")
             and asset["id"] == "tour-" + path.stem and asset.get("creator")
             and asset.get("credit_text") and asset.get("license") and asset.get("accessed")
-            and (asset["license"] in ("CC0-1.0", "Public domain") or asset.get("permission", "").strip())
+            and (asset["license"] in ("CC0-1.0", "Public domain", *licenses) or asset.get("permission", "").strip())
             and type(asset.get("size_bytes")) is int and 0 < asset["size_bytes"] <= WEB_LIMIT,
             "Check the World Tour placement and permission")
     dimensions = asset.get("dimensions")
-    # One verified microscope photograph has a 9280-pixel long side.
+    # The historical four-stop edition used this 9280-pixel microscope photograph.
     limit = 9280 if path.name == "idie-03.jpg" else 8192
     require(isinstance(dimensions, list) and len(dimensions) == 2
             and all(type(i) is int and 0 < i <= limit for i in dimensions),
             "Check tour dimensions")
-    if url == ISHI_SLIDES:
+    if asset.get("tour_offset", 0) > 0:
+        require(asset.get("permission", "").strip(), "Missing World Tour editorial permission")
+    if "alternate_jpeg" in asset:
+        alt = asset["alternate_jpeg"]
+        require(path.name in DUAL_JPEGS and url.startswith("https://lowrisc.org/wp-content/")
+                and isinstance(alt, dict) and type(alt.get("size_bytes")) is int
+                and 0 < alt["size_bytes"] <= WEB_LIMIT
+                and re.fullmatch("[0-9a-f]{64}", alt.get("sha256", ""))
+                and alt["sha256"] != asset["sha256"], "Invalid lowRISC JPEG pin")
+    if url == OPENHW_SLIDES:
+        require(path.name == "rick12-277.png" and asset.get("extract") == OPENHW_FIGURE
+                and asset["source_url"] == url + "#page=12", "Check the OpenHW slide figure")
+    elif url == ISHI_SLIDES:
         spec = asset.get("extract", {})
         page, obj = spec.get("page"), spec.get("object")
         require(type(page) is int and type(obj) is int and obj in ISHI_IMAGES.get(page, ())
@@ -247,6 +381,8 @@ def check_download(number, asset):
             and len(path.parts) == 6 and path.parts[:3] == ("issues", number, "assets")
             and re.fullmatch(SLUG, path.parts[3])
             and asset["path"] == path.as_posix(), f"Invalid public download record: {name}")
+    if "alternate_jpeg" in asset:
+        require(mode == "web" and path.parts[3] == "tour", "Only approved tour photos allow a second pin")
     if mode == "web":
         url = asset["download_url"]
         origin(url)

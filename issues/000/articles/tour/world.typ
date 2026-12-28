@@ -8,7 +8,8 @@
 #let gray=rgb("#48504e")
 #let fog=rgb("#b9b8af")
 #let chalk=rgb("#f3ecda")
-#let route-title=[OPEN SILICON WORLD TOUR]
+#let next-stop(r)=r.id != tour.last().id
+#let size-limit=25.4/300.6
 #let at(x,y,w,body) = point(x,y,block(width:w*1mm,above:0pt,below:0pt,body))
 #let hair(x,y,w,tone:fog,wt:.6pt)=point(x,y,line(length:w*1mm,stroke:wt+tone))
 #let mono-line(t,c:carbon,sz:8.5pt) = text(font:mono,size:sz,weight:600,fill:c,ligatures:false,top-edge:"cap-height",bottom-edge:"baseline",t)
@@ -24,7 +25,7 @@
     let obj=draw(maxsize - v*.2pt)
     if measure(obj,width:w*1mm).height <= h*1mm {selected=obj;break}
   }
-  assert(selected!=none,message:"Overset: "+tag)
+  assert(selected!=none,message:"Overset: "+repr(tag))
   selected
 }
 #let display-fit(w,txt,c:carbon,maximum:31pt)=context {
@@ -49,12 +50,17 @@
   block(width:168mm,height:252mm,above:0pt,below:0pt)[
     #bookmark(r)
     #point(0,0,link(a.source,block(width:168mm,height:112mm,clip:true,above:0pt,below:0pt)[
-      #let width=calc.max(168,112*a.width/a.height)
-      #point((168 - width)/2,0,box(width:width*1mm,height:width*a.height/a.width*1mm,field-image(r.photo,width:width*1mm)))
+      #let width=calc.max(168,112*a.width/a.height)*(if r.id=="lowrisc" {1.065}else{1})
+      #let high=width*a.height/a.width
+      #let y=if r.id=="tiny-tapeout" {0.18} else if r.id=="openhw" {1} else {0}
+      #point((168 - width)*(if r.id=="lowrisc"{1}else{0.5}),(112 - high)*y,box(width:width*1mm,height:width*a.height/a.width*1mm,field-image(r.photo,width:width*1mm)))
     ]))
     #point(0,112,rect(width:168mm,height:1.3mm,fill:orange))
     #at(12,119,144,[#label([PROJECT SPOTLIGHT   /   EXTERNAL PROJECTS],color:carbon,size:9.4pt)
-      #h(1fr)#photo-line(r.photo,[#a.by  /  #a.credit],c:gray)])
+      #h(1fr)#photo-line(r.photo,a.by,c:gray,size:8.25pt)
+      #h(1mm)#text(fill:gray,size:8.25pt)[/]
+      #h(1mm)#link(a.terms_url,text(weight:600,size:8.25pt,fill:gray)[#a.credit])
+      #if a.credit.starts-with("CC BY") [#h(1mm)#text(size:8pt,fill:gray,"/ crop")]])
     #hair(12,126,144)
     #point(12,134,dry(45pt,num(r),c:orange))
     #at(33,135.3,123,[
@@ -70,13 +76,14 @@
       #h(1fr)#target(r.page+1, label([READ THE STORY    #(r.page+1)  →],size:10.7pt,color:red))
     ])
     #for (i,q) in tour.enumerate() {
-      let x=12+i*36
+      let step=144/tour.len()
+      let x=12+i*step
       let col=if q.id==r.id {red} else {gray}
-      hair(x,213,34,tone:if q.id==r.id {orange} else {fog},wt:1.15pt)
-      at(x,217,35,jump(q,block(width:34mm)[
+      hair(x,213,step - 1.8,tone:if q.id==r.id {orange} else {fog},wt:1.15pt)
+      at(x,217,step,jump(q,block(width:(step - 1)*1mm)[
         #mono-line(num(q),c:col,sz:8pt)
-        #v(1.5mm)
-        #label(q.city,color:col,size:10.3pt)
+        #v(1.6mm)
+        #label(q.city,color:col,size:9.7pt)
       ]))
     }
     #hair(12,235,144)
@@ -91,9 +98,10 @@
   let a=photo(pic.key)
   let col=if night {chalk} else {gray}
   let pigment=if night {rgb("#ffc299")} else {red}
-  let title=[#text(weight:600)[#pic.caption]#std.h(1.1mm)#photo-line(pic.key,a.by,c:pigment,size:8.4pt)]
+  let title=[#text(weight:600)[#pic.caption]#std.h(1.1mm)#photo-line(pic.key,a.by,c:pigment,size:8.35pt)]
   point(x,y,link(a.source,block(width:w*1mm,height:h*1mm,clip:true,fill:if night {rgb("#262c2a")} else {rgb("#ebe9e1")})[
-    #let scale=if pic.fit=="full" {calc.min(w/a.width,h/a.height)} else {calc.max(w/a.width,h/a.height)}
+    #let ideal=if pic.fit=="full" {calc.min(w/a.width,h/a.height)} else {calc.max(w/a.width,h/a.height)}
+    #let scale=calc.min(size-limit,ideal)
     #let wide=scale*a.width
     #let high=scale*a.height
     #point((w - wide)*pic.x,(h - high)*pic.y,box(width: wide*1mm,height:high*1mm,field-image(pic.key,width:wide*1mm,height:high*1mm,fit:"contain")))
@@ -114,9 +122,9 @@
 }
 #let foot(r,v,j,accent,c) = {
   let final = j==6
-  let after = if group(r) < 3 {tour.at(group(r)+1)} else {item("physical-design")}
-  let next=if group(r) < 3 {after.page} else {after.page - after.opener.pages}
-  let next-name=if group(r) < 3 {after.city} else {"Classroom"}
+  let after = if next-stop(r) {tour.at(group(r)+1)} else {item("physical-design")}
+  let next=if next-stop(r) {after.page} else {after.page - after.opener.pages}
+  let next-name=if next-stop(r) {after.city} else {"Classroom"}
   hair(0,204.4,136,tone:accent,wt:.7pt)
   at(0,208.0,136,[
     #for (k,ref) in v.refs.enumerate() {
@@ -128,7 +136,7 @@
   ])
   if final {
     point(0,188.5,target(next,block(fill:accent,width:136mm,height:12mm,inset:(x:3mm),align(horizon)[
-      #label(if group(r) < 3 {[Next stop]} else {[Next section]},color:white,size:10pt)
+      #label(if next-stop(r) {[Next stop]} else {[Next section]},color:white,size:10pt)
       #h(1fr)#display(13pt,upper(next-name),color:white)
       #h(3mm)#mono-line([#next  →],c:white,sz:10pt)
     ])))
@@ -136,7 +144,7 @@
 }
 #let compose(r,v,j) = {
   let dark=v.type=="focus"
-  let bg=if dark {rgb("#1b2324")} else if v.type in ("opening","finish") {paper} else {white}
+  let bg=if dark {rgb("#1b2324")} else if v.type in ("opening","panorama","finish") {paper} else {white}
   let a=if dark {rgb("#ffac6e")} else {tint(r)}
   let c=if dark {paper} else {carbon}
   let b=v.blocks
@@ -148,15 +156,48 @@
     #set text(font:sans,fill:c,hyphenate:false)
     #top(r,v,j,a,c)
     #if v.type=="opening" or v.type=="wide" {
-      if ims.first().key=="itbig-02" {fig(.5,40,135,76,ims.first())} else {fig(0,37,136,84,ims.first())}
-      for i in range(2) { body-column(i*70.5,135,65.5,64,b.at(i),a,c:c) }
+      let compact = ims.first().key in ("itbig-02","jp-2011")
+      if compact {
+        let maxw=calc.min(136,photo(ims.first().key).width*size-limit)
+        let high=if maxw < 110 {61} else {76}
+        if maxw < 110 {
+          fig(0,38,maxw,high,ims.first())
+          hair(maxw+4,38,136 - maxw - 4,tone:a)
+          at(maxw+4,43,136 - maxw - 4,mono-line([FIELD NOTE],c:a))
+          at(maxw+4,51,136 - maxw - 4,copy(136 - maxw - 4,50,"Which conditions stayed the same between prediction and measurement?",sz:10.4pt,c:a,wt:600))
+        } else {fig((136 - maxw)/2,39,maxw,high,ims.first())}
+        for i in range(2) {body-column(i*70.5,if maxw < 110 {117}else{129},65.5,if maxw < 110 {79}else{70},b.at(i),a,c:c)}
+      } else {
+        fig(0,38,136,83,ims.first())
+        for i in range(2) {body-column(i*70.5,135,65.5,64,b.at(i),a,c:c)}
+      }
+    } else if v.type=="panorama" {
+      fig(0,39,136,57,ims.first())
+      hair(0,108,136,tone:a)
+      for (i,cell) in v.metrics.enumerate() {
+        let x=i*46
+        at(x,111,44,display(19pt,cell.value,color:a))
+        at(x,119,44,copy(44,10,cell.label,sz:9.6pt,minsz:9pt,wt:600))
+      }
+      for i in range(2) {body-column(i*70.5,133,65.5,66,b.at(i),a,c:c)}
+    } else if v.type=="faces" {
+      let w=if r.id=="openhw" {69} else {76}
+      let side=if r.id=="openhw" {23} else {26}
+      for i in range(2) {
+        let x=if i==0 {0} else {32}
+        fig(x,39,side,side,ims.at(i))
+      }
+      fig(136 - w,39,w,50,ims.last())
+      hair(0,90,56,tone:a,wt:1.2pt)
+      at(0,95,57,mono-line(if r.id=="openhw" {[OTTAWA   /   WATERLOO]}else{[ZÜRICH   /   BOLOGNA]},c:a))
+      for i in range(2) {body-column(i*70.5,111,65.5,84,b.at(i),a,c:c)}
     } else if v.type=="dates" {
       let w=if r.id=="ishi-kai" {63} else {66.5}
       for (i,art) in ims.enumerate() {fig(i*(136 - w),37,w,43,art)}
       for (i,note) in b.enumerate(){
-        let y=94+i*26.6
+        let y=94.5+i*26.55
         hair(0,y,136,tone:if i==0 {a} else {fog})
-        at(0,y+3.8,35,display(15.5pt,note.sub,color:a))
+        at(0,y+3.8,35,display(14pt,note.sub,color:a))
         at(35,y+3.8,101,copy(101,20.4,note.text,sz:10.45pt,minsz:9.5pt))
       }
     } else if v.type=="pairs" {

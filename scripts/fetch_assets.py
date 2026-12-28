@@ -14,8 +14,8 @@ import time
 import urllib.request
 from urllib.parse import urlsplit
 
-from asset_records import (CDN, ISHI_DIGEST, ISHI_SLIDES, PROFILE_MEDIA, RELEASES, WEB_LIMIT, check_download, kind,
-                           origin, photo_windows, require)
+from asset_records import (CDN, ISHI_DIGEST, ISHI_SLIDES, OPENHW_SLIDES, RELEASES, WEB_LIMIT,
+                           check_download, kind, matches_pin, origin, photo_windows, require)
 from common import check_issue, cli, confined, digest, parser, read_json
 from structure import index
 
@@ -40,10 +40,14 @@ def download(url):
 
 
 def valid(path, asset):
-    return (path.is_file() and not path.is_symlink()
-            and (path.stat().st_size == asset["size_bytes"] if "size_bytes" in asset
-                 else path.stat().st_size <= WEB_LIMIT)
-            and digest(path) == asset["sha256"])
+    if not path.is_file() or path.is_symlink():
+        return False
+    size = path.stat().st_size
+    if "size_bytes" not in asset and size > WEB_LIMIT:
+        return False
+    if "size_bytes" in asset and size not in (asset["size_bytes"], asset.get("alternate_jpeg", {}).get("size_bytes")):
+        return False
+    return matches_pin(asset, size, digest(path))
 
 
 def diagram_png(image):
@@ -75,7 +79,8 @@ def brief_figure(stream, asset):
             f"Unexpected source brief for {asset['id']}")
     try:
         pdf = PdfReader(BytesIO(raw), strict=True)
-        require(len(pdf.pages) == 3, "Expected a three-page product brief")
+        total = spec["pages"] if asset.get("download_url") == OPENHW_SLIDES else 3
+        require(len(pdf.pages) == total, "Unexpected source document length")
         page = pdf.pages[spec["page"] - 1]
         obj = page["/Resources"]["/XObject"][spec["object"]]
         require(obj["/Subtype"] == "/Image" and [obj["/Width"], obj["/Height"]] == asset["dimensions"],
@@ -86,7 +91,7 @@ def brief_figure(stream, asset):
 
 
 def read_slides(stream):
-    """Verify the whole deck once before extracting its seven photographs."""
+    """Verify the whole ISHI-KAI deck once before extracting its photographs."""
     from pypdf import PdfReader
     data = stream.read(WEB_LIMIT + 1)
     require(len(data) <= WEB_LIMIT and hashlib.sha256(data).hexdigest() == ISHI_DIGEST,
@@ -163,7 +168,7 @@ def install(stream, path, asset, limit):
                 require(size <= limit, f"File exceeds limit for {asset['id']}")
                 sha.update(chunk)
                 temp.write(chunk)
-        require(size == asset.get("size_bytes", size) and sha.hexdigest() == asset["sha256"],
+        require(matches_pin(asset, size, sha.hexdigest()),
                 f"Unexpected web file for {asset['id']}. Check the size, source and rights.")
         if "dimensions" in asset:
             from PIL import Image

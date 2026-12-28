@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 235,
+  "expected_pages": 251,
   "publication_date": null,
   "authors": [
     {
@@ -447,7 +447,8 @@
       "city": "Zürich",
       "country": "Switzerland",
       "photo": "gf1-i",
-      "deck": "A laboratory in two cities",
+      "tour_accent": "#993f1b",
+      "deck": "A milliwatt budget and a machine big enough for Linux",
       "author": "editors",
       "in_toc": true,
       "pages": 8,
@@ -458,8 +459,57 @@
         "Zürich"
       ],
       "stage": "draft",
-      "technical_review": null,
-      "tour_accent": "#a43d19"
+      "technical_review": null
+    },
+    {
+      "id": "openhw",
+      "file": "articles/tour/openhw.typ",
+      "template": "spotlight",
+      "title": "OpenHW",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Ottawa",
+      "country": "Canada",
+      "photo": "ott-07",
+      "tour_accent": "#006457",
+      "deck": "The people who stand behind a processor release",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "page": 124,
+      "topics": [
+        "Open silicon",
+        "OpenHW",
+        "Ottawa"
+      ],
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
+      "id": "lowrisc",
+      "file": "articles/tour/lowrisc.typ",
+      "template": "spotlight",
+      "title": "lowRISC",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Cambridge",
+      "country": "United Kingdom",
+      "photo": "cam-07",
+      "tour_accent": "#a02e48",
+      "deck": "From a Cambridge team to chips inside Chromebooks",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "page": 132,
+      "topics": [
+        "Open silicon",
+        "lowRISC",
+        "Cambridge"
+      ],
+      "stage": "draft",
+      "technical_review": null
     },
     {
       "id": "tiny-tapeout",
@@ -471,20 +521,20 @@
       "project_group": "external",
       "city": "Valencia",
       "country": "Spain",
-      "photo": "va-09",
-      "deck": "A piece of a shared chip",
+      "photo": "c17-07",
+      "tour_accent": "#00666d",
+      "deck": "A class of designers shares the cost of going to silicon",
       "author": "editors",
       "in_toc": true,
       "pages": 8,
-      "page": 124,
+      "page": 140,
       "topics": [
         "Open silicon",
         "Tiny Tapeout",
         "Valencia"
       ],
       "stage": "draft",
-      "technical_review": null,
-      "tour_accent": "#056763"
+      "technical_review": null
     },
     {
       "id": "wafer-space",
@@ -497,19 +547,19 @@
       "city": "Singapore",
       "country": "Singapore",
       "photo": "asiasg-00",
-      "deck": "A thousand copies of one design",
+      "tour_accent": "#1e4b88",
+      "deck": "What happens between a layout and a box of dies",
       "author": "editors",
       "in_toc": true,
       "pages": 8,
-      "page": 132,
+      "page": 148,
       "topics": [
         "Open silicon",
         "wafer.space",
         "Singapore"
       ],
       "stage": "draft",
-      "technical_review": null,
-      "tour_accent": "#264b89"
+      "technical_review": null
     },
     {
       "id": "ishi-kai",
@@ -522,24 +572,24 @@
       "city": "Tokyo",
       "country": "Japan",
       "photo": "gf17-i",
-      "deck": "A chip across many benches",
+      "tour_accent": "#9b2a43",
+      "deck": "From a single logic gate to a shared measurement bench",
       "author": "editors",
       "in_toc": true,
       "pages": 8,
-      "page": 140,
+      "page": 156,
       "topics": [
         "Open silicon",
         "ISHI-KAI",
         "Tokyo"
       ],
       "stage": "draft",
-      "technical_review": null,
-      "tour_accent": "#9d283c"
+      "technical_review": null
     },
     {
       "id": "physical-design",
       "file": "articles/physical-design.typ",
-      "page": 150,
+      "page": 166,
       "pages": 4,
       "title": "Building a City in Miniature",
       "section": "Classroom",
@@ -569,7 +619,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 155,
+      "page": 171,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -602,7 +652,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 163,
+      "page": 179,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -635,7 +685,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 171,
+      "page": 187,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -664,7 +714,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 179,
+      "page": 195,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -698,7 +748,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 187,
+      "page": 203,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -724,7 +774,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 197,
+      "page": 213,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -766,7 +816,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 203,
+      "page": 219,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -776,7 +826,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 205,
+      "page": 221,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -794,7 +844,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 209,
+      "page": 225,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -812,7 +862,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 213,
+      "page": 229,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -1164,7 +1214,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 217
+      "page": 233
     },
     {
       "id": "selector",
@@ -1182,7 +1232,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 231
+      "page": 247
     },
     {
       "id": "credits",
@@ -1195,7 +1245,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 233,
+      "page": 249,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -1204,7 +1254,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 235,
+      "page": 251,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",

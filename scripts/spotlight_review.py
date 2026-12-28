@@ -163,18 +163,22 @@ def make_review(args):
         handouts = {}
         osoc = next((r for r in issue["articles"] if r["id"] == "osoc"), None)
         end = osoc["page"] + osoc["pages"] if osoc else start + count
+        from classroom_review import excerpt as slice_story
         if osoc:
-            from classroom_review import excerpt as slice_story
             local = work / "one-student-one-chip.pdf"
             slice_story(original, issue, osoc["page"], end - 1, osoc["title"], local)
             handouts[local.name] = digest(local)
         project_end = max(a["page"] + a["pages"] for a in issue["articles"] if a.get("toc_group") == "projects")
         external = [a for a in issue["articles"] if a.get("project_group") == "external"]
         if external:
-            from classroom_review import excerpt as slice_story
             local = work / "open-silicon-world-tour.pdf"
             slice_story(original, issue, external[0]["page"], project_end - 1, "Open Silicon World Tour", local)
             handouts[local.name] = digest(local)
+            for story in external:
+                station = work / (story["id"] + ".pdf")
+                slice_story(original, issue, story["page"], story["page"] + story["pages"] - 1,
+                            story["title"], station)
+                handouts[station.name] = digest(station)
         for name, stop, title in (("ics55-pdk.pdf", start, kit["title"]),
                                   ("project-spotlight.pdf", project_end, kit["section"])):
             first = kit["page"] if name == "ics55-pdk.pdf" else first_project

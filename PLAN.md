@@ -10,7 +10,7 @@ to locate the stories after the Open Silicon World Tour.
 ### M5.2–M5.5 — Outstanding reviews and evidence
 
 - [ ] Check small labels, credits and navigation with an editor in the
-      237-page local rehearsal. Recheck spreads affected by subsequent edits.
+      253-page local rehearsal. Recheck spreads affected by subsequent edits.
 - [ ] Confirm the milestone bylines and teaching sketches with ECOS before freeze.
       Keep the December Maker Faire invitation labeled as a preview.
 - [ ] Obtain an ECOS record for the first tapeout caption. Match the project,

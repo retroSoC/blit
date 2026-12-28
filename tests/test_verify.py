@@ -29,17 +29,17 @@ class Records(unittest.TestCase):
             english(chr(0x4e2d), "caption")
 
     def test_spread_list(self):
-        files = names("000", 235)
-        self.assertEqual(len(files), 354)
+        files = names("000", 251)
+        self.assertEqual(len(files), 378)
         self.assertIn("pages/page-001.png", files)
-        self.assertIn("pages/page-235.png", files)
+        self.assertIn("pages/page-251.png", files)
         self.assertIn("spreads/98-99.png", files)
         self.assertIn("spreads/100-101.png", files)
         self.assertIn("spreads/118-119.png", files)
         self.assertIn("spreads/122-123.png", files)
         self.assertIn("spreads/128-129.png", files)
-        self.assertIn("spreads/234-235.png", files)
-        self.assertNotIn("spreads/236-237.png", files)
+        self.assertIn("spreads/250-251.png", files)
+        self.assertNotIn("spreads/252-253.png", files)
         self.assertIn("spreads/166-167.png", names("999", 168))
         self.assertIn("pages/page-01.png", names("000", 96))
         self.assertIn("spreads/06-07.png", files)
@@ -142,14 +142,14 @@ class Integration(unittest.TestCase):
         folder = "build/000/stale-previews"
         run = partial(self.run_tool, "--out-dir", folder)
         out = self.repo / folder
-        extra = out / "pages/page-236.png"
+        extra = out / "pages/page-252.png"
         path = Path("issues/000/main.typ")
         original = (self.repo / path).read_bytes()
         try:
             # Extra page in an isolated test copy, all required inputs retained.
             with (self.repo / path).open("a", encoding="utf-8") as f:
                 f.write("\n#pagebreak()\nExtra test page\n")
-            self.assertIn("rendered 236", run(code=1)["message"])
+            self.assertIn("rendered 252", run(code=1)["message"])
             self.assertFalse((out / "build-info.json").exists())
             self.assertTrue(run("--draft")["warnings"])
             self.assertTrue(extra.is_file())
@@ -157,9 +157,9 @@ class Integration(unittest.TestCase):
         finally:
             (self.repo / path).write_bytes(original)
         run()
-        self.assertEqual(run(tool="verify")["pages"], 235)
+        self.assertEqual(run(tool="verify")["pages"], 251)
         self.assertFalse(extra.exists())
-        self.assertTrue((out / "spreads/234-235.png").exists())
+        self.assertTrue((out / "spreads/250-251.png").exists())
         (out / "pages/page-001.png").write_bytes(b"damaged")
         self.assertIn("Output changed", run(tool="verify", code=1)["message"])
 
@@ -169,7 +169,7 @@ class Integration(unittest.TestCase):
         try:
             with (self.repo / path).open("a", encoding="utf-8") as f:
                 f.write("// " + "X" * 130 + "\n")
-            self.assertEqual(self.run_tool()["pages"], 235)
+            self.assertEqual(self.run_tool()["pages"], 251)
             warnings = self.run_tool(tool="verify")["warnings"]
             self.assertTrue(any("Check RTL line" in w for w in warnings))
             self.assertIn("warnings", self.run_tool(tool="package_proof", code=1)["message"])
@@ -215,11 +215,11 @@ class Integration(unittest.TestCase):
         self.assertNotIn("Full layout", text)
         self.assertNotIn("retrosoc", text.lower())
         for phrase in ("PLL", "RAM MACROS", "STANDARD CELLS", "PAD RING",
-                       "How to read a chip layout / 34", "235 PAGES"):
+                       "How to read a chip layout / 34", "251 PAGES"):
             self.assertIn(phrase, " ".join(text.split()))
         links = [a.get_object() for a in pdf.pages[0]["/Annots"]]
         starts = {pdf.get_page_number(a["/Dest"][0].get_object()) + 1 for a in links if "/Dest" in a}
-        self.assertEqual(starts, {34, 197})
+        self.assertEqual(starts, {34, 213})
         self.assertTrue(all(float(a["/Rect"][1]) > 40 for a in links))
         self.assertEqual([a["/A"]["/URI"] for a in links if "/A" in a],
                          [records["ecos-chip-layout"]["source_url"]])
@@ -245,11 +245,11 @@ class Integration(unittest.TestCase):
         self.assertEqual(portraits[0]["/Filter"], "/DCTDecode")
         self.assertEqual(portraits[0].get_data(), (self.repo / records["editor-yuchi"]["path"]).read_bytes())
         self.assertIn("We founded Blit", texts[7])
-        for n, initials in ((6, "YM"), (6, "HL"), (72, "YM"), (187, "HL"), (197, "HL")):
+        for n, initials in ((6, "YM"), (6, "HL"), (72, "YM"), (203, "HL"), (213, "HL")):
             self.assertIn(initials, texts[n-1].split())
         for n in (72, 73):
             self.assertIn("By Yuyang Miao", texts[n-1])
-        for n in (34, 74, 151, 155, 163, 171, 179):
+        for n in (34, 74, 167, 171, 179, 187, 195):
             page = pdf.pages[n-1]
             photos = [x.get_object() for x in page["/Resources"]["/XObject"].values()
                       if x.get_object().get("/Filter") == "/DCTDecode" and x.get_object().get("/Width") == 460]
@@ -280,33 +280,33 @@ class Integration(unittest.TestCase):
                       8: team[:1], 9: team[1:], 10: groups[0]["plates"],
                       11: groups[1]["plates"] + groups[2]["plates"],
                       28: ["brief-usp"], 30: ["pick-bpi", "pick-com"], 33: ["ecos-chip-layout"],
-                      41: ["wafer"], 42: ["team-mark", "factory-t1"], 49: ["team-shuttle"], 178: ["diode"], 179: ["diode"], 186: ["ecos-board"], 193: ["pico"], 197: ["ecos-robot"],
-                      198: ["ecos-robot"], 201: ["poppy"], 203: ["pick-lite-top", "pick-duo", "pick-pico", "pick-pro", "pick-thing"],
-                      205: ["k3-kit", "k3-render"], 206: ["k3-architecture"], 207: ["v100-render"],
-                      208: ["v100-architecture"], 209: ["c950-render"], 210: ["c950-architecture"],
-                      212: ["th1520"], 213: ["ep-p4", "ep-p4-map"],
-                      215: ["ep-s31", "ep-front"],
-                      217: ["pick-lpi"], 218: ["pick-lpc", "th1520"],
-                      219: ["pick-lite-lab"], 220: ["pick-bpi"], 221: ["pick-com"],
-                      222: ["pick-com", "k3-kit"], 223: ["pick-duo"], 224: ["pick-duo"],
-                      225: ["pick-k-poweron"], 226: ["pick-pico"], 227: ["pick-long-diagram", "pick-longb"],
-                      228: ["pick-xiao-f", "pick-xiao-b"],
-                      229: ["ep-display", "ep-front"], 230: ["ep-front", "ep-back"],
-                      234: cover + wall + ["team-mark"] + ["wafer", "diode", "pico", "poppy", "k3-kit", "th1520",
+                      41: ["wafer"], 42: ["team-mark", "factory-t1"], 49: ["team-shuttle"], 194: ["diode"], 195: ["diode"], 202: ["ecos-board"], 209: ["pico"], 213: ["ecos-robot"],
+                      214: ["ecos-robot"], 217: ["poppy"], 219: ["pick-lite-top", "pick-duo", "pick-pico", "pick-pro", "pick-thing"],
+                      221: ["k3-kit", "k3-render"], 222: ["k3-architecture"], 223: ["v100-render"],
+                      224: ["v100-architecture"], 225: ["c950-render"], 226: ["c950-architecture"],
+                      228: ["th1520"], 229: ["ep-p4", "ep-p4-map"],
+                      231: ["ep-s31", "ep-front"],
+                      233: ["pick-lpi"], 234: ["pick-lpc", "th1520"],
+                      235: ["pick-lite-lab"], 236: ["pick-bpi"], 237: ["pick-com"],
+                      238: ["pick-com", "k3-kit"], 239: ["pick-duo"], 240: ["pick-duo"],
+                      241: ["pick-k-poweron"], 242: ["pick-pico"], 243: ["pick-long-diagram", "pick-longb"],
+                      244: ["pick-xiao-f", "pick-xiao-b"],
+                      245: ["ep-display", "ep-front"], 246: ["ep-front", "ep-back"],
+                      250: cover + wall + ["team-mark"] + ["wafer", "diode", "pico", "poppy", "k3-kit", "th1520",
                                    "k3-render", "k3-architecture", "v100-render", "v100-architecture",
                                    "c950-render", "c950-architecture"],
                       len(pdf.pages): ["ecos-pixel-art"]}
         photo_uses.update({n: ["ecos-chip-layout"] for n in range(34, 40)})
-        photo_uses.update({n: ["ecos-board"] for n in range(187, 193)})
+        photo_uses.update({n: ["ecos-board"] for n in range(203, 209)})
         milestones = json.loads((root / "milestones.json").read_text(encoding="utf-8"))["events"]
         photo_uses[12] = [e["sticker"] for e in milestones if e["sticker"]]
         for event in milestones:
             photo_uses[12 + event["offset"]] = event["images"]
-            photo_uses[234].extend(event["images"])
+            photo_uses[250].extend(event["images"])
         tour = [a for a in articles if a.get("project_group") == "external"]
-        self.assertEqual(len([k for k in records if k.startswith("tour-")]), 55)
+        self.assertEqual(len([k for k in records if k.startswith("tour-")]), 80)
+        self.assertEqual(len(pdf.pages[2].images), 0)
         for row in tour:
-            photo_uses.setdefault(3, []).append("tour-" + row["photo"])
             photo_uses[row["page"]] = ["tour-" + row["photo"]]
             manuscript = json.loads((root / row["file"]).with_suffix(".json").read_text(encoding="utf-8"))
             for n, body in enumerate(manuscript["pages"], row["page"] + 1):
@@ -364,8 +364,8 @@ class Integration(unittest.TestCase):
         self.assertFalse(any("/Dest" in r.get_object() for r in pdf.pages[72]["/Annots"]))
         self.assertEqual(list(bookmarks(pdf).values()),
                          [2, 4, 6, 7, 8, 10, 12, 26, 28, 32, 34, 42, 43, 44, 50, 56, 62, 72, 74, 80, 92, 98, 106, 108,
-                          110, 116, 124, 132, 140, 148, 150, 154, 155, 161, 163, 169, 171, 177, 179, 185, 187, 195, 197, 203, 205, 209,
-                          213, 217, 219, 220, 221, 223, 225, 226, 227, 228, 229, 231, 233, 235])
+                          110, 116, 124, 132, 140, 148, 156, 164, 166, 170, 171, 177, 179, 185, 187, 193, 195, 201, 203, 211, 213, 219, 221, 225,
+                          229, 233, 235, 236, 237, 239, 241, 242, 243, 244, 245, 247, 249, 251])
         # Exercise the same link remapping and pixel checks used for the four-page excerpt.
         from io import BytesIO
         from team_review import check_excerpt
@@ -384,23 +384,23 @@ class Integration(unittest.TestCase):
         self.assertEqual(len(plates), 21)
         for n, text in enumerate(texts, 1):
             words = " ".join(text.split())
-            expected = n == 203 or 205 <= n <= 230
+            expected = n == 219 or 221 <= n <= 246
             self.assertEqual(words.count("Editor Recommendation"), int(expected), n)
-            if 205 <= n <= 216:
+            if 221 <= n <= 232:
                 self.assertIn("BLIT / 000", words)
                 self.assertIn("INDEPENDENT PROFILE BY BLIT", words)
                 self.assertIn("No sponsorship or affiliation.", words)
-                if n <= 210 or n in (213, 215):
+                if n <= 226 or n in (229, 231):
                     self.assertIn(records[photo_uses[n][-1]]["credit_text"], words)
-        self.assertIn("Ten boards.", texts[203])
-        self.assertIn("ESP32-P4", texts[212])
-        self.assertIn("ESP32-S31", texts[214])
-        for n in (204, 231, 232):
+        self.assertIn("Ten boards.", texts[219])
+        self.assertIn("ESP32-P4", texts[228])
+        self.assertIn("ESP32-S31", texts[230])
+        for n in (220, 247, 248):
             page = pdf.pages[n-1]
             self.assertIn("ESP-Mosaico", texts[n-1])
             links = [r.get_object() for r in page["/Annots"]]
-            self.assertIn(229, [pdf.get_page_number(r["/Dest"][0].get_object())+1 for r in links if "/Dest" in r])
-        exercise = " ".join(texts[229].split())
+            self.assertIn(245, [pdf.get_page_number(r["/Dest"][0].get_object())+1 for r in links if "/Dest" in r])
+        exercise = " ".join(texts[245].split())
         for label in ("V1.0", "V1.2", "BMI270", "No hardware test.", "idf.py --preview set-target esp32s31"):
             self.assertIn(label, exercise)
         notices = {Path(name).name: entry[0] for name, entry in pdf.attachments.items()}
@@ -440,9 +440,9 @@ class Integration(unittest.TestCase):
             with (self.repo / article).open("a", encoding="utf-8") as source:
                 source.write("\n#pagebreak()\nExtra page before the feature.\n")
             message = self.run_tool(code=1)["message"]
-            self.assertIn("Expected 235 pages, rendered 236", message)
+            self.assertIn("Expected 251 pages, rendered 252", message)
             self.assertIn("layout: expected page 34, found page 35", message)
             draft = self.run_tool("--draft")
-            self.assertIn("blink: expected page 179, found page 180", draft["warnings"][0])
+            self.assertIn("blink: expected page 195, found page 196", draft["warnings"][0])
         finally:
             (self.repo / article).write_bytes(original)

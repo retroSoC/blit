@@ -8,7 +8,7 @@ from io import BytesIO
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from asset_records import check_download
+from asset_records import check_download, matches_pin
 from common import read_json
 from fetch_assets import read_slides
 from pdfcheck import expected_marks, planned_links
@@ -25,13 +25,13 @@ class Tour(unittest.TestCase):
 
     def test_navigation(self):
         check_plan(self.issue)
-        starts = [116, 124, 132, 140]
+        starts = [116, 124, 132, 140, 148, 156]
         self.assertEqual([a["page"] for a in self.stops], starts)
-        self.assertEqual(planned_links(self.issue)[20:24], starts)
+        self.assertEqual(planned_links(self.issue)[20:26], starts)
         marks = dict(expected_marks(self.issue))
         self.assertEqual([marks["Project Spotlight / " + a["title"]] for a in self.stops], starts)
         self.assertEqual([self.photos["tour-" + a["photo"]]["used_in"] for a in self.stops],
-                         [["contents", a["id"]] for a in self.stops])
+                         [[a["id"]] for a in self.stops])
 
     def test_unexpected_reassignment(self):
         for change in (dict(project_group="ecos"), dict(city="Rome"), dict(author="yuchi-miao")):
@@ -59,3 +59,32 @@ class Tour(unittest.TestCase):
         with patch("pypdf.PdfReader") as parse, self.assertRaisesRegex(ValueError, "deck"):
             read_slides(BytesIO(b"unverified"))
         parse.assert_not_called()
+
+    def test_license_and_identity(self):
+        city = self.photos["tour-cam-07"]
+        self.assertEqual(city["license"], "CC-BY-4.0")
+        self.assertEqual(self.photos["tour-c17-07"]["license"], "CC-BY-SA-4.0")
+        with self.assertRaises(ValueError):
+            check_download("000", city | {"license_url": "https://example.org/"})
+        with self.assertRaises(ValueError):
+            check_download("000", self.photos["tour-op-13"] | {"permission": ""})
+        for asset in self.photos.values():
+            self.assertGreater(check_download("000", asset), 0)
+        self.assertEqual(len(self.photos), 80)
+
+    def test_jpeg_pins_cannot_be_mixed_or_transferred(self):
+        photo = self.photos["tour-lw-84"]
+        alt = photo["alternate_jpeg"]
+        self.assertTrue(matches_pin(photo, alt["size_bytes"], alt["sha256"]))
+        self.assertTrue(matches_pin(photo, photo["size_bytes"], photo["sha256"]))
+        self.assertFalse(matches_pin(photo, alt["size_bytes"], photo["sha256"]))
+        self.assertFalse(matches_pin(photo, alt["size_bytes"], "a" * 64))
+        for key in ("tour-orvo-04", "tour-ott-07"):
+            with self.assertRaises(ValueError):
+                check_download("000", self.photos[key] | {"alternate_jpeg": alt})
+
+    def test_openhw_deck_is_not_a_general_pdf_reader(self):
+        art = self.photos["tour-rick12-277"]
+        for edit in (dict(page=11), dict(object="/Im67"), dict(pdf_sha256="0"*64)):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                check_download("000", art | {"extract": art["extract"] | edit})

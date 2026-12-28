@@ -185,8 +185,8 @@ def check_navigation(issue, pages):
                     "Check the founders range and milestone shortcut")
             continue
         if row.get("project_group") == "external":
-            require(number + compact(row["title"]) in compact(pages[2]["text"]),
-                    f"Check the photo index for {row['id']}")
+            require(number + compact(row["title"]) + compact(row["city"]) in compact(pages[2]["text"]),
+                    f"Check the text index for {row['id']}")
             continue
         if group:
             header = row["section"]
@@ -501,7 +501,8 @@ def check_tour(issue, pages):
         require(asset["source_url"] in urls(n) and compact(asset["credit_text"]) in compact(pages[n-1]["text"]),
                 f"Check photograph {key} and visible credit on {n}")
 
-    require(destinations(3)[:4] == starts and starts[0] in destinations(starts[0]-1), "Check four-stop index")
+    require(destinations(3)[:len(tour)] == starts and starts[0] in destinations(starts[0] - 1)
+            and not any("url" in link for link in pages[2]["links"]), "Check the text-only World Tour index")
     for stop in tour:
         n = stop["page"]
         story = read_json(directory / "articles/tour" / (stop["id"] + ".json"))
@@ -516,7 +517,11 @@ def check_tour(issue, pages):
                 require(compact(fragment) in text, f"Incomplete tour text on {f}: {fragment[:36]}")
             for art in leaf["images"]:
                 credited(f, art["key"])
-        credited(3, stop["photo"])
+        city = photos[stop["photo"]]
+        label = {"CC0-1.0": "CC0", "CC-BY-4.0": "CC BY 4.0",
+                 "CC-BY-SA-4.0": "CC BY-SA 4.0"}.get(city["license"], city["license"])
+        require(city["license_url"] in urls(n) and compact(label) in compact(pages[n - 1]["text"]),
+                f"Missing city license or source on {n}")
         credited(n, stop["photo"])
 
 
