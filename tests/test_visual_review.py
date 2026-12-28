@@ -21,7 +21,7 @@ class VisualReview(unittest.TestCase):
         paths = []
         for n in range(1, count + 1):
             path = self.out / f"page-{n:03}.png"
-            Image.new("RGB", (8, 12), (n, 129, 217)).save(path)
+            Image.new("RGB", (8, 12), (n % 256, n // 256, 217)).save(path)
             paths.append(path)
         return paths
 
@@ -33,8 +33,8 @@ class VisualReview(unittest.TestCase):
         single = next(a["page"] - 1 for a in plan["articles"] if "prelude" in a)
         for name, (first, last) in views.items():
             with Image.open(self.out / name) as image:
-                colors = {rgb[0]: count for count, rgb in image.getcolors(4096)
-                          if rgb[1:] == (129, 217)}
+                colors = {rgb[0] + 256 * rgb[1]: count for count, rgb in image.getcolors(4096)
+                          if rgb[2] == 217 and rgb[1] <= plan["expected_pages"] // 256}
             self.assertEqual(colors, {i: 96 for i in range(first, last + 1)})
             seen.extend(range(first, last + 1))
             # The standalone map changes the parity of the subsequent facing pages.

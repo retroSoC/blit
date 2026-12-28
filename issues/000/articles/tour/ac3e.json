@@ -1,0 +1,286 @@
+{
+  "station": "ac3e",
+  "pages": [
+    {
+      "type": "opening",
+      "category": "Microelectronics / Valparaíso",
+      "title": "THE RETURN ADDRESS",
+      "intro": "A package arrives from abroad. For the team that laid out the circuit in Chile, the important journey begins at the bench, with an instrument and a board.",
+      "images": [
+        {
+          "key": "ch7-1",
+          "caption": "The test setup in AC3E’s report on an integrated power converter.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A cable in the picture",
+          "text": "Follow the cable towards the board. It crosses a boundary that is easy to forget in a design tool. On a screen you can ask for the voltage at almost any node. Once the design comes back, an instrument can reach only what the circuit and its package make accessible."
+        },
+        {
+          "sub": "A group takes shape",
+          "text": "At the Advanced Center for Electrical and Electronic Engineering, AC3E, Jorge Marín and Christian Rojas led students working on microelectronics. Their account of a power converter starts with a design problem and ends with experimental data. Getting from one to the other took a team."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Converter project",
+          "url": "https://ac3e.usm.cl/es/news/grupo-de-microelectronica-ac3e-usm-publica-su-primer-paper-en-revista-con-resultados-experimentales"
+        },
+        {
+          "name": "Marín",
+          "url": "https://ac3e.usm.cl/es/people/jorge-marin"
+        },
+        {
+          "name": "Rojas",
+          "url": "https://ac3e.usm.cl/es/people/christian-rojas"
+        }
+      ]
+    },
+    {
+      "type": "notebook",
+      "category": "Origins / January 2022",
+      "title": "AN INVITATION IN SPANISH",
+      "intro": "A designer can download an entire collection of tools and still have nobody nearby to ask about a puzzling result. A seminar in Chile took on that problem.",
+      "images": [
+        {
+          "key": "ch9-1",
+          "caption": "AC3E’s graphic for its open design seminar.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A smaller first step",
+          "text": "Think about a newcomer looking at a diagram of the complete flow. Which box contains something they already know? A digital designer might recognise a simulation. An electronics student might begin with a transistor. A shared drawing gives them a place to start talking."
+        },
+        {
+          "sub": "Who can explain it?",
+          "text": "Krzysztof Herman, Mauricio Montanares, Javier Contreras and Jorge Marín contributed to the programme. Several of those names would appear again in teaching in Valparaíso. Following people across events reveals how local experience accumulates."
+        }
+      ],
+      "metrics": [],
+      "aside": "On 11 January 2022, AC3E and Skywater Chile brought together 50 people. The speakers included researchers and students from several institutions.",
+      "refs": [
+        {
+          "name": "First seminar",
+          "url": "https://ac3e.usm.cl/es/news/ac3e-realiza-primer-seminario-sobre-diseno-de-circuitos-integrados-con-software-libre"
+        },
+        {
+          "name": "Later school",
+          "url": "https://ac3e.usm.cl/es/news/con-exito-finalizo-la-escuela-lassoss-de-open-source-sobre-diseno-de-circuitos-integrados-y"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "Research / Power conversion",
+      "title": "A SMALL SATELLITE’S BUDGET",
+      "intro": "A CubeSat has to make several useful voltages from a limited supply. The problem gave the Chilean group a reason to look closely at conversion losses.",
+      "images": [
+        {
+          "key": "ch10-1",
+          "caption": "Jorge Marín, AC3E.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ch11-1",
+          "caption": "Christian Rojas, AC3E.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A circuit with a purpose",
+          "text": "Marín works on analogue and mixed-signal circuits. A power converter supplies one voltage from another. If too much energy disappears in the process, the system runs hotter and has less energy for its other tasks. The demands of small satellites gave the team a concrete application to investigate."
+        },
+        {
+          "sub": "A measurement to publish",
+          "text": "In June 2024 the centre reported a paper on the design and test of a multilevel converter. Students worked with the researchers, with support from the ChipUSM initiative. The distinction matters for a reader following the story. The report describes experimental results on a circuit. Flight qualification is a separate undertaking."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Research account",
+          "url": "https://ac3e.usm.cl/es/news/grupo-de-microelectronica-ac3e-usm-publica-su-primer-paper-en-revista-con-resultados-experimentales"
+        },
+        {
+          "name": "Analogue ICs",
+          "url": "https://ac3e.usm.cl/es/people/jorge-marin"
+        },
+        {
+          "name": "Power systems",
+          "url": "https://ac3e.usm.cl/es/people/christian-rojas"
+        }
+      ]
+    },
+    {
+      "type": "panorama",
+      "category": "Community / CANELOS",
+      "title": "HOW IDEAS TRAVEL",
+      "intro": "The room in this photograph held people from different institutions. A useful thing to take home from such a gathering can be a lesson another teacher can use.",
+      "images": [
+        {
+          "key": "ch5-0",
+          "caption": "CANELOS 2024 in Valparaíso, pictured in the RISC-V community report.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "More than one campus",
+          "text": "An account of the Chilean RISC-V community describes academics working across universities on teaching resources in Spanish. A common instruction set helps. A program written for a particular subset can travel with its explanation, provided the receiving class knows which features it needs."
+        },
+        {
+          "sub": "What can be shared?",
+          "text": "A teacher might bring a waveform to a colleague and ask where a student is likely to get lost. The answer could change the order of an exercise. That kind of exchange requires very little equipment. It does require a place where the two teachers meet."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "2024",
+          "label": "CANELOS gathering"
+        },
+        {
+          "value": "RISC-V",
+          "label": "Shared instruction set"
+        },
+        {
+          "value": "Spanish",
+          "label": "Teaching materials"
+        }
+      ],
+      "refs": [
+        {
+          "name": "CANELOS and RISC-V",
+          "url": "https://riscv.org/blog/chiles-first-steps-with-risc-v-paving-the-way-for-technological-innovation/"
+        },
+        {
+          "name": "Local network",
+          "url": "https://ac3e.usm.cl/es/news/ac3e-realiza-primer-seminario-sobre-diseno-de-circuitos-integrados-con-software-libre"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Workshop / April 2026",
+      "title": "TWO DAYS TO A FIRST DESIGN",
+      "intro": "On 1 April a group met at the engineering school of the Pontifical Catholic University of Valparaíso. More than fifteen people had come to try chip design.",
+      "images": [
+        {
+          "key": "css-5",
+          "caption": "Jorge Marín’s first-microchip workshop at PUCV.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A second day",
+          "text": "The opening sessions introduced open tools and the route from a hardware description to a physical design. By the second day participants were implementing their circuits. The school reports that they sent initial versions forward for fabrication. The workshop had also given them a reason to meet again."
+        },
+        {
+          "sub": "What they could hold",
+          "text": "The group visited a lab where they could see chips Marín and colleagues had already designed and measured. Those examples belonged to earlier work. The distinction is easy to lose in a photograph of a class gathered around a bench. The new designs still had a journey ahead."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "PUCV field report",
+          "url": "https://eie.pucv.cl/2026/04/14/estudiantes-disenan-su-primer-microchip-en-bootcamp-de-la-eie/"
+        },
+        {
+          "name": "Instructor",
+          "url": "https://ac3e.usm.cl/es/people/jorge-marin"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Collaboration / July 2026",
+      "title": "TWO LABS AND ONE CIRCUIT",
+      "intro": "The route between Valparaíso and Frankfurt on the Oder was already familiar when the two institutions announced a three-year programme.",
+      "images": [
+        {
+          "key": "ch6-1",
+          "caption": "The photograph accompanying AC3E’s account of the IHP agreement.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Before the agreement",
+          "text": "AC3E traces joint work on fabrication, research and student exchanges to late 2023. A circuit could be designed in Chile, made in Germany and sent back to Chile for testing. Each crossing called for a different kind of record, from a layout revision to the markings on a returned part."
+        },
+        {
+          "sub": "Who supplies what?",
+          "text": "The partners announced the collaboration in July 2026. IHP brings manufacturing access and knowledge of the process. AC3E connects Chilean designers and educators to those resources. Their plans include shared design material and student work that other groups can build on."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "AC3E account",
+          "url": "https://ac3e.usm.cl/es/news/ac3e-e-ihp-anuncian-colaboracion-para-impulsar-el-diseno-abierto-de-semiconductores"
+        },
+        {
+          "name": "IHP account",
+          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-ac3e-launch-collaboration-open-source-semiconductor-research"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "Education / November 2026",
+      "title": "TWO CHIPS ON ONE PLATFORM",
+      "intro": "At the November school, one group went inside a single circuit. Another looked at what had to happen in the space between two chips.",
+      "images": [
+        {
+          "key": "ch1-1",
+          "caption": "Participants at the Latin American Seasonal School on Open Source Silicon.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A decision in a latch",
+          "text": "Krzysztof Herman’s workshop followed a StrongARM latch from the transistor level to a Verilog-AMS model. The change of scale lets a designer ask which details must survive when a circuit becomes one small part of a larger simulation."
+        },
+        {
+          "sub": "Across the gap",
+          "text": "In Mauricio Montanares’s workshop, ten participants spent three practical days designing, connecting and checking a two-chip system on a silicon platform. Consider the drawing they needed. Every signal leaving the first device had to arrive at a place the second could use."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "School report",
+          "url": "https://ac3e.usm.cl/es/news/con-exito-finalizo-la-escuela-lassoss-de-open-source-sobre-diseno-de-circuitos-integrados-y"
+        },
+        {
+          "name": "Assembly kit",
+          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit"
+        }
+      ]
+    }
+  ]
+}

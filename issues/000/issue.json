@@ -7,7 +7,7 @@
   "language": "en",
   "prototype_epoch": 1797292800,
   "repository": "https://github.com/retroSoC/blit",
-  "expected_pages": 251,
+  "expected_pages": 315,
   "publication_date": null,
   "authors": [
     {
@@ -462,29 +462,29 @@
       "technical_review": null
     },
     {
-      "id": "openhw",
-      "file": "articles/tour/openhw.typ",
+      "id": "ihp",
+      "file": "articles/tour/ihp.typ",
       "template": "spotlight",
-      "title": "OpenHW",
+      "title": "IHP",
       "section": "Project Spotlight",
       "toc_group": "projects",
       "project_group": "external",
-      "city": "Ottawa",
-      "country": "Canada",
-      "photo": "ott-07",
-      "tour_accent": "#006457",
-      "deck": "The people who stand behind a processor release",
+      "city": "Frankfurt (Oder)",
+      "country": "Germany",
+      "photo": "frankfurt-oder",
+      "tour_accent": "#006560",
       "author": "editors",
       "in_toc": true,
       "pages": 8,
-      "page": 124,
       "topics": [
         "Open silicon",
-        "OpenHW",
-        "Ottawa"
+        "IHP",
+        "Frankfurt (Oder)"
       ],
       "stage": "draft",
-      "technical_review": null
+      "technical_review": null,
+      "deck": "A transistor on a laptop screen looks like a few coloured rectangles. In this room, somebody has to turn each layer into a pattern on a wafer.",
+      "page": 124
     },
     {
       "id": "lowrisc",
@@ -537,29 +537,130 @@
       "technical_review": null
     },
     {
-      "id": "wafer-space",
-      "file": "articles/tour/wafer-space.typ",
+      "id": "openhw",
+      "file": "articles/tour/openhw.typ",
       "template": "spotlight",
-      "title": "wafer.space",
+      "title": "OpenHW",
       "section": "Project Spotlight",
       "toc_group": "projects",
       "project_group": "external",
-      "city": "Singapore",
-      "country": "Singapore",
-      "photo": "asiasg-00",
-      "tour_accent": "#1e4b88",
-      "deck": "What happens between a layout and a box of dies",
+      "city": "Ottawa",
+      "country": "Canada",
+      "photo": "ott-07",
+      "tour_accent": "#006457",
+      "deck": "The people who stand behind a processor release",
       "author": "editors",
       "in_toc": true,
       "pages": 8,
       "page": 148,
       "topics": [
         "Open silicon",
-        "wafer.space",
-        "Singapore"
+        "OpenHW",
+        "Ottawa"
       ],
       "stage": "draft",
       "technical_review": null
+    },
+    {
+      "id": "chipyard",
+      "file": "articles/tour/chipyard.typ",
+      "template": "spotlight",
+      "title": "Berkeley Chipyard",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Berkeley",
+      "country": "United States",
+      "photo": "berkeley",
+      "tour_accent": "#23558B",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "topics": [
+        "Open silicon",
+        "Berkeley Chipyard",
+        "Berkeley"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "short": "Chipyard",
+      "deck": "When a chip arrives from a factory, the students who designed it may have graduated. At Berkeley a new class can inherit their most interesting question.",
+      "page": 156
+    },
+    {
+      "id": "openroad",
+      "file": "articles/tour/openroad.typ",
+      "template": "spotlight",
+      "title": "OpenROAD",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "San Diego",
+      "country": "United States",
+      "photo": "san-diego-leonardi",
+      "tour_accent": "#9E4120",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "topics": [
+        "Open silicon",
+        "OpenROAD",
+        "San Diego"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "deck": "At UC San Diego, Andrew Kahng and colleagues set themselves a deadline that sounded more like a dare. Could a tool take a digital circuit through layout in a day?",
+      "page": 164
+    },
+    {
+      "id": "ac3e",
+      "file": "articles/tour/ac3e.typ",
+      "template": "spotlight",
+      "title": "AC3E",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Valparaíso",
+      "country": "Chile",
+      "photo": "valparaiso",
+      "tour_accent": "#08666E",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "topics": [
+        "Open silicon",
+        "AC3E",
+        "Valparaíso"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "deck": "A package arrives from abroad. For the team that laid out the circuit in Chile, the important journey begins at the bench, with an instrument and a board.",
+      "page": 172
+    },
+    {
+      "id": "fossi",
+      "file": "articles/tour/fossi.typ",
+      "template": "spotlight",
+      "title": "FOSSi Foundation",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Sydney",
+      "country": "Australia",
+      "photo": "sydney",
+      "tour_accent": "#663B85",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "topics": [
+        "Open silicon",
+        "FOSSi Foundation",
+        "Sydney"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "deck": "A hall full of chip designers is a curious engineering achievement. Somebody had to find the space, invite the speakers and make it possible for a beginner to come.",
+      "page": 180
     },
     {
       "id": "ishi-kai",
@@ -577,7 +678,7 @@
       "author": "editors",
       "in_toc": true,
       "pages": 8,
-      "page": 156,
+      "page": 188,
       "topics": [
         "Open silicon",
         "ISHI-KAI",
@@ -587,9 +688,110 @@
       "technical_review": null
     },
     {
+      "id": "xiangshan",
+      "file": "articles/tour/xiangshan.typ",
+      "template": "spotlight",
+      "title": "XiangShan",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Beijing",
+      "country": "China",
+      "photo": "beijing",
+      "tour_accent": "#92384C",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "topics": [
+        "Open silicon",
+        "XiangShan",
+        "Beijing"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "deck": "On the screen, a clock face appears beside a line of text. It is a modest ending to a long journey for a team building a high-performance processor.",
+      "page": 196
+    },
+    {
+      "id": "wafer-space",
+      "file": "articles/tour/wafer-space.typ",
+      "template": "spotlight",
+      "title": "wafer.space",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Singapore",
+      "country": "Singapore",
+      "photo": "asiasg-00",
+      "tour_accent": "#1e4b88",
+      "deck": "What happens between a layout and a box of dies",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "page": 204,
+      "topics": [
+        "Open silicon",
+        "wafer.space",
+        "Singapore"
+      ],
+      "stage": "draft",
+      "technical_review": null
+    },
+    {
+      "id": "shakti",
+      "file": "articles/tour/shakti.typ",
+      "template": "spotlight",
+      "title": "SHAKTI",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Chennai",
+      "country": "India",
+      "photo": "chennai",
+      "tour_accent": "#995109",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "topics": [
+        "Open silicon",
+        "SHAKTI",
+        "Chennai"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "deck": "An engineer can spend months waiting for a few characters to appear on a terminal. In Chennai, the SHAKTI team has had that experience with several very different chips.",
+      "page": 212
+    },
+    {
+      "id": "auc",
+      "file": "articles/tour/auc.typ",
+      "template": "spotlight",
+      "title": "AUC Open Source Hardware Lab",
+      "section": "Project Spotlight",
+      "toc_group": "projects",
+      "project_group": "external",
+      "city": "Cairo",
+      "country": "Egypt",
+      "photo": "cairo",
+      "tour_accent": "#00645C",
+      "author": "editors",
+      "in_toc": true,
+      "pages": 8,
+      "topics": [
+        "Open silicon",
+        "AUC Open Source Hardware Lab",
+        "Cairo"
+      ],
+      "stage": "draft",
+      "technical_review": null,
+      "short": "AUC OSHW Lab",
+      "deck": "In Cairo, a classroom can design a dozen circuits for one chip. The package has one set of connections. Which student gets to use them?",
+      "page": 220
+    },
+    {
       "id": "physical-design",
       "file": "articles/physical-design.typ",
-      "page": 166,
+      "page": 230,
       "pages": 4,
       "title": "Building a City in Miniature",
       "section": "Classroom",
@@ -619,7 +821,7 @@
     {
       "id": "classroom",
       "file": "articles/classroom.typ",
-      "page": 171,
+      "page": 235,
       "pages": 6,
       "title": "How A* Finds a Path",
       "section": "Classroom",
@@ -652,7 +854,7 @@
     {
       "id": "tools",
       "file": "articles/tools.typ",
-      "page": 179,
+      "page": 243,
       "pages": 6,
       "title": "From RTL to GDS",
       "section": "Tool Bench",
@@ -685,7 +887,7 @@
     {
       "id": "agent-harness",
       "file": "articles/deep-dive.typ",
-      "page": 187,
+      "page": 251,
       "pages": 6,
       "title": "How an RTL Verification Harness Catches a Bug",
       "section": "Deep Dive",
@@ -714,7 +916,7 @@
     {
       "id": "blink",
       "file": "articles/blink.typ",
-      "page": 195,
+      "page": 259,
       "pages": 6,
       "title": "Make an LED Blink in Verilog",
       "section": "Workshop",
@@ -748,7 +950,7 @@
     {
       "id": "hardware",
       "file": "articles/hardware.typ",
-      "page": 203,
+      "page": 267,
       "pages": 8,
       "title": "Meet the ECOS Development Board",
       "section": "Hardware Tour",
@@ -774,7 +976,7 @@
     {
       "id": "community",
       "file": "articles/community.typ",
-      "page": 213,
+      "page": 277,
       "pages": 6,
       "title": "A Face in Pixels",
       "section": "Community Builds",
@@ -816,7 +1018,7 @@
       "technical_review": null,
       "deck": "RISC-V chips, processor IP and ten boards for your next build.",
       "cutoff": "2026-12-19",
-      "page": 219,
+      "page": 283,
       "profiles": [
         "spacemit",
         "xuantie",
@@ -826,7 +1028,7 @@
     {
       "id": "spacemit",
       "file": "articles/spacemit.typ",
-      "page": 221,
+      "page": 285,
       "pages": 4,
       "title": "From the Edge to the Data Center",
       "section": "SpacemiT",
@@ -844,7 +1046,7 @@
     {
       "id": "xuantie",
       "file": "articles/xuantie.typ",
-      "page": 225,
+      "page": 289,
       "pages": 4,
       "title": "Inside High-Performance RISC-V",
       "section": "XuanTie",
@@ -862,7 +1064,7 @@
     {
       "id": "espressif",
       "file": "articles/espressif.typ",
-      "page": 229,
+      "page": 293,
       "pages": 4,
       "title": "Pixels and Protocols",
       "section": "Espressif",
@@ -1214,7 +1416,7 @@
           "history": "esp-launch"
         }
       ],
-      "page": 233
+      "page": 297
     },
     {
       "id": "selector",
@@ -1232,7 +1434,7 @@
       "author": "editors",
       "stage": "draft",
       "technical_review": null,
-      "page": 247
+      "page": 311
     },
     {
       "id": "credits",
@@ -1245,7 +1447,7 @@
       ],
       "in_toc": true,
       "deck": "Contributors, sources, experiments and corrections.",
-      "page": 249,
+      "page": 313,
       "pages": 2,
       "author": "editors",
       "stage": "draft",
@@ -1254,7 +1456,7 @@
     {
       "id": "back",
       "file": "articles/back-cover.typ",
-      "page": 251,
+      "page": 315,
       "pages": 1,
       "title": "Open Silicon Needs Open Minds",
       "section": "Colophon",

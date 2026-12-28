@@ -28,7 +28,7 @@ jobs:
   equivalence:
     name: blit/equivalence
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     outputs:
       receipt: ${{ steps.compare.outputs.receipt }}
     steps:
@@ -84,7 +84,7 @@ jobs:
     if: always()
     name: blit/verify
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       BLIT_COMPARISON: ${{ needs.equivalence.outputs.receipt }}
     steps:

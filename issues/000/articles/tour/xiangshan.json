@@ -1,0 +1,309 @@
+{
+  "station": "xiangshan",
+  "pages": [
+    {
+      "type": "panorama",
+      "category": "Architecture / Beijing",
+      "title": "AFTER THE FIRST BOOT",
+      "intro": "On the screen, a clock face appears beside a line of text. It is a modest ending to a long journey for a team building a high-performance processor.",
+      "images": [
+        {
+          "key": "xian-3-src",
+          "caption": "The Yanqihu boot record in the XiangShan archive.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A clock on the screen",
+          "text": "A running system brings together work from people who may have spent months concentrating on just one block. The processor must fetch instructions, read memory and reach devices on the board. An operating system exercises many of those paths in quick succession."
+        },
+        {
+          "sub": "What remains to prove",
+          "text": "The Beijing team could show that Yanqihu, its first generation, ran Debian. A much longer argument concerned the performance and reliability of the design. A desktop makes an excellent opening photograph. A reader choosing a core will want to know which revision sits underneath."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "July 2021",
+          "label": "Sent for fabrication"
+        },
+        {
+          "value": "Jan 2022",
+          "label": "Silicon returned"
+        },
+        {
+          "value": "Debian",
+          "label": "Operating system"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Silicon archive",
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/"
+        },
+        {
+          "name": "Team tutorial",
+          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "First generation / Yanqihu",
+      "title": "THE PART AND THE BOARD",
+      "intro": "A chip package carries few hints about the computer it can become. The surrounding board gives the first real clues.",
+      "images": [
+        {
+          "key": "xian-2-src",
+          "caption": "The Yanqihu board, as documented by the team.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "xian-0-src",
+          "caption": "The first generation floorplan and block key.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "An unusually large assignment",
+          "text": "In their account at ISCA 2025, the designers describe a first test chip built largely by students. They needed a way to observe results once the chip returned. Look beyond the package for connectors, storage and the paths that carry information off the board."
+        },
+        {
+          "sub": "A second view",
+          "text": "A floorplan lets you look in the opposite direction. Start with the largest repeated shapes and find their names in the key. A single outline on the board now separates into processing logic, memory and interfaces. These two pictures answer different questions about the same machine."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "ISCA tutorial",
+          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf"
+        },
+        {
+          "name": "First generation",
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/"
+        }
+      ]
+    },
+    {
+      "type": "notebook",
+      "category": "Partnerships / Nanhu",
+      "title": "A CORE CHANGES HANDS",
+      "intro": "A university can decide when its own experiment is finished. A partner building a product needs to know exactly when the design will stop changing.",
+      "images": [
+        {
+          "key": "xs-41",
+          "caption": "The Nanhu joint launch in the team’s slides.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "An agreement about change",
+          "text": "The second generation grew out of Yanqihu. The XiangShan team records an initial architecture in 2022 and a code freeze for Nanhu V2 in 2023. A freeze gives the people integrating a core a stable reference while development continues elsewhere."
+        },
+        {
+          "sub": "A new set of readers",
+          "text": "The team at the Institute of Computing Technology worked with industry through the Beijing Institute of Open Source Chip. An engineer downstream may never attend the original design meetings. Written interface decisions and reproducible tests must carry the knowledge across."
+        }
+      ],
+      "metrics": [],
+      "aside": "Nanhu was a family of revisions. A result reported for V2 belongs with that version, its process and its operating conditions.",
+      "refs": [
+        {
+          "name": "Versions",
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/"
+        },
+        {
+          "name": "Collaboration",
+          "url": "https://www.ict.ac.cn/xwgg/mtwz/202502/t20250207_7525345.html"
+        },
+        {
+          "name": "Launch",
+          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf"
+        }
+      ]
+    },
+    {
+      "type": "focus",
+      "category": "Measurement / Nanhu V2",
+      "title": "THE CONDITIONS UNDER 2 GHz",
+      "intro": "A frequency figure can travel much farther than its footnote. Follow one number back to the test chip named in the engineering record.",
+      "images": [
+        {
+          "key": "xian-4-src",
+          "caption": "The team’s annotated Nanhu V2 layout.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A particular part",
+          "text": "The project reports that the V2 core in a 14 nm test chip can reach 2 GHz at the typical process corner with a supply of 0.9 V and a temperature of 85 °C. Move the number to another chip or another supply and you have changed the question."
+        },
+        {
+          "sub": "A particular task",
+          "text": "Clock rate alone will not tell a programmer how soon a job will finish. Two programs can spend very different amounts of time waiting for data. When you compare systems, take the workload description and memory configuration along with the figure for the core."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "14 nm",
+          "label": "V2 test chip process"
+        },
+        {
+          "value": "0.9 V",
+          "label": "Reported supply"
+        },
+        {
+          "value": "85 °C",
+          "label": "Typical process corner"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Original conditions",
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/"
+        },
+        {
+          "name": "Generation notes",
+          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Integration / Nanhu V3",
+      "title": "INSIDE SOMEBODY ELSE’S PRODUCT",
+      "intro": "The next place to look for a CPU core might be a graphics product. Integration can put an open processor in an unexpected working environment.",
+      "images": [
+        {
+          "key": "xian-6-src",
+          "caption": "The XiangShan archive illustrates the Fenghua 3 integration.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A change in the contract",
+          "text": "Nanhu V3 brought support for the vector instruction extension and changes aimed at testing manufactured parts. The design was frozen in the first quarter of 2024. Engineers integrating the core could make choices about which features to carry into a particular device."
+        },
+        {
+          "sub": "Read the product name",
+          "text": "The project identifies Innosilicon’s Fenghua 3 graphics processor as one integration of Nanhu V3. A CPU inside a GPU product is still a component of a larger design. The performance of that graphics product cannot be read directly from a stand-alone CPU test."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Integration record",
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/"
+        },
+        {
+          "name": "Project guide",
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "Verification / Two generations",
+      "title": "WHAT A REVISION CAN HIDE",
+      "intro": "A small change in a name can conceal a new instruction set profile, a different interface and a fresh verification problem.",
+      "images": [
+        {
+          "key": "xian-7-src",
+          "caption": "Nanhu V5 with major areas marked.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "x7-2",
+          "caption": "ICT’s account of the 2026 RISC-V summit in Bologna.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Moving the boundary",
+          "text": "The project lists support for the RVA23 profile, additional power controls and a move to the AMBA CHI interface among the changes in V5. When the interface to the rest of a system changes, an integration test written for a previous version may need to change too."
+        },
+        {
+          "sub": "People behind the checks",
+          "text": "In Bologna in June 2026, ICT and its Beijing collaborators presented their work on UCAgent, a verification tool. The research gives a glimpse of the effort surrounding a processor. Demonstrating an approach at a conference and validating a particular chip are separate achievements."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Nanhu revisions",
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/"
+        },
+        {
+          "name": "Summit report",
+          "url": "https://www.ict.ac.cn/xwgg/jssxw/202607/t20260706_8242043.html"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "Systems / Kunminghu",
+      "title": "COUNT THE RIGHT CORES",
+      "intro": "A server can carry several kinds of processor. The photograph tells us what the team chose to show. Its integration notes tell us what to count.",
+      "images": [
+        {
+          "key": "xian-9-src",
+          "caption": "The V100 exhibit in the project record.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "xian-10-src",
+          "caption": "The corresponding server photograph.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Six in a larger system",
+          "text": "XiangShan’s integration record identifies six Kunminghu V2 performance cores in the SpacemiT V100 server processor. The six refers to a particular contribution. Counting every processor in a heterogeneous system would give a different answer."
+        },
+        {
+          "sub": "A moving record",
+          "text": "The same page describes further work on Kunminghu V3. An open project lets readers see a future design alongside the accounts of parts that have already come back. Start with the version, then look for a specific system and the test it passed."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Kunminghu",
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/"
+        },
+        {
+          "name": "Documentation",
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/"
+        }
+      ]
+    }
+  ]
+}

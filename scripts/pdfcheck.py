@@ -185,7 +185,7 @@ def check_navigation(issue, pages):
                     "Check the founders range and milestone shortcut")
             continue
         if row.get("project_group") == "external":
-            require(number + compact(row["title"]) + compact(row["city"]) in compact(pages[2]["text"]),
+            require(number + compact(row.get("short", row["title"])) + compact(row["city"]) in compact(pages[2]["text"]),
                     f"Check the text index for {row['id']}")
             continue
         if group:
@@ -512,7 +512,7 @@ def check_tour(issue, pages):
             text = compact(pages[f-1]["text"])
             require(3 in destinations(f) and (f < n + 7 or n + 8 in destinations(f))
                     and all(r["url"] in urls(f) for r in leaf["refs"]), f"Check tour links on {f}")
-            for fragment in [leaf["title"], leaf["intro"], *(a["text"] for a in leaf["blocks"]),
+            for fragment in [leaf["title"], leaf["intro"], leaf.get("aside", ""), *(a["text"] for a in leaf["blocks"]),
                              *(a["caption"] for a in leaf["images"])]:
                 require(compact(fragment) in text, f"Incomplete tour text on {f}: {fragment[:36]}")
             for art in leaf["images"]:

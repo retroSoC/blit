@@ -8377,6 +8377,2326 @@
         "ishi-kai"
       ],
       "tour_offset": 7
+    },
+    {
+      "id": "tour-frankfurt-oder",
+      "title": "Frankfurt (Oder) from above",
+      "creator": "Willi Wallroth",
+      "credit_text": "Willi Wallroth",
+      "path": "issues/000/assets/tour/web/frankfurt-oder.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:01_Luftbild_Frankfurt_oder_Slubice_09072011.jpg",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "accessed": "2026-12-28",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/01_Luftbild_Frankfurt_oder_Slubice_09072011.jpg",
+      "sha256": "82a8e32fdcc87d8e401a23305675599fcbc3bd96f3e13b1f3275da688e9be111",
+      "dimensions": [
+        3732,
+        2021
+      ],
+      "size_bytes": 7743208,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 0,
+      "license": "CC0-1.0",
+      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+    },
+    {
+      "id": "tour-ipht-6",
+      "title": "Inside the research line in Frankfurt (Oder).",
+      "creator": "IHP",
+      "credit_text": "IHP",
+      "path": "issues/000/assets/tour/web/ipht-6.jpg",
+      "source_url": "https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room",
+      "license_url": "https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ihp-microelectronics.com/fileadmin/user_upload/180315_IHP_Ffo27.jpg",
+      "sha256": "7143d9864da2c93c05a2b2151804da10b4f5ba3a232a36db04ae5daf2760156d",
+      "dimensions": [
+        5184,
+        3456
+      ],
+      "size_bytes": 8525275,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 1,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ihpp-7",
+      "title": "The Frankfurt campus from above.",
+      "creator": "IHP",
+      "credit_text": "IHP",
+      "path": "issues/000/assets/tour/web/ihpp-7.jpg",
+      "source_url": "https://www.ihp-microelectronics.com/news-2/mediathek/images-ihp",
+      "license_url": "https://www.ihp-microelectronics.com/news-2/mediathek/images-ihp",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ihp-microelectronics.com/fileadmin/images/about-us/DJI_0789.JPG",
+      "sha256": "85f551cf59be10e0638b2787633bbabfaac532caf7b673d8fcddea258ef5dcf4",
+      "dimensions": [
+        4000,
+        2250
+      ],
+      "size_bytes": 3652178,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-i7-6",
+      "title": "An exterior from the institute archive.",
+      "creator": "IHP",
+      "credit_text": "IHP",
+      "path": "issues/000/assets/tour/web/i7-6.jpg",
+      "source_url": "https://www.ihp-microelectronics.com/about-us/history-of-ihp",
+      "license_url": "https://www.ihp-microelectronics.com/about-us/history-of-ihp",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ihp-microelectronics.com/fileadmin/images/header/Ihpfront-history-1920.jpg",
+      "sha256": "8d1a59c64d60eb0640e82b01fea0d85a4c0b30ffb3e69105a4a9fee298d156de",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "size_bytes": 934448,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ihpd-6",
+      "title": "A close look at the patterned silicon in IHP’s design guide.",
+      "creator": "IHP",
+      "credit_text": "IHP",
+      "path": "issues/000/assets/tour/web/ihpd-6.jpg",
+      "source_url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement",
+      "license_url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ihp-microelectronics.com/fileadmin/_processed_/d/c/csm_Chip10_42a6aeabea.jpg",
+      "sha256": "dfeaaf3b6b6e1bc47116b2a3e4884a089ea282a425e356c194c5da07f54d813a",
+      "dimensions": [
+        1918,
+        957
+      ],
+      "size_bytes": 504257,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ihpd-8",
+      "title": "IHP’s map of its open design environment. Follow the original for detail.",
+      "creator": "IHP",
+      "credit_text": "IHP",
+      "path": "issues/000/assets/tour/web/ihpd-8.png",
+      "source_url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement",
+      "license_url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ihp-microelectronics.com/fileadmin/images/SG13G2.png",
+      "sha256": "747f091e4b640e4e55c39887a90062a7e1439595f971627af5eded763d58e5f7",
+      "dimensions": [
+        2010,
+        1386
+      ],
+      "size_bytes": 361304,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 4,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-i5-8",
+      "title": "A session at the Free Silicon Conference.",
+      "creator": "IHP / Inesa Posypai",
+      "credit_text": "IHP / Inesa Posypai",
+      "path": "issues/000/assets/tour/web/i5-8.jpg",
+      "source_url": "https://www.ihp-microelectronics.com/de/news/news-detailansicht/die-zukunft-von-open-source-silizium-stand-im-mittelpunkt-der-fsic-konferenz-2025-im-ihp",
+      "license_url": "https://www.ihp-microelectronics.com/de/news/news-detailansicht/die-zukunft-von-open-source-silizium-stand-im-mittelpunkt-der-fsic-konferenz-2025-im-ihp",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ihp-microelectronics.com/fileadmin/_processed_/a/6/csm_2025-07-07_FSiC_Vortrag_0b3fd37351.jpg",
+      "sha256": "edfb69d30548931acb19c7afbf60e735c961132d5a405b0024577432212cf445",
+      "dimensions": [
+        1619,
+        1080
+      ],
+      "size_bytes": 205890,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-i5-10",
+      "title": "Discussion between sessions at IHP.",
+      "creator": "IHP / Inesa Posypai",
+      "credit_text": "IHP / Inesa Posypai",
+      "path": "issues/000/assets/tour/web/i5-10.jpg",
+      "source_url": "https://www.ihp-microelectronics.com/de/news/news-detailansicht/die-zukunft-von-open-source-silizium-stand-im-mittelpunkt-der-fsic-konferenz-2025-im-ihp",
+      "license_url": "https://www.ihp-microelectronics.com/de/news/news-detailansicht/die-zukunft-von-open-source-silizium-stand-im-mittelpunkt-der-fsic-konferenz-2025-im-ihp",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ihp-microelectronics.com/fileadmin/_processed_/a/1/csm_2025-07-07_FSiC_Networking_122a3fa49b.jpg",
+      "sha256": "1f095c8d460306d6066185ff28979cf0e1be16d99d7735eedc882046c865a58b",
+      "dimensions": [
+        1619,
+        1080
+      ],
+      "size_bytes": 197512,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ihpa-10",
+      "title": "Chiplet Studio view of an assembly on an IHP interposer.",
+      "creator": "IHP / Mauricio Montanares",
+      "credit_text": "IHP / Mauricio Montanares",
+      "path": "issues/000/assets/tour/web/ihpa-10.png",
+      "source_url": "https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit",
+      "license_url": "https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ihp-microelectronics.com/fileadmin/images/news/2026/fig1_chiplet_studio_3d2d__1_.png",
+      "sha256": "f6f513c511170280800c1edf760f49022e892b37b7d61be65397a6a5effbc800",
+      "dimensions": [
+        1614,
+        689
+      ],
+      "size_bytes": 102062,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ihpa-8",
+      "title": "The IHP team behind the open assembly design kit.",
+      "creator": "IHP / Juliane Schlegel",
+      "credit_text": "IHP / Juliane Schlegel",
+      "path": "issues/000/assets/tour/web/ihpa-8.jpg",
+      "source_url": "https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit",
+      "license_url": "https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ihp-microelectronics.com/fileadmin/_processed_/8/8/csm_ADK_Research_Group_-_IHP_7760333ace.jpg",
+      "sha256": "ee99e3fcd3c9887052384a96a8d927a15fcab8b4507ce6feca97c2f290ba2d4e",
+      "dimensions": [
+        1620,
+        1080
+      ],
+      "size_bytes": 259005,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ihp"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-berkeley",
+      "title": "Berkeley from above",
+      "creator": "Aos.1905",
+      "credit_text": "Aos.1905",
+      "path": "issues/000/assets/tour/web/berkeley.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:View_of_the_Berkeley_and_San_Francisco_Bay_from_Sather_Tower_(The_Campanile)_in_UC_Berkeley.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "accessed": "2026-12-28",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/View_of_the_Berkeley_and_San_Francisco_Bay_from_Sather_Tower_(The_Campanile)_in_UC_Berkeley.jpg",
+      "sha256": "51f73480c27742153861ca7da25e3f2f9367fa6c13f292055192ed13e4c8ab89",
+      "dimensions": [
+        2737,
+        1901
+      ],
+      "size_bytes": 1162662,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 0,
+      "license": "CC-BY-SA-4.0",
+      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+    },
+    {
+      "id": "tour-b4-7",
+      "title": "The Berkeley Wireless Research Center’s view of tapeout work.",
+      "creator": "UC Berkeley BWRC",
+      "credit_text": "UC Berkeley BWRC",
+      "path": "issues/000/assets/tour/web/b4-7.jpg",
+      "source_url": "https://bwrc.berkeley.edu/",
+      "license_url": "https://bwrc.berkeley.edu/",
+      "accessed": "2026-12-28",
+      "download_url": "https://bwrc.berkeley.edu/sites/default/files/styles/openberkeley_widgets_spotlight_full/public/general/wireless-25yr-anniversary-dschmitz-240223-7270.jpg?itok=5kWMhJvg",
+      "sha256": "de66fab6eb1c60b9134260183d78508ac583cfadf80ebd3a256b373e8aea0055",
+      "dimensions": [
+        1140,
+        560
+      ],
+      "size_bytes": 193766,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 1,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-b10-8",
+      "title": "Berkeley professor Krste Asanović.",
+      "creator": "UC Berkeley EECS",
+      "credit_text": "UC Berkeley EECS",
+      "path": "issues/000/assets/tour/web/b10-8.jpg",
+      "source_url": "https://www2.eecs.berkeley.edu/Faculty/Homepages/asanovic.html",
+      "license_url": "https://www2.eecs.berkeley.edu/Faculty/Homepages/asanovic.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://www2.eecs.berkeley.edu/Faculty/Photos/Fullsize/asanovic.jpg",
+      "sha256": "5731cf0878cbd3c9cf3c65cd73d151a8d3a4254f5601dcc21011c9e692d406c6",
+      "dimensions": [
+        1568,
+        2064
+      ],
+      "size_bytes": 576471,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ber-7",
+      "title": "A processor view from the Berkeley tutorial.",
+      "creator": "Jerry Zhao / UC Berkeley",
+      "credit_text": "Jerry Zhao / UC Berkeley",
+      "path": "issues/000/assets/tour/web/ber-7.png",
+      "source_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf#page=7",
+      "license_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf#page=7",
+      "accessed": "2026-12-28",
+      "download_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+      "sha256": "ce119678d7017735489e2a5f668c50e7cdcf2e81ccab98e7277f4610bf09afda",
+      "dimensions": [
+        676,
+        1063
+      ],
+      "size_bytes": 60464,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Embedded image extracted from the cited PDF.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "pdf",
+        "pins": [
+          "82ea013b1572462f6e06e002df6b6afe6a15c1f4c87ab93a820c696cab3df00f"
+        ],
+        "page": 7,
+        "object": "/Im8"
+      }
+    },
+    {
+      "id": "tour-ber-5",
+      "title": "A system view from the 2022 Chipyard tutorial.",
+      "creator": "Jerry Zhao / UC Berkeley",
+      "credit_text": "Jerry Zhao / UC Berkeley",
+      "path": "issues/000/assets/tour/web/ber-5.png",
+      "source_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf#page=3",
+      "license_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf#page=3",
+      "accessed": "2026-12-28",
+      "download_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+      "sha256": "227d7fca92ffd51891e9fb98e462c1a258a6d407b322bc4d2a7da1e1041cc8fa",
+      "dimensions": [
+        1561,
+        1116
+      ],
+      "size_bytes": 97187,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Embedded image extracted from the cited PDF.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "pdf",
+        "pins": [
+          "82ea013b1572462f6e06e002df6b6afe6a15c1f4c87ab93a820c696cab3df00f"
+        ],
+        "page": 3,
+        "object": "/Im6"
+      }
+    },
+    {
+      "id": "tour-ber-6",
+      "title": "The stages in a Rocket pipeline, from the Berkeley tutorial.",
+      "creator": "Jerry Zhao / UC Berkeley",
+      "credit_text": "Jerry Zhao / UC Berkeley",
+      "path": "issues/000/assets/tour/web/ber-6.png",
+      "source_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf#page=7",
+      "license_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf#page=7",
+      "accessed": "2026-12-28",
+      "download_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+      "sha256": "e66fe31245c57ef109fa96c236c21eb1e78d13c290bb1bec478bcdf384f7a158",
+      "dimensions": [
+        812,
+        200
+      ],
+      "size_bytes": 18812,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Embedded image extracted from the cited PDF.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 4,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "pdf",
+        "pins": [
+          "82ea013b1572462f6e06e002df6b6afe6a15c1f4c87ab93a820c696cab3df00f"
+        ],
+        "page": 7,
+        "object": "/Im7"
+      }
+    },
+    {
+      "id": "tour-b5-0",
+      "title": "FireSim’s illustration of a hardware simulation environment.",
+      "creator": "FireSim",
+      "credit_text": "FireSim",
+      "path": "issues/000/assets/tour/web/b5-0.png",
+      "source_url": "https://fires.im/",
+      "license_url": "https://fires.im/",
+      "accessed": "2026-12-28",
+      "download_url": "https://fires.im/assets/images/firesim_env.png",
+      "sha256": "e34a40ee8d793ad3be053bd5d6628947e731ba884c1e8e4e4ba6b945ab4ec63e",
+      "dimensions": [
+        2260,
+        1473
+      ],
+      "size_bytes": 300282,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-c1-3",
+      "title": "The layout published by Berkeley Engineering.",
+      "creator": "Berkeley Engineering",
+      "credit_text": "Berkeley Engineering",
+      "path": "issues/000/assets/tour/web/c1-3.png",
+      "source_url": "https://engineering.berkeley.edu/news/2021/06/berkeley-engineering-students-design-novel-chip-in-semester-long-course/",
+      "license_url": "https://engineering.berkeley.edu/news/2021/06/berkeley-engineering-students-design-novel-chip-in-semester-long-course/",
+      "accessed": "2026-12-28",
+      "download_url": "https://engineering.berkeley.edu/wp-content/uploads/2021/06/Layout.png",
+      "sha256": "dc43f3f18ad691a222fbeed8604fff6b8bda3982bc59be113ccf8f636b1aa177",
+      "dimensions": [
+        949,
+        950
+      ],
+      "size_bytes": 62250,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ber-20",
+      "title": "A spring 2022 design from the ISCA tutorial.",
+      "creator": "Jerry Zhao / UC Berkeley",
+      "credit_text": "Jerry Zhao / UC Berkeley",
+      "path": "issues/000/assets/tour/web/ber-20.jpg",
+      "source_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf#page=37",
+      "license_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf#page=37",
+      "accessed": "2026-12-28",
+      "download_url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+      "sha256": "920848d86788d024c1fb1d3794075da1df0153d544fe22e86b336ea1cbeca432",
+      "dimensions": [
+        743,
+        774
+      ],
+      "size_bytes": 300892,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Embedded image extracted from the cited PDF.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "pdf",
+        "pins": [
+          "82ea013b1572462f6e06e002df6b6afe6a15c1f4c87ab93a820c696cab3df00f"
+        ],
+        "page": 37,
+        "object": "/Im23"
+      }
+    },
+    {
+      "id": "tour-b4-2",
+      "title": "Faculty at the Berkeley Wireless Research Center.",
+      "creator": "UC Berkeley BWRC",
+      "credit_text": "UC Berkeley BWRC",
+      "path": "issues/000/assets/tour/web/b4-2.jpg",
+      "source_url": "https://bwrc.berkeley.edu/",
+      "license_url": "https://bwrc.berkeley.edu/",
+      "accessed": "2026-12-28",
+      "download_url": "https://bwrc.berkeley.edu/sites/default/files/styles/openberkeley_widgets_spotlight_full/public/general/img_0229.jpg?itok=fWkJZXul&c=429a6638bd8e2fb66814a6856b5bda38",
+      "sha256": "e3edf68cf9cd822b8e5600eb85b9566a0871d3f16eaaf955bb11e36eed7fb45e",
+      "dimensions": [
+        1140,
+        560
+      ],
+      "size_bytes": 126164,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-b4-3",
+      "title": "A BWRC retreat gathering.",
+      "creator": "UC Berkeley BWRC",
+      "credit_text": "UC Berkeley BWRC",
+      "path": "issues/000/assets/tour/web/b4-3.png",
+      "source_url": "https://bwrc.berkeley.edu/",
+      "license_url": "https://bwrc.berkeley.edu/",
+      "accessed": "2026-12-28",
+      "download_url": "https://bwrc.berkeley.edu/sites/default/files/styles/openberkeley_widgets_spotlight_full/public/general/screenshot_2026-09-22_at_9.09.01_pm.png?itok=pXeUnRde",
+      "sha256": "ef6f86bae63f0cb83ae9e516d9f1c59e69877bb0373e9ebfbb90c917f619d709",
+      "dimensions": [
+        1140,
+        560
+      ],
+      "size_bytes": 1105432,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "chipyard"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-san-diego-leonardi",
+      "title": "San Diego from above",
+      "creator": "Stephen Leonardi",
+      "credit_text": "Stephen Leonardi",
+      "path": "issues/000/assets/tour/web/san-diego-leonardi.jpg",
+      "source_url": "https://www.pexels.com/photo/aerial-view-of-san-diego-california-usa-18353678/",
+      "license_url": "https://www.pexels.com/license/",
+      "accessed": "2026-12-28",
+      "download_url": "https://images.pexels.com/photos/18353678/pexels-photo-18353678.jpeg",
+      "sha256": "b1bab5815c4b4ea6ad76483b6cd329fd01fa8938d01c001ccd35da12d3b8041d",
+      "dimensions": [
+        3876,
+        2905
+      ],
+      "size_bytes": 2115217,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. 3:2 crop retaining the horizon.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 0,
+      "license": "Pexels",
+      "permission": "Pexels License. Use in the story, no separate redistribution of the original."
+    },
+    {
+      "id": "tour-osd-8",
+      "title": "Andrew Kahng at UC San Diego.",
+      "creator": "David Baillot / UC San Diego",
+      "credit_text": "David Baillot / UC San Diego",
+      "path": "issues/000/assets/tour/web/osd-8.webp",
+      "source_url": "https://today.ucsd.edu/story/uc-san-diego-is-strengthening-u.s-semiconductor-innovation-and-workforce-development",
+      "license_url": "https://today.ucsd.edu/story/uc-san-diego-is-strengthening-u.s-semiconductor-innovation-and-workforce-development",
+      "accessed": "2026-12-28",
+      "download_url": "https://today.ucsd.edu/news_uploads/_webp/Andrew-Kahng-OpenROAD-design_.jpg_webp_91872ddeba7f56b5526a1f82f75cff9b.webp",
+      "sha256": "1b0cfbdc5d3dc43fd42def6a8c3bda949867390d580a80b6b2c72015f029d818",
+      "dimensions": [
+        705,
+        529
+      ],
+      "size_bytes": 58026,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 1,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-o1-8",
+      "title": "Andrew B. Kahng, principal investigator.",
+      "creator": "UC San Diego",
+      "credit_text": "UC San Diego",
+      "path": "issues/000/assets/tour/web/o1-8.webp",
+      "source_url": "https://today.ucsd.edu/story/open-source-semiconductor-chip-design-tool-celebrates-success",
+      "license_url": "https://today.ucsd.edu/story/open-source-semiconductor-chip-design-tool-celebrates-success",
+      "accessed": "2026-12-28",
+      "download_url": "https://today.ucsd.edu/news_uploads/_webp/2021728-Kahng_Andrew_705x_.jpg_webp_91872ddeba7f56b5526a1f82f75cff9b.webp",
+      "sha256": "97ff01f6f9611bfd5e3483377d6454de17de5e0c716e2aff85030b760142b2c8",
+      "dimensions": [
+        705,
+        470
+      ],
+      "size_bytes": 14200,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-oc-5",
+      "title": "An Ibex floorplan in the project guide.",
+      "creator": "OpenROAD",
+      "credit_text": "OpenROAD",
+      "path": "issues/000/assets/tour/web/oc-5.webp",
+      "source_url": "https://openroad.readthedocs.io/en/latest/main/README.html",
+      "license_url": "https://openroad.readthedocs.io/en/latest/main/README.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://openroad.readthedocs.io/en/latest/_images/ibex_floorplan.webp",
+      "sha256": "d0d0811ac622622b39318769a63c20bcd259e13fe5285ad6e7e404154521683d",
+      "dimensions": [
+        1680,
+        849
+      ],
+      "size_bytes": 86116,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-oc-6",
+      "title": "Macro placement in the OpenROAD documentation.",
+      "creator": "OpenROAD",
+      "credit_text": "OpenROAD",
+      "path": "issues/000/assets/tour/web/oc-6.webp",
+      "source_url": "https://openroad.readthedocs.io/en/latest/main/README.html",
+      "license_url": "https://openroad.readthedocs.io/en/latest/main/README.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://openroad.readthedocs.io/en/latest/_images/ariane133_mpl2.webp",
+      "sha256": "7a336eafd985b1c1697bbb3e4a60c4fcdb569b6d172ba9c40f0179d594c39665",
+      "dimensions": [
+        1681,
+        852
+      ],
+      "size_bytes": 44618,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-oc-7",
+      "title": "A congestion view published by OpenROAD.",
+      "creator": "OpenROAD",
+      "credit_text": "OpenROAD",
+      "path": "issues/000/assets/tour/web/oc-7.webp",
+      "source_url": "https://openroad.readthedocs.io/en/latest/main/README.html",
+      "license_url": "https://openroad.readthedocs.io/en/latest/main/README.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://openroad.readthedocs.io/en/latest/_images/pl_congestion.webp",
+      "sha256": "968d40f10ec13070b3c97773995bd11bd641f6aa298d0b8da87f33f75ad6d0ef",
+      "dimensions": [
+        1681,
+        850
+      ],
+      "size_bytes": 68932,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 4,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ort-4",
+      "title": "Placement density.",
+      "creator": "OpenROAD",
+      "credit_text": "OpenROAD",
+      "path": "issues/000/assets/tour/web/ort-4.webp",
+      "source_url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
+      "license_url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://openroad-flow-scripts.readthedocs.io/en/latest/_images/placement_heatmap.webp",
+      "sha256": "424fba6f39d05c5abb5c6b100edb224f6b79f7ddef01f192d4b62037d21df3ee",
+      "dimensions": [
+        1684,
+        641
+      ],
+      "size_bytes": 68286,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ort-3",
+      "title": "Clock tree view.",
+      "creator": "OpenROAD",
+      "credit_text": "OpenROAD",
+      "path": "issues/000/assets/tour/web/ort-3.webp",
+      "source_url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
+      "license_url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://openroad-flow-scripts.readthedocs.io/en/latest/_images/ibex_clock_tree.webp",
+      "sha256": "b119480ab5b5460c1507ca19cc2ac8754874b844ef142f02c7814157ed754aaf",
+      "dimensions": [
+        1681,
+        642
+      ],
+      "size_bytes": 103498,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ort-9",
+      "title": "Measuring a distance in the viewer.",
+      "creator": "OpenROAD",
+      "credit_text": "OpenROAD",
+      "path": "issues/000/assets/tour/web/ort-9.png",
+      "source_url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
+      "license_url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://openroad-flow-scripts.readthedocs.io/en/latest/_images/ruler_tool.png",
+      "sha256": "8c33dd6c54ea9a813667dfc8086df10f4d4584485c65e498a6e9aed188d5f7e3",
+      "dimensions": [
+        1920,
+        1017
+      ],
+      "size_bytes": 144885,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-orh-2",
+      "title": "ETH Zürich research chips shown by OpenROAD.",
+      "creator": "OpenROAD",
+      "credit_text": "OpenROAD",
+      "path": "issues/000/assets/tour/web/orh-2.jpg",
+      "source_url": "https://openroad.org/",
+      "license_url": "https://openroad.org/",
+      "accessed": "2026-12-28",
+      "download_url": "https://openroad.org/_astro/eth-chips.kRmf-e5j.jpg",
+      "sha256": "e8e1370278d96e944a4efad0cd5080b197c126926a8ac23d4b05fba3ba01fc49",
+      "dimensions": [
+        3030,
+        3030
+      ],
+      "size_bytes": 5058620,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-opg2-2",
+      "title": "Chiffre in the project gallery.",
+      "creator": "OpenROAD gallery",
+      "credit_text": "OpenROAD gallery",
+      "path": "issues/000/assets/tour/web/opg2-2.jpg",
+      "source_url": "https://openroad.org/gallery",
+      "license_url": "https://openroad.org/gallery",
+      "accessed": "2026-12-28",
+      "download_url": "https://openroad.org/_astro/chiffre_chip.DF8fJjWf.jpg",
+      "sha256": "683f0aac87ac949ac98d34c711c6cd98dedd45dafc64289635c1f6ec07947e5a",
+      "dimensions": [
+        1600,
+        1594
+      ],
+      "size_bytes": 1025606,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-opg2-5",
+      "title": "Hati, another ETH Zürich design.",
+      "creator": "OpenROAD gallery",
+      "credit_text": "OpenROAD gallery",
+      "path": "issues/000/assets/tour/web/opg2-5.jpg",
+      "source_url": "https://openroad.org/gallery",
+      "license_url": "https://openroad.org/gallery",
+      "accessed": "2026-12-28",
+      "download_url": "https://openroad.org/_astro/hati_chip.CrheBk_8.jpg",
+      "sha256": "2a824f146a8a987c7b552161746e3a858edb18cb6137836b144fc4a4765e3928",
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "size_bytes": 743561,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "openroad"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-valparaiso",
+      "title": "Valparaíso from above",
+      "creator": "Carlos Teixidor Cadenas",
+      "credit_text": "Carlos Teixidor Cadenas",
+      "path": "issues/000/assets/tour/web/valparaiso.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:La_ciudad_de_Valpara%C3%ADso_desde_el_Cerro_Artiller%C3%ADa%2C_Chile_2019.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "accessed": "2026-12-28",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/La_ciudad_de_Valpara%C3%ADso_desde_el_Cerro_Artiller%C3%ADa%2C_Chile_2019.jpg",
+      "sha256": "60aeb29b6d7f20052ef7484b58aee8301ee0fadb4e60126158fd99d101bb9f61",
+      "dimensions": [
+        4896,
+        3672
+      ],
+      "size_bytes": 7008768,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "used_in": [
+        "ac3e"
+      ],
+      "tour_offset": 0,
+      "license": "CC-BY-SA-4.0",
+      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+    },
+    {
+      "id": "tour-ch7-1",
+      "title": "The test setup in AC3E’s report on an integrated power converter.",
+      "creator": "AC3E",
+      "credit_text": "AC3E",
+      "path": "issues/000/assets/tour/web/ch7-1.jpg",
+      "source_url": "https://ac3e.usm.cl/es/news/grupo-de-microelectronica-ac3e-usm-publica-su-primer-paper-en-revista-con-resultados-experimentales",
+      "license_url": "https://ac3e.usm.cl/es/news/grupo-de-microelectronica-ac3e-usm-publica-su-primer-paper-en-revista-con-resultados-experimentales",
+      "accessed": "2026-12-28",
+      "download_url": "https://ac3e.usm.cl/sites/default/files/styles/ac3e_hero/public/wp/2024/07/Foto-12-12-23-14-56-01-scaled.jpg?itok=ZT1Zq6-H",
+      "sha256": "b80c05f6cc4c78c53f7264b1fd9dc08c5409065b008d0f180f46a98163400c66",
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "size_bytes": 459541,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ac3e"
+      ],
+      "tour_offset": 1,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ch9-1",
+      "title": "AC3E’s graphic for its open design seminar.",
+      "creator": "AC3E",
+      "credit_text": "AC3E",
+      "path": "issues/000/assets/tour/web/ch9-1.png",
+      "source_url": "https://ac3e.usm.cl/es/news/ac3e-realiza-primer-seminario-sobre-diseno-de-circuitos-integrados-con-software-libre",
+      "license_url": "https://ac3e.usm.cl/es/news/ac3e-realiza-primer-seminario-sobre-diseno-de-circuitos-integrados-con-software-libre",
+      "accessed": "2026-12-28",
+      "download_url": "https://ac3e.usm.cl/sites/default/files/styles/ac3e_hero/public/wp/2022/01/seminario_herramientas.png?itok=chLpgTgC",
+      "sha256": "5c00e8c293d81759b80af5460329e9f9ef52603126663a8840cd5cf773ed6205",
+      "dimensions": [
+        1809,
+        982
+      ],
+      "size_bytes": 948098,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ac3e"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ch10-1",
+      "title": "Jorge Marín, AC3E.",
+      "creator": "AC3E",
+      "credit_text": "AC3E",
+      "path": "issues/000/assets/tour/web/ch10-1.webp",
+      "source_url": "https://ac3e.usm.cl/es/people/jorge-marin",
+      "license_url": "https://ac3e.usm.cl/es/people/jorge-marin",
+      "accessed": "2026-12-28",
+      "download_url": "https://ac3e.usm.cl/sites/default/files/styles/ac3e_portrait/public/2026-11/jorge-marin.png.webp?itok=CrbSs9UO",
+      "sha256": "922503e2dceb9ecc327de4f140381c08753b7cd9db49d1e159144a6a2644a09d",
+      "dimensions": [
+        500,
+        501
+      ],
+      "size_bytes": 29390,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ac3e"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ch11-1",
+      "title": "Christian Rojas, AC3E.",
+      "creator": "AC3E",
+      "credit_text": "AC3E",
+      "path": "issues/000/assets/tour/web/ch11-1.webp",
+      "source_url": "https://ac3e.usm.cl/es/people/christian-rojas",
+      "license_url": "https://ac3e.usm.cl/es/people/christian-rojas",
+      "accessed": "2026-12-28",
+      "download_url": "https://ac3e.usm.cl/sites/default/files/styles/ac3e_portrait/public/2026-11/christian-rojas.png.webp?itok=RyExtOiv",
+      "sha256": "306fcdea12d1f63e627d7b60821486b919e72b1bc7e8f79864a24056cec55514",
+      "dimensions": [
+        500,
+        501
+      ],
+      "size_bytes": 18752,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ac3e"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ch5-0",
+      "title": "CANELOS 2024 in Valparaíso, pictured in the RISC-V community report.",
+      "creator": "RISC-V International",
+      "credit_text": "RISC-V International",
+      "path": "issues/000/assets/tour/web/ch5-0.jpg",
+      "source_url": "https://riscv.org/blog/chiles-first-steps-with-risc-v-paving-the-way-for-technological-innovation/",
+      "license_url": "https://riscv.org/blog/chiles-first-steps-with-risc-v-paving-the-way-for-technological-innovation/",
+      "accessed": "2026-12-28",
+      "download_url": "https://riscv.org/wp-content/uploads/2024/10/DSC_0099-2-scaled-1.jpg",
+      "sha256": "88760280df5c610636fdd8d046157156097279ad3d2afab13b4c17da37d7a26f",
+      "dimensions": [
+        2560,
+        999
+      ],
+      "size_bytes": 499286,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ac3e"
+      ],
+      "tour_offset": 4,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-css-5",
+      "title": "Jorge Marín’s first-microchip workshop at PUCV.",
+      "creator": "EIE / PUCV",
+      "credit_text": "EIE / PUCV",
+      "path": "issues/000/assets/tour/web/css-5.jpg",
+      "source_url": "https://eie.pucv.cl/2026/04/14/estudiantes-disenan-su-primer-microchip-en-bootcamp-de-la-eie/",
+      "license_url": "https://eie.pucv.cl/2026/04/14/estudiantes-disenan-su-primer-microchip-en-bootcamp-de-la-eie/",
+      "accessed": "2026-12-28",
+      "download_url": "https://eie.pucv.cl/wp-content/uploads/2026/04/IMG_5715-1-scaled.jpg",
+      "sha256": "74410a29e6f019e35b85958192dddf5bb0d0f74a1137e9b241768c514eb6e1ba",
+      "dimensions": [
+        2560,
+        1707
+      ],
+      "size_bytes": 290887,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ac3e"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ch6-1",
+      "title": "The photograph accompanying AC3E’s account of the IHP agreement.",
+      "creator": "AC3E",
+      "credit_text": "AC3E",
+      "path": "issues/000/assets/tour/web/ch6-1.jpg",
+      "source_url": "https://ac3e.usm.cl/es/news/ac3e-e-ihp-anuncian-colaboracion-para-impulsar-el-diseno-abierto-de-semiconductores",
+      "license_url": "https://ac3e.usm.cl/es/news/ac3e-e-ihp-anuncian-colaboracion-para-impulsar-el-diseno-abierto-de-semiconductores",
+      "accessed": "2026-12-28",
+      "download_url": "https://ac3e.usm.cl/sites/default/files/styles/ac3e_hero/public/wp/2026/07/WhatsApp-Image-2026-07-28-at-13.59.39.jpeg?itok=pGPTlwma",
+      "sha256": "7fdd8c8488afb7ee1470d4975cac9be83074c50e9647685c963948fd3ea3eefe",
+      "dimensions": [
+        1280,
+        960
+      ],
+      "size_bytes": 192977,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ac3e"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ch1-1",
+      "title": "Participants at the Latin American Seasonal School on Open Source Silicon.",
+      "creator": "AC3E",
+      "credit_text": "AC3E",
+      "path": "issues/000/assets/tour/web/ch1-1.jpg",
+      "source_url": "https://ac3e.usm.cl/es/news/con-exito-finalizo-la-escuela-lassoss-de-open-source-sobre-diseno-de-circuitos-integrados-y",
+      "license_url": "https://ac3e.usm.cl/es/news/con-exito-finalizo-la-escuela-lassoss-de-open-source-sobre-diseno-de-circuitos-integrados-y",
+      "accessed": "2026-12-28",
+      "download_url": "https://ac3e.usm.cl/sites/default/files/styles/ac3e_hero/public/2026-12/Foto%2023-11-26%2C%204%2013%2000%20pm.jpg?itok=4DrBUeZK",
+      "sha256": "c14121b1eb0ceb245d00aad3df3b091e58554690b19d3905848bc1283f1b2ec2",
+      "dimensions": [
+        1920,
+        1440
+      ],
+      "size_bytes": 390744,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "ac3e"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-sydney",
+      "title": "Sydney from above",
+      "creator": "Chris Olszewski",
+      "credit_text": "Chris Olszewski",
+      "path": "issues/000/assets/tour/web/sydney.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_views_of_Sydney_CBD%2C_2023%2C_01.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "accessed": "2026-12-28",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Aerial_views_of_Sydney_CBD%2C_2023%2C_01.jpg/3840px-Aerial_views_of_Sydney_CBD%2C_2023%2C_01.jpg",
+      "sha256": "64a75ca1ce271b5f68c40a08a1836a9ba7c294c7a11cd1bf60b3fa9a72c520cb",
+      "dimensions": [
+        3840,
+        2880
+      ],
+      "size_bytes": 2307679,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 0,
+      "license": "CC-BY-SA-4.0",
+      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+    },
+    {
+      "id": "tour-fp-2",
+      "title": "Sydney Harbour in the foundation’s Down Underflow prospectus.",
+      "creator": "FOSSi Foundation",
+      "credit_text": "FOSSi Foundation",
+      "path": "issues/000/assets/tour/web/fp-2.jpg",
+      "source_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf#page=3",
+      "license_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf#page=3",
+      "accessed": "2026-12-28",
+      "download_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+      "sha256": "d53776df137ed71a5b10a3d02f8ede347f7ecf80314b0f79682b5bd129223ae7",
+      "dimensions": [
+        1260,
+        709
+      ],
+      "size_bytes": 210523,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Embedded image extracted from the cited PDF.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 1,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "pdf",
+        "pins": [
+          "33dd64971a37b3d7474fec3b3dece77b02991265b8e9606ec8df55fcc624fbd4"
+        ],
+        "page": 3,
+        "object": "/Image7"
+      }
+    },
+    {
+      "id": "tour-fp-4",
+      "title": "An early gathering in the FOSSi event archive.",
+      "creator": "FOSSi Foundation",
+      "credit_text": "FOSSi Foundation",
+      "path": "issues/000/assets/tour/web/fp-4.jpg",
+      "source_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf#page=16",
+      "license_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf#page=16",
+      "accessed": "2026-12-28",
+      "download_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+      "sha256": "7ce9c7c390d5e34752079a714d6c4a28452181761c65e22eb84326668216a798",
+      "dimensions": [
+        800,
+        600
+      ],
+      "size_bytes": 75586,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Embedded image extracted from the cited PDF.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "pdf",
+        "pins": [
+          "33dd64971a37b3d7474fec3b3dece77b02991265b8e9606ec8df55fcc624fbd4"
+        ],
+        "page": 16,
+        "object": "/Image12"
+      }
+    },
+    {
+      "id": "tour-fp-5",
+      "title": "Another of the archive’s early group portraits.",
+      "creator": "FOSSi Foundation",
+      "credit_text": "FOSSi Foundation",
+      "path": "issues/000/assets/tour/web/fp-5.jpg",
+      "source_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf#page=16",
+      "license_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf#page=16",
+      "accessed": "2026-12-28",
+      "download_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+      "sha256": "171435493ce75e857503d24d18e9b52e51177579b48f24b2ab8eba7b74eed5c8",
+      "dimensions": [
+        1089,
+        836
+      ],
+      "size_bytes": 144972,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Embedded image extracted from the cited PDF.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "pdf",
+        "pins": [
+          "33dd64971a37b3d7474fec3b3dece77b02991265b8e9606ec8df55fcc624fbd4"
+        ],
+        "page": 16,
+        "object": "/Image13"
+      }
+    },
+    {
+      "id": "tour-ft2-3",
+      "title": "Julius Baxter, FOSSi core team.",
+      "creator": "FOSSi Foundation",
+      "credit_text": "FOSSi Foundation",
+      "path": "issues/000/assets/tour/web/ft2-3.jpg",
+      "source_url": "https://fossi-foundation.org/about-us/core-team/",
+      "license_url": "https://fossi-foundation.org/about-us/core-team/",
+      "accessed": "2026-12-28",
+      "download_url": "https://fossi-foundation.org/about-us/people/JuliusBaxter.jpg",
+      "sha256": "315a823b0937af1b7cf4356c04d0c83016f1361ed0d9d1c79c9526367b41c4b6",
+      "dimensions": [
+        890,
+        811
+      ],
+      "size_bytes": 55037,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ft2-7",
+      "title": "Olof Kindgren, FOSSi core team.",
+      "creator": "FOSSi Foundation",
+      "credit_text": "FOSSi Foundation",
+      "path": "issues/000/assets/tour/web/ft2-7.jpg",
+      "source_url": "https://fossi-foundation.org/about-us/core-team/",
+      "license_url": "https://fossi-foundation.org/about-us/core-team/",
+      "accessed": "2026-12-28",
+      "download_url": "https://fossi-foundation.org/about-us/people/OlofKindgren.jpg",
+      "sha256": "5ea2225565e2590990eea4853d6fc1a94d656e8fd0dc0fedf6a6addfca499475",
+      "dimensions": [
+        354,
+        472
+      ],
+      "size_bytes": 158906,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-fr4-1",
+      "title": "ORConf participants in Hebden Bridge in 2017.",
+      "creator": "FOSSi Foundation",
+      "credit_text": "FOSSi Foundation",
+      "path": "issues/000/assets/tour/web/fr4-1.jpg",
+      "source_url": "https://fossi-foundation.org/blog/2017-09-14-orconf_2017_roundup",
+      "license_url": "https://fossi-foundation.org/blog/2017-09-14-orconf_2017_roundup",
+      "accessed": "2026-12-28",
+      "download_url": "https://fossi-foundation.org/blog/2017-09-14-orconf_2017_roundup/orconf-2017-group-photo.jpg",
+      "sha256": "342e779d121559181b1152e6aafb2115add93f7389ce4c7d7d3b0a246d209477",
+      "dimensions": [
+        1296,
+        864
+      ],
+      "size_bytes": 552710,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 4,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-rac3-4",
+      "title": "Racquet layout, GD03. The colours represent design layers.",
+      "creator": "wafer.space / Greg Davill",
+      "credit_text": "wafer.space / Greg Davill",
+      "path": "issues/000/assets/tour/web/rac3-4.webp",
+      "source_url": "https://wafer.space/ws-run1/projects/GD03.html",
+      "license_url": "https://wafer.space/ws-run1/projects/GD03.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://wafer.space/ws-run1/renders/GD03_full.webp",
+      "sha256": "b269a2f934d9c6509138d6965865c147cafcff0270b0dee19c4fd532c8338756",
+      "dimensions": [
+        1573,
+        2049
+      ],
+      "size_bytes": 691680,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-fp-7",
+      "title": "A speaker at an earlier FOSSi gathering, from the event archive.",
+      "creator": "FOSSi Foundation",
+      "credit_text": "FOSSi Foundation",
+      "path": "issues/000/assets/tour/web/fp-7.jpg",
+      "source_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf#page=16",
+      "license_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf#page=16",
+      "accessed": "2026-12-28",
+      "download_url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+      "sha256": "7dde8969e9ac8145f745cb8b03ad9498984796a666467aca1f97ea087d1ebeae",
+      "dimensions": [
+        1938,
+        1292
+      ],
+      "size_bytes": 174425,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Embedded image extracted from the cited PDF.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "pdf",
+        "pins": [
+          "33dd64971a37b3d7474fec3b3dece77b02991265b8e9606ec8df55fcc624fbd4"
+        ],
+        "page": 16,
+        "object": "/Image15"
+      }
+    },
+    {
+      "id": "tour-f26-1",
+      "title": "The ORConf 2026 group in Ghent, Belgium.",
+      "creator": "FOSSi Foundation",
+      "credit_text": "FOSSi Foundation",
+      "path": "issues/000/assets/tour/web/f26-1.jpg",
+      "source_url": "https://fossi-foundation.org/orconf/2026",
+      "license_url": "https://fossi-foundation.org/orconf/2026",
+      "accessed": "2026-12-28",
+      "download_url": "https://fossi-foundation.org/orconf/2026/orconf_2026_group_photo.jpg?w=640&nf_resize=fit",
+      "sha256": "7bb297bb2d5a130e58fd8a4cc1471a35f1e7df9d1fe5f4e40b3cb051308d70b2",
+      "dimensions": [
+        5964,
+        1735
+      ],
+      "size_bytes": 9449280,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "fossi"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-beijing",
+      "title": "Beijing from above",
+      "creator": "EditQ",
+      "credit_text": "EditQ",
+      "path": "issues/000/assets/tour/web/beijing.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Views_of_Beijing_from_Jingshan_Park.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "accessed": "2026-12-28",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Views_of_Beijing_from_Jingshan_Park.jpg/3840px-Views_of_Beijing_from_Jingshan_Park.jpg",
+      "sha256": "e12b5a09baf6aaf70d90caad26f3c8fce3cbcf85eed2a960b29218a263c0b41c",
+      "dimensions": [
+        3840,
+        2190
+      ],
+      "size_bytes": 1359833,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 0,
+      "license": "CC-BY-SA-4.0",
+      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+    },
+    {
+      "id": "tour-xian-3-src",
+      "title": "The Yanqihu boot record in the XiangShan archive.",
+      "creator": "XiangShan",
+      "credit_text": "XiangShan",
+      "path": "issues/000/assets/tour/web/xian-3-src.png",
+      "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/yqh-boot.png",
+      "sha256": "90eb5ba2636274dd37a3beb1d6b8e75a4abef96f6ac14d15b1a89f769dbf1c07",
+      "dimensions": [
+        1031,
+        312
+      ],
+      "size_bytes": 40468,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 1,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-xian-2-src",
+      "title": "The Yanqihu board, as documented by the team.",
+      "creator": "XiangShan",
+      "credit_text": "XiangShan",
+      "path": "issues/000/assets/tour/web/xian-2-src.png",
+      "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/yqh-board.jpg",
+      "sha256": "fb2aede563d9472e1bb8bdae584df166caa478f0afaa278212e58bbaa6a9fe1a",
+      "dimensions": [
+        1706,
+        1280
+      ],
+      "size_bytes": 3919987,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Respect original EXIF display orientation in PNG.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "orientation",
+        "pins": [
+          "323883b1b03a874d44387bd00fc6e852fe73b3031c048af3b19e94f088763310"
+        ]
+      }
+    },
+    {
+      "id": "tour-xian-0-src",
+      "title": "The first generation floorplan and block key.",
+      "creator": "XiangShan",
+      "credit_text": "XiangShan",
+      "path": "issues/000/assets/tour/web/xian-0-src.png",
+      "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/yqh-layout.png",
+      "sha256": "9dff6104fa8c1a609d531bb4f7e22678b06728ad743fc807e8add3de8d14efa0",
+      "dimensions": [
+        940,
+        663
+      ],
+      "size_bytes": 1097947,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-xs-41",
+      "title": "The Nanhu joint launch in the team’s slides.",
+      "creator": "XiangShan",
+      "credit_text": "XiangShan",
+      "path": "issues/000/assets/tour/web/xs-41.jpg",
+      "source_url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf#page=19",
+      "license_url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf#page=19",
+      "accessed": "2026-12-28",
+      "download_url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf",
+      "sha256": "5bed284e22f93410b12a53cbbb6de8e2b900ae487f40e7457074934d55625369",
+      "dimensions": [
+        635,
+        322
+      ],
+      "size_bytes": 37637,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Embedded image extracted from the cited PDF.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "pdf",
+        "pins": [
+          "7d9ca5c18931ba12d315536fbc679dc8745225c9e7b6dd6c0d45835e73d6b93d"
+        ],
+        "page": 19,
+        "object": "/Image319"
+      }
+    },
+    {
+      "id": "tour-xian-4-src",
+      "title": "The team’s annotated Nanhu V2 layout.",
+      "creator": "XiangShan",
+      "credit_text": "XiangShan",
+      "path": "issues/000/assets/tour/web/xian-4-src.png",
+      "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/nh2-layout.png",
+      "sha256": "91bdb19779cfc0b0181c19c570d89843e3c493730819b4045b387fbda1af2f26",
+      "dimensions": [
+        633,
+        813
+      ],
+      "size_bytes": 611508,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 4,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-xian-6-src",
+      "title": "The XiangShan archive illustrates the Fenghua 3 integration.",
+      "creator": "XiangShan",
+      "credit_text": "XiangShan",
+      "path": "issues/000/assets/tour/web/xian-6-src.png",
+      "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/nh3-inno-f3-module.png",
+      "sha256": "64bec1d28ff93813a6885e45550824805b17cc63f84e3160f04fc7182429a313",
+      "dimensions": [
+        2556,
+        1093
+      ],
+      "size_bytes": 5329113,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-xian-7-src",
+      "title": "Nanhu V5 with major areas marked.",
+      "creator": "XiangShan",
+      "credit_text": "XiangShan",
+      "path": "issues/000/assets/tour/web/xian-7-src.png",
+      "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/figs/tapeout/nh5-layout.png",
+      "sha256": "c685def20c26ea6627686ca71bf88db0726890de2538dd306258d9a35079e7b6",
+      "dimensions": [
+        1335,
+        1285
+      ],
+      "size_bytes": 1467446,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-x7-2",
+      "title": "ICT’s account of the 2026 RISC-V summit in Bologna.",
+      "creator": "ICT, CAS",
+      "credit_text": "ICT, CAS",
+      "path": "issues/000/assets/tour/web/x7-2.png",
+      "source_url": "https://www.ict.ac.cn/xwgg/jssxw/202607/t20260706_8242043.html",
+      "license_url": "https://www.ict.ac.cn/xwgg/jssxw/202607/t20260706_8242043.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.ict.ac.cn/xwgg/jssxw/202607/W020260706429942443308.png",
+      "sha256": "cef39449ee9bb7c7b2ae90f8d76f865fa6de5bb93bf7d2b9bd6aa7cf3a17c226",
+      "dimensions": [
+        1080,
+        810
+      ],
+      "size_bytes": 1066203,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-xian-9-src",
+      "title": "The V100 exhibit in the project record.",
+      "creator": "XiangShan",
+      "credit_text": "XiangShan",
+      "path": "issues/000/assets/tour/web/xian-9-src.jpg",
+      "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/blog/posts/figs/biweekly-99/v100.jpg",
+      "sha256": "a48483313c2e7f42da3d4eba49c3f99b9e710960518e34fc2f52528518713907",
+      "dimensions": [
+        1173,
+        650
+      ],
+      "size_bytes": 340036,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-xian-10-src",
+      "title": "The corresponding server photograph.",
+      "creator": "XiangShan",
+      "credit_text": "XiangShan",
+      "path": "issues/000/assets/tour/web/xian-10-src.jpg",
+      "source_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "license_url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/OpenXiangShan/XiangShan-doc/a27b39e60b306c41dca9fbae991a9e02284a14ff/docs/blog/posts/figs/biweekly-99/server.jpg",
+      "sha256": "672093d5a27a213b55eb61a6b94efd9404d6f09c638a46a8b53e59edffeef6dd",
+      "dimensions": [
+        2969,
+        4096
+      ],
+      "size_bytes": 3236764,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "xiangshan"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-chennai",
+      "title": "Chennai from above",
+      "creator": "Karthikeyan321",
+      "credit_text": "Karthikeyan321",
+      "path": "issues/000/assets/tour/web/chennai.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chennai-Skyline-from-Mount.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "accessed": "2026-12-28",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Chennai-Skyline-from-Mount.jpg/3840px-Chennai-Skyline-from-Mount.jpg",
+      "sha256": "2259169df03be969c447a878866e0d0e93754c3129d44c3b941861c4056adc26",
+      "dimensions": [
+        3840,
+        2560
+      ],
+      "size_bytes": 2360470,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 0,
+      "license": "CC-BY-4.0",
+      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+    },
+    {
+      "id": "tour-sg-1",
+      "title": "A laboratory gathering from the SHAKTI team album.",
+      "creator": "SHAKTI / IIT Madras",
+      "credit_text": "SHAKTI / IIT Madras",
+      "path": "issues/000/assets/tour/web/sg-1.jpg",
+      "source_url": "https://shakti.org.in/team.html",
+      "license_url": "https://shakti.org.in/team.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://shakti.org.in/img/team/IMG_0233-min.jpg",
+      "sha256": "f6884361fc05b0d6b6c3cd38e3937dd57789ce76aa317c2511decff73af6c8fd",
+      "dimensions": [
+        1080,
+        720
+      ],
+      "size_bytes": 241488,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 1,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-sa-3",
+      "title": "RISECREEK, front and back.",
+      "creator": "SHAKTI / IIT Madras",
+      "credit_text": "SHAKTI / IIT Madras",
+      "path": "issues/000/assets/tour/web/sa-3.jpg",
+      "source_url": "https://shakti.org.in/tapeout.html",
+      "license_url": "https://shakti.org.in/tapeout.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://shakti.org.in/img/processors/risecreek.jpg",
+      "sha256": "2087f84a568d933f55661b38672f1d7b58f43c309d427acf9e4ffd66046495df",
+      "dimensions": [
+        600,
+        399
+      ],
+      "size_bytes": 66503,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-sa-4",
+      "title": "RIMO, made at SCL.",
+      "creator": "SHAKTI / IIT Madras",
+      "credit_text": "SHAKTI / IIT Madras",
+      "path": "issues/000/assets/tour/web/sa-4.jpg",
+      "source_url": "https://shakti.org.in/tapeout.html",
+      "license_url": "https://shakti.org.in/tapeout.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://shakti.org.in/img/processors/rimo.jpg",
+      "sha256": "54ad50eda7862fd7c740fce5aa7c106b2dc9cbd7f1cb9245e636c2e0b4b16f85",
+      "dimensions": [
+        600,
+        399
+      ],
+      "size_bytes": 44609,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-sg-5",
+      "title": "A discussion in the team album.",
+      "creator": "SHAKTI / IIT Madras",
+      "credit_text": "SHAKTI / IIT Madras",
+      "path": "issues/000/assets/tour/web/sg-5.jpg",
+      "source_url": "https://shakti.org.in/team.html",
+      "license_url": "https://shakti.org.in/team.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://shakti.org.in/img/team/team7.jpeg",
+      "sha256": "07b42495a4decca4f44d83949a33ec9879ab435dc44e52fa41c84df7c01166f7",
+      "dimensions": [
+        1080,
+        720
+      ],
+      "size_bytes": 142054,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-sg-9",
+      "title": "At the board in a SHAKTI classroom.",
+      "creator": "SHAKTI / IIT Madras",
+      "credit_text": "SHAKTI / IIT Madras",
+      "path": "issues/000/assets/tour/web/sg-9.jpg",
+      "source_url": "https://shakti.org.in/team.html",
+      "license_url": "https://shakti.org.in/team.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://shakti.org.in/img/team/team5.jpeg",
+      "sha256": "1e3694ff2d383444601f9ded2d75cf7685d8e8c301e3f25af2fd0b8c881c3b5f",
+      "dimensions": [
+        1080,
+        720
+      ],
+      "size_bytes": 180326,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-sa-2",
+      "title": "The MOUSHIK package.",
+      "creator": "SHAKTI / IIT Madras",
+      "credit_text": "SHAKTI / IIT Madras",
+      "path": "issues/000/assets/tour/web/sa-2.png",
+      "source_url": "https://shakti.org.in/tapeout.html",
+      "license_url": "https://shakti.org.in/tapeout.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://shakti.org.in/img/moushik1.png",
+      "sha256": "585dbc67acff18ecd608d16ed361388a3166a42dfb9ca867aebc7613644993ed",
+      "dimensions": [
+        422,
+        432
+      ],
+      "size_bytes": 270951,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 4,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-si1-2",
+      "title": "The IRIS device in the joint announcement.",
+      "creator": "IIT Madras",
+      "credit_text": "IIT Madras",
+      "path": "issues/000/assets/tour/web/si1-2.jpg",
+      "source_url": "https://www.iitm.ac.in/hi/node/17019",
+      "license_url": "https://www.iitm.ac.in/hi/node/17019",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.iitm.ac.in/sites/default/files/styles/img_m4/public/happenings/press_release/pressrelease11_02_2025_15_18.jpg?itok=EXY_3r83",
+      "sha256": "cc0e279733107164aa71b06c63ed3fb497bc20c58957ce5c9e2e1e3444506560",
+      "dimensions": [
+        571,
+        589
+      ],
+      "size_bytes": 85894,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-sg-13",
+      "title": "From the SHAKTI archive. This is a team demonstration, not an IRIS flight test.",
+      "creator": "SHAKTI / IIT Madras",
+      "credit_text": "SHAKTI / IIT Madras",
+      "path": "issues/000/assets/tour/web/sg-13.jpg",
+      "source_url": "https://shakti.org.in/team.html",
+      "license_url": "https://shakti.org.in/team.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://shakti.org.in/img/team/team_twitter2.jpeg",
+      "sha256": "d77afcf5ea107843f9133dfa7ab85b727d5a1daee717e70950c3d0d754a61222",
+      "dimensions": [
+        1080,
+        720
+      ],
+      "size_bytes": 206910,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-shm-2",
+      "title": "The earlier MOUSHIK team at IIT Madras.",
+      "creator": "IIT Madras",
+      "credit_text": "IIT Madras",
+      "path": "issues/000/assets/tour/web/shm-2.jpg",
+      "source_url": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-develops-and-boots-moushik-microprocessor-iot",
+      "license_url": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-develops-and-boots-moushik-microprocessor-iot",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.iitm.ac.in/sites/default/files/styles/img_m4/public/pressrelease24_09_2020_16_51.jpg?itok=CJ52rCZi",
+      "sha256": "f5c6baad0c2033aacab331a4dddbf1e9afc75ffd556771f85d37291ec9ca6d8a",
+      "dimensions": [
+        571,
+        428
+      ],
+      "size_bytes": 39326,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-sg-11",
+      "title": "A classroom from the project archive.",
+      "creator": "SHAKTI / IIT Madras",
+      "credit_text": "SHAKTI / IIT Madras",
+      "path": "issues/000/assets/tour/web/sg-11.jpg",
+      "source_url": "https://shakti.org.in/team.html",
+      "license_url": "https://shakti.org.in/team.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://shakti.org.in/img/team/team4.jpeg",
+      "sha256": "537c5d8a6ed3bf77729adc066f682cf7834fda0f05d7ec19a6950f68db348fa0",
+      "dimensions": [
+        1080,
+        720
+      ],
+      "size_bytes": 218671,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "shakti"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-cairo",
+      "title": "Cairo from above",
+      "creator": "Islamkamouh",
+      "credit_text": "Islamkamouh",
+      "path": "issues/000/assets/tour/web/cairo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cairo_tower_view.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "accessed": "2026-12-28",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cairo_tower_view.jpg/3840px-Cairo_tower_view.jpg",
+      "sha256": "21b4c19df152cd01266a3ab468219e626f759e9963870516887b51de84379f08",
+      "dimensions": [
+        3840,
+        2159
+      ],
+      "size_bytes": 1112015,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 0,
+      "license": "CC-BY-SA-4.0",
+      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+    },
+    {
+      "id": "tour-a7-5",
+      "title": "The American University in Cairo, pictured by its Afretec programme.",
+      "creator": "AUC",
+      "credit_text": "AUC",
+      "path": "issues/000/assets/tour/web/a7-5.jpg",
+      "source_url": "https://sse.aucegypt.edu/academics/auc-afretec-network",
+      "license_url": "https://sse.aucegypt.edu/academics/auc-afretec-network",
+      "accessed": "2026-12-28",
+      "download_url": "https://static-prod-eu-west-1.campusgroups.com/upload/auc/2026/image_upload_300273004_231014_5253_copy_1jpg_65d3589d-6451-4f88-bee6-7b7fedf769c2_102110652.jpeg",
+      "sha256": "6b6d3da1e0d80d79039a3ad65eb2b71973c8098bd12d93975323eb97bd2de7a4",
+      "dimensions": [
+        2667,
+        1333
+      ],
+      "size_bytes": 596437,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 1,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ca1-0",
+      "title": "Mohamed Shalan, AUC.",
+      "creator": "AUC",
+      "credit_text": "AUC",
+      "path": "issues/000/assets/tour/web/ca1-0.png",
+      "source_url": "https://www.aucegypt.edu/fac/mohamed-shalan",
+      "license_url": "https://www.aucegypt.edu/fac/mohamed-shalan",
+      "accessed": "2026-12-28",
+      "download_url": "https://www.aucegypt.edu/sites/default/files/2021-10/mshalan.png",
+      "sha256": "9edb1fb862c774e53fb5b1acf735814b31249ea22f2596a9570e82a89d3508f7",
+      "dimensions": [
+        250,
+        250
+      ],
+      "size_bytes": 110926,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-ft2-10",
+      "title": "Mohamed Gaber, in the foundation directory.",
+      "creator": "FOSSi Foundation",
+      "credit_text": "FOSSi Foundation",
+      "path": "issues/000/assets/tour/web/ft2-10.jpg",
+      "source_url": "https://fossi-foundation.org/about-us/core-team/",
+      "license_url": "https://fossi-foundation.org/about-us/core-team/",
+      "accessed": "2026-12-28",
+      "download_url": "https://fossi-foundation.org/about-us/people/MohamedGaber.jpg",
+      "sha256": "51ef542b4c270e06967e568b66efcab1dcb1bb288b815edfc8b8c27e6790d631",
+      "dimensions": [
+        400,
+        400
+      ],
+      "size_bytes": 24529,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 2,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-mod2-6-src",
+      "title": "A placement view from the workshop. Each cell occupies a physical site.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod2-6-src.png",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/Global_Placement_state.png",
+      "sha256": "90aa7d56d69618212f86a4edace6a229b0b811ae72a5819b15a3377661237138",
+      "dimensions": [
+        1846,
+        816
+      ],
+      "size_bytes": 456758,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 3,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-mod6-2-src",
+      "title": "The four-by-three grid and its shared connections.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod6-2-src.png",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/floorplan_3x4.svg",
+      "sha256": "c9895a8773435d0832582687f1932ae16da94b97386efdfaef6c85f9646874f8",
+      "dimensions": [
+        1800,
+        2585
+      ],
+      "size_bytes": 118221,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours. Original vector figure from Module 6. Explicit viewport ratio derived from viewBox, rendered by Typst 0.15.1 at 508 ppi.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 4,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution.",
+      "tour_figure": {
+        "method": "openframe",
+        "pins": [
+          "807b942d24db545c7805f8d83bc8d8714f40efff77aae4adb06f0495c8965a22"
+        ]
+      }
+    },
+    {
+      "id": "tour-mod1-4-src",
+      "title": "Core and die boundaries.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod1-4-src.png",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE1.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE1.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/floorplan.png",
+      "sha256": "10364e254b57a0f4f0fd5b55199f8878502ea1905298741e19f0d0b9bff38d5c",
+      "dimensions": [
+        734,
+        768
+      ],
+      "size_bytes": 64217,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-mod2-2-src",
+      "title": "Placement density.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod2-2-src.png",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE2.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/Placement_Density_heat_map.png",
+      "sha256": "ee8ff2a72f1bbb8caee1d65fdac1bee04b2ef5282b48cb5cb14b698c151facce",
+      "dimensions": [
+        1851,
+        843
+      ],
+      "size_bytes": 1028227,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-mod3-4-src",
+      "title": "A routing example from the antenna lesson.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod3-4-src.png",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE3.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE3.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/Solution2_Layer_Jumping.png",
+      "sha256": "4107bfd1da6643ec73fc72cc33adddfef960a80db6e676b272a40d841fb902a2",
+      "dimensions": [
+        1346,
+        847
+      ],
+      "size_bytes": 136021,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 5,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-mod5-0-src",
+      "title": "The Caravel user area in Module 5. OpenFrame follows in Module 6.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod5-0-src.png",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/user_project_wrapper.png",
+      "sha256": "1639216ffb2aa376c0649b1bd3adf334138e79060430fbc3a08fbd62f8d02b5d",
+      "dimensions": [
+        1683,
+        944
+      ],
+      "size_bytes": 1120476,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 6,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-mod4-8-src",
+      "title": "The course’s layout and schematic comparison.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod4-8-src.webp",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE4.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE4.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/LVS.webp",
+      "sha256": "ec7e25c5a52a85533e3d30ade5fa2f5ddac211ce208708c971d60c8108e7c3d3",
+      "dimensions": [
+        1044,
+        484
+      ],
+      "size_bytes": 18974,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "tour-mod5-6-src",
+      "title": "A project placed in the Caravel exercise.",
+      "creator": "Silicon Sprint / AUC",
+      "credit_text": "Silicon Sprint / AUC",
+      "path": "issues/000/assets/tour/web/mod5-6-src.webp",
+      "source_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html",
+      "license_url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE5.html",
+      "accessed": "2026-12-28",
+      "download_url": "https://raw.githubusercontent.com/basemhesham/Silicon-Sprint-AUC/a9bd33a61c4440838338fa7fbc03d71d6cab99b8/docs/figures/user_project_layout.webp",
+      "sha256": "3c84efa9893f35d466a917f4f5d25f867f80c203d90f7c9bdbbec8566e8d71b3",
+      "dimensions": [
+        1812,
+        1262
+      ],
+      "size_bytes": 694782,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Proportional framing. Original colours.",
+      "used_in": [
+        "auc"
+      ],
+      "tour_offset": 7,
+      "license": "Rights-holder permission for Blit public PDFs and previews",
+      "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     }
   ]
 }

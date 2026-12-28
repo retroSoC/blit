@@ -25,9 +25,9 @@ class Tour(unittest.TestCase):
 
     def test_navigation(self):
         check_plan(self.issue)
-        starts = [116, 124, 132, 140, 148, 156]
+        starts = [116, 124, 132, 140, 148, 156, 164, 172, 180, 188, 196, 204, 212, 220]
         self.assertEqual([a["page"] for a in self.stops], starts)
-        self.assertEqual(planned_links(self.issue)[20:26], starts)
+        self.assertEqual(planned_links(self.issue)[20:34], starts)
         marks = dict(expected_marks(self.issue))
         self.assertEqual([marks["Project Spotlight / " + a["title"]] for a in self.stops], starts)
         self.assertEqual([self.photos["tour-" + a["photo"]]["used_in"] for a in self.stops],
@@ -70,7 +70,7 @@ class Tour(unittest.TestCase):
             check_download("000", self.photos["tour-op-13"] | {"permission": ""})
         for asset in self.photos.values():
             self.assertGreater(check_download("000", asset), 0)
-        self.assertEqual(len(self.photos), 80)
+        self.assertEqual(len(self.photos), 166)
 
     def test_jpeg_pins_cannot_be_mixed_or_transferred(self):
         photo = self.photos["tour-lw-84"]
@@ -88,3 +88,16 @@ class Tour(unittest.TestCase):
         for edit in (dict(page=11), dict(object="/Im67"), dict(pdf_sha256="0"*64)):
             with self.subTest(edit=edit), self.assertRaises(ValueError):
                 check_download("000", art | {"extract": art["extract"] | edit})
+
+    def test_tour_figure_sources_are_fixed(self):
+        from fetch_assets import tour_figure
+
+        for key in ('ber-20', 'xs-41', 'fp-4', 'xian-2-src', 'mod6-2-src'):
+            with self.subTest(key=key):
+                art = self.photos['tour-' + key]
+                with self.assertRaisesRegex(ValueError, 'Changed source'):
+                    tour_figure(BytesIO(b'not the reviewed original'), art)
+                with self.assertRaises(ValueError):
+                    check_download('000', art | {'tour_figure': {'method': 'png'}})
+        with self.assertRaises(ValueError):
+            check_download('000', self.photos['tour-san-diego-leonardi'] | {'license_url': 'https://example.org/'})

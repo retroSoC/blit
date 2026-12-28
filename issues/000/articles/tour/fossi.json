@@ -1,0 +1,321 @@
+{
+  "station": "fossi",
+  "pages": [
+    {
+      "type": "panorama",
+      "category": "Community / Sydney",
+      "title": "WHO BOOKS THE ROOM?",
+      "intro": "A hall full of chip designers is a curious engineering achievement. Somebody had to find the space, invite the speakers and make it possible for a beginner to come.",
+      "images": [
+        {
+          "key": "fp-2",
+          "caption": "Sydney Harbour in the foundation’s Down Underflow prospectus.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A weekend in Surry Hills",
+          "text": "The programme for the first Down Underflow put a day of talks next to a Tiny Tapeout workshop. The venue was an office at Morse Micro in Sydney. The registration page carries a detail familiar to anybody who has run a club night. Registration reached capacity."
+        },
+        {
+          "sub": "Behind the name",
+          "text": "The Free and Open Source Silicon Foundation brings volunteers together around work that a project cannot always do alone. It is registered in the UK. Sydney gives us a way to follow the people who turn a network of distant engineers into a room full of potential collaborators."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "28 Feb",
+          "label": "Saturday conference"
+        },
+        {
+          "value": "1 Mar",
+          "label": "Sunday workshop"
+        },
+        {
+          "value": "2026",
+          "label": "First Sydney edition"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Sydney programme",
+          "url": "https://fossi-foundation.org/downunderflow/2026"
+        },
+        {
+          "name": "Foundation",
+          "url": "https://fossi-foundation.org/about-us"
+        },
+        {
+          "name": "Prospectus",
+          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf"
+        }
+      ]
+    },
+    {
+      "type": "dates",
+      "category": "Origins / OpenRISC",
+      "title": "BEFORE THERE WAS A FOUNDATION",
+      "intro": "Early photographs in the archive show much smaller gatherings. There was already plenty to discuss before anybody had a formal organisation.",
+      "images": [
+        {
+          "key": "fp-4",
+          "caption": "An early gathering in the FOSSi event archive.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "fp-5",
+          "caption": "Another of the archive’s early group portraits.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "2012",
+          "text": "The event record begins with ORConf in Stockholm. Developers had a place to discuss the practical experience of building an open processor together."
+        },
+        {
+          "sub": "2015",
+          "text": "ORConf reached CERN. That October the new foundation introduced itself to a community that already shared tools, processor designs and years of conversation."
+        },
+        {
+          "sub": "2017",
+          "text": "A gathering in Hebden Bridge, England, brought participants to a small town in Yorkshire. The foundation published a round-up so that people elsewhere could follow along."
+        },
+        {
+          "sub": "2019",
+          "text": "Portland hosted Latch-Up. An open silicon gathering now had a North American home alongside the European series."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Event archive",
+          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf"
+        },
+        {
+          "name": "Welcome",
+          "url": "https://fossi-foundation.org/blog/2015-10-10-welcome"
+        },
+        {
+          "name": "Hebden Bridge",
+          "url": "https://fossi-foundation.org/blog/2017-09-14-orconf_2017_roundup"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "Volunteers / The core team",
+      "title": "THE WORK BETWEEN MEETINGS",
+      "intro": "The foundation’s directory reads like a collection of routes into hardware. Two of those routes passed through the same open processor.",
+      "images": [
+        {
+          "key": "ft2-3",
+          "caption": "Julius Baxter, FOSSi core team.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "ft2-7",
+          "caption": "Olof Kindgren, FOSSi core team.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Coordinating a project",
+          "text": "Julius Baxter traces his involvement with OpenRISC to 2008. His work grew to include community coordination and the problem of licensing semiconductor designs. Those subjects meet whenever a first-time contributor wants to know what can be shared and what must accompany a design."
+        },
+        {
+          "sub": "Keeping tools together",
+          "text": "Olof Kindgren came through OpenRISC in 2011. His work on tools includes FuseSoC, which helps people describe and reuse hardware components. A dependency another engineer can retrieve is one less file that has to travel home from a conference on a borrowed drive."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Core team",
+          "url": "https://fossi-foundation.org/about-us/core-team/"
+        },
+        {
+          "name": "Volunteer work",
+          "url": "https://fossi-foundation.org/about-us"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Meetings / ORConf",
+      "title": "A PHOTOGRAPH WITH A DATE",
+      "intro": "The group below stood for a photograph in England in 2017. The Sydney organisers used pictures from earlier meetings to explain what they hoped to bring south.",
+      "images": [
+        {
+          "key": "fr4-1",
+          "caption": "ORConf participants in Hebden Bridge in 2017.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "An archive for newcomers",
+          "text": "Group photographs record something a schedule leaves out. They show the scale of a meeting. For someone wondering whether it would be possible to find a particular developer after a talk, a courtyard full of people conveys more than a long programme of parallel sessions."
+        },
+        {
+          "sub": "An answer that travels",
+          "text": "A conference report has a second audience. Somebody who missed the trip can trace a project name to its author and look for a recording or a release. A useful test of that archive comes years later. Can a reader still find the design the speaker described?"
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "2017 round-up",
+          "url": "https://fossi-foundation.org/blog/2017-09-14-orconf_2017_roundup"
+        },
+        {
+          "name": "Event photographs",
+          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf"
+        },
+        {
+          "name": "Archive",
+          "url": "https://fossi-foundation.org/events/archive"
+        }
+      ]
+    },
+    {
+      "type": "focus",
+      "category": "Sydney programme / Racquet",
+      "title": "A QUESTION FOR THE SPEAKER",
+      "intro": "Greg Davill’s entry in the Sydney programme describes a multicore processor. The public archive lets us put a specific drawing next to his talk abstract.",
+      "images": [
+        {
+          "key": "rac3-4",
+          "caption": "Racquet layout, GD03. The colours represent design layers.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Small repeated units",
+          "text": "A bit-serial processor can reuse a narrow piece of logic across the bits of a word. That saves space at the cost of taking more steps for an operation. Davill’s Racquet project turns the trade into an intriguing question. How many such machines can work together?"
+        },
+        {
+          "sub": "Look for the edges",
+          "text": "The wafer.space entry identifies a particular revision, Racquet r2p0. Compare the repeating structures in the interior with the ring around them. That drawing tells us how much space the design occupied. A demonstration of the working chip would answer a different question."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "23",
+          "label": "Cores in the GD03 listing"
+        },
+        {
+          "value": "SERV",
+          "label": "Bit-serial processor"
+        },
+        {
+          "value": "Run 1",
+          "label": "wafer.space shuttle"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Talk abstract",
+          "url": "https://fossi-foundation.org/downunderflow/2026"
+        },
+        {
+          "name": "GD03 archive",
+          "url": "https://wafer.space/ws-run1/projects/GD03.html"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Participation / The workshop",
+      "title": "THERE ARE ONLY SO MANY SEATS",
+      "intro": "The second day in Sydney posed a problem every hands-on workshop has to solve. How do you share a scarce physical resource among a room full of people?",
+      "images": [
+        {
+          "key": "fp-7",
+          "caption": "A speaker at an earlier FOSSi gathering, from the event archive.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A place on the die",
+          "text": "The Sydney notice advertised fifteen sponsored fabrication slots. A beginner could use a browser to create a design. The organisers still had to decide which submissions would take those places. The number in the invitation describes the offer. It cannot tell us how many devices came back."
+        },
+        {
+          "sub": "A place on the bench",
+          "text": "Daniel Ruelas-Petrisko’s conference abstract introduced MockingBoard, a remote ASIC prototyping farm. Put that idea beside a classroom full of first designs. Access to fabrication starts one queue. Access to equipment for running an experiment can start a second."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Talks and workshop",
+          "url": "https://fossi-foundation.org/downunderflow/2026"
+        },
+        {
+          "name": "Archive",
+          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "After the event / The next host",
+      "title": "A LONG GROUP PORTRAIT",
+      "intro": "The photographs keep changing location. Some of the work stays the same, from handling the money to finding somebody who will explain a design in public.",
+      "images": [
+        {
+          "key": "f26-1",
+          "caption": "The ORConf 2026 group in Ghent, Belgium.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A second gathering",
+          "text": "In September the foundation’s European conference programme took readers to Ghent. Compare the wide group photograph with the early portraits. One attraction of a recurring meeting is the chance to see what happened to a design after the first enthusiastic presentation."
+        },
+        {
+          "sub": "A useful introduction",
+          "text": "A first visit can start with a single question about a tool. Take the version and a small example. Find the author, or another user, and ask whether they see the same behaviour. The most valuable thing to bring back may be the name of somebody prepared to try."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Ghent",
+          "url": "https://fossi-foundation.org/orconf/2026"
+        },
+        {
+          "name": "Organisers",
+          "url": "https://fossi-foundation.org/about-us/core-team/"
+        },
+        {
+          "name": "Other meetings",
+          "url": "https://fossi-foundation.org/events/archive"
+        }
+      ]
+    }
+  ]
+}

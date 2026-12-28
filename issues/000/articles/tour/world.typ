@@ -52,7 +52,7 @@
     #point(0,0,link(a.source,block(width:168mm,height:112mm,clip:true,above:0pt,below:0pt)[
       #let width=calc.max(168,112*a.width/a.height)*(if r.id=="lowrisc" {1.065}else{1})
       #let high=width*a.height/a.width
-      #let y=if r.id=="tiny-tapeout" {0.18} else if r.id=="openhw" {1} else {0}
+      #let y=if r.id=="tiny-tapeout" {0.18} else if r.id=="openhw" {1} else if r.id=="fossi" {.96} else if r.id=="ac3e" {.28} else if r.id=="shakti" {.62} else {0}
       #point((168 - width)*(if r.id=="lowrisc"{1}else{0.5}),(112 - high)*y,box(width:width*1mm,height:width*a.height/a.width*1mm,field-image(r.photo,width:width*1mm)))
     ]))
     #point(0,112,rect(width:168mm,height:1.3mm,fill:orange))
@@ -60,7 +60,7 @@
       #h(1fr)#photo-line(r.photo,a.by,c:gray,size:8.25pt)
       #h(1mm)#text(fill:gray,size:8.25pt)[/]
       #h(1mm)#link(a.terms_url,text(weight:600,size:8.25pt,fill:gray)[#a.credit])
-      #if a.credit.starts-with("CC BY") [#h(1mm)#text(size:8pt,fill:gray,"/ crop")]])
+      #if a.credit.starts-with("CC BY") or a.credit=="Pexels" [#h(1mm)#text(size:8pt,fill:gray,"/ crop")]])
     #hair(12,126,144)
     #point(12,134,dry(45pt,num(r),c:orange))
     #at(33,135.3,123,[
@@ -75,14 +75,17 @@
       #text(weight:550,fill:gray,size:10.7pt)[By #editorial]
       #h(1fr)#target(r.page+1, label([READ THE STORY    #(r.page+1)  →],size:10.7pt,color:red))
     ])
+    #let spans=(21,30,19.5,17.5,19.5,18,18.5)
     #for (i,q) in tour.enumerate() {
-      let step=144/tour.len()
-      let x=12+i*step
+      let slot=calc.rem(i,7)
+      let w=spans.at(slot)
+      let x=12+spans.slice(0,slot).sum(default:0)
+      let y=if i < 7 {202.5} else {218.6}
       let col=if q.id==r.id {red} else {gray}
-      hair(x,213,step - 1.8,tone:if q.id==r.id {orange} else {fog},wt:1.15pt)
-      at(x,217,step,jump(q,block(width:(step - 1)*1mm)[
+      hair(x,y,w - 1.7,tone:if q.id==r.id {orange} else {fog},wt:1.1pt)
+      at(x,y+2.25,w,jump(q,block(width:(w - .6)*1mm)[
         #mono-line(num(q),c:col,sz:8pt)
-        #v(1.6mm)
+        #v(1.3mm)
         #label(q.city,color:col,size:9.7pt)
       ]))
     }
@@ -99,7 +102,7 @@
   let col=if night {chalk} else {gray}
   let pigment=if night {rgb("#ffc299")} else {red}
   let title=[#text(weight:600)[#pic.caption]#std.h(1.1mm)#photo-line(pic.key,a.by,c:pigment,size:8.35pt)]
-  point(x,y,link(a.source,block(width:w*1mm,height:h*1mm,clip:true,fill:if night {rgb("#262c2a")} else {rgb("#ebe9e1")})[
+  point(x,y,link(a.source,block(width:w*1mm,height:h*1mm,clip:true,fill:if pic.key in ("xian-3-src","b4-7","f26-1","orh-2","b4-2","b4-3","sg-1","shm-2","sg-11","a7-5","mod4-8-src","mod5-6-src","fp-2") {paper} else if night {rgb("#262c2a")} else {rgb("#ebe9e1")})[
     #let ideal=if pic.fit=="full" {calc.min(w/a.width,h/a.height)} else {calc.max(w/a.width,h/a.height)}
     #let scale=calc.min(size-limit,ideal)
     #let wide=scale*a.width
@@ -155,7 +158,30 @@
     #set par(leading:4pt,spacing:0pt)
     #set text(font:sans,fill:c,hyphenate:false)
     #top(r,v,j,a,c)
-    #if v.type=="opening" or v.type=="wide" {
+    #if v.type=="portraits" {
+      for i in range(2) {
+        let y=39+i*82
+        let q=ims.at(i)
+        let side=calc.min(39,photo(q.key).width*size-limit)
+        hair(0,y,136,tone:a,wt:.8pt)
+        at(0,y+4,48,mono-line(if i==0 {[01   /   SHALAN]}else{[02   /   GABER]},c:a))
+        fig(0,y+12,side,side,q)
+        body-column(50,y+6,86,64,b.at(i),a)
+      }
+    } else if v.type=="notebook" {
+      let img=ims.first()
+      let frame=calc.min(67,photo(img.key).width*size-limit)
+      let high=calc.min(83,photo(img.key).height*size-limit)
+      let border=if frame < 54 {55} else {67}
+      fig((border - frame)/2,39+(83 - high)/2,frame,high,img)
+      let left=border+5
+      let width=136 - left
+      hair(left,39,width,tone:a)
+      at(left,42,width,mono-line([FIELD NOTE    /    #num(r)],c:a))
+      at(left,51,width,copy(width,73,v.aside,sz:13pt,minsz:10.7pt,wt:600))
+      hair(0,135,136)
+      for i in range(2) {body-column(i*70.5,141,65.5,58,b.at(i),a,c:c)}
+    } else if v.type=="opening" or v.type=="wide" {
       let compact = ims.first().key in ("itbig-02","jp-2011")
       if compact {
         let maxw=calc.min(136,photo(ims.first().key).width*size-limit)

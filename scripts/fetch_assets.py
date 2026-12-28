@@ -90,6 +90,51 @@ def brief_figure(stream, asset):
         raise ValueError(f"Invalid document or image object for {asset['id']}") from error
 
 
+def tour_figure(stream, asset):
+    """Rebuild a fixed tour figure only after verifying its entire source."""
+    from PIL import Image, ImageOps
+    from pypdf import PdfReader
+
+    spec = asset["tour_figure"]
+    raw = stream.read(WEB_LIMIT + 1)
+    require(len(raw) <= WEB_LIMIT and hashlib.sha256(raw).hexdigest() in spec["pins"],
+            f"Changed source for {asset['id']}")
+    method = spec["method"]
+    if method == "pdf":
+        pdf = PdfReader(BytesIO(raw), strict=True)
+        page = pdf.pages[spec["page"] - 1]
+        obj = page.images[spec["object"]]
+        if asset["path"].endswith(".jpg"):
+            return BytesIO(obj.data)
+        return BytesIO(diagram_png(obj.image))
+    if method == "openframe":
+        raw = render_openframe(raw)
+    with Image.open(BytesIO(raw)) as im:
+        image = ImageOps.exif_transpose(im) if method == "orientation" else im
+        require(list(image.size) == asset["dimensions"], "Unexpected image size")
+        return BytesIO(diagram_png(image))
+
+
+def render_openframe(raw):
+    """Supply the missing viewport height from the reviewed SVG's viewBox."""
+    from common import compiler
+    from tempfile import TemporaryDirectory
+    import subprocess
+
+    binary, _ = compiler()
+    with TemporaryDirectory() as directory:
+        work = Path(directory)
+        svg = raw.replace(b'width="1000">', b'width="1000" height="1436.3667599632366">', 1)
+        (work / "grid.svg").write_bytes(svg)
+        (work / "grid.typ").write_text(
+            '#set page(width:90mm,height:auto,margin:0pt,fill:white)\n'
+            '#image("grid.svg",width:90mm)\n', encoding="utf-8")
+        subprocess.run([str(binary.resolve()), "compile", "--ignore-system-fonts",
+                        "--font-path", str(Path("fonts").resolve()), "--ppi", "508",
+                        "grid.typ", "grid.png"], cwd=work, check=True, timeout=60)
+        return (work / "grid.png").read_bytes()
+
+
 def read_slides(stream):
     """Verify the whole ISHI-KAI deck once before extracting its photographs."""
     from pypdf import PdfReader
@@ -174,6 +219,8 @@ def install(stream, path, asset, limit):
             from PIL import Image
             with Image.open(temp.name) as picture:
                 expected = {".webp": "WEBP", ".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG"}[path.suffix]
+                if asset["id"] in {"tour-ihpp-7", "tour-valparaiso"}:
+                    expected = "MPO"  # Camera originals with a JPEG primary frame.
                 require(picture.format == expected and list(picture.size) == asset["dimensions"],
                         f"Wrong image format or dimensions for {asset['id']}")
                 picture.verify()
@@ -228,9 +275,14 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
                         install(slide_photo(slides, asset), path, asset, limit)
                     else:
                         with closing(download(asset["download_url"])) as stream:
-                            data = brief_figure(stream, asset) if "extract" in asset else stream
+                            if "tour_figure" in asset:
+                                data = tour_figure(stream, asset)
+                            else:
+                                data = brief_figure(stream, asset) if "extract" in asset else stream
                             install(data, path, asset, limit)
                     break
+                except ValueError as error:
+                    raise ValueError(f"{name}: {error}") from error
                 except (OSError, HTTPException) as error:
                     if attempt == 2:
                         raise ValueError(f"Cannot fetch {name} from {asset['download_url']}: "

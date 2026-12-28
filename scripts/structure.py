@@ -22,7 +22,7 @@ def file(path, directory):
     return checked.as_posix()
 
 
-def check_plan(issue, *, before_inserts=False, legacy_factory=False, four_stops=False):
+def check_plan(issue, *, before_inserts=False, legacy_factory=False, legacy_tour=None):
     cursor = 1
     rows = issue["articles"]
     openers = set()
@@ -100,7 +100,7 @@ def check_plan(issue, *, before_inserts=False, legacy_factory=False, four_stops=
         check_annual(rows, order)
     sections = [r for r in rows if r["in_toc"] and r["template"] not in extras]
     if "editorial" in issue:
-        check_editorial(issue, legacy_factory=legacy_factory, four_stops=four_stops)
+        check_editorial(issue, legacy_factory=legacy_factory, legacy_tour=legacy_tour)
     kinds = {"briefs", "feature", "classroom", "tools", "deep-dive", "workshop", "hardware", "community"}
     require({r["template"] for r in sections} == kinds, "Expected the eight distinct Issue 000 sections")
     for kind in kinds:
@@ -126,8 +126,23 @@ def check_plan(issue, *, before_inserts=False, legacy_factory=False, four_stops=
                 "Check the cover caption and both story targets")
 
 
-TOUR = {"pulp": "Zürich", "openhw": "Ottawa", "lowrisc": "Cambridge",
-        "tiny-tapeout": "Valencia", "wafer-space": "Singapore", "ishi-kai": "Tokyo"}
+TOUR = {
+    "pulp": "Zürich",
+    "ihp": "Frankfurt (Oder)",
+    "lowrisc": "Cambridge",
+    "tiny-tapeout": "Valencia",
+    "openhw": "Ottawa",
+    "chipyard": "Berkeley",
+    "openroad": "San Diego",
+    "ac3e": "Valparaíso",
+    "fossi": "Sydney",
+    "ishi-kai": "Tokyo",
+    "xiangshan": "Beijing",
+    "wafer-space": "Singapore",
+    "shakti": "Chennai",
+    "auc": "Cairo",
+}
+SIX_STOPS = ("pulp", "openhw", "lowrisc", "tiny-tapeout", "wafer-space", "ishi-kai")
 FOUR_STOPS = ("pulp", "tiny-tapeout", "wafer-space", "ishi-kai")
 STAGES = ("draft", "edited", "technically-reviewed", "layout-reviewed", "approved", "frozen")
 
@@ -353,7 +368,7 @@ def check_osoc(course, sources, assets):
                 f"Check OSOC provenance for {art['id']}")
 
 
-def check_editorial(issue, *, legacy_factory=False, four_stops=False):
+def check_editorial(issue, *, legacy_factory=False, legacy_tour=None):
     desk = issue["editorial"]
     require(desk["stage"] in STAGES, "Invalid desk stage")
     by_id = {a["id"]: a for a in issue["articles"]}
@@ -393,7 +408,7 @@ def check_editorial(issue, *, legacy_factory=False, four_stops=False):
     external = [r for r in projects if r.get("project_group") == "external"]
     projects = [r for r in projects if r not in external]
     if external:
-        order = FOUR_STOPS if four_stops else tuple(TOUR)
+        order = legacy_tour or tuple(TOUR)
         require("osoc" in by_id and tuple(a["id"] for a in external) == order
                 and all(a["city"] == TOUR[a["id"]] and a["template"] == "spotlight" and a["in_toc"]
                         and a["author"] == "editors" and a["section"] == "Project Spotlight"
@@ -550,7 +565,7 @@ def records(number, edition, *, historical=False):
     legacy = historical and count == 8 and "cover_story" not in issue
     before_inserts = historical and count == 32
     legacy_factory = historical and count == 197
-    four_stops = historical and count == 235
+    legacy_tour = {235: FOUR_STOPS, 251: SIX_STOPS}.get(count) if historical else None
     has_spotlight = any(row.get("id") == "retrosoc" for row in issue["articles"])
     if number == "000" and not legacy:
         prior = historical and "editorial" not in issue
@@ -558,7 +573,7 @@ def records(number, edition, *, historical=False):
                 issue["language"] == "en" and issue["status"] in ("prototype", "reviewed"),
                 "Issue 000 requires an English plan and the R1 spotlight")
     if "cover_story" in issue or (number == "000" and not legacy):
-        check_plan(issue, before_inserts=before_inserts, legacy_factory=legacy_factory, four_stops=four_stops)
+        check_plan(issue, before_inserts=before_inserts, legacy_factory=legacy_factory, legacy_tour=legacy_tour)
     articles = issue["articles"]
     if number == "000" and not historical:
         require(any(a["template"] == "founders" and "collections" in a for a in articles),
@@ -692,7 +707,7 @@ def records(number, edition, *, historical=False):
             story = read_json(path)
             require(story["station"] == entry["id"] and len(story["pages"]) == entry["pages"] - 1,
                     "Incomplete tour article")
-            starts = ["contents", entry["id"]] if four_stops else [entry["id"]]
+            starts = ["contents", entry["id"]] if legacy_tour == FOUR_STOPS else [entry["id"]]
             uses["tour-" + entry["photo"]] = (starts, 0)
             for offset, leaf in enumerate(story["pages"], 1):
                 require(leaf["images"] and leaf["refs"] and leaf["blocks"]
@@ -704,15 +719,15 @@ def records(number, edition, *, historical=False):
                             and 0 <= pic["x"] <= 1 and 0 <= pic["y"] <= 1, "Check photo framing and identity")
                     uses[key] = ([entry["id"]], offset)
         gallery = {a["id"]: a for a in credits["assets"] if a["id"].startswith("tour-")}
-        require(len(uses) == (55 if four_stops else 80) and set(uses) == set(gallery)
+        require(len(uses) == {FOUR_STOPS: 55, SIX_STOPS: 80, None: 166}[legacy_tour] and set(uses) == set(gallery)
                 and len({a["sha256"] for a in gallery.values()}) == len(uses),
                 "Check the external project photographs against the manuscripts")
         for key, (where, offset) in uses.items():
             art = gallery[key]
-            require(art["used_in"] == where and (four_stops or art["tour_offset"] == offset),
+            require(art["used_in"] == where and (legacy_tour == FOUR_STOPS or art["tour_offset"] == offset),
                     f"Check the tour placement of {key}")
             if offset == 0:
-                require(art["license"] in ("CC0-1.0", "Public domain", "CC-BY-4.0", "CC-BY-SA-4.0")
+                require(art["license"] in ("CC0-1.0", "Public domain", "CC-BY-4.0", "CC-BY-SA-4.0", "Pexels")
                         and art["license_url"].startswith("https://"), "Check the city terms")
     credited = {a["id"]: a["used_in"] for a in credits["assets"]}
     previous = 0

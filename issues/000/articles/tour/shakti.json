@@ -1,0 +1,321 @@
+{
+  "station": "shakti",
+  "pages": [
+    {
+      "type": "panorama",
+      "category": "Processors / Chennai",
+      "title": "THE FIRST LINE OF OUTPUT",
+      "intro": "An engineer can spend months waiting for a few characters to appear on a terminal. In Chennai, the SHAKTI team has had that experience with several very different chips.",
+      "images": [
+        {
+          "key": "sg-1",
+          "caption": "A laboratory gathering from the SHAKTI team album.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.4
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A processor of their own",
+          "text": "The RISE group at the Indian Institute of Technology Madras began SHAKTI as an academic initiative in 2014. Its ambitions extended well beyond a processor core. Somebody would have to connect memory, lay out a board and write the software that could tell the team what it had built."
+        },
+        {
+          "sub": "Where to listen",
+          "text": "Consider a serial connector on that first board. To produce one character, enough of the system must already work for the processor to fetch instructions and reach a peripheral. Silence could mean a fault anywhere along that route. The lab needs other ways in, too."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "2014",
+          "label": "The RISE group begins"
+        },
+        {
+          "value": "2018",
+          "label": "Two test chips ship"
+        },
+        {
+          "value": "2020",
+          "label": "MOUSHIK boots"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Origins",
+          "url": "https://shakti.org.in/"
+        },
+        {
+          "name": "Team",
+          "url": "https://shakti.org.in/team.html"
+        },
+        {
+          "name": "Tapeouts",
+          "url": "https://shakti.org.in/tapeout.html"
+        }
+      ]
+    },
+    {
+      "type": "dates",
+      "category": "Silicon / Two foundries",
+      "title": "TWO PARCELS IN 2018",
+      "intro": "The SHAKTI archive puts a date and a manufacturer beside each of two test chips. Look at the package first, then compare the engineering behind it.",
+      "images": [
+        {
+          "key": "sa-3",
+          "caption": "RISECREEK, front and back.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "sa-4",
+          "caption": "RIMO, made at SCL.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "July 2018",
+          "text": "RISECREEK shipped from a 22 nm Intel process. The design used a 64-bit C-Class processor and gave the team a machine on which to bring up software."
+        },
+        {
+          "sub": "Software",
+          "text": "The project records a successful Linux boot on RISECREEK. That observation establishes a working path through this particular processor, board and software combination."
+        },
+        {
+          "sub": "Oct 2018",
+          "text": "RIMO shipped on a different process. Semiconductor Laboratory in Chandigarh fabricated this C-Class test chip using 180 nm CMOS."
+        },
+        {
+          "sub": "Comparison",
+          "text": "Start with a common processor family. Then list the physical libraries, clock targets, packages and boards separately. A change of process reaches well beyond the dimensions of a transistor."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Test chip records",
+          "url": "https://shakti.org.in/tapeout.html"
+        },
+        {
+          "name": "Media archive",
+          "url": "https://shakti.org.in/media.html"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "People / The system around a core",
+      "title": "WHO OWNS THE NEXT SIGNAL?",
+      "intro": "The photographs in the group’s archive take us away from the packages. A hardware project also needs somewhere for people to compare what they see.",
+      "images": [
+        {
+          "key": "sg-5",
+          "caption": "A discussion in the team album.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "sg-9",
+          "caption": "At the board in a SHAKTI classroom.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A boundary on paper",
+          "text": "Suppose the processor writes to a particular address. One engineer can show that the request left the core. Another can show that the serial controller works when tested alone. Between them sits the logic that decides which address belongs to which device."
+        },
+        {
+          "sub": "A boundary in the lab",
+          "text": "The people working on a board need a matching account of those connections. The software team needs the addresses, the reset state and the expected clock. Look through the SHAKTI records and those responsibilities recur under separate headings. A single successful boot ties the headings together."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Group album",
+          "url": "https://shakti.org.in/team.html"
+        },
+        {
+          "name": "Design records",
+          "url": "https://shakti.org.in/tapeout.html"
+        }
+      ]
+    },
+    {
+      "type": "notebook",
+      "category": "Embedded systems / MOUSHIK",
+      "title": "A SOCKET FOR AN IDEA",
+      "intro": "In September 2020 IIT Madras announced that MOUSHIK had booted. Its E-Class processor had a job closer to the bench than a desktop computer.",
+      "images": [
+        {
+          "key": "sa-2",
+          "caption": "The MOUSHIK package.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Levels on the way",
+          "text": "A plug can fit even when two circuits expect different voltages. The team lists level translation, several power rails and sequencing for the chip’s core and I/O. The board has to establish the right conditions before an experiment begins."
+        },
+        {
+          "sub": "A way to observe",
+          "text": "The motherboard also provides a serial console and a debugging connection. A peripheral test can report a result even without a screen. If the program stops before reaching that point, a separate debug interface gives an engineer somewhere else to look."
+        }
+      ],
+      "metrics": [],
+      "aside": "The motherboard specification includes an Arduino-compatible header. Follow one pin back towards the processor and the supporting cast begins to appear.",
+      "refs": [
+        {
+          "name": "Boot announcement",
+          "url": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-develops-and-boots-moushik-microprocessor-iot"
+        },
+        {
+          "name": "Motherboard",
+          "url": "https://shakti.org.in/tapeout.html"
+        }
+      ]
+    },
+    {
+      "type": "focus",
+      "category": "Space electronics / IRIS",
+      "title": "WHAT CHANGES FOR SPACE?",
+      "intro": "A controller for a spacecraft inherits requirements from the equipment it must serve. For the IRIS collaboration, those requirements began with sensors and control systems.",
+      "images": [
+        {
+          "key": "si1-2",
+          "caption": "The IRIS device in the joint announcement.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A different specification",
+          "text": "The ISRO Inertial Systems Unit in Thiruvananthapuram proposed the controller. Working with IIT Madras, the team identified functions common to equipment already used in missions. The engineers paired a SHAKTI core with fault-tolerant internal memories and added interfaces for the surrounding systems."
+        },
+        {
+          "sub": "What the watchdog sees",
+          "text": "A watchdog timer can flag a program that stops reporting progress. That makes the interval important. A task that legitimately takes a long time and one that has stalled can look much the same from outside. Deciding what counts as healthy behaviour involves both hardware and software."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "64 bits",
+          "label": "Controller project"
+        },
+        {
+          "value": "180 nm",
+          "label": "SCL fabrication process"
+        },
+        {
+          "value": "2025",
+          "label": "Boot announced"
+        }
+      ],
+      "refs": [
+        {
+          "name": "IIT Madras and ISRO",
+          "url": "https://www.iitm.ac.in/hi/node/17019"
+        },
+        {
+          "name": "Specifications",
+          "url": "https://shakti.org.in/tapeout.html"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Production / The handoffs",
+      "title": "A BOARD COMES TOGETHER",
+      "intro": "One short announcement lists the organisations that carried IRIS from a specification to a running board. Its geography is a useful guide to the work.",
+      "images": [
+        {
+          "key": "sg-13",
+          "caption": "From the SHAKTI archive. This is a team demonstration, not an IRIS flight test.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "From wafer to package",
+          "text": "IIT Madras handled design and implementation. SCL in Chandigarh manufactured the chip. Tata Advanced Systems packaged it in Karnataka. A package converts the connections at the die into an arrangement that a board maker can use. The orientation of a drawing suddenly matters a great deal."
+        },
+        {
+          "sub": "From package to software",
+          "text": "PCB Power made the motherboard PCB in Gujarat. Syrma SGS assembled the board in Chennai. The software came from IIT Madras, where the controller booted. Each handoff had to preserve the identity of the signals from the designer’s description all the way to the assembled machine."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Production record",
+          "url": "https://www.iitm.ac.in/hi/node/17019"
+        },
+        {
+          "name": "Team photographs",
+          "url": "https://shakti.org.in/team.html"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "Evidence / At the bench",
+      "title": "THE NEXT LINE OF OUTPUT",
+      "intro": "A public boot announcement answers one question very well. It also gives the next engineer a whole collection of questions to ask.",
+      "images": [
+        {
+          "key": "shm-2",
+          "caption": "The earlier MOUSHIK team at IIT Madras.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "sg-11",
+          "caption": "A classroom from the project archive.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Keep the names attached",
+          "text": "MOUSHIK and IRIS share a research lineage. They serve different applications and have their own hardware records. Read the package name before borrowing an interface description or looking for software. A familiar family name can hide a substantial change in the machine."
+        },
+        {
+          "sub": "How far did it go?",
+          "text": "The February 2025 announcement documents the successful boot of IRIS. Evidence for operation in orbit would have to come from a mission record. At the bench, a good next entry is much smaller. Name the peripheral, the test and the response somebody actually observed."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "MOUSHIK",
+          "url": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-develops-and-boots-moushik-microprocessor-iot"
+        },
+        {
+          "name": "IRIS",
+          "url": "https://www.iitm.ac.in/hi/node/17019"
+        },
+        {
+          "name": "Team",
+          "url": "https://shakti.org.in/team.html"
+        }
+      ]
+    }
+  ]
+}

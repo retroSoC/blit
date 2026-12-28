@@ -1,0 +1,309 @@
+{
+  "station": "ihp",
+  "pages": [
+    {
+      "type": "opening",
+      "category": "Manufacturing / Frankfurt (Oder)",
+      "title": "INSIDE THE YELLOW ROOM",
+      "intro": "A transistor on a laptop screen looks like a few coloured rectangles. In this room, somebody has to turn each layer into a pattern on a wafer.",
+      "images": [
+        {
+          "key": "ipht-6",
+          "caption": "Inside the research line in Frankfurt (Oder).",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Light with a job",
+          "text": "The yellow cast is a useful clue. In a lithography area, ordinary light could expose a sensitive coating before its pattern is ready. Look past the colour at the cabinets and the operator. The person drawing a circuit may never meet the people running this equipment."
+        },
+        {
+          "sub": "A shared description",
+          "text": "At IHP, part of the conversation between them happens through files that anyone can inspect. The open process design kit describes what a designer can draw, how devices should behave and which shapes to check. Its value comes from the connection to a particular production line."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Pilot line",
+          "url": "https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room"
+        },
+        {
+          "name": "Open PDK",
+          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement"
+        }
+      ]
+    },
+    {
+      "type": "dates",
+      "category": "Institute / A change of scale",
+      "title": "HOW THE LINE GREW",
+      "intro": "There are two histories here. One belongs to the buildings beside the Oder. The other belongs to the growing number of people who can design for the machines inside.",
+      "images": [
+        {
+          "key": "ihpp-7",
+          "caption": "The Frankfurt campus from above.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "i7-6",
+          "caption": "An exterior from the institute archive.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "1983",
+          "text": "IHP began as an institute of the Academy of Sciences. Its research would eventually bring silicon and germanium together in a technology for fast electronic circuits."
+        },
+        {
+          "sub": "1992",
+          "text": "Reorganised as a limited liability company, the institute joined the research network now known as the Leibniz Association."
+        },
+        {
+          "sub": "1999",
+          "text": "A new site brought a thousand square metres of cleanroom space into service. Making prototypes became part of the work of the institute itself."
+        },
+        {
+          "sub": "2018",
+          "text": "An extension began. The project added half as much space again, separating exploratory work from the demands of a working pilot line."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "History",
+          "url": "https://www.ihp-microelectronics.com/about-us/history-of-ihp"
+        },
+        {
+          "name": "Expansion",
+          "url": "https://www.ihp-microelectronics.com/about-us/cleanroom"
+        },
+        {
+          "name": "Campus",
+          "url": "https://www.ihp-microelectronics.com/news-2/mediathek/images-ihp"
+        }
+      ]
+    },
+    {
+      "type": "focus",
+      "category": "Process / SG13G2",
+      "title": "WHAT A NUMBER LEAVES OUT",
+      "intro": "One process name has to serve a radio designer, a digital designer and the person trying to make both circuits share a piece of silicon.",
+      "images": [
+        {
+          "key": "ihpd-6",
+          "caption": "A close look at the patterned silicon in IHP’s design guide.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Two kinds of switch",
+          "text": "CMOS devices can carry out digital logic. The same process family also offers fast bipolar transistors with silicon and germanium in the base. A radio circuit can draw on those devices while nearby digital logic looks after the controls. That combination explains the name SiGe BiCMOS."
+        },
+        {
+          "sub": "A different scale",
+          "text": "The number in the process name tells you little about the room or the wafer. The line processes entire discs. A fault in one small circuit and a problem with a whole layer call for very different investigations. Designers can help by supplying a layout that the line can check."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "130 nm",
+          "label": "SG13G2 technology"
+        },
+        {
+          "value": "200 mm",
+          "label": "Wafer diameter on the line"
+        },
+        {
+          "value": "1,500 m²",
+          "label": "Pilot line cleanroom"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Technology",
+          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement"
+        },
+        {
+          "name": "Equipment",
+          "url": "https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room"
+        }
+      ]
+    },
+    {
+      "type": "wide",
+      "category": "Design kit / Models and rules",
+      "title": "A KIT YOU CAN QUESTION",
+      "intro": "A layout can obey the drawing rules and still make a poor amplifier. The design kit gives you several ways to ask what went wrong.",
+      "images": [
+        {
+          "key": "ihpd-8",
+          "caption": "IHP’s map of its open design environment. Follow the original for detail.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A model makes a bet",
+          "text": "A circuit simulator needs a prediction of what current will flow for a particular set of voltages. A device model supplies it. The library accompanying a layout editor answers a different question. Which shapes should appear when you ask for a transistor of this size?"
+        },
+        {
+          "sub": "What has been tried",
+          "text": "IHP reports that libraries in the open kit have been used in more than a hundred fabricated designs. Its download still carries an alpha designation. Check which device, model and verification rules a project used before carrying experience from one design into another."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Status and libraries",
+          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement"
+        },
+        {
+          "name": "Fabrication",
+          "url": "https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room"
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "category": "Community / July 2025",
+      "title": "QUESTIONS AT THE BREAK",
+      "intro": "In July 2025 the people building the open tools could ask questions in the same building as the people who make the chips.",
+      "images": [
+        {
+          "key": "i5-8",
+          "caption": "A session at the Free Silicon Conference.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "key": "i5-10",
+          "caption": "Discussion between sessions at IHP.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Three days on site",
+          "text": "The fifth Free Silicon Conference ran from 2 to 4 July in Frankfurt. A conference hosted by a research fab changes the audience for a software demonstration. Someone who knows the process can ask exactly which library, device or corner a plot represents."
+        },
+        {
+          "sub": "Bring the smallest example",
+          "text": "Imagine taking a rejected layout to the break. Strip it down to the two shapes that still trigger the error. With the rule name, tool version and process revision attached, a colleague can try it too. That small example is often more useful than a picture of the entire chip."
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Conference report",
+          "url": "https://www.ihp-microelectronics.com/de/news/news-detailansicht/die-zukunft-von-open-source-silizium-stand-im-mittelpunkt-der-fsic-konferenz-2025-im-ihp"
+        },
+        {
+          "name": "Design support",
+          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement"
+        }
+      ]
+    },
+    {
+      "type": "panorama",
+      "category": "Integration / July 2026",
+      "title": "THE SPACE BETWEEN CHIPS",
+      "intro": "Two working chips still need a way to talk. Here the question moves out of the individual design and into the piece that carries them both.",
+      "images": [
+        {
+          "key": "ihpa-10",
+          "caption": "Chiplet Studio view of an assembly on an IHP interposer.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "Where signals meet",
+          "text": "Turn the view over in your mind. Each line leaving a chip has to land on a matching contact. The interposer carries signals between the contacts. A misplaced connection here can defeat two perfectly good designs, even if each passed every check inside its own boundary."
+        },
+        {
+          "sub": "A second kit",
+          "text": "In July 2026 IHP announced its open assembly design kit following a presentation in Ljubljana. A process kit helps a designer make the individual circuits. The assembly kit addresses placement and connections between pieces, with a route to making the carrier at IHP."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "Die",
+          "label": "A separate piece of silicon"
+        },
+        {
+          "value": "Interposer",
+          "label": "Routing between pieces"
+        },
+        {
+          "value": "ADK",
+          "label": "Assembly design kit"
+        }
+      ],
+      "refs": [
+        {
+          "name": "Assembly release",
+          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit"
+        },
+        {
+          "name": "Process kit",
+          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement"
+        }
+      ]
+    },
+    {
+      "type": "finish",
+      "category": "People / The assembly group",
+      "title": "WHO GETS THE NEXT QUESTION?",
+      "intro": "The photograph shows the group behind the assembly kit. Their next user might be working on another continent, long before a wafer is ordered.",
+      "images": [
+        {
+          "key": "ihpa-8",
+          "caption": "The IHP team behind the open assembly design kit.",
+          "fit": "cover",
+          "x": 0.5,
+          "y": 0.39
+        }
+      ],
+      "blocks": [
+        {
+          "sub": "A useful first drawing",
+          "text": "Begin with a sketch of two chips and mark the ends of one connection. Which team supplies the pad positions? Who defines the wires in between? The answers tell a new designer which kit to open and which engineer to ask for help."
+        },
+        {
+          "sub": "Across the ocean",
+          "text": "In 2026 IHP and Chile’s AC3E announced a three-year collaboration covering design resources, training and manufacturing access. A student can now frame a practical question for that partnership. What information would another lab need to check the same assembly?"
+        }
+      ],
+      "metrics": [],
+      "refs": [
+        {
+          "name": "Research team",
+          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit"
+        },
+        {
+          "name": "Chile partnership",
+          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-ac3e-launch-collaboration-open-source-semiconductor-research"
+        }
+      ]
+    }
+  ]
+}
