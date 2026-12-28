@@ -233,7 +233,7 @@ TOUR_FILES = {
         "https://wafer.space/assets/images/news/sorting-bare-dies/wafer-progress-2.jpg",
     # Images from the eight additional profiles.
     "a7-5.jpg":
-        "https://auc-connect.aucegypt.edu/upload/auc/2026/image_upload_300273004_231014_5253_copy_1jpg_65d3589d-6451-4f88-bee6-7b7fedf769c2_102110652.jpeg",
+        "https://static-prod-eu-west-1.campusgroups.com/upload/auc/2026/image_upload_300273004_231014_5253_copy_1jpg_65d3589d-6451-4f88-bee6-7b7fedf769c2_102110652.jpeg",
     "b10-8.jpg":
         "https://www2.eecs.berkeley.edu/Faculty/Photos/Fullsize/asanovic.jpg",
     "b4-2.jpg":

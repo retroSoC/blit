@@ -281,6 +281,8 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
                                 data = brief_figure(stream, asset) if "extract" in asset else stream
                             install(data, path, asset, limit)
                     break
+                except ValueError as error:
+                    raise ValueError(f"{name}: {error}") from error
                 except (OSError, HTTPException) as error:
                     if attempt == 2:
                         raise ValueError(f"Cannot fetch {name} from {asset['download_url']}: "
