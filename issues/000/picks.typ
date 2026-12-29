@@ -61,14 +61,16 @@
   place(top+left,heading(level:1,bookmarked:true,ch.title))
 }
 
-// Shared board navigation, attribution and evidence. Publication data lives in issue.json.
+// These three prompts are shared between the directory and all board entries.
+#import "/templates/journal.typ": journal
+#let track(b)=if b.key in ("lpi","vf-lite","bpi","duo"){("LINUX","#176156")}else if b.key in ("k3","k230"){("VISION","#7e3723")}else if b.key=="xiao"{("RADIO","#3a6324")}else{("MCU","#503578")}
 #let top-line(b,accent,follow) = [
-  #profile-line(bnum(b), if follow {"Project / " + b.name} else {b.brand+" / "+b.best}, accent,
+  #profile-line(bnum(b), b.brand+" / "+b.best, accent,
     light: accent==shade(b) or accent==news)
 ]
 #let proof-row(b,accent,fg) = {
   let tested = b.grade in ("GOOD","BASIC")
-  let chip = if tested {"RuyiSDK"} else {"Checked"}
+  let chip = if tested {"RuyiSDK"} else {b.grade}
   let note = if tested {b.result+"   /   "+b.grade} else {b.result}
   let dest = if tested {"picks-matrix"} else {b.community}
   v(1fr)
@@ -87,7 +89,11 @@
 #let board(b,body,follow:false,paper:white,dark:false,accent:none) = {
   let fg = if dark {white} else {news}
   let ink2 = if accent==none {shade(b)} else {accent}
-  page-body([Blit Picks 2026],b.brand+"  /  "+b.name,fill:paper,dark:dark,tint:ink2)[
+  journal("boards",[Blit Picks 2026],b.name,fill:paper,dark:dark,tint:ink2)[
+    #point(0,-4.6,block(width:136mm)[
+      #label([Try  /  #b.first],color:ink2,size:9pt)
+      #h(1fr)#text(size:9.2pt,weight:600,fill:fg)[#b.limit]
+    ])
     #set text(fill:fg)
     #set par(leading:5.25pt,spacing:4.1pt)
     #if not follow {mark(b)}

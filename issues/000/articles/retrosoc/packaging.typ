@@ -22,10 +22,11 @@
   #small[*A bench check*   /   Write the corner numbers on a slip of translucent paper and turn it over. This little exercise catches an easy library error. A bottom view needs a reflection to match the board viewed from above.]
 ]
 #sheet-r(20,[Packaging   /   Pin assignment],reading:("docs/ip/tiny-soc.md",[Signal definitions]))[
-  #deck[Find pin 35]
-  #v(2mm)
   #pic("qfn-pinout")
   #note[*Frozen design target.* The electrical pad qualification and die-to-package bond map remain open. The outline in the legend is for reference.]
+  #v(3.4mm)
+  #deck([Find pin 35],size:28pt)
+  #v(2mm)
   #v(3mm)
   #pair([
     #signpost([Read in from the edge])
@@ -38,7 +39,7 @@
   #small[*Reset state*   /   The target starts GPIO pins as inputs with alternate selection and output drive off. Check any external bias required before the firmware takes control.]
 ]
 #sheet-r(21,[Packaging   /   Mechanical drawing],metal:true,reading:(pack,[ADI UP64   /   Rev C]))[
-  #deck[Designing the PCB footprint]
+  #deck([Designing the PCB footprint],size:29pt)
   #v(2mm)
   #pic("qfn-mechanical")
   #note[Mechanical study based on #link("https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/ltc-legacy-qfn/qfn_64_05-08-1705.pdf")[*ADI UP64 drawing 05-08-1705 Rev C*]. These dimensions illustrate the reading method. A released TINY outline is still required.]
@@ -84,12 +85,13 @@
   #small[*Reference only.* These example layers illustrate separate manufacturing decisions. Obtain the supplier land pattern and the fabricator’s tolerances before routing a board.]
 ]
 #sheet-r(23,[Assembly   /   Handling],reading:(pack,[TI packing data]))[
+  #pic("qfn-carrier-tape")
+  #note[The sprocket holes define one edge. The arrow establishes the feed direction. Read the pocket orientation relative to both.]
+  #v(3.4mm)
   #deck[Beyond the chip]
   #v(3mm)
   #intro[Before a robot can place a part on a board, someone has to tell the machine how that part will arrive.]
   #v(3mm)
-  #pic("qfn-carrier-tape")
-  #note[The sprocket holes define one edge. The arrow establishes the feed direction. Read the pocket orientation relative to both.]
   #v(4mm)
   #grid(columns:(67mm,1fr),gutter:4mm,pic("qfn-reel"),[
     #signpost([Trace the first pocket])
@@ -99,7 +101,7 @@
   #small[*Reference only.* Tape, reel and carton examples use TI’s TUSB8041IRGCR packing data. The drawings make no claim about TINY shipments.]
 ]
 #sheet-r(24,[Assembly   /   Process limits],metal:true,reading:(pack,[ADI and TI references]))[
-  #deck[The journey through the oven]
+  #deck([The journey through the oven],size:29pt)
   #v(3mm)
   #grid(columns:(74mm,1fr),gutter:4mm,
     pic("qfn-reel-box"),[

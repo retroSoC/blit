@@ -148,12 +148,12 @@
     {
       "type": "focus",
       "category": "Physical design / OpenFrame",
-      "title": "THE EDGE IS ALREADY DRAWN",
-      "intro": "Pick one blue rectangle. A student controls what goes inside it. The coloured strips around it already have a job to do.",
+      "title": "Pick a rectangle",
+      "intro": "You have one blue slot. How would you get a signal from your block to a contact at the edge of the chip?",
       "images": [
         {
           "key": "mod6-2-src",
-          "caption": "The four-by-three grid and its shared connections.",
+          "caption": "OpenFrame / Four rows, three columns and shared connections.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -161,12 +161,12 @@
       ],
       "blocks": [
         {
-          "sub": "Begin outside",
-          "text": "A pad frame brings signals to physical contacts around the edge of the chip. The apparent blank space inside is where a designer would normally build a system. For Silicon Sprint the organisers divided that space again, reserving room for the infrastructure that lets the designs coexist."
+          "sub": "Start at the edge",
+          "text": "The pad frame brings signals to physical contacts. Inside it, Silicon Sprint divides the space normally available to one system into four rows of three. The strips between blocks leave room for shared wiring."
         },
         {
-          "sub": "A fixed destination",
-          "text": "A student receives a footprint and a pin arrangement. The job includes making a physical block that fits the opening and connects in the expected places. A design that simulates perfectly but presents a signal at the wrong edge still has a problem."
+          "sub": "Find the right pin",
+          "text": "A scan chain loads settings for a tree of multiplexers. They connect one project at a time to the pads. Your footprint and pin positions are fixed. A simulation can pass even when a signal reaches the wrong edge."
         }
       ],
       "metrics": [
@@ -197,8 +197,8 @@
     {
       "type": "sequence",
       "category": "Workshop / A physical block",
-      "title": "A DESIGN CHANGES SHAPE",
-      "intro": "On the way to the shared die, a project acquires a boundary, a set of locations and a network of wires. The workshop materials preserve those changes.",
+      "title": "Will it fit?",
+      "intro": "Follow a student block from an outline to a network of wires. These three workshop examples show what to check along the way.",
       "images": [
         {
           "key": "mod1-4-src",
@@ -216,7 +216,7 @@
         },
         {
           "key": "mod3-4-src",
-          "caption": "A routing example from the antenna lesson.",
+          "caption": "An antenna routing example.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -224,16 +224,16 @@
       ],
       "blocks": [
         {
-          "sub": "Draw the boundary",
-          "text": "Leave room for the connections that serve the cells. An area figure for the logic alone cannot tell you how much room remains for power and signals."
+          "sub": "Trace the margins",
+          "text": "Leave space for power and signals around the cells. Logic area alone cannot tell you how much room remains."
         },
         {
-          "sub": "Place the cells",
-          "text": "A dense area can leave a router few choices. Compare it with a neighbouring patch. Does the concentration come from the logic itself or from the shape of the available space?"
+          "sub": "Read the colour",
+          "text": "Dense placement can leave the router few choices. Compare adjacent patches. Is it the logic or the shape of the space that concentrates the cells?"
         },
         {
-          "sub": "Follow a wire",
-          "text": "The workshop shows a change of metal layer to address charge collection during processing. A connection that works in a finished circuit still has to survive the steps that make it."
+          "sub": "Follow the layer change",
+          "text": "The antenna lesson shows a wire changing metal layers to limit charge collection during processing. A connection must survive fabrication before it can work in the finished chip."
         }
       ],
       "metrics": [],

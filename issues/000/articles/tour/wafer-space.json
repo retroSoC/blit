@@ -156,12 +156,12 @@
     {
       "type": "wide",
       "category": "The sorting room / Dicing",
-      "title": "A WAFER FULL OF HOLES",
-      "intro": "There is a moment when the wafer has been sawn into thousands of pieces and still looks like a perfect circle. Then a robot begins to take it apart.",
+      "title": "A wafer full of holes",
+      "intro": "The saw has already cut this wafer into thousands of pieces. It still looks round until the sorting head starts to lift them out.",
       "images": [
         {
           "key": "wsort-08",
-          "caption": "Run 1 during die sorting. The pale shapes are places where silicon has already been removed.",
+          "caption": "Run 1 / Die sorting. Each pale gap marks a die already lifted from the tape.",
           "fit": "cover",
           "x": 0.5,
           "y": 0.5
@@ -169,12 +169,12 @@
       ],
       "blocks": [
         {
-          "sub": "An invisible support",
-          "text": "The thin layer of tape underneath the silicon holds the pieces in their original positions. The saw has taken away the rigidity of the wafer. The tape preserves the grid. A sorting head can now return to a position in that grid, lift an individual die and move it for inspection."
+          "sub": "What holds it together?",
+          "text": "A thin layer of tape under the silicon keeps each piece where the saw left it. The wafer has lost its rigidity, but the grid survives. A sorting head can return to a precise position and lift a single die for inspection."
         },
         {
-          "sub": "A different kind of map",
-          "text": "Several projects may look almost identical from above. The operator needs to know which position belongs to which customer. Each new gap in the photograph marks a physical transfer. The destination might be a shipment of bare parts on tape or a bench where a technician is waiting with an empty circuit board."
+          "sub": "Whose die was it?",
+          "text": "From above, different projects can look almost identical. The operator needs a map linking each position to a customer. A die might leave on tape as a bare part or travel to a bench where an empty circuit board awaits it."
         }
       ],
       "metrics": [],
@@ -192,26 +192,26 @@
     {
       "type": "sequence",
       "category": "Assembly / Chip on board",
-      "title": "TWENTY BOARDS, ONE CHUCK",
-      "intro": "Andrew Wingate helped develop the service’s chip-on-board approach. The first problem in the team’s workshop account was wonderfully mundane. The boards were too big for the machine.",
+      "title": "Twenty boards, one chuck",
+      "intro": "Andrew Wingate helped develop the chip-on-board service. In the workshop account, the first obstacle was size. The panel was too big for the machine.",
       "images": [
         {
           "key": "wc-08",
-          "caption": "Half a panel on the vacuum chuck.",
+          "caption": "Half a panel on the chuck.",
           "fit": "cover",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "w25-10",
-          "caption": "Placing a die by hand.",
+          "caption": "Manual placement.",
           "fit": "cover",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "wc-12",
-          "caption": "Setting up the wire bonder.",
+          "caption": "Setting up the bonder.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -219,16 +219,16 @@
       ],
       "blocks": [
         {
-          "sub": "Break the panel",
-          "text": "Twenty little carriers arrived joined together. The panel would not fit the bonder’s vacuum chuck, so the team snapped it in half. Vacuum kept the smaller assembly from shifting as the tool touched it."
+          "sub": "Split the panel",
+          "text": "Twenty carriers came joined together. The team snapped the panel in half to fit the bonder’s vacuum chuck. Suction held it still as the tool touched down."
         },
         {
-          "sub": "Find the landing point",
-          "text": "The die had to be fixed in the middle of each board. A human could place it close to the intended position. The machine’s vision system could then account for small differences from one placement to another."
+          "sub": "Centre the die",
+          "text": "An operator fixed a die near the centre of each board by hand. The machine’s vision system could compensate for small differences in placement."
         },
         {
-          "sub": "Give the operator a map",
-          "text": "A drawing specified where each connection should end. The operator translated the drawing into settings for the bonder. Only after the last loop of wire was in place could the team protect the assembly with epoxy."
+          "sub": "Program the bonds",
+          "text": "A drawing marked where each connection should end. The operator turned it into settings for the wire bonder. Only after the last wire loop was in place could the team cover the assembly with protective epoxy."
         }
       ],
       "metrics": [],

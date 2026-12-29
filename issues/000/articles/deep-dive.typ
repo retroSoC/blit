@@ -1,7 +1,12 @@
 #import "../layout.typ": *
 #let a = item("agent-harness")
 #import ("/templates/sections/" + a.template + ".typ"): *
-#let leaf = department.with(issue.id, a)
+#import "/templates/journal.typ": journal
+#let leaf(body,night:false)=journal("deep",a.section,[Verification   /   Controlled fault],body,fill:if night {rgb("#101628")}else{rgb("#f6f3ee")},dark:night,tint:if night {rgb("#7bf1ef")}else{rgb("#a4212d")})
+#let chapter(n,title) = {
+  label([#n   /   #title],color:rgb("#a4212d"),size:13pt)
+  v(1.7mm)
+}
 #import "../assets/deep-dive/loop.typ": pipeline,divergence
 #let data = json("../assets/tools/bench.json")
 #let fault-source = read("/" + a.program).split("\n").find(s=>s.contains("good, late ="))
@@ -33,7 +38,7 @@
 ]
 #pagebreak(weak:true)
 #leaf[
-  #display(34pt,[WHO SETS THE RULES?])
+  #big("Anton",31pt,[WHO SETS THE RULES?],color:navy)
   #v(3mm)
   #intro[Give the agent one editable file. Put the definition of success somewhere else. Then see whether a broken candidate can fool the test.]
   #v(4mm)
@@ -75,89 +80,89 @@
   #small[*Further reading*   #ref("harness")   /   #ref("eval")  #h(1mm) The diagram is Blit’s teaching model. We used a controlled edit for this experiment. No language model was evaluated.]
 ]
 #pagebreak(weak:true)
-#leaf[
-  #display(35pt,[ONE EDGE TOO LATE])
-  #v(3mm)
-  #pair([
-    #chapter("04","Make a known mistake")
-    Start with the workshop module. In a temporary copy, replace the comparison that detects the last count. Leave everything else alone. The changed version should still compile because both expressions are valid Verilog.
-
-    What was the largest value in the old counter? With a half-period of four, the first three edges leave counts of one, two and three. On the fourth edge the old value is three.
-  ],[
-    #band([Only the predicate changes])[
-      #label([Original])
-      #v(1mm)
-      #code(data.original)
-      #v(3mm)
-      #label([Injected error])
-      #v(1mm)
-      #code(data.mutation)
-    ]
-    #v(2mm)
-    The new expression misses the comparison. The counter increments to four. Only at the next edge could the faulty circuit see that four and toggle the LED.
-  ])
-  #v(3mm)
-  #divergence
-  #caption("02  /  prediction", color:navy)[Settled LED values after reset, HALF = 4. The shaded column is the first wrong value. Edge five is a prediction because the test stops at the mismatch.]
-  #v(3mm)
-  #chapter("05","Collect the counterexample")
-  #code-panel(data.failures.join("\n"),title:[Icarus Verilog #data.iverilog   /   Extracts from three failed simulations])
-  #v(2.5mm)
-  #pair([
-    Each row comes from a separate run. The parameter values were one, four and seven. Each run stopped at the first toggle it should have made. The test reports the actual count and LED followed by the expected pair.
-  ],[
-    The smallest case is particularly useful. For a half-period of one the LED should invert at every rising edge. A design that waits an extra edge fails immediately. Keep that case for the next round.
-  ])
-  #links("icarus","iv13")
-]
+#import "/templates/pilot.typ": *
+#let midnight=rgb("#101628")
+#let ice=rgb("#7bf1ef")
+#let fault=rgb("#ff786f")
+#let quiet=rgb("#c4d7ed")
+#let verdict-red=rgb("#a4212d")
+#plate(midnight,[
+  #mark(11,10,ice,[DEEP DIVE  /  04     CONTROLLED EDIT])
+  #mark(131,10,quiet,[HALF = 4])
+  #banner(10.4,22,96,50pt,white,[ONE EDGE])
+  #banner(10.4,42,96,50pt,white,[TOO LATE])
+  #banner(113,21,44,101pt,fault,[04])
+  #mark(113,55,fault,[FIRST BAD EDGE])
+  #words(11,65,145,15,11.3pt,quiet,[In a temporary copy of the Workshop divider, change only the test for the last count. Both versions compile. Watch what happens when the old count reaches three.])
+  #pen(11,82,157,82,quiet)
+  #for (k,row) in (("ORIGINAL",data.original,ice),("INJECTED ERROR",data.mutation,fault)).enumerate() {
+    let x=11+k*77
+    mark(x,86,row.last(),row.first())
+    mark(x,93,white,row.at(1),sz:12pt)
+  }
+  #let ticks=(1,2,3,4,5)
+  #slab(107,103,23,42,fault)
+  #for (k,s) in ("RISING EDGE","EXPECTED LED","LATE LED").enumerate(){
+    mark(11,108+k*13,if k==0 {quiet} else if k==1 {ice}else{fault},s,sz:10pt)
+    for i in ticks {
+      let value=if k==0 {i}else{if i>=3+k {1}else{0}}
+      let x=35.5+i*20
+      put(x - 7,106.8+k*13,20,align(center,display(17pt,str(value),color:if i==4 {midnight}else if i==5 {quiet}else{white})))
+    }
+    if k!=2 {pen(11,115+k*13,157,115+k*13,rgb("#566079"))}
+  }
+  #words(11,148,145,11,9.1pt,quiet,[*FIG. 02*  /  Settled values after reset. The first mismatch stops the run at edge 4. Both values at edge 5 are predictions.])
+  #words(11,160,146,18,11pt,white,[The count climbs through 1, 2 and 3. At edge 4 the original clears the count and flips the LED. The edit increments to 4 and leaves the LED low. It would see 4 and flip only on the next edge.])
+  #mark(11,180,fault,[05  /  FIRST FAILURES     ICARUS VERILOG  #data.iverilog])
+  #for (k,row) in data.failures.enumerate() {
+    mark(11,188+k*6,ice,[HALF = #((1,4,7).at(k))],sz:9.5pt)
+    mark(36,188+k*6,white,row,sz:9.5pt)
+  }
+  #words(11,209,146,16,10.4pt,quiet,[Each run missed its first toggle. Read count and LED, then the expected pair. Keep HALF = 1 in the next round. It demands a flip on every active edge and exposes the delay immediately.])
+  #put(11,228,146,[#set text(fill:ice);#slug([SOURCES],quiet) #h(2mm) #for id in ("icarus","iv13") { let item=issue.sources.find(s=>s.id==id); link(item.url,text(fill:ice,weight:650,size:9pt,underline(offset:1.7pt,item.title))); h(3mm) }])
+  #folio-line(true,[DEEP DIVE    /    FAILURE TRACE],quiet,ice)
+])
 #pagebreak(weak:true)
-#leaf[
-  #display(33pt,[WHAT A PASS LEAVES OPEN])
-  #v(3mm)
-  #set par(spacing:11pt,leading:6.8pt)
-  #pair([
-    #chapter("06","Compare two viewpoints")
-    Our reference computes the LED from the edge number. It divides by the requested half-period and looks at the parity of the result. The hardware instead waits for a counter value and toggles a stored bit. These different expressions of the same intention help catch a shared counting mistake.
-
-    The test also reads the internal count. That makes the failure easy to explain but ties the test to this implementation. A correct countdown design could present the same LED sequence while using entirely different register values.
-
-    Decide whether internal state belongs in the specification. For an interface-only task, keep the LED check as the acceptance test and use the internal trace for diagnosis. For a register design exercise the count itself may be part of the assignment.
-  ],[
-    #chapter("07","Choose when to stop")
-    A second run with the original comparison restores the expected behavior for the tested parameters. It says nothing about a missing clock constraint on a board. Nor does a short run exercise every possible reset sequence.
-
-    Give an agent a finite number of attempts. Stop early if the same mismatch keeps returning. Ask for a human decision when two plausible interpretations of the contract produce different answers.
-
-    A timeout and a compiler error need their own labels. Otherwise an assistant may try to fix the counter when the simulator never got far enough to observe an edge. Record exactly which stage produced the result.
-  ])
-  #v(4mm)
-  #band([Replay both sides of the test])[
-    From the repository root, run the normal lab first. Then run the probe to rebuild the Yosys counts and reproduce the three deliberate failures. You need Icarus Verilog and Yosys on PATH.
-    #v(2mm)
-    #code-panel("python scripts/check_examples.py 000\npython examples/blink/probe.py")
-    #v(2mm)
-    The probe succeeds only when the temporary variants fail in the expected way. It leaves the workshop source untouched.
-  ]
-  #v(1fr)
-  #rule(color:navy)
-  #v(1.2mm)
-  #small[*Scope*   This example demonstrates the harness around a possible agent. It gives no performance estimate for any model, benchmark suite or fabricated device.]
-]
-
+#plate(rgb("#f6f3ee"),[
+  #mark(11,10,verdict-red,[DEEP DIVE  /  06     THE VERDICT])
+  #banner(10.4,21,146,41pt,midnight,[PASS, WITH LIMITS])
+  #words(11,41,144,24,14pt,midnight,[Restoring the original comparison puts the LED back on time for the three tested settings. A short simulation cannot cover every reset sequence or catch a missing board clock constraint.],wt:600)
+  #pen(11,66,157,66,verdict-red,t:1.4pt)
+  #for (k,n) in (
+    ("Two ways to count",[The reference divides the edge number by the half-period and checks the parity of the quotient. The hardware waits for a counter value and toggles a stored bit. Independent methods make a shared counting error less likely.]),
+    ("What counts as correct?",[Checking the internal count helps explain the failure but binds the test to this implementation. A countdown divider could give the same LED sequence. For an interface task, judge the LED and keep the trace for diagnosis. A register exercise may require the count too.]),
+    ("When to stop",[Limit the agent’s attempts. Stop early if the same mismatch recurs. Ask a person to settle competing interpretations of the contract. Record the stage that failed. A timeout or a compiler error calls for its own label. The simulator might never have seen an edge.])
+  ).enumerate() {
+    let y=(72,100,133).at(k)
+    if k==2 {mark(11,y,verdict-red,[07 / RETRIES]);y+=6}
+    let right=(72,100,133).at(k)
+    words(11,y,39,22,13.5pt,verdict-red,n.first(),wt:750)
+    words(55,right,102,if k==0 {26} else {32},10.6pt,midnight,n.last())
+    if k!=2 {pen(11,(95,128).at(k),157,(95,128).at(k),rgb("#bdc0bf"))}
+  }
+  #slab(0,170,168,47,midnight)
+  #mark(11,175,ice,[REPLAY    /    ICARUS VERILOG + YOSYS ON PATH])
+  #words(11,182,145,10,10pt,white,[From the repository root, run the lab first. Then rebuild the Yosys counts and reproduce the three deliberate failures.])
+  #mark(11,194,white,"python scripts/check_examples.py 000",sz:10pt)
+  #mark(11,200,white,"python examples/blink/probe.py",sz:10pt)
+  #words(11,208,146,6,9pt,ice,[The probe passes only for the expected failures. It leaves the workshop module untouched.])
+  #words(11,222,145,12,9.6pt,midnight,[*Scope*   We tested the harness around a possible agent. These results give no performance estimate for a model, a benchmark suite or a fabricated device.])
+  #folio-line(false,[DEEP DIVE    /    VERIFICATION],midnight,verdict-red)
+])
 #pagebreak(weak:true)
 #leaf(night:true)[
   #set text(fill:white,size:10pt)
   #label([Replay   /   A controlled fault],color:signal,size:12pt)
   #v(3mm)
-  #display(39pt,[FOUR THINGS TO SAVE],color:white)
+  #big("Anton",33pt,[FOUR THINGS TO SAVE],color:white)
   #v(3mm)
   #intro[A reviewer should be able to challenge the verdict without trusting the person or program that made the change.]
   #v(5mm)
   #let log(title,mark,words) = {
-    rule(color:signal)
+    rule(color:ice)
     v(2.5mm)
     grid(columns:(32mm,1fr),gutter:4mm,
-      display(18pt,title,color:signal),[
+      display(18pt,title,color:ice),[
         #text(font:mono,size:9pt,fill:white,mark)
         #v(2mm)
         #words
@@ -183,7 +188,7 @@
 ]
 #pagebreak(weak:true)
 #leaf[
-  #display(35pt,[WHAT WOULD FOOL IT?])
+  #big("Anton",32pt,[WHAT WOULD FOOL IT?],color:navy)
   #v(3mm)
   #intro[Try reviewing the testbench as if it were the only part of the design that might be wrong.]
   #v(5mm)

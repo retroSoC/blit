@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #import "../components.typ": *
+#import "../journal.typ": journal
 #let charcoal = rgb("#171717")
 #let violet = rgb("#7630b7")
 #let orchid = rgb("#d7acff")
@@ -30,14 +31,14 @@
 }
 #let leaf(id, section, name, body, paper, accent, dark, sources, note, byline:none) = {
   pagebreak(weak:true)
-  sheet(id,section,name,fill:paper,dark:dark,tint:accent)[
+  journal("r1",section,name,fill:paper,dark:dark,tint:accent)[
     #set text(fill:if dark {white} else {charcoal},hyphenate:false)
     #set par(leading:5pt,spacing:6pt)
     #body
     #v(1fr)
     #if byline != none {byline; v(2.1mm)}
     #block(width:100%,breakable:false,above:1.6mm)[
-      #text(size:8.3pt,fill:accent,weight:700)[#sources#h(1fr)#note]
+    #text(size:8.4pt,fill:accent,weight:700)[#sources#h(1fr)#note]
     ]
   ]
 }

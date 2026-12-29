@@ -44,26 +44,26 @@
     {
       "type": "faces",
       "category": "People / The first chip",
-      "title": "NAMES UNDER THE DIE",
-      "intro": "A few square millimetres of silicon carry years of specialist knowledge. The ETH archive names six people behind the first Pulp chip.",
+      "title": "The people behind PULP",
+      "intro": "The team gathered in Bologna eight years after the first Pulp chip. A look across the benches gives a sense of the work a die photograph leaves out.",
       "images": [
         {
           "key": "team-00",
-          "caption": "Luca Benini.",
+          "caption": "Luca Benini",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "team-01",
-          "caption": "Davide Rossi.",
+          "caption": "Davide Rossi",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "pg-72",
-          "caption": "A view across the benches at the Bologna gathering in 2021.",
+          "caption": "Cables, screens and instruments fill the benches at a PULP gathering.",
           "fit": "cover",
           "x": 0.5,
           "y": 0.5
@@ -71,12 +71,12 @@
       ],
       "blocks": [
         {
-          "sub": "A joint credit",
-          "text": "The first Pulp entry in the ETH chip gallery lists Davide Rossi, Antonio Pullini, Igor Loi, Michael Gautschi, Frank K. Gürkaynak and Luca Benini. The team describes Benini as the inspiration behind PULP and Rossi as the lead for architecture and physical implementation. Rossi also took responsibility for a piece of hardware designed to move data while the cores worked."
+          "sub": "Six names in the archive",
+          "text": "The ETH gallery credits Luca Benini, Davide Rossi, Antonio Pullini, Igor Loi, Michael Gautschi and Frank K. Gürkaynak for the first Pulp chip. The team calls Benini the inspiration for PULP. Gürkaynak worked on the design tools and chip testing."
         },
         {
-          "sub": "A place to compare",
-          "text": "In the Bologna photograph, cables loop across desks crowded with screens and instruments. Gürkaynak’s responsibilities included the design tools and chip testing. A chip alone could tell another lab very little. The design, the software used to exercise it and a record of the operating conditions let collaborators ask why one approach used less energy than another."
+          "sub": "Moving the data",
+          "text": "Rossi led architecture and physical implementation. He also designed hardware to move data while the cores worked. To understand why one approach used less energy, another lab would need the design, the test software and a record of operating conditions."
         }
       ],
       "metrics": [],
@@ -98,19 +98,19 @@
     {
       "type": "dates",
       "category": "Field notes / A changing brief",
-      "title": "MORE THAN ONE KIND OF CORE",
-      "intro": "The family name stayed. The instruction set changed, and so did the jobs researchers expected a PULP chip to tackle.",
+      "title": "From four cores to Linux",
+      "intro": "The PULP name stuck. The instruction set changed, and so did the questions the researchers could ask.",
       "images": [
         {
           "key": "p13-06",
-          "caption": "Pulp, the 2013 test chip.",
+          "caption": "Pulp test chip, 2013.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "wolf-06",
-          "caption": "The Mr. Wolf layout.",
+          "caption": "Mr. Wolf layout, 2017.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -119,19 +119,19 @@
       "blocks": [
         {
           "sub": "2013",
-          "text": "Four modified OpenRISC cores shared data memory on the first test chip. A separate controller moved data. The early design predates the family’s move to RISC-V."
+          "text": "The first test chip shared data memory among four modified OpenRISC cores. A separate controller moved the data. RISC-V came later."
         },
         {
           "sub": "2016",
-          "text": "RI5CY adopted the RISC-V instruction set. For researchers this choice opened a route to a growing body of compilers and software shared with other designers."
+          "text": "RI5CY adopted RISC-V. Researchers could now draw on a growing collection of compilers and software shared with other designers."
         },
         {
           "sub": "2017",
-          "text": "The Mr. Wolf chip put a small controller beside eight RI5CY cores. A low-cost watchkeeper could leave the larger cluster asleep between bursts of work."
+          "text": "In Mr. Wolf, a small controller kept watch while the cluster of eight RI5CY cores slept between bursts of work."
         },
         {
           "sub": "2025",
-          "text": "In May, the team reported that Basilisk could start Linux on its own. The research question had widened to include the tools that turn a design into a chip."
+          "text": "In May the team reported that Basilisk could boot Linux on its own. The research now extended to the tools that turn a design into a chip."
         }
       ],
       "metrics": [],

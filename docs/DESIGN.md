@@ -74,17 +74,18 @@ from `teasers`. The R1 family is reached through the contents and outline.
 
 - Use 16 mm side margins, an 18 mm top and bottom allowance and a 136 mm
   content width. Six divisions with 4 mm gutters combine into two 66 mm columns
-  or three columns of about 42.7 mm. The tutorial listing
-  expands to 87 mm so every line remains intact.
+  or three columns of about 42.7 mm. The Workshop listing on 261
+  occupies a 94 mm panel with a separate column for the three code notes.
 - Barlow Regular at 9.5 pt yields approximately 12.8 pt between baselines.
   Use 10 pt on the dark feature page, 12–13 pt bold decks, 32–64 pt display
   titles and 8.3 pt captions. Select Barlow Semi Condensed with the Barlow
   family and 87.5% stretch in Typst. Use weights 700 and 900 for hierarchy.
-- Set unligated code in IBM Plex Mono at 8.6 pt.
+- Use unligated IBM Plex Mono, 8.6 pt for inline code and 9.65 pt for the divider listing.
   Place captions immediately below diagrams. Figure numbers identify feature
   diagrams, letters identify lab figures and numbered circles sequence steps.
-- A colored square starts the running section line. A fine rule separates
-  the bottom folio, with the number on the outside. Physical page 1 stands
+- Use the [running page](../templates/journal.typ) for department marks and
+  the [spread helpers](../templates/pilot.typ) for full-trim compositions.
+  Keep the page number outside and the publication name in the footer. Physical page 1 stands
   alone. Pair 2–233, display the map on 234 alone, then pair 235–314. The back cover is 315. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
@@ -109,13 +110,13 @@ title, rhythm and hierarchy even when the section label is covered.
 | Department | Display and color | Structure |
 | --- | --- | --- |
 | In Brief | Compressed Barlow, red rules | Two illustrated leads and six shorter reports across two spreads |
-| Cover Story | Anton, black, lime and cyan | Full layout facing a crop, then a landmark per page |
-| Classroom | Kodchasan Bold, teal and orange | Street plan, illustrated course preview, route plate and graph search |
-| Tool Bench | Bungee, charcoal and yellow | Routed geometry, bright station bars and file labels |
-| Deep Dive | Barlow Semi Condensed Black, navy and cyan | Circuit grid, numbered arguments and evidence panels |
-| Workshop | Kalam Bold, lake blue | Dark hand-lettered opening, materials and numbered instructions |
-| Hardware Tour | Bungee with green on navy and white | Product silhouettes, numbered landmarks and interface tables |
-| Community Builds | Heavy Barlow, near black and green | Robot photograph and annotated crops, frame sequence, then project profiles |
+| Cover Story | Anton, black, lime and cyan | Pair the full layout with a crop. Locate each detail on the same small die map |
+| Classroom | Kodchasan Bold, teal and orange | Follow the street plan with a course map, then compare four search states with the route back |
+| Tool Bench | Bungee, charcoal and yellow | Use station numbers and filenames to align the two physical views. Keep the router count with its limits |
+| Deep Dive | Anton, navy, cyan and coral | Align the first mismatch down one column. Give the verdict, replay and limits their own space |
+| Workshop | Kalam Bold, lake blue | Highlight the condition and its corresponding waveform edges in yellow. Carry that marker into the failed run |
+| Hardware Tour | Bungee with green on navy and white | Repeat A–C on the full board and its three details. Separate visible labels from connection checks |
+| Community Builds | Bungee, dark green and mint | Match the six bytes to a pixel row and show the relative frame durations beside the software demonstration |
 
 ## Reuse the working page treatments
 
@@ -151,11 +152,11 @@ deep purple with three numbered steps and linked contribution resources.
 ### Signed article openings
 
 Use [the byline component](../templates/sections/author.typ) on the first
-body page of each signed story except the series preview. On page 118, center
+body page of each signed story except the series preview. On page 230, center
 the complete portrait at 142 mm with 13 mm cream margins and its top at the trim.
 Align the image edges with the section label and the end of the byline.
 Keep both 40 pt title lines and the 17.7 pt subtitle below the artwork. The article profile
-appears on 119. A fine rule introduces the 136 mm strip.
+appears on 231. A fine rule introduces the 136 mm strip.
 Use the section colors, a rounded portrait on the left, an uppercase name,
 the full role and institution and a short article-specific introduction.
 Set the first appearance at 24–27 mm high and later appearances at 18–21 mm.
@@ -259,13 +260,28 @@ bottom. Link each complete row, including its coloured folio and city.
 Use Chipyard and AUC OSHW Lab here and full names on openers and bookmarks.
 Keep each profile self-contained, with the next destination in the footer.
 
+The [tour layout](../issues/000/articles/tour/world.typ) pairs a reading
+style with a zero-based offset into the seven story leaves. Reserve one
+facing pair for each stop’s strongest material. Its position varies.
+
+| Reading order | Featured spreads |
+| --- | --- |
+| People, then records | PULP 118–119, OpenHW 150–151, AC3E 178–179, FOSSi 186–187 |
+| Engineering question, then evidence | lowRISC 136–137, Chipyard 162–163, OpenROAD 168–169, XiangShan 200–201 |
+| Manufacturing steps | IHP 126–127, ISHI-KAI 192–193, wafer.space 208–209 |
+| Classroom exercise | Tiny Tapeout 144–145, SHAKTI 214–215, AUC 224–225 |
+
+Keep each image, caption and linked credit together on its registered leaf.
+Identify the design, event or test conditions next to the evidence so that
+different records on the same spread cannot be mistaken for a single run.
+
 ## In Brief
 
-Pages 28 and 30 lead with a practical question. Keep the complete university
+Pages 28 and 30 lead with the scene and the board comparison. Keep the complete university
 photograph at 100 mm and pair it with the three-step diagram. On 30 align the
 two board details and keep the configuration line selectable with straight
 quotes. The red folios jump to the actual board stories. Pages 29 and 31
-use three dated rows with the illustrated column on opposite sides.
+use three dated rows with the illustration on the left.
 Keep the source links, illustration labels and cutoff readable at page size.
 See the [news desk guide](IN-BRIEF.md) for reporting and credit checks.
 
@@ -283,6 +299,9 @@ Put the three RP2350 boards together. The two SparkFun photographs illustrate
 scale only. Retain the badge on pages 285–310 and omit it on the guide and
 selector leaves. Give each board its own palette. Read the specifications,
 project prompts and comparison rows from the same chapter records.
+Keep the first experiment and limitation above the badge row and the
+support record near the foot. On 311 the page tabs identify uses. On 312
+pair each goal with an observable result and a link to the board.
 
 ## Independent profiles
 

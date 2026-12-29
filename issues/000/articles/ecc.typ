@@ -1,5 +1,7 @@
 // Blit Issue 000. Editorial copy CC BY 4.0. Blit run in the issue000 workspace.
 #import "../layout.typ": *
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("ecc")
 #let story = item("ecc")
 #let obs = json("../ecc-data.json")
 #let carbon = rgb("#141c22")
@@ -54,9 +56,9 @@
       place(top+left,heading(level:1,bookmarked:true,story.chapters.at(if dark {0} else {1}).title))
     }
     #block(width:136mm,height:215mm,above:0pt,below:0pt)[
-      #place-it(0,0,105,tag(if dark {[I   /   FROM RTL TO GDS]} else {[II   /   INSIDE ECC]},f:accent))
+      #place-it(0,0,104,tag(if dark {[GCD    /    RTL TO GDS    +    #page-number(i+1)   #upper(slug)]} else {[ECC    /    ARCHITECTURE    +    #page-number(i+1)   #upper(slug)]},f:accent))
       #for p in range(6) {
-        point(104+p*5.5,0,rect(width:4.2mm,height:2.25mm,fill:if p<=i {accent} else if dark {rgb("#40535b")} else {rgb("#d8d6ce")}))
+        point(104+p*5.5,0,rect(width:4.2mm,height:2.25mm,fill:if p==i {accent} else if dark {rgb("#40535b")} else {rgb("#d8d6ce")}))
       }
       #body
       #hair(0,205,136,if dark {rgb("#63747a")} else {edge})
@@ -136,17 +138,17 @@
 #leaf(1,"Simulation",(("ecc-rtl","ECOS / gcd.v"),("ecc-guide","ICS55 tutorial"),("ecos-ecc","ECC project")))[
   #section-name([IT STARTS WITH RTL])
   #place-it(0,25,132,deck[The output already reads 4 at the first subtraction. Would you take it? Watch the two wires that tell you when to trust it.])
-  #row-pair(44,[
+  #hair(0,42,136,flare)
+  #place-it(0,46,136,tag([01   /   ONE TRANSACTION     •     10 ns BETWEEN SAMPLES],f:ash))
+  #point(0,55,block(width:136mm,height:56mm,clock-plot))
+  #place-it(0,112,136,micro[Blit simulation   /   Values sampled at rising edges. The shaded columns mark accepted transfers.])
+  #row-pair(121,[
     #sub[One request, two numbers]
     In register-transfer level (RTL) code, two 16-bit operands share a 32-bit request. The upper half holds 12 and the lower half holds 8. At 35 ns both request signals are high. The unit takes the pair.
   ],[
     #sub[Subtract or swap]
     Subtract the smaller number from the larger one. Swap the registers when the left one is smaller. The common divisors stay the same. When the right register reaches zero, the left one holds the answer.
   ])
-  #hair(0,80,136,flare)
-  #place-it(0,84,136,tag([01   /   ONE TRANSACTION     •     10 ns BETWEEN SAMPLES],f:ash))
-  #point(0,93,block(width:136mm,height:56mm,clock-plot))
-  #place-it(0,150,136,micro[Blit simulation   /   Values sampled at rising edges. The shaded columns mark accepted transfers.])
   #row-pair(161,[
     #sub[At 45 ns]
     The subtraction output reads 4, but the response is still invalid. On the next sample that same bus reads 65,532. Without the valid signal, neither number is an answer.
@@ -187,16 +189,16 @@
 ]
 // 45
 #leaf(3,"Placement",(("ecc-kit","ICsprout55 / 9T"),("ecc-arch","ECC flow builder")))[
-  #section-name([FIND A HOME FOR EACH BIT])
+  #section-name([06   /   FIND A HOME FOR EACH BIT],s:28pt)
   #place-it(0,25,134,deck[Put two related cells close together and the connection can be short. Crowd too many cells together and the wires can’t get through.])
-  #pict("placement",0,43,106)
-  #stat(110,44,26,[31],[Rows])
-  #stat(110,66,26,[54],[Signal pins])
-  #stat(110,88,26,[34],[Flip-flops])
-  #hair(110,110,26,ash)
-  #place-it(110,116,26,micro[Size (μm)])
-  #place-it(110,122,26,display(13pt,[59.4 × 59.8],color:mint))
-  #place-it(110,139,26,tag([STEP 06],f:ash))
+  #pict("placement",30,43,106)
+  #stat(0,44,26,[31],[Rows])
+  #stat(0,66,26,[54],[Signal pins])
+  #stat(0,88,26,[34],[Flip-flops])
+  #hair(0,110,26,ash)
+  #place-it(0,116,26,micro[Size (μm)])
+  #place-it(0,122,26,display(13pt,[59.4 × 59.8],color:mint))
+  #place-it(0,139,26,tag([STEP 06],f:ash))
   #place-it(0,153.5,136,micro[#plot-credit("placement")[Blit drawing from placed DEF and cell LEFs.] Orange marks flip-flops, ivory the two clock gates.])
   #row-pair(165,[
     #sub[Read a row]
@@ -208,7 +210,7 @@
 ]
 // 46
 #leaf(4,"Clock and routing",(("ecc-config","Routing settings"),("ecc-policy","ECC step inputs")))[
-  #section-name([DRAWING THE FINAL WIRES])
+  #section-name([11   /   DRAWING THE FINAL WIRES],s:28pt)
   #place-it(0,25,134,deck[Follow the orange line in from the left. The clock arrives on one pin, but it has to reach storage elements all over the block.])
   #pict("clocks",0,43,106)
   #place-it(110,44,27,cap(24pt,[7],f:mint))
@@ -313,6 +315,7 @@
   #place-it(91,43,42,tag([TOOL],f:teal))
   #for (i,step) in obs.steps.slice(0,12).enumerate() {
     let y=49+i*8.65
+    if i in (5,7,8,10) {point(0,y,rect(width:136mm,height:8.6mm,fill:rgb("#d8ede6")))}
     hair(0,y,136,edge)
     place-it(0,y+2.5,12,tag(page-number(i+1),f:rust))
     place-it(14,y+2.3,77,display(10.9pt,step.at(0),color:lead))

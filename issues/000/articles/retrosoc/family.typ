@@ -22,11 +22,12 @@
   ])
 ]
 #sheet-r(2,[Field guide   /   Six members],reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 product data]))[
+  #block(width:158mm,inset:0mm)[#move(dx:-11mm,pic("tiny-r1-product-line",w:158mm))]
+  #v(3.4mm)
   #deck[Meet the family]
   #v(3mm)
   #intro[Look for the small words below each design. They tell you what you can try today and what you can still help shape.]
   #v(3mm)
-  #block(width:158mm,inset:0mm)[#move(dx:-11mm,pic("tiny-r1-product-line",w:158mm))]
   #v(2mm)
   #pair([
     #signpost([Embedded & Edge])
@@ -53,10 +54,11 @@
   #small[*A date to keep*   /   The chart was frozen on 26 November 2026. An open end marks ongoing development as of that date. It carries no promise about when the design will be available.]
 ]
 #sheet-r(4,[Development history],fill:wheat,metal:true,reading:("docs/soc-family-positioning.md",[Design intent]))[
-  #deck[Read the dates twice]
-  #v(4mm)
   #detail("r1-roadmap",4,3.5,120,68.5,136mm)
   #note[Detail of the first two lanes, ending in the 2027 portion of the grid. The callouts point back to events in 2026. The complete time axis and legend are opposite.]
+  #v(3.4mm)
+  #deck[Read the dates twice]
+  #v(4mm)
   #v(5mm)
   #pair([
     #lift([The record],[

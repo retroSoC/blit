@@ -1,15 +1,19 @@
 #import "../picks.typ": *
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("ledger")
 #let tone=rgb("#1d392f")
-#let soft=rgb("#687469")
+#let soft=rgb("#38493e")
 #let sprig=rgb("#dce9db")
 #let mini(b,c:news)=text(fill:c,size:9.25pt,b)
-#let fields=(9mm,34mm,32mm,29mm,32mm)
+#let fields=(11mm,32mm,32mm,29mm,32mm)
 #let board-row(b) = {
-  rule(color:rgb("#b9c6bc"),weight:.5pt)
+  let (track-name,tone)=track(b)
+  let band=rgb(tone)
+  rule(color:rgb("#98ac9c"),weight:.5pt)
   see(b,block(width:frame,inset:(y:1.15mm))[
     #set par(leading:4pt)
     #grid(columns:fields,align:horizon,
-      display(11pt,str(board-page(b)),color:shade(b)),
+      block(width:8.4mm,fill:band,inset:(y:1.1mm),align(center,display(10.4pt,str(board-page(b)),color:white))),
       [#display(11.8pt,b.name,color:news)\ #mini(b.chip,c:soft)],
       [#mini(b.ram)\ #mini(b.storage,c:soft)],
       [#mini(b.tools)\ #text(size:8.6pt,fill:soft,b.best)],
@@ -23,7 +27,10 @@
   #v(1mm)
   #giant([SHOULD YOU BUILD WITH?],s:34pt,c:tone)
   #v(3mm)
-  #text(size:11.8pt,weight:700)[Choose the task first. Then look across the row for a reason to pause. Tap a row to read the full recommendation.]
+  #text(size:10.5pt,weight:600)[Follow a row to the full guide. The page tab identifies a starting point.]
+  #v(2.3mm)
+  #grid(columns:(1fr,1fr,1fr,1fr),gutter:2mm,
+    ..(("lpi","Linux"),("k230","Vision + AI"),("longan","MCU + motion"),("xiao","Wireless")).map(((k,n))=>block(fill:rgb(track(get-board(k)).last()),inset:1.6mm,width:100%,align(center,label(n,color:white,size:9pt)))))
   #v(4mm)
   #block(width:frame,fill:volt,inset:(y:2.3mm))[
     #grid(columns:fields,..("P.","BOARD / CHIP","RAM / STORAGE","TOOLS / USE","CHECK FIRST").map(t=>label(t,size:9.1pt,color:news)))
@@ -43,15 +50,16 @@
 #let routes = ("longan","pico2","xiao","mosaico","duo","k230","vf-lite","lpi","bpi","k3")
 #page-body(selection.section,[Blit Picks 2026],fill:gradient.linear(linen,dew,angle:40deg),tint:tone)[
   #set text(fill:news)
-  #giant([START WITH A QUESTION],s:35pt)
+  #giant([WHAT WILL YOU MAKE?],s:35pt)
   #v(2.3mm)
   #text(size:12.3pt,weight:700)[Pick one small experiment. Take away a file, a trace or a result you can show someone else.]
   #v(4.3mm)
-  #for key in routes {
+  #for (idx,key) in routes.enumerate() {
     let b = get-board(key)
+    let result=("A visible count","A RISC-V ELF","A timestamp","A gesture log","A sensor reading","A lighting test","A console trace","A boot record","A verified copy","Two predictions").at(idx)
     rule(color:rgb("#879a8b"),weight:.55pt)
     v(1.25mm)
-    see(b,grid(columns:(11mm,1fr,34mm),column-gutter:3mm,align:horizon,
+    see(b,grid(columns:(11mm,1fr,36mm),column-gutter:3mm,align:horizon,
       display(17pt,str(board-page(b)),color:shade(b)),
       [
         #display(13.2pt,b.goal,color:news)
@@ -61,7 +69,7 @@
       align(right)[
         #display(12pt,b.name,color:shade(b))
         #v(1.4mm)
-        #letter(upper(b.brand),s:8.3pt,c:tone)
+        #text(size:9pt,weight:650,fill:tone,result)
       ]))
     v(1.3mm)
   }

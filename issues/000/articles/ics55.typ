@@ -1,4 +1,6 @@
 #import "../layout.typ": *
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("pdk")
 #let kit = item("ics55")
 #let tomato = rgb("#ed5555")
 #let cherry = rgb("#ad292f")
@@ -9,9 +11,9 @@
 #let leaf = page-body.with(kit.section, "By " + author-of(kit).name, fill:paper, tint:cherry)
 #let link-to(id, words) = source(id,text(weight:700,fill:cherry,words))
 #let head(left, right:none) = {
-  rule(color:tomato,weight:2pt)
-  v(3mm)
-  big("Anton",28pt,left,color:coal)
+  rule(color:tomato,weight:1pt)
+  v(2.8mm)
+  big("Anton",28pt,left,color:cherry)
   if right != none {
     h(1fr)
     display(10.3pt,right,color:cherry,weight:700)

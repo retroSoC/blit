@@ -1,7 +1,8 @@
 #import "../layout.typ": *
 #let a = item("classroom")
 #import ("/templates/sections/" + a.template + ".typ"): *
-#let leaf = department.with(issue.id, a)
+#import "/templates/journal.typ": journal
+#let leaf=journal.with("class",a.section,a.topics.first(),fill:mint,tint:teal)
 #import "../assets/classroom/maps.typ": trace, maze
 #let program = read("/"+a.program)
 #let route-script = read("/"+a.evidence.first())
@@ -63,7 +64,7 @@
     ]
   ])
   #v(4mm)
-  #subhead([A page from the notebook],color:teal)
+  #subhead([Check your estimate],color:teal)
   #table(columns: (1fr,1fr,1fr,1fr),stroke:none,inset:1.4mm,fill: (x,y)=>if y==0 {rgb("#b3e3d6")} else if calc.odd(y) {white},
     [*Square*],[*Spent • g*],[*Estimate • h*],[*Score • f*],
     ..trace.steps.slice(2,6).map(t=>(str(t.cell.first())+", "+str(t.cell.last()),str(t.g),str(t.h),str(t.g+t.h))).flatten())
@@ -71,11 +72,15 @@
 ]
 #pagebreak(weak: true)
 #leaf[
-  #lesson([Four moments])
+  #lesson([Which turn next?],size:25pt)
+  #set par(leading:4.65pt)
   #let frame-at(n, title, words) = [
+    #grid(columns:(11mm,1fr),gutter:2mm,align:horizon,
+      rect(width:11mm,fill:teal,inset:1.4mm,align(center,display(14pt,str(n),color:white))),
+      label(title,size:12.2pt,color:teal))
+    #v(2mm)
     #maze(n)
     #v(2mm)
-    #subhead([#str(n)   /   #title], color:teal)
     #words
   ]
   #pair(
@@ -101,7 +106,8 @@
 ]
 #pagebreak(weak: true)
 #leaf[
-  #lesson([Walk it backward])
+  #grid(columns:(1fr,32mm),align:horizon,display(27pt,[WALK IT BACKWARD],color:teal),align(right,big("Kodchasan",24pt,[G to S],weight:700,color:teal)))
+  #v(4mm)
   #pair([
     #maze(trace.steps.len(),route:true)
     #caption("D   /   Result", color:teal)[The orange route has #str(trace.cost) moves and #str(trace.path.len()) cells. Count edges between the centers.]
@@ -121,7 +127,11 @@
   #v(2mm)
   #code-panel("python "+a.program)
   #v(3mm)
-  #strip([Grid result], [#str(trace.steps.len()) processed   /   #str(trace.cost) moves   /   #str(trace.path.len()) cells on the route],fill:teal)
+  #grid(columns:(1fr,1fr,1fr),gutter:3mm,..((trace.steps.len(),"PROCESSED"),(trace.cost,"MOVES"),(trace.path.len(),"PATH CELLS")).map(z=>block[
+    #rule(color:teal,weight:1.1pt)
+    #v(1.4mm)
+    #display(19pt,str(z.first()),color:teal) #h(1mm)#label(z.last(),color:ink)
+  ]))
   #v(3mm)
   #pair([
     #task("03","Take away the guess")[
@@ -136,7 +146,9 @@
 
 #pagebreak(weak:true)
 #leaf[
-  #lesson([From robot paths to chip routing],size:26pt)
+  #label([Two layers   /   A routing puzzle],color:teal,size:12pt)
+  #v(2mm)
+  #lesson([Pay for a shortcut?])
   #intro[Imagine a second map floating just above the first. Where would you pay to change floors?]
   #v(4mm)
   #let demo = json("../assets/classroom/layers.json")
@@ -158,6 +170,8 @@
     ]
   }
   #let trip = demo.runs.first()
+  #pair(label([Layer 0   /   Original walls],color:teal),label([Layer 1   /   Clear],color:teal))
+  #v(2mm)
   #pair(board(0,trip),board(1,trip))
   #caption([E   /   Computed projection],color:teal)[The lower sheet has the original walls. The upper one is clear. Rings at (2, 3) and (8, 3) are the only legal sites for a via in this puzzle.]
   #v(5mm)
@@ -181,9 +195,15 @@
 ]
 #pagebreak(weak:true)
 #leaf[
-  #lesson([When a detour wins])
+  #lesson([What did you pay?])
+  #label([Compare the routes  /  Unit planar cost],color:teal,size:11pt)
+  #v(2mm)
   #let demo = json("../assets/classroom/layers.json")
   #let trip = demo.runs.last()
+  #table(columns:(1fr,1fr,1fr,1fr),stroke:none,inset:2mm,fill:(x,y)=>if y==0 {rgb("#b3e3d6")} else {white},
+    [*Via price*],[*Planar steps*],[*Changes*],[*Cost*],
+    ..demo.runs.map(t=>(str(t.price),str(t.moves),str(t.vias.len()),str(t.cost))).flatten())
+  #v(4mm)
   #pair([
     #maze(trace.steps.len(),route:true)
     #caption([F   /   One layer],color:teal)[The original path remains available in the two-layer puzzle.]
@@ -191,13 +211,9 @@
     #task("06","Raise the price")[
       Each via now costs #trip.price. A direct run across the top would cost 9 + 2 × #trip.price. That exceeds the price of walking around the walls. The least expensive path stays on layer zero.
 
-      Try a price of four. Here the detour and shortcut tie. The particular route printed by the heap can depend on its tie rule.
+      At four per via, the shortcut costs 9 + 2 × 4 = 17. The detour costs 17 too. The heap’s tie rule can affect which route it prints.
     ]
   ])
-  #v(5mm)
-  #table(columns:(1fr,1fr,1fr,1fr),stroke:none,inset:2mm,fill:(x,y)=>if y==0 {rgb("#b3e3d6")} else {white},
-    [*Via price*],[*Planar steps*],[*Changes*],[*Cost*],
-    ..demo.runs.map(t=>(str(t.price),str(t.moves),str(t.vias.len()),str(t.cost))).flatten())
   #v(4mm)
   #task("07","Replay it")[
     Run both cases, then ask for the tie. Each point in the printed path is an x coordinate, a y coordinate and a layer. A change of layer at the same x and y is a paid via.

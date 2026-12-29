@@ -30,7 +30,17 @@
       h(1.8mm)
     }
   ] else { doc("README.md",[retroSoC / ECOS Team]) }
-  leaf(issue.id, head.section, name, body, paper, accent, dark, sources,
+  let chapter=if n<=6 {"FAMILY"}else if n<=12 {"TINY"}else if n<=18 {"APPLICATIONS"}else if n<=24 {"PACKAGE"}else if n<=28 {"MINI"}else if n<=32 {"SELECTION"}else if n<=34 {"FUTURE"}else{"BUILD"}
+  let x=if calc.odd(n) {-13.2} else {146}
+  let guide=[
+    #place(top+left,dx:x*1mm,dy:if n==2 {126mm} else {106mm},rotate(-90deg,origin:left+top,reflow:true,
+       text(font:mono,weight:600,fill:accent,size:8.6pt,[R1   /   #chapter    +    #page-number(n) OF 36])))
+    #for i in range(6) {
+      point(x,if n==2 {174+i*4.8} else {164+i*4.8},rect(width:2.9mm,height:3.5mm,fill:if i==calc.rem(n - 1,6){accent}else{if dark {rgb("#474649")}else{rgb("#dfdbe2")}}))
+    }
+    #body
+  ]
+  leaf(issue.id, head.section, name, guide, paper, accent, dark, sources,
     if reading != none {doc(reading.first(),reading.last())} else {[R1  /  #page-number(n)]},
     byline:if n == 1 {author-bio(head)})
 }
@@ -38,7 +48,9 @@
   let color = if pro {brass} else {violet}
   sheet-r(n,[Selection guide   /   #if pro [Professional Compute] else [Embedded & Edge]], metal:pro,
     reading:("publications/datasheets/tiny/r1-specifications.json",[Planning draft   /   27 Nov 2026]), [
-    #deck(title,size:27pt)
+    #grid(columns:(12mm,1fr),gutter:3mm,align:horizon,
+      block(width:12mm,height:10mm,fill:color,align(center+horizon,display(16pt,if pro {"B"}else{"A"},color:white))),
+      context {let w=measure(deck(title,size:27pt),width:300mm).width;deck(title,size:calc.min(27pt,27pt*(120mm/w)))})
     #v(3mm)
     #let plate = detail(id, if pro {90.8} else {3.8},23.8,85.4,205.4,77mm)
     #let rail = block(width:100%)[
