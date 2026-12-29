@@ -1,5 +1,7 @@
 // One Student One Chip / Blit Issue 000. Editorial copy and diagrams: CC BY 4.0.
 // Photographs and the project mark retain their original rights.
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("campus")
 #import "../layout.typ": *
 #let story = item("osoc")
 #let course = json("../osoc.json")

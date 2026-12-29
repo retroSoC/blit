@@ -238,14 +238,14 @@
       "images": [
         {
           "key": "c1-3",
-          "caption": "The layout published by Berkeley Engineering.",
+          "caption": "2021 class layout, Berkeley Engineering.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "ber-20",
-          "caption": "A spring 2022 design from the ISCA tutorial.",
+          "caption": "Spring 2022 design, ISCA tutorial.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5

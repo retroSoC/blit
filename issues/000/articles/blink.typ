@@ -1,7 +1,8 @@
 #import "../layout.typ": *
 #let a = item("blink")
 #import ("/templates/sections/" + a.template + ".typ"): *
-#let leaf = department.with(issue.id, a)
+#import "/templates/journal.typ": journal
+#let leaf=journal.with("workshop",a.section,a.topics.first(),tint:marine,fill:rgb("#f4fbff"))
 #import "../assets/workshop/divider.typ": divider, sample
 #import "../assets/circuit.typ": circuit
 #import "../assets/trace.typ": chart
@@ -66,81 +67,99 @@
   ])
 ]
 #pagebreak(weak:true)
-#leaf[
-  #block(breakable:false)[
-    #instruction(4,[Write the divider])
-    #pair([
-      #code-panel(rtl, title:[blink.v   /   Verilog])
-    ], [
-      #subhead([Start at zero],color:marine)
-      Hold #code[rst] high for a rising edge. This synchronous reset clears both registers. Release it before the next rising edge.
-
-      #subhead([Count to three],color:marine)
-      With #code[HALF = 4], the old count is 3 on the fourth edge. The two assignments schedule a clear and a toggle together. Testing against 4 would take an extra clock.
-
-      #subhead([Check the range],color:marine)
-      Use a positive integer for #code[HALF]. The signed 32-bit counter is large enough for the 12 MHz example.
-    ], widths:(87mm,1fr))
-  ]
-  #v(2mm)
-  #instruction(5,[Make the test check itself])
-  #pair([
-    Run these two commands at the repository root. #cite("icarus")[Icarus Verilog] builds the simulation with SystemVerilog enabled, then #code[vvp] runs it.
-  ],[
-    The test drives reset at falling edges. It checks both registers 1 ns after each rising edge so that the updates have settled.
-  ])
-  #v(2mm)
-  #code-panel("iverilog -g2012 -o sim "+a.example.rtl+" "+a.example.testbench+"\nvvp sim")
-  #v(2mm)
-  #sample
-  #cap("C")[Sampling order, with the intervals drawn for clarity. The test waits for the rising edge before starting the one-nanosecond delay.]
-  #v(3mm)
-  #pair([
-    #subhead([Predict before you run],color:marine)
-    At edge #code[n] after reset, integer division by #code[HALF] counts toggles. An odd result means the LED is high. Here is the testbench rule.
-
-    #code(bench.split("\n").find(line=>line.contains("expected =")).trim())
-  ],[
-    #subhead([Read the verdict],color:marine)
-    #code[PASS] means the checks completed, including a second reset while the LED was high. A mismatch stops the test and reports the failing edge.
-  ])
-]
+#import "/templates/pilot.typ": *
+#import "../assets/trace.typ": rows
+#let pencil=rgb("#102e40")
+#let oxide=rgb("#9f3520")
+#let glint=rgb("#ffe385")
+#let pad=rgb("#f4fbff")
+#let sky=rgb("#b4d7e6")
+#let pen-title(x,y,w,sz,t)=banner(x,y,w,sz,marine,t,face:"Kalam",wt:700)
+#plate(pad,[
+  #mark(11,9,marine,[WORKSHOP   /   04     BLINK.V])
+  #pen-title(10,18,145,34pt,[Write the divider])
+  #slab(10,36,94,95,white)
+  #for (i,line) in rtl.split("\n").enumerate() {
+    let y=40+i*4.94
+    if line.contains("count == HALF - 1") {slab(10,y - 1,94,5.1,glint)}
+    else {pen(10,y+3.7,104,y+3.7,sky,t:.32pt)}
+    point(13,y,box(text(font:mono,ligatures:false,size:9.65pt,fill:pencil,line)))
+  }
+  #for (y,head,note) in (
+    (37,[Start at zero],[Hold #code[rst] high for a rising edge. That clears both registers. Release this synchronous reset before the next rising edge.]),
+    (72,[Test for three],[With HALF = 4 the old count is 3 on edge 4. Clear and toggle together. Testing for 4 costs an extra clock.]),
+    (105,[Check the range],[Use a positive integer. The signed 32-bit counter fits the 12 MHz example.])
+  ) {
+    ribbon(109,y,12.7pt,oxide,head)
+    words(109,y+6,48,if y==105 {22} else {29},10.1pt,pencil,note)
+  }
+  #pen(101,95.6,106,95.6,oxide,t:1.3pt)
+  #pen(106,95.6,106,74,oxide,t:1.3pt)
+  #pen(106,74,108,74,oxide,t:1.3pt)
+  #pen-title(10,138,145,22pt,[05    Make the test check itself])
+  #words(11,149,146,11,10.4pt,pencil,[At the repository root, compile with SystemVerilog enabled in #cite("icarus")[Icarus Verilog]. Then run the simulation with #code[vvp].])
+  #slab(10,160,148,16,pencil)
+  #mark(13,163.5,white,"iverilog -g2012 -o sim "+a.example.rtl+" "+a.example.testbench,sz:9.1pt)
+  #mark(13,170,glint,"vvp sim",sz:9.1pt)
+  #mark(11,181,oxide,[C   /   SAMPLE ORDER],sz:8.2pt)
+  #pen(54,182,157,182,marine,t:1pt)
+  #for (x,t) in ((54,"Falling"),(88,"Rising"),(123,"+1 ns")) {
+    point(x,180.65,circle(radius:1.35mm,fill:marine))
+    slab(x+3.5,180,21,5,pad)
+    mark(x+4,181,marine,t,sz:8.5pt)
+  }
+  #words(11,188,146,12,10.4pt,pencil,[Drive reset on falling edges. Wait for the rising edge, then allow 1 ns for updates to settle before comparing both registers. Spacing in C is schematic.])
+  #ribbon(11,203,12.2pt,marine,[Predict the output])
+  #words(11,209,70,19,10.3pt,pencil,[Divide the active edge number by HALF. An odd integer quotient means the LED is high. The test uses this rule.])
+  #mark(11,229,oxide,bench.split("\n").find(line=>line.contains("expected =")).trim(),sz:9.7pt)
+  #ribbon(87,203,12.2pt,marine,[Check the verdict])
+  #words(87,209,70,24,10.3pt,pencil,[*PASS* includes a second reset while the LED is high. A mismatch stops the test and reports the failing edge. Compare your first ten edges with figure D.])
+  #folio-line(true,[WORKSHOP   /   VERILOG],pencil,marine)
+])
 #pagebreak(weak:true)
-#leaf[
-  #instruction(6,[Read the first ten edges])
-  #chart
-  #cap("D")[*Simulation, 10 ns clock.* Each column shows the settled state after a rising edge. Edge 0 samples reset. Shaded columns mark LED toggles. No hardware measurements were taken.]
-  #v(3mm)
-  #pair([
-    #subhead([Why does it look steady?],color:marine)
-    The LED rises at edge 4 and falls at edge 8. Four 10 ns clocks give a 40 ns half-period. An 80 ns cycle gives a frequency of 12.5 MHz. The light would look steady.
-
-    #subhead([Try another value],color:marine)
-    Add #box(code("-Ptb.HALF=7")) before the filenames on the compile line. Predict the next two transitions, then rerun the simulation.
-  ],[
-    #kit([One edge out?])[
-      Check where you started counting. Edge zero samples reset. The first active edge advances the counter from zero to one unless your half-period is one.
-
-      If you see the old output at the expected transition, check when you sampled it. A testbench can read a register too early.
-    ]
-  ])
-  #v(4mm)
-  #subhead([Compare your run   /   10 ns per clock],color:marine)
-  #table(columns:(1fr,1.5fr,1.3fr,1.2fr),inset:(x:2mm,y:1.5mm),stroke:none,
-    fill:(x,y)=>if y==0 {marine} else if calc.odd(y) {white},
-    ..("HALF","First two toggles","Clocks per cycle","Cycle time").map(s=>label(s,color:white,size:8.6pt)),
-    ..(1,4,7).map(n=>(str(n),[#n and #(n*2)],str(n*2),[#(20*n) ns])).flatten())
-  #v(3mm)
-  #pair([
-    *One more check.* Try HALF = 1. A toggle belongs on every active edge. This makes a handy test for a one-cycle delay.
-  ],[
-    *Back at the bench.* Before attempting a physical build, calculate the divider setting again for your board’s actual clock.
-  ])
-  #v(3mm)
-  #strip([Pass or fail?], [A deliberately late counter   /   see page #page-ref("agent-harness",offset:2)],fill:marine)
-  #links("icarus")
-]
-
+#plate(pad,[
+  #mark(11,9,marine,[WORKSHOP   /   06     HALF = 4])
+  #pen-title(10,18,146,32pt,[Read the first ten edges])
+  #slab(0,36,168,76,white)
+  #let dx=12.4
+  #let x(i)=33+i*dx
+  #for (i,r) in rows.enumerate(){
+    let flip=i>0 and r.led!=rows.at(i - 1).led
+    if flip {slab(x(i),36,dx,76,glint)}
+    pen(x(i),36,x(i),112,sky)
+    for (y,s) in ((42,r.edge),(77,r.count)) {
+      put(x(i),y,dx,align(center,slug(s,if flip {oxide} else {pencil},sz:12pt)))
+    }
+    for (y,name,c) in ((67,"rst",marine),(104,"led",oxide)) {
+      let level=if r.at(name)=="1" {y - 12} else {y}
+      pen(x(i),level,x(i+1),level,c,t:2.1pt)
+      if i>0 and r.at(name)!=rows.at(i - 1).at(name) {pen(x(i),y - 12,x(i),y,c,t:2.1pt)}
+    }
+  }
+  #for (y,n) in ((42,"EDGE"),(60,"rst"),(77,"count"),(97,"led")) {mark(11,y,pencil,n,sz:11pt)}
+  #words(11,116,146,12,9.4pt,marine,[*D   /   Simulation at 10 ns per clock.*  Read each column after the rising edge settles. Edge 0 samples reset. The LED rises at 4 and falls at 8. We took no hardware measurements.])
+  #pen-title(10,130,146,24pt,[Four ticks on, four ticks off])
+  #words(11,141,145,14,11pt,pencil,[Four ticks make 40 ns. Two such intervals give an 80 ns cycle at 12.5 MHz, fast enough to look steady. Try #code("-Ptb.HALF=7") before the filenames. Predict the next two flips, then rerun.])
+  #let columns=(11,39,82,128)
+  #for (k,title) in ("HALF","FIRST TWO FLIPS","CLOCKS / CYCLE","PERIOD").enumerate(){
+    mark(columns.at(k),159,marine,title,sz:8.8pt)
+  }
+  #for (k,n) in (1,4,7).enumerate(){
+    let y=168+8*k
+    if n==4 {slab(9,y - 2.4,150,8,glint)}
+    pen(10,y - 2.4,158,y - 2.4,sky)
+    for (i,entry) in (str(n),[#n and #(2*n)],str(n*2),[#(20*n) ns]).enumerate(){
+      mark(columns.at(i),y,pencil,entry,sz:10.3pt)
+    }
+  }
+  #pen(10,189.6,158,189.6,sky)
+  #ribbon(11,195,12.8pt,oxide,[One clock out?])
+  #words(11,201,70,24,10.1pt,pencil,[Count from reset. The first active edge takes 0 to 1 unless HALF is 1. A sample taken too early may still show the old output.])
+  #ribbon(87,195,12.8pt,oxide,[Try the limit])
+  #words(87,201,70,24,10.1pt,pencil,[With HALF = 1 every active edge should flip the LED. This catches a one-cycle lag. For a board, recalculate HALF from its actual clock.])
+  #put(11,228,146,[#ref("icarus")#h(1fr)#label([A deliberately late counter   /   page #page-ref("agent-harness",offset:2)],color:marine)])
+  #folio-line(false,[WORKSHOP   /   TIMING],pencil,marine)
+])
 #pagebreak(weak:true)
 #leaf[
   #brush([Break it, then fix it],size:36pt)
@@ -155,16 +174,26 @@
     Now imagine that the comparator waits for four. Before running the test write down the first edge that can distinguish those two choices. What will the counter read one nanosecond later?
   ])
   #v(4mm)
-  #pair(
-    kit([Published condition],code(trial.original)),
-    kit([Temporary edit],code(trial.mutation)))
+  #grid(columns:(1fr,1fr),gutter:4mm,
+    ..(("Published condition",trial.original),("Temporary edit",trial.mutation)).map(k=>block(fill:glint,width:100%,inset:3.6mm)[
+      #label(k.first(),color:oxide,size:11pt)
+      #v(2mm)
+      #text(font:mono,size:10pt,fill:pencil,k.last())
+    ]))
   #v(5mm)
   #instruction(8,[Run both experiments])
   These commands use the repository root. You need Python, Yosys and Icarus Verilog with its runtime. The second command builds the modified source in a temporary directory.
   #v(2mm)
   #code-panel("python scripts/check_examples.py 000\npython examples/blink/probe.py")
   #v(4mm)
-  #code-panel(trial.failures.join("\n"),title:[First failing sample from each edited run])
+  #label([First failing sample from each edited run],color:marine,size:11pt)
+  #v(2mm)
+  #for (i,n) in trial.failures.enumerate() {
+    block(width:136mm,fill:if i==1{glint}else{white},inset:2mm,above:0pt,below:0pt)[
+      #text(font:mono,size:9.6pt,fill:pencil,n)
+      #h(1fr)#if i==1 {label([Edge 4],color:oxide)}
+    ]
+  }
   #v(4mm)
   #instruction(9,[Read from the right])
   #pair([

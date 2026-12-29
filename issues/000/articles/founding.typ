@@ -1,5 +1,7 @@
 #import "../layout.typ": *
 #let a = item("founding")
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("letter")
 #page-body(a.section,[A letter from the editors],dark:true,fill:black,tint:acid)[
   #bookmark(a)
   #big("Anton",70pt,[WHY BLIT?],color:acid)
@@ -27,32 +29,44 @@
 ]
 #pagebreak(weak:true)
 #page-body(a.section,[The first experiment],tint:black)[
-  #display(39pt,[A SMALL CHANGE],color:black)
-  #v(.6mm)
-  #display(39pt,[YOU CAN SEE],color:plum)
-  #v(3mm)
-  #intro[The name Blit borrows a word from graphics. Copy a little patch of bits to a screen and something visible happens. We like experiments that give you that kind of feedback.]
+  #big("Kalam",29pt,[A small change you can see],weight:700,color:plum)
   #v(5mm)
-  #pair([
-    #press-line([Start with the cover],[
-      Try finding one of the repeated rectangles with a fingertip. Now cover its label. How much can you still say about it? This is the first habit we hope you take away. Learn to separate an observation from the explanation somebody has attached to it.
+  #grid(columns:(94mm,36mm),gutter:6mm,[
+    #set text(size:10.3pt)
+    #set par(leading:4.5pt,spacing:7pt)
+    #text(weight:650,size:12.3pt)[The name Blit comes from graphics. Copy a patch of bits to a screen and something visible happens. We like experiments that give you that kind of feedback.]
+    #v(4mm)
+          Try finding one of the repeated rectangles with a fingertip. Now cover its label. How much can you still say about it? This is the first habit we hope you take away. Learn to separate an observation from the explanation somebody has attached to it.
 
       ECOS supplied the layout, board and robot imagery. The retroSoC project opens another door by publishing designs, software and technical manuals. In these pages we move between a picture you can inspect and a family of designs you can study. A link between any particular die and a product needs its own record.
 
       If you have never written hardware, turn to the blinking light. Change one number. Watch the spacing between transitions change. Then see what happens when we deliberately get the comparison wrong.
-    ])
-  ],[
-    #press-line([Follow a result],[
-      Someone with a little more time can follow the counter through a chip design flow. What survives synthesis? How far does the clock have to travel? Which parts of a drawing came from your program, and which arrived with the technology library?
+
+
+          Someone with a little more time can follow the counter through a chip design flow. What survives synthesis? How far does the clock have to travel? Which parts of a drawing came from your program, and which arrived with the technology library?
 
       We also want to hear from people who find a different answer. A short note with the exact inputs, one unexpected observation and a reproducible test can teach as much as a polished project.
 
       In future issues we plan to follow individual designs from front end to back end, revisit embedded boards as software changes and ask what a robot needs from its controller. We welcome corrections to the pages you are reading now.
-
-      *#editorial* \
-      #small[Issue #issue.id   /   Inaugural special]
-    ])
+    #v(4mm)
+      ],[
+    #rule(color:plum,weight:2pt)
+    #v(4mm)
+    #label([From the editors],color:plum)
+    #v(8mm)
+    #big("Kalam",20pt,[What changes between the switch and the screen?],weight:700,color:plum)
+    #v(14mm)
+    #rule(color:ink)
+    #v(3mm)
+    #label([At the bench],color:ink)
+    #v(3mm)
+    Start with the cover. Follow one result. Then change one thing and send us what you find.
+    #v(12mm)
+    #text(weight:700,editorial)
+    #v(1mm)
+    #small[Issue #issue.id   /   Inaugural special]
   ])
+  #v(1fr)
   #v(1fr)
   #grid(columns:(1fr,1fr,1fr),gutter:3mm,
     ..(("layout","Read a die"),("tools","Route a block"),("community","Draw a face")).map(((k,t))=>

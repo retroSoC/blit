@@ -1,7 +1,11 @@
 #import "../layout.typ": *
 #let a = item("community")
 #import ("/templates/sections/" + a.template + ".typ"): *
-#let leaf = department.with(issue.id, a)
+#import "/templates/journal.typ": journal
+#let leaf(body)=journal("maker",a.section,[Build log    /    Robots],fill:rgb("#102820"),tint:clover,dark:true,[
+  #set text(fill:white)
+  #body
+])
 #import "../assets/community/motion.typ": profile
 #let frame = json("../assets/community/frames.json")
 #let source-code = read("/"+a.program)
@@ -21,14 +25,14 @@
 #let robot-line = small[#ecos("robot")[© ECOS   /   Desktop robot photograph. Original watermark retained.]]
 #leaf[
   #bookmark(a)
-  #display(52pt,[A FACE IN PIXELS],color:white)
-  #v(3mm)
-  #intro[The little machine on our cover has a face made of light. How few marks does it take to change its expression?]
-  #v(3.4mm)
   #block(height:94mm)[
     #place(top+left,dx:-9mm,block(width:154mm,fill:rgb("#cee5de"),inset:(y:2mm),picture("ecos-robot",width:154mm)))
   ]
   #robot-line
+  #v(3mm)
+  #big("Bungee",38pt,[A FACE IN PIXELS],color:clover)
+  #v(3mm)
+  #intro[The little machine on our cover has a face made of light. How few marks does it take to change its expression?]
   #v(3.4mm)
   #pair([
     #label([The face in the photograph],color:clover,size:11pt)
@@ -58,12 +62,13 @@
 
       The photograph gives us a viewing angle. The actual pixel count, controller and initialization sequence need the module record.
     ],
-    detail-window("ecos-robot",(.25,.035),66mm,50mm,220mm),
+
     [
       #label([On the upper deck],color:clover,size:12pt)
       #v(2mm)
       Follow the loops of wire below the stack of boards. Some components disappear behind connectors. Draw the path a cable would need if you removed the top board for service. Leave clearance for the plug as well as the wire.
     ],
+    detail-window("ecos-robot",(.25,.035),66mm,50mm,220mm),
     detail-window("ecos-robot",(.262,.485),66mm,61mm,213mm),
     [
       #label([Under the frame],color:clover,size:12pt)
@@ -82,11 +87,24 @@
   #intro[Choose 48 columns and 32 rows. A pixel is either lit or dark. The grid is ours, so we get to choose how the bytes work.]
   #v(4mm)
   #grid(columns:(81mm,1fr),gutter:4mm,face("happy",81mm),[
-    #display(31pt,[192 BYTES],color:clover)
-    #v(2mm)
-    Eight pixels fit into one byte. A row takes six bytes. Multiply by 32 rows and the entire picture fits into 192 bytes.
+    #display(32pt,[192 BYTES],color:clover)
+    #v(3mm)
+    #label([48 × 32    /    1 BIT PER PIXEL],color:white)
+    #v(4mm)
+    Eight pixels share a byte. One row takes six bytes. Multiply by 32 rows for the whole face.
+
   ])
-  #v(4mm)
+  #v(2mm)
+  #let bits=frame.frames.happy.at(10)
+  #label([Row 10    /    Six bytes],color:clover) #h(1fr)#label([MSB first   ·   Column 11 in yellow],color:white)
+  #v(2mm)
+  #grid(columns:(1fr,)*6,gutter:1.4mm,..range(6).map(n=>block[
+    #let tile=bits.slice(n*8,n*8+8)
+    #grid(columns:(1fr,)*8,gutter:.22mm,..tile.clusters().enumerate().map(((i,t))=>rect(width:100%,height:5.8mm,inset:0pt,fill:if i+8*n==11 {gold}else if t=="1" {clover}else{rgb("#305347")},align(center+horizon,text(font:mono,size:9pt,fill:if t=="1" or i+8*n==11 {night}else{white},t)))))
+    #v(1mm)
+    #align(center,text(font:mono,size:8.6pt,fill:if n==1 {gold}else{clover},[BYTE #(n+60)]))
+  ]))
+  #v(3mm)
   #let lines = source-code.split("\n")
   #let start = lines.position(s=>s.contains("def dot("))
   #code-panel(lines.slice(start,start+4).map(s=>s.slice(4)).join("\n"),title:[Writing a pixel   /   excerpt from face.py])
@@ -105,11 +123,7 @@
     The next frame starts with a clean buffer, so an old eye cannot leave a trail when it moves.
   ])
   #v(1fr)
-  #strip([Row 10   /   Six bytes],[MSB first],fill:rgb("#164f42"))
-  #v(2mm)
-  #let bits = frame.frames.happy.at(10)
-  #text(font:mono,size:9pt,fill:clover,range(6).map(n=>bits.slice(n*8,n*8+8)).join("  "))
-  #v(3mm)
+  #v(1.5mm)
   #small[The face and each thumbnail in this story are drawn directly from the example’s output. Green is our preview color.]
 ]
 #pagebreak(weak:true)
@@ -117,13 +131,25 @@
   #maker("03","Time the blink",[Desktop preview])
   #intro[One expression can feel quite different when you change only the time it stays on screen.]
   #v(4mm)
-  #grid(columns:(1fr,1fr),gutter:4mm,
-    ..frame.timeline.enumerate().map(((n,f))=>[
-      #face(f.first(),66mm,shade:if n==3 {rgb("#ffe367")} else {clover})
-      #v(1mm)
-      #label([#(n+1)  /  #f.first()    #f.last() ms],color:clover)
-    ]))
-  #v(4mm)
+  #let duration=frame.timeline.map(pair=>pair.last()).sum()
+  #grid(columns:(1fr,)*4,gutter:2mm,..frame.timeline.enumerate().map(((n,f))=>[
+    #face(f.first(),32.5mm,shade:if n==3 {gold} else {clover})
+    #v(2mm)
+    #display(13.4pt,[#f.last() ms],color:if n==3 {gold}else{clover})
+    #v(1.5mm)
+    #label([#(n+1)   /   #f.first()],color:white)
+  ]))
+  #v(5mm)
+  #grid(columns:frame.timeline.map(t=>t.last()*1fr),..frame.timeline.enumerate().map(((i,t))=>block(width:100%,fill:(clover,white,rgb("#88bad1"),gold).at(i),inset:(y:3mm),align(center,display(12pt,str(i+1),color:night)))))
+  #v(2mm)
+  #label([0 ms],color:white) #h(1fr)#label([Requested duration  /  #duration ms],color:clover)
+  #v(6mm)
+  #grid(columns:(66mm,1fr),gutter:4mm,face(frame.timeline.at(1).first(),66mm),[
+    #big("Kalam",19pt,[Hold that blink.],weight:700,color:gold)
+    #v(2mm)
+    Which frame gets the shortest time on screen? Compare the equal-size pictures with the four intervals below them. The white strip gives the blink its share of the sequence.
+  ])
+  #v(5mm)
   #code-panel("python "+a.program+" --play\npython "+a.program+" --pbm build/000/faces")
   #v(3mm)
   #pair([
@@ -141,7 +167,7 @@
 #pagebreak(weak:true)
 #leaf[
   #set par(leading:6.6pt,spacing:9pt)
-  #display(33pt,[ROBOTS YOU CAN BUILD],color:white)
+  #big("Bungee",26pt,[ROBOTS YOU CAN BUILD],color:clover)
   #v(3mm)
   #intro[Three ways to give code a body, from a printed skeleton to a pair of eyes that seem to follow you.]
   #v(3mm)

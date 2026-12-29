@@ -61,10 +61,11 @@
   #small[*Interrupt check*   /   The RT-Thread run exercises the C906 internal timer and the PLIC path for the mailbox interrupt. Match the interrupt controller and hart to the active profile before reusing an older test. See the #doc("docs/hp-rv64-validation.md",[10 October OpenC906 record]).]
 ]
 #sheet-r(28,[MINI   /   Evidence],fill:mist,reading:("docs/hp-rv64-validation.md",[HP test records]))[
-  #deck[The last line of the log]
-  #v(3mm)
   #pic("sdram-detail-axi-channels")
   #note[The SDRAM controller buffers five AXI channels. A write address, write data and the corresponding response have distinct paths.]
+  #v(3.4mm)
+  #deck[The last line of the log]
+  #v(3mm)
   #v(4mm)
   #pair([
     #signpost([A boot is a sequence])

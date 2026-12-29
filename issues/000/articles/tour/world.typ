@@ -97,171 +97,655 @@
     ])
   ]
 }
-#let figure(x,y,w,h,pic,night:false) = {
-  let a=photo(pic.key)
-  let col=if night {chalk} else {gray}
-  let pigment=if night {rgb("#ffc299")} else {red}
-  let title=[#text(weight:600)[#pic.caption]#std.h(1.1mm)#photo-line(pic.key,a.by,c:pigment,size:8.35pt)]
-  point(x,y,link(a.source,block(width:w*1mm,height:h*1mm,clip:true,fill:if pic.key in ("xian-3-src","b4-7","f26-1","orh-2","b4-2","b4-3","sg-1","shm-2","sg-11","a7-5","mod4-8-src","mod5-6-src","fp-2") {paper} else if night {rgb("#262c2a")} else {rgb("#ebe9e1")})[
-    #let ideal=if pic.fit=="full" {calc.min(w/a.width,h/a.height)} else {calc.max(w/a.width,h/a.height)}
-    #let scale=calc.min(size-limit,ideal)
-    #let wide=scale*a.width
-    #let high=scale*a.height
-    #point((w - wide)*pic.x,(h - high)*pic.y,box(width: wide*1mm,height:high*1mm,field-image(pic.key,width:wide*1mm,height:high*1mm,fit:"contain")))
+#import "/templates/pilot.typ": *
+#let artbox(x,y,w,im,high:none,pin:.5) = {
+  let pic=photo(im.key)
+  let height=if high==none {w*pic.height/pic.width} else {high}
+  let width=calc.max(w,height*pic.width/pic.height)
+  assert(width<=pic.width*size-limit+.01,message:"Image scale "+im.key)
+  point(x,y,link(pic.source,block(width:w*1mm,height:height*1mm,clip:true,above:0pt,below:0pt)[
+    #point((w - width)/2,(height - width*pic.height/pic.width)*pin,box(width:width*1mm,height:width*pic.height/pic.width*1mm,field-image(im.key,width:width*1mm,height:width*pic.height/pic.width*1mm,fit:"contain")))
   ]))
-  at(x,y+h+1.75,w,block(width:w*1mm)[
-    #set par(leading:3pt,spacing:0pt)
-    #set text(size:8.45pt,fill:col,top-edge:"cap-height",bottom-edge:"baseline",hyphenate:false)
-    #title
-  ])
 }
-#let top(r,v,j,accent,c) = {
-  at(0,0,136,[
-    #mono-line([#num(r)   /   #upper(v.category)],c:accent)
-    #h(1fr)#mono-line([#page-number(j+2)  /  08],c:c)
-  ])
-  at(0,7.4,136,display-fit(135.7,v.title,c:c,maximum:32pt))
-  at(0,21,136,copy(136,15,v.intro,sz:12.2pt,minsz:10.6pt,c:c,wt:600))
-}
-#let foot(r,v,j,accent,c) = {
-  let final = j==6
-  let after = if next-stop(r) {tour.at(group(r)+1)} else {item("physical-design")}
-  let next=if next-stop(r) {after.page} else {after.page - after.opener.pages}
-  let next-name=if next-stop(r) {after.city} else {"Classroom"}
-  hair(0,204.4,136,tone:accent,wt:.7pt)
-  at(0,208.0,136,[
-    #for (k,ref) in v.refs.enumerate() {
-      if k>0 {h(3.3mm)}
-      link(ref.url,underline(stroke:.35pt,offset:1.7pt,text(size:8.9pt,weight:650,fill:c,ref.name)))
+#let credit(x,y,w,im,col:carbon,accent:red) = words(x,y,w,10,8.6pt,col,[
+  #im.caption #h(.6mm)#photo-line(im.key,photo(im.key).by,c:accent,size:8.45pt)
+],wt:550,lead:3pt)
+#let tail(r,v,j,fg,hi) = {
+  pen(11,226,157,226,hi)
+  put(11,229,146,[
+    #for (n,q) in v.refs.enumerate() {
+      if n>0 {h(3mm)}
+      link(q.url,underline(stroke:.33pt,offset:1.6pt,text(size:8.8pt,weight:600,fill:fg,q.name)))
     }
-    #h(1fr)
-    #directory(mono-line([TOUR INDEX   /   03],c:accent,sz:8.2pt))
+    #h(1fr)#directory(slug([TOUR INDEX  /  03],hi))
   ])
-  if final {
-    point(0,188.5,target(next,block(fill:accent,width:136mm,height:12mm,inset:(x:3mm),align(horizon)[
-      #label(if next-stop(r) {[Next stop]} else {[Next section]},color:white,size:10pt)
-      #h(1fr)#display(13pt,upper(next-name),color:white)
-      #h(3mm)#mono-line([#next  →],c:white,sz:10pt)
-    ])))
+  folio-line(calc.odd(j),[#num(r)  /  #upper(r.title)    +    #upper(r.city)     #(j+2)/8],fg,hi)
+}
+#let press(r,v,j) = {
+  let b=v.blocks
+  let im=v.images
+  let face=rgb("#2a241e")
+  let rust=rgb("#af3817")
+  let cream=rgb("#fff8e8")
+  plate(cream,[
+    #if j==1 {
+      artbox(0,0,168,im.last(),high:93,pin:.44)
+      slab(0,83.7,57,9.3,rust)
+      mark(11,87,rgb("#ffffff"),[BOLOGNA  /  2021],sz:9pt)
+      credit(11,96,146,im.last(),col:face,accent:rust)
+      banner(10.4,105,147,45pt,face,v.title,face:"Barlow",wt:900)
+      words(11,123,143,20,13.1pt,rust,v.intro,wt:600)
+      pen(11,145,157,145,rust)
+      for (k,pic) in im.slice(0,2).enumerate() {
+        let y=150+k*38
+        artbox(11,y,25,pic)
+        ribbon(11,y+26.7,10pt,face,pic.caption)
+        point(11,y+31.1,photo-line(pic.key,photo(pic.key).by,c:rust))
+        let note=b.at(k)
+        ribbon(44,y,13pt,rust,note.sub)
+        words(44,y+6.5,113,29,10.9pt,face,note.text)
+      }
+    } else {
+      mark(11,10,rust,[PULP   /   THE CHIP ARCHIVE])
+      banner(10.6,20,146,46pt,face,v.title,face:"Barlow",wt:900)
+      words(11,38,141,14,12.7pt,rust,v.intro,wt:600)
+      for (k,pic) in im.enumerate() {
+        let x=11+k*81
+        artbox(x,54,65,pic)
+        credit(x,122,66,pic,col:face,accent:rust)
+      }
+      pen(13,137,13,216,rust,t:1pt)
+      for (k,row) in b.enumerate() {
+        let y=134+k*22.4
+        point(11,y+2,circle(fill:rust,radius:2mm))
+        banner(18,y,26,26pt,rust,row.sub,face:"Kalam",wt:700)
+        words(48,y,109,20,11pt,face,row.text)
+        if k!=3 {pen(48,y+18,157,y+18,rgb("#dfbda8"))}
+      }
+    }
+    #tail(r,v,j,face,rust)
+  ])
+}
+#let inspect(r,v,j) = {
+  let b=v.blocks
+  let im=v.images
+  let night=rgb("#101b2b")
+  let seafoam=rgb("#6af5dc")
+  let azure=rgb("#005db3")
+  let mist=rgb("#d6e9fe")
+  let cobalt=rgb("#123f77")
+  let chartreuse=rgb("#dcff62")
+  if j==3 {
+    plate(night,[
+      #mark(11,10,seafoam,[OPENROAD    /    GLOBAL ROUTING])
+      #mark(126,10,white,[CONGESTION])
+      #banner(10.5,20,147,36pt,white,upper(v.title))
+      #words(11,37,139,14,12.3pt,mist,v.intro,wt:500)
+      #for z in range(26) {
+        let x=13+z*5.68
+        pen(x,52,x,if calc.rem(z,5)==0 {49.6}else{50.8},seafoam)
+      }
+      #artbox(14,54,140,im.first())
+      #credit(14,127,140,im.first(),col:mist,accent:seafoam)
+      #for (k,m) in v.metrics.enumerate() {
+        let x=11+k*49.3
+        let tint=(seafoam,white,chartreuse).at(k)
+        pen(x,139,x+46,139,tint,t:1.35pt)
+        ribbon(x,143,17pt,tint,m.value)
+        words(x,151.5,47,10,9.7pt,white,m.label)
+      }
+      #for (k,n) in b.enumerate() {
+        let x=11+k*76
+        ribbon(x,167,14.4pt,if k==0 {seafoam} else {chartreuse},n.sub)
+        words(x,175.5,69.5,47,11.4pt,white,n.text,lead:.45em)
+      }
+      #tail(r,v,j,white,seafoam)
+    ])
+  } else {
+    plate(rgb("#eff6ff"),[
+      #mark(11,10,azure,[OPENROAD    /    IBEX TUTORIAL])
+      #banner(10.4,19,146,33pt,night,upper(v.title))
+      #words(11,35,144,13,12pt,cobalt,v.intro,wt:550)
+      #artbox(14,49,140,im.first())
+      #credit(14,105,140,im.first(),col:night,accent:azure)
+      #for k in range(3) {
+        let x=if k==2 {87}else{11}
+        let row=b.at(k)
+        let y=if k==0 {114}else{182}
+        if k>0 {
+          artbox(x,if k==1 {145.3} else {135},70,im.at(k))
+          credit(x,175,70,im.at(k),col:night,accent:azure)
+        }
+        mark(x,y+1,azure,([A /],[B /],[C /]).at(k),sz:10pt)
+        ribbon(x+9.5,y,12.4pt,night,row.sub)
+        words(x,y+6.4,if k==0 {146} else {69},if k==0 {13}else{32},11pt,night,row.text)
+      }
+      #pen(11,131,157,131,azure)
+      #tail(r,v,j,night,azure)
+    ])
   }
 }
-#let compose(r,v,j) = {
-  let dark=v.type=="focus"
-  let bg=if dark {rgb("#1b2324")} else if v.type in ("opening","panorama","finish") {paper} else {white}
-  let a=if dark {rgb("#ffac6e")} else {tint(r)}
-  let c=if dark {paper} else {carbon}
+#let production(r,v,j) = {
   let b=v.blocks
-  let ims=v.images
-  let fig=figure.with(night:dark)
-  pagebreak(weak:true)
-  page-body([WORLD TOUR],[#r.title  /  #r.city],fill:bg,dark:dark,tint:a)[
-    #set par(leading:4pt,spacing:0pt)
-    #set text(font:sans,fill:c,hyphenate:false)
-    #top(r,v,j,a,c)
-    #if v.type=="portraits" {
-      for i in range(2) {
-        let y=39+i*82
-        let q=ims.at(i)
-        let side=calc.min(39,photo(q.key).width*size-limit)
-        hair(0,y,136,tone:a,wt:.8pt)
-        at(0,y+4,48,mono-line(if i==0 {[01   /   SHALAN]}else{[02   /   GABER]},c:a))
-        fig(0,y+12,side,side,q)
-        body-column(50,y+6,86,64,b.at(i),a)
+  let im=v.images
+  let sun=rgb("#ffcf34")
+  let blacktop=rgb("#181916")
+  let shade=if j==3 {sun} else {blacktop}
+  let col=if j==3 {blacktop} else {white}
+  plate(shade,[
+    #if j==3 {
+      artbox(0,0,168,im.first(),high:119)
+      slab(0,0,61,13,blacktop)
+      mark(11,5.1,sun,[01   DIE SORTING],sz:9.8pt)
+      credit(11,123,146,im.first(),col:col,accent:col)
+      banner(10.5,135,147,52pt,col,upper(v.title))
+      words(11,158,142,18,12.8pt,col,v.intro,wt:650)
+      for (k,n) in b.enumerate() {
+        let x=11+76*k
+        pen(x,176,x+70,176,col,t:1.5pt)
+        ribbon(x,179,13.5pt,col,n.sub)
+        words(x,186.5,70,38,10.95pt,col,n.text)
       }
-    } else if v.type=="notebook" {
-      let img=ims.first()
-      let frame=calc.min(67,photo(img.key).width*size-limit)
-      let high=calc.min(83,photo(img.key).height*size-limit)
-      let border=if frame < 54 {55} else {67}
-      fig((border - frame)/2,39+(83 - high)/2,frame,high,img)
-      let left=border+5
-      let width=136 - left
-      hair(left,39,width,tone:a)
-      at(left,42,width,mono-line([FIELD NOTE    /    #num(r)],c:a))
-      at(left,51,width,copy(width,73,v.aside,sz:13pt,minsz:10.7pt,wt:600))
-      hair(0,135,136)
-      for i in range(2) {body-column(i*70.5,141,65.5,58,b.at(i),a,c:c)}
-    } else if v.type=="opening" or v.type=="wide" {
-      let compact = ims.first().key in ("itbig-02","jp-2011")
-      if compact {
-        let maxw=calc.min(136,photo(ims.first().key).width*size-limit)
-        let high=if maxw < 110 {61} else {76}
-        if maxw < 110 {
-          fig(0,38,maxw,high,ims.first())
-          hair(maxw+4,38,136 - maxw - 4,tone:a)
-          at(maxw+4,43,136 - maxw - 4,mono-line([FIELD NOTE],c:a))
-          at(maxw+4,51,136 - maxw - 4,copy(136 - maxw - 4,50,"Which conditions stayed the same between prediction and measurement?",sz:10.4pt,c:a,wt:600))
-        } else {fig((136 - maxw)/2,39,maxw,high,ims.first())}
-        for i in range(2) {body-column(i*70.5,if maxw < 110 {117}else{129},65.5,if maxw < 110 {79}else{70},b.at(i),a,c:c)}
-      } else {
-        fig(0,38,136,83,ims.first())
-        for i in range(2) {body-column(i*70.5,135,65.5,64,b.at(i),a,c:c)}
+    } else {
+      mark(11,10,sun,[02   CHIP ON BOARD],sz:9.8pt)
+      banner(10.5,20,146,40pt,col,upper(v.title))
+      words(11,38,143,19,12pt,col,v.intro,wt:550)
+      for k in range(2) {
+        let x=11+k*75
+        artbox(x,58,71,im.at(k))
+        credit(x,114,71,im.at(k),col:col,accent:sun)
+        let n=b.at(k)
+        banner(x,124,9,18pt,sun,if k==0 {"A"}else{"B"})
+        ribbon(x+9,125,13pt,col,n.sub)
+        words(x,133,70,31,11pt,col,n.text)
       }
-    } else if v.type=="panorama" {
-      fig(0,39,136,57,ims.first())
-      hair(0,108,136,tone:a)
-      for (i,cell) in v.metrics.enumerate() {
-        let x=i*46
-        at(x,111,44,display(19pt,cell.value,color:a))
-        at(x,119,44,copy(44,10,cell.label,sz:9.6pt,minsz:9pt,wt:600))
-      }
-      for i in range(2) {body-column(i*70.5,133,65.5,66,b.at(i),a,c:c)}
-    } else if v.type=="faces" {
-      let w=if r.id=="openhw" {69} else {76}
-      let side=if r.id=="openhw" {23} else {26}
-      for i in range(2) {
-        let x=if i==0 {0} else {32}
-        fig(x,39,side,side,ims.at(i))
-      }
-      fig(136 - w,39,w,50,ims.last())
-      hair(0,90,56,tone:a,wt:1.2pt)
-      at(0,95,57,mono-line(if r.id=="openhw" {[OTTAWA   /   WATERLOO]}else{[ZÜRICH   /   BOLOGNA]},c:a))
-      for i in range(2) {body-column(i*70.5,111,65.5,84,b.at(i),a,c:c)}
-    } else if v.type=="dates" {
-      let w=if r.id=="ishi-kai" {63} else {66.5}
-      for (i,art) in ims.enumerate() {fig(i*(136 - w),37,w,43,art)}
-      for (i,note) in b.enumerate(){
-        let y=94.5+i*26.55
-        hair(0,y,136,tone:if i==0 {a} else {fog})
-        at(0,y+3.8,35,display(14pt,note.sub,color:a))
-        at(35,y+3.8,101,copy(101,20.4,note.text,sz:10.45pt,minsz:9.5pt))
-      }
-    } else if v.type=="pairs" {
-      for i in range(2) {
-        let y=38+i*83
-        fig(i*70.5,y,65.5,62,ims.at(i))
-        body-column((1 - i)*70.5,y+1,65.5,66,b.at(i),a)
-      }
-      hair(0,115.8,136)
-    } else if v.type=="focus" {
-      fig(0,38,84,81,ims.first())
-      for (i,cell) in v.metrics.enumerate() {
-        let y=38+27.5*i
-        hair(90,y,46,tone:gray)
-        at(90,y+4,46,display(22pt,cell.value,color:a))
-        at(90,y+14,46,copy(46,11,cell.label,sz:9.6pt,minsz:8.7pt,c:c))
-      }
-      for i in range(2) {body-column(i*70.5,135,65.5,64,b.at(i),a,c:c)}
-    } else if v.type=="sequence" {
-      for (i,note) in b.enumerate(){
-        let y=37+55.5*i
-        fig(0,y,58,39.5,ims.at(i))
-        at(63,y+1,8,mono-line(page-number(i+1),c:a,sz:10pt))
-        at(71,y+.2,65,display(13.3pt,note.sub,color:a))
-        at(63,y+7,73,copy(73,42,note.text,sz:10.55pt,minsz:9.5pt))
-        if i!=2 {hair(63,y+50,73)}
-      }
-    } else if v.type=="finish" {
-      if ims.len()==1 { fig(0,37,136,69,ims.first()) } else {
-        for i in range(2) {fig(i*69.5,37,66.5,69,ims.at(i))}
-      }
-      for i in range(2) {body-column(i*70.5,120,65.5,64,b.at(i),a)}
+      pen(11,165,157,165,sun)
+      artbox(118,169,39,im.last())
+      credit(66,204,50,im.last(),col:col,accent:sun)
+      banner(11,171,9,18pt,sun,"C")
+      ribbon(20,172,13pt,col,b.last().sub)
+      words(11,180,99,23,10.5pt,col,b.last().text)
+      mark(11,211,sun,[SEPARATE ACCOUNTS])
+      words(11,216,103,8,8.8pt,col,[The sorting and assembly records do not track a single die.])
     }
-    #foot(r,v,j,a,c)
-  ]
+    #tail(r,v,j,col,col)
+  ])
+}
+#let studio(r,v,j) = {
+  let b=v.blocks
+  let im=v.images
+  let marine=rgb("#123858")
+  let claret=rgb("#aa312d")
+  let corn=rgb("#ffcf58")
+  let chalk=rgb("#fff9e8")
+  let script(x,y,w,sz,t)=banner(x,y,w,sz,marine,t,face:"Kalam",wt:700)
+  plate(chalk,[
+    #if j==3 {
+      slab(0,0,168,35,corn)
+      mark(11,7,marine,[SILICON SPRINT    /    OPENFRAME])
+      script(10,15,145,44pt,v.title)
+      words(11,41,141,15,13.6pt,marine,v.intro,wt:550)
+      artbox(11,59,80,im.first())
+      credit(11,176,82,im.first(),col:marine,accent:claret)
+      for (k,m) in v.metrics.enumerate() {
+        let y=59+k*41
+        pen(100,y,157,y,marine)
+        banner(99,y+4,53,57pt,claret,m.value)
+        ribbon(100,y+28,12.4pt,marine,upper(m.label))
+      }
+      words(100,175,57,10,9.6pt,claret,[These slots set a limit. They do not count finished projects.],wt:600)
+      for (k,n) in b.enumerate() {
+        let x=11+76*k
+        ribbon(x,188,13pt,marine,n.sub)
+        words(x,194,70,30.8,9.95pt,marine,n.text,lead:.37em)
+      }
+    } else {
+      mark(11,9,claret,[SILICON SPRINT   /   PHYSICAL DESIGN])
+      script(10,18,106,38pt,v.title)
+      words(11,35,138,14,12pt,marine,v.intro,wt:500)
+      for (k,n) in b.enumerate() {
+        let x=(79,11,90).at(k)
+        let y=(58,114,172).at(k)
+        let w=(78,54,67).at(k)
+        let wide=(49,85,73).at(k)
+        let ix=(15,72,11).at(k)
+        let iy=(51,112,170).at(k)
+        artbox(ix,iy,wide,im.at(k))
+        credit(ix,(104,153.5,219).at(k),if k==0 {63}else{wide},im.at(k),col:marine,accent:claret)
+        slab(x,y,8,7,corn)
+        mark(x+2,y+2,marine,page-number(k+1),sz:9pt)
+        ribbon(x+10.5,y+1.7,12.5pt,marine,n.sub)
+        words(x,y+11,w,if k==1 {38}else{34},10.6pt,marine,n.text)
+      }
+      pen(11,110,157,110,claret)
+      pen(11,164,157,164,claret)
+    }
+    #tail(r,v,j,marine,claret)
+  ])
+}
+// A stop's reading order is data. Keep the sequence and credits on their source leaves.
+// Modes: report, engineering, manufacturing and workshop.
+#let routes=(
+  pulp:(0,1), ihp:(2,1), lowrisc:(1,3), tiny-tapeout:(3,3),
+  openhw:(0,1), chipyard:(1,5), openroad:(1,3), ac3e:(0,5),
+  fossi:(0,5), ishi-kai:(2,3), xiangshan:(1,3), wafer-space:(2,3),
+  shakti:(3,1), auc:(3,3),
+)
+#let series(r,v,j) = {
+  let (kind,idx)=routes.at(r.id)
+  let lead=j in (idx,idx+1)
+  let left=calc.odd(j)
+  let final=j==6
+  let night=(kind==1 and (left or j==0)) or (kind==2 and not left)
+  let fg=if night {white}else{(rgb("#2c2420"),rgb("#13263e"),rgb("#171917"),rgb("#133952")).at(kind)}
+  let ac=if night {if kind==1 {rgb("#77f1d8")} else {rgb("#ffd447")}}else{(rgb("#a93412"),rgb("#005aaa"),rgb("#802304"),rgb("#9c3525")).at(kind)}
+  let bg=if night {if kind==1 {rgb("#101b2b")} else {rgb("#191a18")}}else{(rgb("#fff8eb"),rgb("#eff6ff"),if lead or j==1 {rgb("#ffd44a")}else{rgb("#fcf8e9")},rgb("#fff9e8")).at(kind)}
+  let b=v.blocks
+  let pics=v.images
+  let stop=if final {205} else {223}
+  let id=r.id
+  let face=("Barlow","Anton","Anton","Kalam").at(kind)
+  let wt=(900,400,400,700).at(kind)
+  let f=if kind in (0,3) {v.title.slice(0,1)+lower(v.title.slice(1)).replace("spanish","Spanish").replace("cairo","Cairo")}else{v.title}
+  let heading(x,y,w,sz)=banner(x,y,w,sz,fg,if v.title.contains("PULP") or v.title.contains("GHz") or v.title.contains("EDA") {v.title}else{f},face:face,wt:wt)
+  let micro(x,y,s)=mark(x,y,ac,s,sz:8.6pt)
+  let passage(x,y,w,ht,t,sz:11pt,weight:400,col:fg)=put(x,y,w,copy(w,ht,t,sz:sz,minsz:if weight==400 {9.5pt} else {10pt},wt:weight,c:col))
+  let leadin(x,y,w,ht,sz:12.6pt)=passage(x,y,w,ht,v.intro,sz:sz,weight:600)
+  let paragraph(x,y,w,ht,i)={
+    let n=b.at(i)
+    put(x,y,w,sized(w,ht,sz=>[
+      #set par(leading:.42em,spacing:0pt)
+      #set text(fill:fg,size:sz,hyphenate:false)
+      #display(sz+2.7pt,n.sub,color:ac)
+      #std.v(2mm)
+      #n.text
+    ],9.5pt,11.3pt,n.sub))
+  }
+  let filled(x,y,w,ht,k,align-x:.5,align-y:.5)={
+    let pic=pics.at(k)
+    let a=photo(pic.key)
+    let size=calc.min(w,a.width*size-limit,ht*a.width/a.height)
+    let h=size*a.height/a.width
+    artbox(x+(w - size)*align-x,y+(ht - h)*align-y,size,pic)
+  }
+  let note(x,y,w,i)=put(x,y,w,block(width:w*1mm)[
+    #set par(leading:2.2pt,spacing:0pt)
+    #set text(size:8.4pt,fill:fg,weight:500,hyphenate:false)
+    #let im=pics.at(i)
+    #im.caption #h(.5mm)#photo-line(im.key,photo(im.key).by,c:ac,size:8.4pt)
+  ])
+  let photo-box(x,y,w,ht,i)={
+    let a=photo(pics.at(i).key)
+    let height=calc.min(ht,a.height*size-limit,w*a.height/a.width)
+    let top=y+(ht - height)*.5
+    filled(x,top,w,height,i)
+    note(x,top+height+2,w,i)
+  }
+  let nums(x,y,w,step,horizontal:true)={
+    for (k,z) in v.metrics.enumerate(){
+      let xx=if horizontal {x+k*(w+3)}else{x}
+      let yy=if horizontal {y}else{y+k*step}
+      pen(xx,yy,xx+w,yy,ac,t:1pt)
+      banner(xx,yy+2.6,w,if lead {18.8pt}else{16.4pt},ac,z.value,face:"Barlow",wt:800)
+      words(xx,yy+10,w,11,9.45pt,fg,z.label,wt:500)
+    }
+  }
+  let two(y,variant:0,top:0)={
+    let h=stop - y
+    if variant==0 {
+      for i in range(2){
+        let n=b.at(i)
+        let yy=y+i*(h/2)
+        pen(11,yy,157,yy,ac,t:.65pt)
+        put(11,yy+3,36,display(13pt,n.sub,color:ac))
+        passage(51,yy+3,106,h/2 - 5,n.text)
+      }
+    } else {
+      let size=if variant==1 {72} else if variant==2 {64} else {78}
+      let x=size+16
+      pen(11,y,157,y,ac,t:1pt)
+      paragraph(11,y+4,size,h - 5,0)
+      paragraph(x,y+4,157 - x,h - 5,1)
+    }
+  }
+  let start(s,level:35pt)={
+    micro(11,9,s)
+    heading(10.6,18,146,level)
+    leadin(11,35,145,20)
+  }
+  let framed(c,body)=plate(c,[
+    #body
+    #if final {
+      let next=if next-stop(r) {tour.at(group(r)+1)} else {item("physical-design")}
+      let page=if next-stop(r){next.page}else{next.page - next.opener.pages}
+      let place=if next-stop(r){next.city}else{"Classroom"}
+      point(11,209,target(page,block(width:146mm,height:12mm,fill:fg,inset:(x:3mm),align(horizon,[
+        #slug([#if next-stop(r){[NEXT STOP]}else{[NEXT SECTION]}   /   #upper(place)],bg,sz:9.8pt)
+        #h(1fr)#display(13pt,[#page   →],color:bg)
+      ]))))
+    }
+    #tail(r,v,j,fg,ac)
+  ])
+  let tag=[#num(r)  /  #upper(v.category)]
+  let caprow(y,ht)={
+    for i in range(2) {photo-box(11+i*75,y,71,ht,i)}
+  }
+  let years(y,level:0)={
+    if level==0 {
+      for (k,t) in b.enumerate(){
+        let yy=y+k*(stop - y)/4
+        pen(11,yy,157,yy,ac)
+        banner(11,yy+4,30,14pt,ac,t.sub,face:if kind==0 {"Kalam"}else{"Barlow"},wt:700)
+        passage(45,yy+3,112,(stop - y)/4 - 4.5,t.text,sz:10.5pt)
+      }
+    }else{
+      for k in range(2){
+        let x=11+76*k
+        let head=if id=="openhw"{("TECHNICAL RELEASE","GOVERNANCE").at(k)}else if id=="shakti"{("RISECREEK","RIMO").at(k)}else{("2021   /   BERKELEY","2022   /   BERKELEY").at(k)}
+        micro(x,y,head)
+        pen(x,y+5,x+70,y+5,ac)
+        for offset in range(2){
+          let i=if id=="chipyard" {(1,2,0,3).at(k*2+offset)}else{k*2+offset}
+          let high=(stop - y - 9)/2
+          paragraph(x,y+9+offset*high,70,high - 1,i)
+        }
+      }
+    }
+  }
+  let stagger(y:56)={
+    for k in range(2){
+      let yy=y+k*(stop - y)/2
+      let l=calc.even(k)==left
+      let xx=if l {11}else{89}
+      let high=(stop - y)/2
+      if k==1 {pen(11,yy - 1,157,yy - 1,ac)}
+      photo-box(xx,yy+2,68,high - 18,k)
+      let x=if l {85}else{11}
+      if lead {
+        micro(x,yy+4,if id=="tiny-tapeout"{("GUATEMALA","SINGAPORE").at(k)}else{("01   /   SOFTWARE","02   /   BOARD").at(k)})
+      }
+      let off=if lead {12}else{5}
+      paragraph(x,yy+off,72,high - off - 3,k)
+    }
+  }
+  let triad(y,labels)={
+    for (k,e) in b.enumerate(){
+      let yy=y+k*55.5
+      let rev=(kind==2 and k==1) or (kind==3 and k!=1)
+      let x=if rev {11}else{83}
+      let ix=if rev {91}else{11}
+      if k>0 {pen(11,yy - 2,157,yy - 2,ac)}
+      photo-box(ix,yy,66,43,k)
+      micro(x,yy+1,[#page-number(k+1)  /  #labels.at(k)])
+      paragraph(x,yy+9,74,44,k)
+    }
+  }
+  pagebreak(weak:true)
+  framed(bg,{
+    if lead and id=="ihp" {
+      if left {
+        micro(11,9,[FRANKFURT (ODER)   /   INSTITUTE ARCHIVE])
+        heading(11,18,146,34pt)
+        leadin(11,34,145,19)
+        filled(0,54,106,60,0)
+        note(11,116,91,0)
+        filled(108,54,49,38,1,align-y:0)
+        note(108,85,49,1)
+        years(126)
+      } else {
+        micro(11,9,[DEVICE   /   WAFER   /   CLEANROOM])
+        artbox(11,19,146,pics.first())
+        note(11,94.5,146,0)
+        heading(10.7,104,146,29pt)
+        leadin(11,118,145,17,sz:11.7pt)
+        nums(11,137,46.5,0)
+        two(161,variant:2)
+      }
+    } else if lead and id=="lowrisc" {
+      if left {
+        micro(11,8,[EARL GREY   /   LOOK FOR IBEX INSIDE THE SYSTEM])
+        heading(11,16,146,30pt)
+        leadin(11,29,146,16,sz:11.4pt)
+        artbox(16,46,136,pics.first())
+        note(16,139,136,0)
+        nums(11,148,46.5,0)
+        two(169,variant:1)
+      }else{
+        start([OPENTITAN   /   THREE KINDS OF EVIDENCE])
+        triad(56,("SOFTWARE MODEL","RECONFIGURABLE LOGIC","RETURNED PARTS"))
+      }
+    } else if lead and id=="tiny-tapeout" {
+      if left {
+        start([RIGA   /   CHIPATHON     16–18 OCT 2026])
+        triad(56,("TRY LOGIC","SEE THE DEVICES","COUNT SUBMISSIONS"))
+      }else{
+        start([TWO MORE CLASSROOMS   /   NOVEMBER 2026])
+        stagger()
+      }
+    } else if lead and id=="openhw" {
+      if left {
+        start([OPENHW   /   THE CONTRIBUTORS])
+        for k in range(2) {
+          let x=11+k*35
+          artbox(x,62,24,pics.at(k))
+          note(x,89,33,k)
+        }
+        artbox(88,55,68,pics.last())
+        note(88,108,69,2)
+        two(122)
+      }else{
+        start([TWO RECORDS   /   ONE FOUNDATION])
+        caprow(55,40)
+        years(110,level:1)
+      }
+    } else if lead and id=="chipyard" {
+      if left {
+        micro(11,8,[BERKELEY ENGINEERING   /   16 WEEKS TO TAPEOUT])
+        heading(11,16,146,30pt)
+        leadin(11,30,144,15,sz:11.8pt)
+        for (k,pic) in pics.enumerate(){
+          let x=11+75*k
+          filled(x,48,70,59,k,align-y:1)
+          note(x,109,70,k)
+        }
+        for (k,n) in b.enumerate(){
+          let y=121+k*25.2
+          pen(11,y,157,y,ac)
+          ribbon(11,y+4,12pt,ac,n.sub)
+          passage(40,y+3,117,21,n.text,sz:10.6pt)
+        }
+      }else{
+        micro(11,9,[SPRING 2023   /   A SEPARATE RADIO PROJECT])
+        heading(11,19,146,38pt)
+        leadin(11,37,146,18)
+        caprow(57,35)
+        banner(11,107,147,22pt,ac,[SCµM-V   /   2.4 GHz TRANSCEIVER],face:"Barlow",wt:800)
+        two(121)
+      }
+    } else if lead and id=="ac3e" {
+      if left {
+        start([AC3E   ×   IHP    /    JULY 2026 AGREEMENT])
+        artbox(11,56,104,pics.first())
+        note(11,136,104,0)
+        for (k,n) in ("DESIGN","FABRICATION","TEST").enumerate(){
+          micro(121,59+k*26,page-number(k+1))
+          ribbon(121,64+k*26,12pt,ac,n)
+          words(121,70+k*26,36,10,11pt,fg,("Chile","Germany","Chile").at(k))
+        }
+        two(146,variant:1)
+      }else{
+        artbox(4,0,160,pics.first(),high:82,pin:.43)
+        note(11,85,146,0)
+        micro(11,96,[NOVEMBER 2026   /   TWO WORKSHOPS])
+        heading(11,105,146,30pt)
+        leadin(11,119,146,16)
+        two(139,variant:2)
+      }
+    } else if lead and id=="fossi" {
+      if left {
+        micro(11,8,[SYDNEY   /   WORKSHOP NOTICE])
+        heading(11,18,146,36pt)
+        leadin(11,33,145,20)
+        filled(11,55,99,66,0)
+        note(11,124,101,0)
+        banner(117,62,40,77pt,ac,[15])
+        ribbon(117,93,11pt,fg,[SPONSORED])
+        ribbon(117,99,11pt,fg,[SLOTS ON OFFER])
+        for k in range(2){
+          let x=11+k*76
+          pen(x,140,x+70,140,ac,t:1.5pt)
+          micro(x,145,("01   FABRICATION","02   EQUIPMENT").at(k))
+          paragraph(x,155,70,65,k)
+        }
+      }else{
+        micro(11,10,[GHENT   /   SEPTEMBER 2026])
+        heading(11,20,146,39pt)
+        artbox(11,40,146,pics.first())
+        note(11,85,146,0)
+        leadin(11,97,145,23,sz:14pt)
+        two(123)
+      }
+    } else if lead and id=="ishi-kai" {
+      if left {
+        start([PTC06-1   /   FIND YOUR BLOCK])
+        filled(11,55,94,63,0)
+        note(11,120,94,0)
+        nums(111,56,46,23,horizontal:false)
+        micro(11,134,[FIND THE REGION   /   ORIENT THE DIE   /   CHECK THE EDGE])
+        two(144,variant:1)
+      }else{
+        start([BONDING   /   FOLLOW THE ORIENTATION])
+        triad(56,("MICROSCOPE","CARRIER","WIRE BONDS"))
+      }
+    } else if lead and id=="xiangshan" {
+      if left {
+        start([NANHU V2    /    TEST CHIP])
+        artbox(11,56,53,pics.first())
+        note(11,127,55,0)
+        banner(73,56,83,42pt,ac,[2 GHz])
+        micro(73,75,[TYPICAL PROCESS CORNER])
+        for (k,m) in v.metrics.enumerate(){
+          let y=84+14*k
+          pen(73,y,157,y,ac)
+          ribbon(73,y+3,14pt,fg,m.value)
+          words(99,y+3,58,10,9.8pt,fg,m.label)
+        }
+        two(142)
+      }else{
+        micro(11,10,[NANHU V3   /   SYSTEM INTEGRATION])
+        artbox(11,20,146,pics.first())
+        note(11,85,146,0)
+        heading(11,96,146,32pt)
+        leadin(11,112,143,21)
+        two(136)
+      }
+    } else if lead and id=="shakti" {
+      if left {
+        start([C-CLASS    /    COMPARE THE PACKAGES])
+        for k in range(2){
+          let x=11+k*76
+          artbox(x+10,54,50,pics.at(k))
+          note(x,90,70,k)
+        }
+        micro(11,101,[SAME IMAGE WIDTH   /   PHYSICAL SIZES MAY DIFFER])
+        years(111,level:1)
+      }else{
+        start([NO SERIAL OUTPUT?    /    TWO PLACES TO CHECK])
+        stagger()
+      }
+    } else if v.type=="opening" {
+      let tall=kind==0 or kind==2
+      let w=calc.min(photo(pics.first().key).width*size-limit,if tall {168} else {143})
+      let ht=calc.min(photo(pics.first().key).height*size-limit, if tall {93} else {80})
+      let y=if tall {0}else{54}
+      artbox((168 - w)/2,y,w,pics.first(),high:ht,pin:if id=="openhw" {.19}else{.5})
+      note(11,y+ht+2,146,0)
+      if tall {
+        micro(11,ht+11,tag)
+        heading(10.5,ht+18,147,36pt)
+        leadin(11,ht+34,144,21)
+        two(ht+56,variant:1)
+      }else{
+        start(tag)
+        two(y+ht+13,variant:2)
+      }
+    }else if v.type=="dates" {
+      start(tag)
+      caprow(57,43)
+      years(115)
+    }else if v.type=="notebook" {
+      start(tag)
+      let w=if id=="shakti" {45} else {68}
+      photo-box(11,56,w,53,0)
+      pen(16+w,56,157,56,ac,t:2pt)
+      passage(16+w,62,141 - w,54,v.aside,sz:14pt,weight:600,col:ac)
+      two(126)
+    }else if v.type=="sequence" {
+      start(tag)
+      triad(56,("TRANSFER","MEMORY BANKS","GAPUINO"))
+    }else if v.type=="portraits" {
+      start(tag)
+      for (i,n) in b.enumerate(){
+        let y=56+i*83
+        let x=if i==0 {11} else {114}
+        pen(11,y,157,y,ac)
+        photo-box(x,y+6,43,34,i)
+        paragraph(if i==0 {62}else{11},y+7,95,70,i)
+      }
+    }else if v.type=="pairs" {
+      start(tag)
+      stagger()
+    }else if final {
+      if kind==0 {
+        caprow(10,58)
+        micro(11,82,tag)
+        heading(11,92,146,33pt)
+        leadin(11,107,143,19)
+        two(131,variant:1)
+      }else if kind==1 {
+        start(tag)
+        caprow(57,54)
+        two(125)
+      }else if kind==2 {
+        start(tag)
+        if pics.len()==2 {caprow(55,51)}else{photo-box(11,55,146,51,0)}
+        two(121,variant:2)
+      }else{
+        start(tag)
+        stagger(y:53)
+      }
+    }else if v.type in ("panorama","focus") {
+      let stacked=v.type=="focus" or id in ("openroad","shakti","xiangshan")
+      start(tag)
+      if stacked {
+        photo-box(11,56,84,72,0)
+        nums(101,57,56,27,horizontal:false)
+        two(145,variant:if kind==0 or kind==3 {1}else{2})
+      }else{
+        nums(11,57,46.5,0)
+        photo-box(11,81,146,58,0)
+        two(151,variant:1)
+      }
+    }else{
+      start(tag)
+      if id in ("ac3e","fossi","shakti","ishi-kai") {
+        photo-box(11,55,146,75,0)
+        two(145)
+      }else{
+        photo-box(11,55,146,80,0)
+        two(151,variant:1)
+      }
+    }
+  })
 }
 #let station(id,article) = {
   let r=item(id)
   city-page(r)
-  for (j,v) in article.pages.enumerate() {compose(r,v,j)}
+  for (j,v) in article.pages.enumerate() {
+    if id=="pulp" and j in (1,2) {pagebreak(weak:true);press(r,v,j)}
+    else if id in ("openroad","wafer-space","auc") and j in (3,4) {
+      pagebreak(weak:true)
+      (openroad:inspect,wafer-space:production,auc:studio).at(id)(r,v,j)
+    } else {series(r,v,j)}
+  }
 }

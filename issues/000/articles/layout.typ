@@ -2,11 +2,29 @@
 #import ("/templates/sections/" + item("layout").template + ".typ"): *
 #import "../assets/atlas.typ": cross
 #let a = item("layout")
-#let leaf = page-body.with(a.section,[Reading the ECOS layout],tint:plum)
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("cover")
+#let leaf=page-body.with(a.section,[Reading the ECOS layout],tint:sea)
 #let panel-title(n, words) = {
-  label([Cover detail   /   #n],color:sea,size:10pt)
-  v(2mm)
-  big("Anton",34pt,upper(words),color:black)
+  let i=int(n)-1
+  let has-locator=i < 4
+  let w=if has-locator {109mm} else {136mm}
+  block(height:if has-locator {23mm}else{18mm},width:136mm)[
+    #label([Cover detail   /   #n],color:sea,size:10pt)
+    #v(2mm)
+    #context {
+      let width=measure(big("Anton",32pt,upper(words)),width:300mm).width
+      big("Anton",calc.min(32pt,32pt*(w/width)),upper(words),color:black)
+    }
+    #if has-locator {
+      let (x,y)=((.44,.97),(.18,.18),(.60,.20),(.43,.52)).at(i)
+      point(115,0,picture(cover-art.die,width:20mm))
+      let px=115+x*20
+      let py=y*19.91
+      point(px - 1.45,py - 1.45,circle(radius:1.45mm,stroke:.7pt+ray))
+      point(110,py,line(length:(px - 111.45)*1mm,stroke:1pt+sea))
+    }
+  ]
   v(3mm)
 }
 #let crop(x,y,w,h,scale) = detail-window(cover-art.die,(x,y),w*1mm,h*1mm,scale*1mm)

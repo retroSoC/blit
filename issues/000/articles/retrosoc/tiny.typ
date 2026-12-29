@@ -36,12 +36,13 @@
   ])
 ]
 #sheet-r(8,[TINY   /   At a glance],reading:("docs/ip/tiny-ics55-platform.md",[Platform notes]))[
-  #deck[Let the peripherals do it]
+  #pic("tiny-gen1-highlights")
+  #note[The Gen1 highlights plate groups functions around an illustrative chip mark. Several of these functions share physical pins.]
+  #v(3.4mm)
+  #deck([Let the peripherals do it],size:29pt)
   #v(3mm)
   #intro[Set up a transfer, do something else, then collect the result. That rhythm explains the curious mix of blocks on this MCU.]
   #v(4mm)
-  #pic("tiny-gen1-highlights")
-  #note[The Gen1 highlights plate groups functions around an illustrative chip mark. Several of these functions share physical pins.]
   #v(4mm)
   #pair([
     #signpost([Small programs])

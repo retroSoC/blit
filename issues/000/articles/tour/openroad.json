@@ -128,12 +128,12 @@
     {
       "type": "focus",
       "category": "Evidence / Routing",
-      "title": "WHAT THE HOT SPOTS MEAN",
-      "intro": "A design can have enough room for every cell and still run short of space for wires. The first warning often comes as a patch of colour.",
+      "title": "Where wires run out of room",
+      "intro": "Even when every cell fits, some wires may have nowhere to go. Start with the boundary between two regions.",
       "images": [
         {
           "key": "oc-7",
-          "caption": "A congestion view published by OpenROAD.",
+          "caption": "Routing congestion. This example is separate from the Ibex views opposite.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -141,12 +141,12 @@
       ],
       "blocks": [
         {
-          "sub": "Reading the colour",
-          "text": "A global router estimates where groups of wires will travel. It divides the design into regions and accounts for routing resources between them. If more wires want to cross a boundary than the estimate allows, the problem has a location. It may be far from either end of a connection."
+          "sub": "Find the bottleneck",
+          "text": "A global router estimates where groups of wires will travel. It divides the design into regions and counts the resources between them. If too many wires need the same crossing, the hot spot can lie far from either end of a connection."
         },
         {
-          "sub": "Follow the change",
-          "text": "A designer can spread cells out to relieve local pressure. Longer connections may then take more time. To judge the change, keep the original constraints and inspect timing alongside the new congestion view. The map can improve while the circuit gets slower."
+          "sub": "Check the cost",
+          "text": "Spreading cells can ease congestion but lengthen connections. Keep the original constraints and compare timing reports as well as maps. A cooler map can hide a slower circuit."
         }
       ],
       "metrics": [
@@ -177,8 +177,8 @@
     {
       "type": "sequence",
       "category": "Workbench / Clock distribution",
-      "title": "THREE VIEWS OF ONE RUN",
-      "intro": "One layout can answer several questions. The Ibex tutorial gives readers a way to change the view while keeping the design in place.",
+      "title": "One run, three questions",
+      "intro": "Keep the Ibex design in place and change the view. Each tool answers a different question.",
       "images": [
         {
           "key": "ort-4",
@@ -189,14 +189,14 @@
         },
         {
           "key": "ort-3",
-          "caption": "Clock tree view.",
+          "caption": "Clock tree.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "ort-9",
-          "caption": "Measuring a distance in the viewer.",
+          "caption": "Viewer ruler.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -204,16 +204,16 @@
       ],
       "blocks": [
         {
-          "sub": "How full is the neighbourhood?",
-          "text": "A density view shows how much space the cells occupy. Compare adjacent regions. A sharp transition might be explained by a large fixed block, even where the logic itself is fairly uniform."
+          "sub": "Where is space tight?",
+          "text": "Density measures the space cells occupy. Look at neighbouring regions. A large fixed block can explain a sudden change even if the logic is uniform."
         },
         {
           "sub": "Where does the clock split?",
-          "text": "Trace a branch from the clock source towards the registers. Buffers along the way help distribute the load. The timing report can tell you how closely the arrivals match."
+          "text": "Follow a branch from its source towards the registers. Buffers distribute the load. Check arrival times in the timing report."
         },
         {
           "sub": "How far apart are they?",
-          "text": "Use a ruler to put a distance on a picture. A ruler measures geometry. A signal follows its routed path through wires and devices, so its delay belongs in a separate report."
+          "text": "The ruler gives a geometric distance. A signal travels along routed wires and through devices. Read its delay in a timing report."
         }
       ],
       "metrics": [],

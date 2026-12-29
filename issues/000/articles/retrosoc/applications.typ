@@ -21,10 +21,11 @@
   ])
 ]
 #sheet-r(14,[Applications   /   Pixel processing],reading:("docs/ip/ppalite-verification.md",[PPALite evidence]))[
-  #deck[The row that grew by a byte]
-  #v(3mm)
   #pic("ppalite")
   #note[The inline PPALite engine selects rows and pixels, then packs the result. A raw bypass shares the same exit to DMA.]
+  #v(3.4mm)
+  #deck[The row that grew by a byte]
+  #v(3mm)
   #v(4mm)
   #pair([
     #signpost([Plan the stride])
@@ -55,12 +56,13 @@
   ])
 ]
 #sheet-r(16,[Applications   /   Pin budgeting],fill:mist,reading:("docs/ip/tiny-soc.md",[Pin assignment table]))[
+  #detail("smartwatch",3.5,172.7,173,26.7,136mm)
+  #note[Detail of the reference assembly. The camera takes GPIO12–23 in alternate mode 1. Its image data can reach SRAM or initialized external PSRAM.]
+  #v(3.4mm)
   #deck[The price of a camera]
   #v(3mm)
   #intro[The drawing offers an audio watch and a camera option. A shopping list that includes everything on the page will get you into trouble.]
   #v(4mm)
-  #detail("smartwatch",3.5,172.7,173,26.7,136mm)
-  #note[Detail of the reference assembly. The camera takes GPIO12–23 in alternate mode 1. Its image data can reach SRAM or initialized external PSRAM.]
   #v(5mm)
   #pair([
     #lift([Build the watch],[
@@ -87,7 +89,9 @@
   #intro(size:12pt)[Try it on paper   /   Keep the camera. Where will you put a service console, and which optional radio connection will you sacrifice?]
 ]
 #sheet-r(17,[Applications   /   PIOLITE],reading:("docs/ip/piolite.md",[PIOLITE contract]))[
-  #deck([Programmable I/O in action],size:33pt)
+  #deck([Programmable I/O in action],size:31pt)
+  #v(1mm)
+  #label([12   /   Shared storage   →   State machines   →   Queues],color:violet)
   #v(2mm)
   #pic("piolite")
   #note[Two state machines share instruction storage. Each has its own transmit and receive queues. The general-purpose I/O bank still controls which pads they can drive.]
@@ -101,26 +105,28 @@
   ])
 ]
 #sheet-r(18,[Applications   /   PIOLITE],reading:("docs/ip/piolite-verification.md",[Verification ledger]))[
-  #deck[Who owns the wire?]
-  #v(4mm)
+  #deck([Who owns the wire?],size:26pt)
+  #v(2.3mm)
+  #pair(label([13    /    Pad ownership],color:violet),label([14    /    DMA transport],color:violet))
+  #v(1.45mm)
   #move(dx:-10mm,block(width:156mm)[
     #grid(columns:(76mm,76mm),gutter:4mm,
       pic("piolite-detail-gpio-ownership",w:76mm),
       pic("piolite-detail-dma-transport",w:76mm))
   ])
-  #note[*Drive and drain.* Full diagrams 13 and 14 in the plate companion. Read the enlarged guard and admission details below.]
+  #note[*Drive and drain.* See the two details below. Use the footer links for full figures 13 and 14.]
   #v(2mm)
   #pair(detail("piolite-detail-gpio-ownership",101,69,66.5,25,64mm),
         detail("piolite-detail-dma-transport",101,25,66.5,25,64mm))
   #v(4mm)
   #pair([
-    #signpost([Pass the pad])
-    A protocol engine may know exactly when it wants to drive a pin. That still leaves the problem of who was driving it a cycle ago. The handover passes through a high-impedance state. Check that user control is stable and the GPIO bank is ready before claiming the output.
+    #signpost([13   /   Pass the pad])
+    Who drove the pin last cycle? The handover passes through a high-impedance state. Before claiming the output, check that user control is stable and the GPIO bank is ready.
 
     Try a capture program before a transmitter. Watching a pin and actively driving it are different privileges. A lost drive claim can fault an otherwise correct program.
   ],[
-    #signpost([Return the channel])
-    TX14 and RX15 identify streams. They are request numbers, not extra DMA channels. Bind a disabled machine to an available channel. When closing it down, let held data and outstanding responses drain before you give the channel to someone else.
+    #signpost([14   /   Return the channel])
+    TX14 and RX15 identify requests for streams. They add no DMA channels. Bind a disabled machine to a free channel. At shutdown, drain held data and outstanding responses before reassigning it.
 
     To diagnose a stalled transfer, record the queue level, the request direction and the channel binding. A busy CPU tells you little about any of the three.
   ])

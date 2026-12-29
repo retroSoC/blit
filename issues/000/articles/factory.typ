@@ -1,6 +1,8 @@
 // Blit Editorial Team. Editorial text under CC BY 4.0.
 // The signed-out interface and the two historical views retain ECOS Team rights.
 #import "../layout.typ": *
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("factory")
 #let story = item("factory")
 #let logbook = json("../factory.json")
 #let as-of = {
@@ -58,11 +60,10 @@
     #set par(leading:4.85pt,spacing:4pt)
     #if n==0 {bookmark(story); map-return(signal)}
     #block(width:frame,height:215mm,above:0pt,below:0pt)[
+      #let lane=if n in (0,1) {"RUNS"}else if n<=5 {"IP"}else if n<=7 {"FILES"}else{"SILICON"}
       #hair(0,0,136,col:key,wt:1.1pt)
-      #at(0,3.6,109,badge(category,c:key))
-      #for j in range(story.pages) {
-        point(100+j*3.67,3.65,rect(width:3mm,height:2.15mm,fill:if j==n {key} else if light {rgb("#b4bfdb")} else {asphalt}))
-      }
+      #at(0,3.6,102,badge(category,c:key))
+      #at(101,3.6,35,align(right,badge([#lane    /    #page-number(n+1)],c:key)))
       #body
       #hair(0,205.2,136,col:if light {rgb("#929fbd")} else {stripe})
       #at(0,209,136,[
@@ -118,11 +119,9 @@
 
 // 02. A dated schedule, deliberately separate from the public order demo.
 #leaf(1,"Shuttles",[01   /   SHUTTLE SCHEDULE],(("shuttles","Live schedule"),("library","IP Library"),("meetup","Shenzhen report")))[
-  #at(0,11,136,title([READ THE SHUTTLE BOARD],s:33pt))
-  #at(0,30,135,lead([Read the Templates column first. A design option in the catalog may be missing from the next run.]))
-  #at(0,46,136,[#badge([ICS55   /   SUBMISSION DEADLINES])#h(1fr)#badge([AS OF #as-of],c:rain)])
+  #at(0,13,136,[#badge([ICS55   /   SUBMISSION DEADLINES])#h(1fr)#badge([AS OF #as-of],c:rain)])
   #for (i,s) in logbook.shuttles.enumerate() {
-    let y=54+i*15.5
+    let y=21+i*15.5
     let state-color=(aqua,rgb("#bfc3ff"),signal).at(i)
     point(0,y,rect(width:136mm,height:14.8mm,fill:if i==2 {rgb("#293459")} else {plum-blue}))
     point(0,y,rect(width:1.1mm,height:14.8mm,fill:state-color))
@@ -134,8 +133,10 @@
     ])
     at(86,y+5.7,47,align(right,badge(s.templates.join(" / "),c:white,s:9.3pt)))
   }
-  #view("departures",0,103)
-  #at(103,104,33,credit-line("departures",[Shuttle schedule. See the live listing before you submit.]))
+  #view("departures",0,70)
+  #at(103,71,33,credit-line("departures",[Shuttle schedule. See the live listing before you submit.]))
+  #at(0,95,136,title([READ THE SHUTTLE BOARD],s:28pt))
+  #at(0,111,135,lead([Read the Templates column first. A design option in the catalog may be missing from the next run.]))
   #at(0,129,65,[
     #head[The first open run]
     The 2512 run combined 44 designs, including student processors and tests for PLLs and SRAM. The count covers the whole run.
@@ -223,9 +224,10 @@
   ).enumerate(){
     let y=43+i*43.4
     hair(0,y,136,col:port,wt:.75pt)
-    view(row.first(),0,y+4)
-    at(0,y+33.7,66,credit-line(row.first(),[ #(("PLL","DDR PHY","ROM").at(i)) card.],light:true))
-    at(71,y+4,65,[
+    let a=if i==1 {71}else{0}
+    view(row.first(),a,y+4)
+    at(a,y+33.7,66,credit-line(row.first(),[ #(("PLL","DDR PHY","ROM").at(i)) card.],light:true))
+    at(71 - a,y+4,65,[
       #badge(row.at(1),c:azure,s:8.45pt)
       #v(2.1mm)
       #blue-head(row.at(2),s:13.4pt)
@@ -402,10 +404,10 @@
 
 // 10. A dated first-party record of physical silicon.
 #leaf(9,"Silicon",[09   /   FROM THE TEST BENCH],(("silicon","First-run results"),("meetup","Run 1 and Run 2")))[
-  #at(0,11,136,title([BACK FROM THE FAB],s:35.2pt))
-  #at(0,29.8,136,lead([What can you test once a chip arrives? Two designs from ECOS’s first open 55 nm run give very different answers.]))
-  #view("t1",0,45)
-  #at(0,112,136,credit-line("t1",[ECOS T1 layout and package. The marking identifies the 2512 run.]))
+  #view("t1",0,11)
+  #at(0,78,136,credit-line("t1",[ECOS T1 layout and package. The marking identifies the 2512 run.]))
+  #at(0,87,136,title([BACK FROM THE FAB],s:28pt))
+  #at(0,102,136,lead([What can you test once a chip arrives? Two designs from ECOS’s first open 55 nm run give very different answers.]))
   #at(0,120,136,[
     #display(14pt,[T1   /   CHECK THE CLOCK],color:signal)
     #v(1.8mm)

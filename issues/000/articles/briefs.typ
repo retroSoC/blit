@@ -2,7 +2,8 @@
 #import "../picks.typ": get-board, board-page, see, cut
 #let a = item("briefs")
 #import ("/templates/sections/" + a.template + ".typ"): *
-#let leaf = department.with(issue.id, a)
+#import "/templates/journal.typ": journal
+#let leaf=journal.with("news",a.section,[News desk   /   Dated highlights],tint:red)
 #let carbon = rgb("#19191e")
 #let pop = rgb("#b7222b")
 #let mist = rgb("#f6f4ef")
@@ -25,11 +26,9 @@
   label(topic,color:carbon,size:10.4pt)
 }
 #let desk(kicker,headline,size:29pt) = {
-  label(kicker,color:pop,size:10.8pt)
-  h(1fr)
-  text(font:mono,size:8.5pt,fill:ash)[BLIT EDITORIAL TEAM]
-  v(2.4mm)
-  face(headline,size:size)
+  grid(columns:(1fr,auto),align:horizon,
+    label(kicker,color:pop,size:9.7pt),
+    display(14pt,headline,color:carbon))
 }
 #let dispatch(k,topic,title,figure,cap,story,by,flip:false) = {
   when(k,topic)
@@ -47,11 +46,7 @@
     #v(1.7mm)
     #text(size:8.75pt)[#go(k,by)]
   ]
-  if flip {
-    grid(columns:(1fr,54mm),gutter:5mm,copy,visual)
-  } else {
-    grid(columns:(54mm,1fr),gutter:5mm,visual,copy)
-  }
+  grid(columns:(54mm,1fr),gutter:5mm,visual,copy)
 }
 #let footnote(words) = {
   v(1fr)
@@ -63,18 +58,17 @@
 #leaf[
   #bookmark(a)
   #set text(fill:carbon)
-  #desk([In Brief   /   01   Open hardware],upper(a.title))
+  #desk([01  /  BLIT EDITORIAL TEAM],upper(a.title))
   #v(3.6mm)
-  #when("video",[Workshop replay   /   Zephyr])
-  #v(3.4mm)
-  #face([A PUPPY THAT RUNS ZEPHYR],size:35pt)
-  #v(3.4mm)
-  #intro([A traffic light changes. A tiny barrier moves. Somewhere between those two events, a program made a decision.],size:12.3pt)
-  #v(3.6mm)
-  #grid(columns:(100mm,33mm),gutter:3mm,
-       picture("brief-usp",width:100mm),art("bench",33mm))
+  #grid(columns:(100mm,33mm),gutter:3mm,picture("brief-usp",width:100mm),art("bench",33mm))
   #v(1.75mm)
   #credit[MakerUSP, São Paulo   /   #byline("brief-usp")#h(1fr)Process sketch   /   Blit]
+  #v(4mm)
+  #when("video",[Workshop replay   /   Zephyr])
+  #v(3.2mm)
+  #face([A PUPPY THAT RUNS ZEPHYR],size:35pt)
+  #v(3.4mm)
+    #intro([A traffic light changes. A tiny barrier moves. Somewhere between those two events, a program made a decision.],size:12.3pt)
   #v(4mm)
   #set par(leading:5.15pt,spacing:4.9pt)
   #pair([
@@ -100,7 +94,7 @@
 #pagebreak(weak:true)
 #leaf[
   #set text(fill:carbon)
-  #desk([In Brief   /   02   Projects and standards],[SHARING SILICON])
+  #desk([02   Projects and standards],[SHARING SILICON])
   #v(4mm)
   #dispatch("isolde",[Europe   /   Reusable IP],[Europe opens its IP toolbox],"ip",[Blit   /   Approximate totals.],[
     What can you plug into a processor? At the close of ISOLDE, the European RISC-V consortium reported about 100 reusable IP blocks on a shared platform. Roughly 70 carried a release label.
@@ -135,16 +129,18 @@
     #v(1.9mm)
     #photo-credit(id,color:ash)
   ]
-  #desk([In Brief   /   03   Embedded Linux],[ONE LINE, A DIFFERENT RISC-V TARGET],size:26.5pt)
-  #v(3.6mm)
-  #when("yocto",[Yocto Project   /   RISC-V profiles])
-  #v(3.5mm)
-  #intro([Both boards run 64-bit RISC-V code. So why would you build a Linux software package twice?],size:13pt)
-  #v(3.5mm)
-  #pair(
+  #desk([In Brief   /   03   Embedded Linux],[BLIT EDITORIAL TEAM])
+  #v(4mm)
+    #pair(
     plate("pick-bpi",k1,"K1","RVA22",detail-window("pick-bpi",(.50,.16),57.4mm,41.8mm,132mm)),
     plate("pick-com",k3,"K3","RVA23",cut("com",48mm)))
-  #v(3mm)
+  #v(5mm)
+  #when("yocto",[Yocto Project   /   RISC-V profiles])
+  #v(4mm)
+  #face([ONE LINE, A DIFFERENT RISC-V TARGET],size:26.5pt)
+  #v(4mm)
+    #intro([Both boards run 64-bit RISC-V code. So why would you build a Linux software package twice?],size:13pt)
+  #v(4mm)
   #set par(leading:4.8pt,spacing:4.45pt)
   #pair([
     #flag[What the compiler knows]
@@ -170,7 +166,7 @@
 #pagebreak(weak:true)
 #leaf[
   #set text(fill:carbon)
-  #desk([In Brief   /   04   Tools],[TOOLS WORTH UPDATING])
+  #desk([04   Tools],[TOOLS WORTH UPDATING])
   #v(4mm)
   #dispatch("qemu",[Emulation   /   QEMU 11.2.0],[A RISC-V board inside your PC],"virtual",[Blit   /   Two levels of support.],[
     QEMU 11.2.0 adds a machine model for the Milk-V Duo. It also adds models of the K230 DDR controller and its physical interface (PHY). Those are two parts of a memory subsystem.

@@ -7,6 +7,8 @@
 #let founding-day = datetime(year:publication-day.at(0),month:publication-day.at(1),day:publication-day.at(2))
 #let location(k) = (page:a.page+k,x:0pt,y:0pt)
 #let topage(k,body) = link(location(k),body)
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("journal")
 #let paper-page(body) = page-body(a.section,[ECOS Team],fill:parchment,tint:burnt)[
   #set text(fill:carbon)
   #set par(leading:4.2pt,spacing:4pt)
@@ -495,23 +497,27 @@
   point(0,0,stamp(e))
   point(33.5,2.8,type(8.6pt,if e.offset==1 {e.tag} else {upper(e.tag)},tone:lake))
   point(105,2.4,block(width:31mm,align(right,base(10.3pt,[#if e.kind=="preview" [PREVIEW   ]#page-number(e.offset) / 13],tone:burnt,bold:700))))
-  point(0,11,context {
+  let photo-led=e.offset in (3,4,5,6,9,11,12,13)
+  let stage=if photo-led {12} else if e.video!=none {24}else{42}
+  let headline=if photo-led {94}else{11}
+  let deck-y=if photo-led {106}else if e.video!=none {106}else{24.5}
+  point(0,headline,context {
     let title=upper(e.title).replace("55 NM","55 nm")
     let size=head-size(title,34pt,135.5mm)
     display(size,title,color:carbon)
   })
-  point(0,24.5,block(width:frame)[
+  point(0,deck-y,block(width:frame)[
     #set par(leading:4.4pt)
     #base(11.5pt,entry.deck,tone:pencil,bold:600)
   ])
-  point(0,42,block(width:frame,height:65mm,bench(e)))
-  point(0,110.2,context {
+  point(0,stage,block(width:frame,height:65mm,bench(e)))
+  point(0,stage+68.2,context {
     let msg=hand(14.2pt,entry.note)
     assert(measure(msg).width < 88mm,message:"Handwriting crosses progress marks")
     rotate(-1deg,msg)
   })
-  point(91,112,trail(e.offset))
-  point(0,118,block(width:frame,base(8.8pt,entry.legend,tone:lake,bold:600)))
+  point(91,stage+70,trail(e.offset))
+  point(0,stage+76,block(width:frame,base(8.8pt,entry.legend,tone:lake,bold:600)))
   dash(0,124,136,tone:cm,weight:.28mm)
   point(0,129,block(width:frame)[
     #set par(leading:5.6pt,spacing:11pt)

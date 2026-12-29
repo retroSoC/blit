@@ -216,22 +216,22 @@
       "intro": "For a software project, a test might run on another computer by lunchtime. A silicon project has a problem. Its computer may still be months away from the factory.",
       "images": [
         {
+          "key": "lw-57",
+          "caption": "OpenTitan lab. The model itself runs in software.",
+          "fit": "full",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
           "key": "lc-m2",
-          "caption": "The red FPGA board and HyperDebug interface.",
+          "caption": "FPGA and HyperDebug interface.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
         },
         {
           "key": "ld-m2",
-          "caption": "A sample, its socket and a board.",
-          "fit": "full",
-          "x": 0.5,
-          "y": 0.5
-        },
-        {
-          "key": "lw-57",
-          "caption": "A laboratory setup from the OpenTitan project.",
+          "caption": "Sample, socket and board.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5

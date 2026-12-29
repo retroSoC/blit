@@ -2,7 +2,21 @@
 #let a = item("tools")
 #import ("/templates/sections/" + a.template + ".typ"): *
 #import "../assets/tools/geometry.typ": chip,run
-#let leaf = department.with(issue.id, a)
+#import "/templates/journal.typ": journal
+#let leaf(body,dark:false)=journal("tool",a.section,[Design record   /   sky130hd],dark:dark,fill:if dark {carbon}else{rgb("#fffdf5")},tint:if dark {yellow}else{carbon},[
+  #if dark {set text(fill:white); body} else {body}
+])
+#let tool(n,title,file)={
+  block(width:136mm,height:19mm)[
+    #point(0,0,block(width:15mm,height:14mm,fill:yellow,align(horizon+center,display(23pt,n,color:carbon))))
+    #point(19,1.4,big("Anton",29pt,upper(title),color:carbon))
+    #point(80,2,block(width:56mm,align(right,[
+       #label([OUTPUT FILE],color:carbon)
+       #v(1.3mm)
+       #code(file)
+    ])))
+  ]
+}
 #let sdc = read("/"+a.evidence.last())
 #let flow-script = read("/"+a.program)
 #let capture = read("/"+a.evidence.first())
@@ -69,8 +83,9 @@
 #pagebreak(weak:true)
 #leaf[
   #tool("02","Floorplan","2_1_floorplan.odb")
-  #intro[Before a cell has an address, the placer needs a supply of legal addresses. It gets them from rows of sites.]
-  #v(4mm)
+  #block(height:16mm,width:136mm)[
+    #intro[Before a cell has an address, the placer needs legal addresses. Rows of sites supply them.]
+  ]
   #pair([
     #chip(view:"floor",width:66mm)
     #caption([02   /   Rows],color:carbon)[Site rows from the floorplan DEF. Stroke thickness is illustrative.]
@@ -96,16 +111,26 @@
 #pagebreak(weak:true)
 #leaf[
   #tool("03","Routing","5_route.odb")
-  #intro[Begin with the lower metal levels. Then add the upper layers without moving the viewport.]
-  #v(4mm)
+  #block(height:16mm,width:136mm)[
+    #intro[Begin with the lower metal levels. Add the upper layers without moving the viewport.]
+  ]
   #let region = "5000 11900 13000 9800"
   #pair(chip(view:(0,1,5),area:region),chip(area:region))
   #caption([04   /   Same window],color:carbon)[Left, metals 1 and 2 plus the cuts between them. Right, the same area with metals 3–5 visible. The geometry comes from the final stream. Colors are editorial.]
   #v(4mm)
-  #table(columns:(auto,1fr,1fr,1fr,1fr),inset:2.2mm,stroke:none,
-    fill:(x,y)=>if y==0 {carbon} else {yellow},
-    text(fill:white)[Router iteration],..run.passes.enumerate().map(((n,v))=>text(fill:white,str(n))),
-    [*Reported violations*],..run.passes.map(n=>strong(str(n))))
+  #block(fill:carbon,width:136mm,inset:(x:4mm,y:3mm))[
+    #set text(fill:white)
+    #label([Reported violations    /    Detailed routing],color:yellow)
+    #v(2mm)
+    #grid(columns:(1fr,1fr,1fr,1fr),gutter:2mm,
+      ..run.passes.enumerate().map(((k,t))=>[
+        #display(22pt,str(t),color:if k==3 {yellow}else{white})
+        #h(1mm)#text(font:mono,size:8.3pt)[PASS #k]
+      ]))
+    #v(2.6mm)
+    #text(size:9.5pt)[Zero is the router’s last count. Foundry checks and independent circuit extraction need separate evidence.]
+  ]
+  #v(4mm)
   #v(4mm)
   #pair([
     #subhead([A path with constraints],color:carbon)
@@ -116,9 +141,7 @@
     #subhead([Watch the count fall],color:carbon)
     The first detailed routing iteration reported #run.passes.first() violations. Later passes repaired conflicts until the router reported #run.drc. The run log gives #run.wire µm of wire and #run.vias vias.
 
-    #takeaway([Scope],[
-      Zero here is the detailed router’s final count. Foundry verification and checks against an independently extracted circuit would require separate evidence.
-    ])
+
   ])
   #v(1fr)
   #strip([Compare scales],[The classroom routing exercise starts on page #link((page:page-of(item("classroom"),offset:4),x:0pt,y:0pt),page-ref("classroom",offset:4)).],fill:carbon)
@@ -128,13 +151,14 @@
   #tool("04","Timing","6_finish.rpt")
   #intro[An answer in nanoseconds is only useful alongside the clock, library and input assumptions that produced it.]
   #v(4mm)
-  #code-panel(sdc.trim(),title:[Input   /   clock.sdc])
-  #v(4mm)
+
   #block(width:100%,fill:carbon,inset:5mm)[
     #pair(stat([+#run.setup ns],[Worst setup slack]),stat([+#run.hold ns],[Worst hold slack]))
     #v(3mm)
     #text(fill:white,size:9pt)[OpenROAD finish report   /   typical library   /   25 °C   /   1.80 V]
   ]
+  #v(4mm)
+  #code-panel(sdc.trim(),title:[Input   /   clock.sdc])
   #v(4mm)
   #pair([
     #subhead([Follow the LED output],color:carbon)

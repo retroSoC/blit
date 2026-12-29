@@ -1,5 +1,7 @@
 // Blit Issue 000 / English editorial copy. ECOS Team retains the visual material.
 #import "../layout.typ": *
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("studio")
 #let story = item("studio")
 #let navy = rgb("#10223b")
 #let cobalt = rgb("#114bd7")
@@ -59,9 +61,13 @@
   ]
 }
 #let chapter(index,slug,title,subtitle,s:32pt) = {
-  at(0,5,136,[#line-code(index) #h(1.3mm) #line-code(upper(slug),colour:smoke)])
-  at(0,13,136,headline(title,s:s))
-  at(0,27.4,136,lead(subtitle))
+  point(0,4,block(fill:cobalt,width:15mm,height:16mm,align(center+horizon,display(22pt,index,color:white))))
+  at(19,5,113,line-code(upper(slug),colour:cobalt,s:9pt))
+  at(19,10,117,context {
+    let w=measure(headline(title,s:s),width:300mm).width
+    headline(title,s:calc.min(s,s*(116mm/w)))
+  })
+  at(0,26,136,lead(subtitle))
 }
 #let pair-at(y,a,b) = {at(0,y,65,a);at(71,y,65,b)}
 #let note(y,title,words) = {
@@ -100,8 +106,8 @@
 ]
 #leaf(1,"Project Hub",(("hub","Project Hub"),("setup","The three steps"),("faq","Desktop bridge")))[
   #chapter([01],[Project],[One design, two questions],[You want to try a tighter clock. Your lab partner needs yesterday’s settings. How do you keep both?])
-  #shot("hub",8,44)
-  #at(8,80,122,credit("hub",[Project Hub. The GCD project has one workspace, marked “Not started”.]))
+  #shot("hub",0,44)
+  #at(0,80,122,credit("hub",[Project Hub. The GCD project has one workspace, marked “Not started”.]))
   #pair-at(90,[
     #sub[Keep the project]
     A project keeps the source files and design settings together. In Project Hub, the Overview lists its workspaces. Each one gives a set of inputs, settings and results a name of its own.
@@ -125,9 +131,11 @@
 ]
 // A selected step and a completed check belong to two different captures.
 #leaf(2,"Flow DAG",(("flow","Workspace tabs"),("faq","Run state"),("notes","Capture notes")))[
-  #chapter([02],[Flow],[Follow the arrows],[A counter tells you how much has finished. The arrows tell you which results the next tool needs.])
-  #shot("actions",8,44)
-  #at(8,87.2,123,credit("actions",[Synthesis is queued. The inspector has no saved results yet.]))
+  #shot("actions",8,5)
+  #at(8,48.2,123,credit("actions",[Synthesis is queued. The inspector has no saved results yet.]))
+  #point(0,52,block(width:136mm,height:43mm)[
+    #chapter([02],[Flow],[Follow the arrows],[A counter tells you how much has finished. The arrows tell you which results the next tool needs.])
+  ])
   #pair-at(97,[
     #sub[Start with a dependency]
     The Flow DAG is a directed acyclic graph. Follow the arrows from synthesis to floorplanning, then through placement and clock work to routing. One output can feed several checks.
@@ -153,6 +161,7 @@
 #leaf(3,"Engineering Analysis",(("timing","Timing in Studio"),("flow","Analysis tabs"),("notes","Image history")))[
   #chapter([03],[Reports],[Why is that number red?],[The summary says the design met its timing goals. Why would the table highlight two positive margins in red?],s:30pt)
   #shot("timing",0,45)
+  #point(91,43,rect(width:45mm,height:52mm,fill:pale))
   #at(94,46,42,[
     #line-code([SETUP])
     #v(2mm)
@@ -187,9 +196,11 @@
   #at(0,196,136,link((page:item("ecc").page+10,x:0pt,y:0pt),display(10.6pt,[BLIT’S SEPARATE GCD RUN   /   PAGE #page-ref("ecc",offset:10)   →],color:cobalt)))
 ]
 #leaf(4,"Chip Viewer",(("viewer","Chip Viewer"),("notes","Image history"),("replay","Replay controls")))[
-  #chapter([04],[Chip Viewer],[Watch silicon take shape],[A timing report gives you a number. A layout lets you ask where a particular wire actually goes.],s:30pt)
-  #shot("viewer",0,43,outline:false)
-  #at(0,131,136,credit("viewer",[GCD route in the native 2D viewer. Earlier Studio capture, shown in full.]))
+  #shot("viewer",0,3,outline:false)
+  #point(0,98,block(width:136mm,height:41mm)[
+      #chapter([04],[Chip Viewer],[Watch silicon take shape],[A timing report gives you a number. A layout lets you ask where a particular wire actually goes.],s:30pt)
+  ])
+  #at(0,91,136,credit("viewer",[GCD route in the native 2D viewer. Earlier Studio capture, shown in full.]))
   #pair-at(141,[
     #sub[Take away a layer]
     Look at the tick boxes on the right. Hide MET1 and follow what disappears. Toggle VIA1 to see where a connection can move from the first metal layer to the second.

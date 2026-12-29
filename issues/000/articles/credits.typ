@@ -1,25 +1,27 @@
 #import "../layout.typ": *
+#import "/templates/journal.typ": journal
+#let page-body=journal.with("ledger")
 #let a = item("credits")
 #let fonts = json("/fonts/manifest.json").fonts
 #let rev = sys.inputs.at("revision",default:"unversioned source")
 #let capline(title) = {
-  v(3mm)
-  rule(color:black)
-  v(1.6mm)
-  label(title,color:plum,size:11pt)
-  v(1.6mm)
+  v(2.65mm)
+  grid(columns:(2.2mm,1fr),gutter:1.7mm,align:horizon,
+    rect(width:2mm,height:3.5mm,fill:plum),label(title,color:black,size:11pt))
+  v(1.5mm)
 }
-#page-body(a.section,[Editorial record],tint:black)[
+#page-body(a.section,[Editorial record],tint:black,fill:rgb("#fbfaf4"))[
   #bookmark(a)
-  #display(40pt,upper(a.title),color:black)
+  #display(35pt,upper(a.title),color:black)
   #v(3mm)
-  #block(fill:acid,width:100%,inset:4mm)[
-    #label([Inaugural special   /   #issue.brand #issue.id],color:black,size:11pt)
+  #block(fill:black,width:100%,inset:4mm)[
+    #set text(fill:white)
+    #label([Inaugural special   /   #issue.brand #issue.id],color:white,size:10pt)
     #v(1.8mm)
-    #display(23pt,editorial,color:black)
+    #display(22pt,editorial,color:acid)
     #if proof [
       #v(1mm)
-      #label([Local preview   /   Not for distribution], color:black, size:9pt)
+      #label([Local preview   /   Not for distribution], color:white, size:9pt)
     ]
     #v(1.4mm)
     #text(size:10.5pt)[Open Silicon Monthly   /   English   /   Free PDF   /   #issue.expected_pages pages]
@@ -30,9 +32,11 @@
     #jump(founders,strong[ECOS Team]) founded Blit and contributed its profile and #jump(item("ecos-milestones"),strong[Milestones]).
 
     #v(2mm)
-    #jump(item("people"),label([Article authors],color:plum,size:10pt))
-    #v(1.25mm)
-    #staff.filter(p => "bylines" in p).map(p => p.name).join(", ",last:" and ").
+    #block(inset:(x:2.4mm,y:1.8mm),fill:acid,width:100%)[
+      #jump(item("people"),label([Article authors],color:black,size:10pt))
+      #v(1.25mm)
+      #staff.filter(p => "bylines" in p).map(p => p.name).join(", ",last:" and ").
+    ]
     #v(2mm)
 
     Blit Editorial Team edited and adapted the articles. AI tools assisted writing, design and programming. #city-attribution(city-image.creator) illustrated the #jump(city-story,strong[miniature city]) with AI. Blit drew the maps. Project credits imply no endorsement.
@@ -67,10 +71,12 @@
 ]
 #pagebreak(weak:true)
 #page-body(a.section,[Photography and sources],tint:black)[
-  #set par(leading:5.3pt,spacing:4pt)
-  #big("Anton",38pt,[BEHIND THE PICTURES],color:black)
+  #set par(leading:5pt,spacing:4pt)
+  #big("Anton",31pt,[BEHIND THE PICTURES],color:black)
   #v(3mm)
-  #intro[Follow a credit to its source. Keep the notice with each crop.]
+  #rule(color:black,weight:1.2pt)
+  #v(2mm)
+  #text(size:11.5pt,weight:600)[Follow a credit to its source. Keep the notice with each crop.]
   #v(3mm)
   #pair([
     #capline([ECOS])
@@ -97,10 +103,12 @@
     #capline([Photography])
     #for id in ("wafer","diode","pico","poppy","k3-kit","th1520"){
       let f = find-art(id)
-      text(size:9.2pt,weight:700,f.at("photo_label",default:f.title))
-      linebreak()
-      photo-credit(id)
-      v(1.35mm)
+      block(width:100%,inset:(left:2mm),stroke:(left:.6pt+plum))[
+        #text(size:9.2pt,weight:700,f.at("photo_label",default:f.title))
+        #linebreak()
+        #photo-credit(id)
+      ]
+      v(1.25mm)
     }
     #small[The Pico, Poppy and TH1520 crops retain their respective ShareAlike terms. The PDF carries the original Apache notice for the K3 carrier photo. Follow each product link for the technical source.]
     #capline([Founders gallery])
@@ -112,9 +120,9 @@
     #small[#jump(item("annual-picks"),strong[Guide credits]) and the attached Picks notices cover photos and crops. #link(find-art("ep-p4").rights_reference)[Espressif board images] retain #link(find-art("ep-p4").license_url)[CC BY-SA 4.0]. Blit drew the data paths.]
   ])
   #v(1fr)
-  #press-line([Three images, three kinds of evidence],[
-    ECOS supplied the die image. R1 plates come from draft documents. Blit ran the divider on sky130hd. A visual match cannot establish chip identity.
-  ])
+  #rule(color:black)
+  #v(2mm)
+  #grid(columns:(39mm,1fr),gutter:4mm,label([Three images, three kinds of evidence],color:plum),text(size:9.5pt)[ECOS supplied the die image. R1 plates come from draft documents. Blit ran the divider on sky130hd. A visual match cannot establish chip identity.])
   #v(3mm)
   #block(width:100%,fill:black,inset:4mm)[
     #label([For a complete source trail],color:acid)
