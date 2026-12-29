@@ -138,11 +138,11 @@
   #at(0,95,136,title([READ THE SHUTTLE BOARD],s:28pt))
   #at(0,111,135,lead([Read the Templates column first. A design option in the catalog may be missing from the next run.]))
   #at(0,129,65,[
-    #head[The first open run]
+    #head[2512   /   The first open run]
     The 2512 run combined 44 designs, including student processors and tests for PLLs and SRAM. The count covers the whole run.
   ])
   #at(71,129,65,[
-    #head[Check the opening]
+    #head[2704   /   Check the opening]
     The demo pairs Frame with 2704. The schedule lists only MPW for that run. For a Frame project, wait for a listing that includes it.
   ])
   #hair(0,162,136)
@@ -196,7 +196,7 @@
   ])
   #at(0,126,136,credit-line("ip-index",[List view, #as-of. The SRAM card shows the catalog default.],light:true))
   #at(0,134.5,65,[
-    #blue-head[Find a serial port]
+    #blue-head[02   /   Find a serial port]
     Type #code[UART] in the filter and open Peripherals. Two controllers match. Choose the APB4 entry and follow *View source* to inspect the transmitter and receiver.
   ])
   #view("ip-uart",70,134.5)
@@ -224,11 +224,11 @@
   ).enumerate(){
     let y=43+i*43.4
     hair(0,y,136,col:port,wt:.75pt)
-    let a=if i==1 {71}else{0}
+    let a=0
     view(row.first(),a,y+4)
     at(a,y+33.7,66,credit-line(row.first(),[ #(("PLL","DDR PHY","ROM").at(i)) card.],light:true))
     at(71 - a,y+4,65,[
-      #badge(row.at(1),c:azure,s:8.45pt)
+      #badge([#page-number(i+1)  /  #row.at(1)],c:azure,s:8.45pt)
       #v(2.1mm)
       #blue-head(row.at(2),s:13.4pt)
       #set par(leading:4.2pt)
@@ -270,9 +270,10 @@
     #at(0,85.8,136,credit-line(view-id,[#a.name preview  /  #a.instance],light:true))
     #at(0,94,136,[#badge([ONLINE ESTIMATES],c:azure) #h(1fr)#badge(logbook.corner,c:noteink)])
     #hair(0,99.4,136,col:port)
-    #fact(0,103,"AREA",[#grouped µm²],w:48)
+    #point(0,99.6,rect(width:136mm,height:15.8mm,fill:sky))
+    #fact(2,103,"AREA",[#grouped µm²],w:48)
     #fact(49,103,"READ ACCESS",[#latency ns],w:48)
-    #fact(98,103,"PACKAGE",[#(a.files) files],w:38)
+    #fact(98,103,"PACKAGE",[#(a.files) files],w:36)
     #hair(0,115.7,136,col:port)
     #view(view-id+"-pins",if ram {11} else {1},120.6)
     #at(0,144,54,credit-line(view-id+"-pins",[Pin detail.],light:true))
@@ -287,7 +288,7 @@
     ])
     #hair(0,152,136,col:port)
     #at(0,156,136,[
-      #blue-head(if ram {[Inside the package]} else {[One extra file]},s:13.8pt)
+      #blue-head(if ram {[Package   /   Eight timing files]} else {[Package   /   One extra file]},s:13.8pt)
       #set par(leading:4.3pt,spacing:4.4pt)
       #text(size:9.6pt,if ram {[
         The datasheet describes the interface. Verilog models support simulation and integration. LEF gives the layout tools a footprint and pin locations.

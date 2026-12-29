@@ -39,11 +39,11 @@
   #v(4mm)
   #text(size:9.5pt)[*Trace the handoff.* On TINY one processor runs the firmware. Who moves the pixels and where do they wait? On MINI a second processor can boot Linux. Which side starts it?]
 ]
-#sheet-r(3,[Development history],reading:("publications/datasheets/tiny/r1-roadmap.json",[Roadmap   /   26 Nov 2026]))[
+#sheet-r(3,[Development history],beside:("r1-roadmap",),reading:("publications/datasheets/tiny/r1-roadmap.json",[Roadmap   /   26 Nov 2026]))[
   #deck[The road to R1]
   #v(3mm)
   #pic("r1-roadmap")
-  #note[The full planning horizon runs from Q3 2025 to Q4 2028. Read the solid trails as recorded work, the diamonds as individual events and the dashed spans as proposed windows.]
+  #note[#fig("r1-roadmap")#h(1.3mm)The full planning horizon runs from Q3 2025 to Q4 2028. Read the solid trails as recorded work, the diamonds as individual events and the dashed spans as proposed windows.]
   #v(4mm)
   #pair([
     The first line to read is the second one. MINI appears early because the project started with a split between management and application work.
@@ -53,9 +53,9 @@
   #v(3mm)
   #small[*A date to keep*   /   The chart was frozen on 26 November 2026. An open end marks ongoing development as of that date. It carries no promise about when the design will be available.]
 ]
-#sheet-r(4,[Development history],fill:wheat,metal:true,reading:("docs/soc-family-positioning.md",[Design intent]))[
+#sheet-r(4,[Development history],fill:wheat,metal:true,beside:("r1-roadmap",),reading:("docs/soc-family-positioning.md",[Design intent]))[
   #detail("r1-roadmap",4,3.5,120,68.5,136mm)
-  #note[Detail of the first two lanes, ending in the 2027 portion of the grid. The callouts point back to events in 2026. The complete time axis and legend are opposite.]
+  #note[#fig("r1-roadmap",color:brass)#h(1.3mm)Detail of the first two lanes, ending in the 2027 portion of the grid. The callouts point back to events in 2026. The complete time axis and legend are opposite.]
   #v(3.4mm)
   #deck[Read the dates twice]
   #v(4mm)

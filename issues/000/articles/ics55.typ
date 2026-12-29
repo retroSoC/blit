@@ -29,7 +29,7 @@
   block(width:frame,fill:white,align(center,picture(id,height:tall)))
   v(1.55mm)
   block(width:frame)[
-    #text(size:8.3pt,fill:ash)[#source("ics55-post",strong[Fig. #n   /   © #f.credit_text])]
+    #text(size:8.45pt,fill:cherry,weight:700)[#source("ics55-post",[Fig. #n   /   © #f.credit_text])]
     #if legend != none {
       h(1fr)
       text(size:8.3pt,fill:ash,legend)
@@ -52,7 +52,8 @@
         ..row.enumerate().map(((j,cell))=> if i==0 {
           label(cell,size:9.6pt,color:if j==2 {rgb("#ffada6")} else {white})
         } else {
-          text(size:9.5pt,weight:if j==2 {700} else {500},fill:if j==2 {cherry} else {coal},cell)
+          let changed=j==2 and row.at(1)!=row.at(2)
+          text(size:9.5pt,weight:if changed {700} else {500},fill:if changed {cherry} else {coal},cell)
         }))
     ]
   }

@@ -136,7 +136,7 @@
 }
 #let entry(row,y,right:false) = {
   let accent=if right {navy} else {blue}
-  let link-color=if right {navy} else {blue}
+  let link-color=blue
   sep(y,c:if right {rgb("#7192bd")} else {rgb("#99b5df")})
   pos(0,y+3.3,26,block(width:26mm,height:43.4mm,fill:accent)[
     #point(0,4,block(width:26mm,align(center,face(row.stage,51pt,c:if right {white} else {bright}))))
@@ -144,8 +144,8 @@
   ])
   pos(31,y+4,105,display(17.6pt,row.title,color:navy))
   pos(31,y+13,105,para(row.body,sz:10.1pt,lead:4.4pt))
-  pos(31,y+33,105,para(if row.stage=="B" {wordbar("timing",row.check)} else {strong(row.check)},sz:9.45pt,lead:3.5pt,c:accent))
-  pos(31,y+43,105,[#src(row.entry,tag([#row.link  →],c:link-color,s:8.6pt))])
+  pos(31,y+31.5,105,block(width:105mm,fill:if right{white}else{cloud},inset:(x:1.6mm,y:1.3mm),para(if row.stage=="B" {wordbar("timing",row.check)} else {strong(row.check)},sz:9.45pt,lead:3.5pt,c:accent)))
+  pos(31,y+44,105,[#src(row.entry,tag([#row.link  →],c:link-color,s:8.6pt))])
 }
 #pagebreak(weak:true)
 #page-body(story.section,[OSOC   /   Course map],tint:blue)[

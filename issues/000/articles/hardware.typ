@@ -22,6 +22,24 @@
 #let water=rgb("#bcdeea")
 #let lime=rgb("#dcff3f")
 #let field=rgb("#13506a")
+// A compact crop keeps the same source window, with the observations outside the photograph.
+#let inspect-photo(x,y,h,scale,w,title,keys) = {
+  let k=w/136
+  let high=h*k
+  block(width:136mm,height:high*1mm,above:0pt,below:0pt,[
+    #point(0,0,crop(x,y,w,high,scale*k))
+    #let start=w+4
+    #let span=136 - start
+    #slab(start,0,span,high,ocean)
+    #mark(start+3,3.1,lime,title,sz:8.4pt)
+    #for (i,row) in keys.enumerate() {
+      let top=10+i*((high - 10)/keys.len())
+      pen(start+3,top - 1.6,133,top - 1.6,field)
+      ribbon(start+3,top+1,10.7pt,white,row.first())
+      words(start+3,top+5.7,span - 6,8,9.3pt,water,row.last(),lead:.4em)
+    }
+  ])
+}
 #let letter(x,y,t)=point(x - 3.8,y - 3.8,circle(radius:3.8mm,inset:0pt,stroke:.7pt+deep,fill:lime,align(center+horizon,display(13pt,t,color:deep))))
 #plate(ocean,[
   #bookmark(a)
@@ -29,12 +47,10 @@
   #mark(117,9,water,[COMPONENT SIDE])
   #banner(10.3,18,146,32pt,white,[MEET THE ECOS],face:"Bungee")
   #banner(10.3,30,146,32pt,white,[DEVELOPMENT BOARD],face:"Bungee")
-  #slab(0,46,168,134,deep)
-  #for x in range(6,165,step:4) {
-    pen(x,46,x,if calc.rem(x - 6,20)==0 {49.2} else {47.4},water,t:.48pt)
-    pen(x,180,x,if calc.rem(x - 6,20)==0 {176.8} else {178.6},water,t:.48pt)
-  }
-  #let board-y=54
+  #ribbon(11,45,13pt,lime,[The first five minutes])
+  #words(11,51,146,12,10.7pt,white,[*Leave the board unpowered.* Find the package, switch and header. Copy the small codes beside them. These are your search terms for the schematic.],lead:.47em)
+  #slab(0,64,168,124,deep)
+  #let board-y=67
   #point(16,board-y,picture("ecos-board",width:136mm))
   #let art=find-art("ecos-board")
   #let height=136*art.pixel_height/art.pixel_width
@@ -46,12 +62,15 @@
     point(px - .8,py - .8,circle(radius:.8mm,fill:lime))
     letter(x,y,id)
   }
-  #locate(.546,.716,95,146,"A")
-  #locate(.151,.645,9,130,"B")
-  #locate(.376,.03,67.1,49,"C")
-  #words(11,183.5,146,7,8.8pt,water,[#ecos("board",text(fill:lime,weight:650)[© ECOS   /   Board photograph])    #h(1mm) Use the four mounting holes to orient the details opposite.])
-  #ribbon(11,191.5,13pt,lime,[The first five minutes])
-  #words(11,198,146,12,10.65pt,white,[Keep the board unpowered. Find the ECOS package, a switch and a connector. Copy the small codes next to them. This view of one side gives you search terms for the schematic.])
+  #locate(.546,.716,92.8,159.7,"A")
+  #locate(.151,.645,9,143,"B")
+  #locate(.305,.019,57.5,64.7,"C")
+  #for (i,key) in (("A","U43","Package"),("B","SW3","Switch"),("C","H1","Header")).enumerate(){
+    let x=11+i*50
+    ribbon(x,191.6,13pt,lime,[#key.first()   /   #key.at(1)])
+    mark(x+21,192.2,white,upper(key.last()),sz:8.7pt)
+  }
+  #words(11,201,146,6,8.75pt,water,[#ecos("board",text(fill:lime,weight:650)[© ECOS   /   Board photograph])   #h(1.2mm) Use the four mounting holes to orient the details opposite.])
   #put(16,210,136,author-bio(a))
   #folio-line(true,[HARDWARE TOUR    /    INSPECTION],white,lime)
 ])
@@ -59,38 +78,45 @@
 #plate(rgb("#eff6f6"),[
   #mark(11,9,field,[HARDWARE TOUR   /   DETAIL INDEX])
   #banner(10.5,18,146,34pt,ocean,[READ THE DESIGNATORS],face:"Bungee")
-  #words(11,34,146,13,11.6pt,field,[Find the same three labels in the full view. A printed name tells you where to start looking. You still need the documents for this exact assembly.],wt:550)
+  #words(11,32,146,12,11.45pt,field,[Begin with the letters on the board. They tell you what to look up. To learn what connects, you need the records for this assembly.],wt:550)
   #let views=(
-    (.255,.578,142,"A","U43","Package",[Look just right of the large ECOS package. Copy every line on the part and flag uncertain characters. Keep the board legend below it separate. The large letters help you find this part again but do not give a full order code.]),
-    (.086,.49,172,"B","SW3","Switch",[Find the push button beside the printed reset label. Record SW3 as the reference. Which net does the switch reach? Check the schematic before assuming that the text tells you what will reset.]),
-    (.08,0,164,"C","H1","Header",[Find the row of contacts at the top. Now look below the package in A. Even when fine pins point towards a header, nearby parts need not connect. Traces can turn, change layers or pass under another part.])
+    (.255,.578,142,"A","U43","Package",[Copy the markings on the ECOS package. Flag unclear characters. U43 identifies its location, but the board legend alone cannot give you a part number.],[What is the full order code?]),
+    (.086,.49,172,"B","SW3","Switch",[Find the push button beside the reset label. Look up SW3 in the schematic before deciding which circuit the button resets.],[Which net reaches the switch?]),
+    (.08,0,164,"C","H1","Header",[Find the four contacts at H1 along the top edge. Even if pins on the package point toward a header, traces can turn, change layers or pass under a part.],[Where does each contact lead?])
   )
   #for (i,n) in views.enumerate() {
-    let (u,v,scale,id,refname,part,body)=n
-    let y=50+i*42.5
-    point(11,y,crop(u,v,57,38,scale))
-    letter(68,y+4,id)
-    ribbon(76,y,17pt,ocean,refname)
-    mark(95,y+1,field,upper(part))
-    words(76,y+8,81,31,10.15pt,deep,body)
+    let (u,v,scale,id,refname,part,body,query)=n
+    let y=47+i*43.2
+    point(11,if i==2 {y - 2} else {y},crop(u,v,57,38,scale))
+    letter(68,y+5,id)
+    pen(76,y,157,y,field,t:.7pt)
+    ribbon(76,y+3,16.8pt,ocean,refname)
+    put(111,y+4,46,align(right,slug(upper(part),field,sz:9pt)))
+    words(76,y+11.7,81,20,10pt,deep,body,lead:.5em)
+    words(76,y+33.2,81,5,10.2pt,field,query,wt:700)
   }
-  #words(11,178,146,6,8.8pt,field,[#ecos("board",strong[© ECOS   /   Board photograph])    #h(1mm) Details A–C from the same component-side photograph.])
-  #slab(0,188,168,47,ocean)
-  #mark(11,193,lime,[DOCUMENT CHECK   /   BEFORE POWER])
+  #words(11,177,146,6,8.7pt,field,[#ecos("board",strong[© ECOS   /   Board photograph])    #h(1mm) Details A–C from the same component-side photograph.])
+  #slab(0,187,168,47,ocean)
+  #mark(11,192,lime,[DOCUMENT CHECK   /   BEFORE POWER])
+  #pen(83,200,83,229,field,t:1pt)
   #for (i,n) in (
-    ("Parts list",[Search for U43 first. Check the fitted part number, value and assembly option. A replacement can leave the board artwork unchanged.]),
-    ("Build records",[Match the board revision and component markings. Verify nets, pad mapping, routing, electrical ratings and firmware behaviour before use.])
+    ("Parts list",[Search for U43. Check the fitted part number, value and assembly option. A replacement may leave the board artwork unchanged.]),
+    ("Build records",[Match the revision and markings. Verify nets, pad mapping, routing, electrical ratings and firmware behaviour before use.])
   ).enumerate(){
-    let x=11+i*76
-    ribbon(x,201,12.8pt,white,n.first())
-    words(x,208,69,25,10.25pt,white,n.last())
+    let x=11+i*77
+    ribbon(x,201,13.3pt,white,n.first())
+    words(x,208,69,24,10.25pt,white,n.last(),lead:.51em)
   }
   #folio-line(false,[HARDWARE TOUR    /    EVIDENCE],ocean,field)
 ])
 #pagebreak(weak:true)
 #leaf[
   #station("01",[Where power might enter])
-  #crop(.48,.07,136,70,274)
+  #inspect-photo(.48,.07,70,274,85,[FIND ON THE BOARD],(
+    ("SW9",[OFF and ON]),
+    ("LED15",[Indicator marking]),
+    ([FLASH\_SEL],[Selection legend])))
+  #v(2mm)
   #credit-line[Connector, power legend and switch. The photograph shows the orientation of this board at one instant.]
   #pair([
     #subhead([Trace the label],color:green)
@@ -103,12 +129,23 @@
 
     Do not infer a safe input voltage, current limit or connection order from this photograph. Obtain the approved setup procedure and supply limits before applying power.
   ])
-  #v(5mm)
-
+  #v(6mm)
+  #block(fill:white,width:frame,inset:3.5mm)[
+    #label([On the schematic   /   Check each stage],color:ocean,size:10.8pt)
+    #v(3mm)
+    #grid(columns:(1fr,1fr,1fr),gutter:4mm,..(("Source","Which input?"),("Protection","Which limits?"),("Return","Which ground?")).map(t=>[
+      #rule(color:field)
+      #v(1.5mm)
+      #display(12pt,t.first(),color:field)
+      #v(1.6mm)
+      #t.last()
+    ]))
+  ]
+  #v(1fr)
   #strip([An unpowered inspection],[Record what the image can establish.],fill:nblue)
   #v(3mm)
-  #pair(key("A","Indicator",[A light-colored component appears beside LED15. Its label alone cannot tell you what makes it turn on.]),
-        key("B","Source selection",[The nearby FLASH\_SEL legend belongs on a different line of the checklist. Verify that switch against the boot documentation.]))
+  #pair(key("1","Indicator",[A light-colored component appears beside LED15. Its label alone cannot tell you what makes it turn on.]),
+        key("2","Source selection",[The nearby FLASH\_SEL legend belongs on a different line of the checklist. Verify that switch against the boot documentation.]))
 ]
 #pagebreak(weak:true)
 #leaf[
@@ -116,11 +153,11 @@
   #intro[On a complex board the word reset can describe several independent events. Locate the target of each one.]
   #v(4mm)
   #pair([
-    #crop(.145,.49,66,51,261)
-    #caption("A",color:green)[Chip\_Rst near SW3.]
+    #align(center,crop(.145,.49,42,51*42/66,261*42/66))
+    #align(center,caption("SW3",color:green)[Chip\_Rst at the push button.])
   ],[
-    #crop(.34,.008,66,51,272)
-    #caption("B",color:green)[USB\_UART and SW22.]
+    #align(center,crop(.34,.008,42,51*42/66,272*42/66))
+    #align(center,caption("SW22",color:green)[USB\_UART at the top edge.])
   ])
   #credit-line[Two separate crops. The text on the silkscreen supplies the names.]
   #block(width:100%,fill:nblue,inset:3mm)[
@@ -140,19 +177,40 @@
     Compare the code in our #footlink("blink")[LED lab] with the board records when they become available. The lab states exactly when its reset is sampled. The photograph makes no such promise.
   ])
   #v(1fr)
-  #press-line([A testable claim],[Write the endpoint, active level, minimum duration and expected recovery in your lab notebook. A missing field deserves a question before a test.],accent:green)
+  #label([A testable claim   /   Fill from the design record],color:field,size:11pt)
+  #v(2mm)
+  #table(columns:(46mm,45mm,45mm),stroke:none,inset:2.3mm,fill:(x,y)=>if y==0{nblue}else if calc.odd(y){white},
+    label([Check],color:white),label([SW3],color:lime),label([SW22],color:lime),
+    ..("Endpoint","Active level","Minimum duration","Expected recovery").map(t=>(t,block(height:4mm,width:36mm,stroke:(bottom:.4pt+field)),block(height:4mm,width:36mm,stroke:(bottom:.4pt+field)))).flatten())
+  #v(2mm)
+  #small[Leave an entry blank until the board record supports it. Each blank is a question to resolve before a test.]
 ]
 #pagebreak(weak:true)
 #leaf[
   #station("03",[The four holes at H1])
-  #crop(.02,.002,136,54,325)
+  #inspect-photo(.02,.002,54,325,72,[READ THE LEGEND],(("H1   /   MCU_Debug",[Which end is next to the hole?]),))
+  #v(1.8mm)
   #credit-line[The legend MCU\_Debug sits beside the row. Four visible holes give us four positions to identify.]
   #table(columns:(1fr,1fr),inset:2mm,stroke:none,fill:(x,y)=>if y==0 {nblue} else if calc.odd(y){rgb("#e1f3e8")},
     label([Observation],color:white),label([Document to request],color:white),
     [H1 beside MCU\_Debug],[Connector definition and pin order],
     [TX0 and TP1 near the chip],[Test point table and net names],
     [USB_UART near the upper edge],[Bridge part number and wiring])
-  #v(6mm)
+  #v(5mm)
+  #block(width:frame,height:27mm,fill:white)[
+    #for (i,t) in ("BOARD VIEW","REVERSED VIEW").enumerate(){
+      let x=i*68+3
+      ribbon(x,2,10pt,ocean,t)
+      for j in range(4) {
+        let p=x+7+14*j
+        point(p,11,if j==(if i==0{0}else{3}) {rect(width:6mm,height:6mm,fill:lime,stroke:.9pt+field)}else{circle(radius:3mm,stroke:.9pt+field)})
+      }
+      pen(x+3,8,x+59,8,field)
+      pen(x+3,20,x+59,20,field)
+    }
+    #words(3,22.3,130,5,8.45pt,field,[Orientation exercise only. The square marks a shape. Verify pin numbering in the connector drawing.])
+  ]
+  #v(5mm)
   #pair([
     #subhead([Make a connector record],color:green)
     Draw the four positions with the printed legend above them. Keep a second drawing for the view from the mating cable. Mark which end faces the nearest mounting hole.
@@ -172,7 +230,11 @@
 #pagebreak(weak:true)
 #leaf[
   #station("04",[Trace one candidate signal])
-  #crop(.20,.39,136,84,270)
+  #inspect-photo(.20,.39,84,270,86,[SEARCH TERMS],(
+    ("U43",[Package location]),
+    ("TP1 / TP2",[Test point labels]),
+    ([Chip\_Rst],[Reset marking])))
+  #v(2mm)
   #credit-line[Follow the labels toward the test points above U43. A photograph can guide the search for a net name.]
   #grid(columns:(auto,1fr),gutter:3mm,align:horizon, label([Hypothesis],color:field),block(width:100%,fill:ocean,inset:2.7mm)[
     #text(font:mono,size:9pt,fill:lime)[Terminal   ←   USB bridge?   ←   Controller?   ←   Pin?]
@@ -190,6 +252,10 @@
     A useful bring-up record would include the wiring diagram, firmware revision, serial settings and a timestamped capture from the documented interface. This exercise ends with a plan for that record.
   ])
   #v(1fr)
+  #grid(columns:(1fr,1fr),gutter:4mm,
+    panel([Trace on paper],fill:white,accent:field)[Match the package pin to a named net on the correct board revision.],
+    panel([Trace in time],fill:white,accent:field)[Match the firmware revision to a timestamped capture.])
+  #v(3mm)
   #panel([Turn the question around],fill:rgb("#e1f3e8"))[
     On the next spread the original Pico gives us a photograph of both sides and a published board definition. See how much farther that combination takes you.
   ]
@@ -199,6 +265,8 @@
   #station("05",[Compare a Raspberry Pi Pico])
   #pair(board,[
     #subhead([Find GP0],color:green)
+    #block(width:100%,fill:nblue,inset:2.4mm)[#label([USB up],color:lime) #h(1fr)#label([RP2040],color:white)]
+    #v(2mm)
     This is the original non-wireless RP2040 Pico. The reverse is on the left. With USB up, find GP0 near the top right of the reverse.
 
     Flip the board about its long axis. That label moves to the upper left of the component view. Check your H1 sketch for the same reversal.
@@ -217,9 +285,9 @@
 #pagebreak(weak:true)
 #leaf[
   #station("06",[From a label to a definition])
-  #pins
-  #v(5mm)
   #intro[The name GP0 on a board and a default function in an SDK answer different questions.]
+  #v(5mm)
+  #pins
   #v(4mm)
   #pair([
     #subhead([Read the header],color:green)

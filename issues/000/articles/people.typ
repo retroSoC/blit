@@ -20,7 +20,7 @@
   #v(2.5mm)
   #let samples = roster.contributors.filter(p => p.placeholder)
   #if samples.len() == roster.contributors.len() {
-    text(size:9pt,weight:500,fill:ink)[Sample contributor profiles for layout review only.]
+    label([Sample contributor profiles for layout review only.],size:9pt,color:plum)
   } else if samples.len() > 0 {
     text(size:9pt,weight:500,fill:ink)[An asterisk marks a fictional layout sample.]
   }
@@ -45,23 +45,23 @@
 #pagebreak(weak:true)
 #let grape = rgb("#362368")
 #let advice(n, title, body) = grid(
-  columns:(15mm,1fr), column-gutter:2mm,
-  big("Anton",24pt,n,color:acid),
+  columns:(37mm,1fr), column-gutter:5mm,
   [
-    #display(16pt,upper(title),color:white)
-    #v(2mm)
-    #text(size:10pt,fill:white,body)
+    #big("Anton",25pt,n,color:acid)
+    #v(2.4mm)
+    #display(15.5pt,upper(title),color:white)
+  ],
+  [#set par(leading:4.9pt)
+    #text(size:10.15pt,fill:white,body)
   ])
 #let divider = line(length:100%,stroke:.6pt + rgb("#8674b4"))
 #page-body([Get Involved],[Contributing to Blit], dark:true,fill:grape,tint:acid)[
   #bookmark((section:a.section,title:guide.title.split(" / ").last()))
   #set text(fill:white)
   #set par(leading:4.55pt,spacing:3pt)
-  #title-line([WRITE], c:white, s:52pt)
-  #v(1.4mm)
-  #title-line([FOR BLIT], c:acid, s:52pt)
+  #title-line([WRITE], c:white, s:46pt)#h(3.7mm)#title-line([FOR BLIT], c:acid, s:46pt)
   #v(4mm)
-  #text(size:14pt, weight:700)[Your next experiment could become \
+  #text(size:13pt, weight:600)[Your next experiment could become \
     someone’s first chip project.]
   #v(1fr)
   #divider
@@ -84,7 +84,7 @@
   #v(1fr)
   #divider
   #v(3mm)
-  #display(14pt,[YOUR CONTRIBUTOR PROFILE],color:acid)
+  #display(13pt,[YOUR CONTRIBUTOR PROFILE],color:acid)
   #v(2mm)
   #text(size:9.8pt)[
     In your PR, tell us which name, role and organization to print. Confirm whether we may save your GitHub avatar at the time of submission and include it in the PDF. We keep the agreed portrait with the issue so your credit stays the same when your GitHub profile changes.

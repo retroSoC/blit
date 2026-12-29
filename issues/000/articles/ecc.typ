@@ -46,6 +46,7 @@
   let accent = if dark {flare} else {rust}
   let low = if dark {ash} else {coal}
   let ground = if dark {carbon} else {cream}
+  let records=("","RTL   /   TWO OPERANDS","MAPPED NETLIST","PLACED DEF","ROUTED DEF","HARDEN OUTPUTS","","WORKSPACE FILES","STEP REGISTER","DEPENDENCY GRAPH","CHECK REPORTS","GDS DETAIL")
   let txt = if dark {cream} else {lead}
   if n > 0 {pagebreak(weak:true)}
   page-body(story.section, if i==0 {"By "+editorial} else {"ECC   /   "+slug}, fill:ground,dark:dark,tint:accent)[
@@ -56,7 +57,14 @@
       place(top+left,heading(level:1,bookmarked:true,story.chapters.at(if dark {0} else {1}).title))
     }
     #block(width:136mm,height:215mm,above:0pt,below:0pt)[
-      #place-it(0,0,104,tag(if dark {[GCD    /    RTL TO GDS    +    #page-number(i+1)   #upper(slug)]} else {[ECC    /    ARCHITECTURE    +    #page-number(i+1)   #upper(slug)]},f:accent))
+      #if i==0 {
+        place-it(0,0,104,tag(if dark {[GCD    /    RTL TO GDS    +    #page-number(i+1)   #upper(slug)]} else {[ECC    /    ARCHITECTURE    +    #page-number(i+1)   #upper(slug)]},f:accent))
+      } else {
+        place-it(0,-1,104,[
+          #box(fill:accent,inset:(x:1.9mm,y:1mm),tag([#if dark [PART I] else [PART II]  /  #page-number(i+1)],f:ground))
+          #h(2mm)#tag(records.at(n),f:low,s:9pt)
+        ])
+      }
       #for p in range(6) {
         point(104+p*5.5,0,rect(width:4.2mm,height:2.25mm,fill:if p==i {accent} else if dark {rgb("#40535b")} else {rgb("#d8d6ce")}))
       }
@@ -149,11 +157,13 @@
     #sub[Subtract or swap]
     Subtract the smaller number from the larger one. Swap the registers when the left one is smaller. The common divisors stay the same. When the right register reaches zero, the left one holds the answer.
   ])
-  #row-pair(161,[
-    #sub[At 45 ns]
+  #hair(0,159,65,flare,wt:1.3pt)
+  #hair(71,159,65,mint,wt:1.3pt)
+  #row-pair(163,[
+    #sub[45 ns   /   Not valid]
     The subtraction output reads 4, but the response is still invalid. On the next sample that same bus reads 65,532. Without the valid signal, neither number is an answer.
   ],[
-    #sub[At 125 ns]
+    #sub([125 ns   /   Accepted],f:mint)
     We held the receiver back for two edges, at 105 and 115 ns. The circuit held its answer. Only at 125 ns did both response wires read high together. That’s when 4 changed hands.
   ])
 ]
@@ -198,7 +208,7 @@
   #hair(0,110,26,ash)
   #place-it(0,116,26,micro[Size (μm)])
   #place-it(0,122,26,display(13pt,[59.4 × 59.8],color:mint))
-  #place-it(0,139,26,tag([STEP 06],f:ash))
+  #place-it(0,139,26,tag([PLACED DEF],f:ash))
   #place-it(0,153.5,136,micro[#plot-credit("placement")[Blit drawing from placed DEF and cell LEFs.] Orange marks flip-flops, ivory the two clock gates.])
   #row-pair(165,[
     #sub[Read a row]
@@ -221,7 +231,7 @@
   #hair(110,100,26,ash)
   #place-it(110,106,27,tag([444.2 μm],f:flare))
   #place-it(110,113,26,micro[Clock wiring, summed over all seven nets.])
-  #place-it(110,139,26,tag([STEP 11],f:ash))
+  #place-it(110,139,26,tag([ROUTED DEF],f:ash))
   #place-it(0,153.5,136,micro[#plot-credit("clocks")[Blit trace]   /   Clock routes from DEF over GDS metal. Lines widened for clarity. Orange is the input net.])
   #row-pair(165,[
     #sub[A clock splits]
@@ -310,9 +320,10 @@
 #leaf(8,"Toolchain",(("ecc-arch","Step definitions"),("ecc-protocol","Tool contract"),("ecc-lock","Build pins")))[
   #section-name([THE TOOLS BEHIND THE FLOW],dark:false,s:29pt)
   #place-it(0,24,134,deck([ECC delegates. To see the division of labour, follow one small design through the first twelve entries in its run record.],f:lead))
-  #place-it(0,43,12,tag([STEP],f:teal))
-  #place-it(14,43,73,tag([OPERATION],f:teal))
-  #place-it(91,43,42,tag([TOOL],f:teal))
+  #point(0,40,rect(width:136mm,height:9mm,fill:lead))
+  #place-it(1,43,12,tag([STEP],f:mint))
+  #place-it(14,43,73,tag([OPERATION],f:mint))
+  #place-it(91,43,42,tag([TOOL],f:mint))
   #for (i,step) in obs.steps.slice(0,12).enumerate() {
     let y=49+i*8.65
     if i in (5,7,8,10) {point(0,y,rect(width:136mm,height:8.6mm,fill:rgb("#d8ede6")))}
@@ -367,7 +378,7 @@
 #leaf(10,"Evidence",(("ecc-guide","Checks and reports"),("ecc-config","Corner selection"),("ecc-rtl","Original RTL")))[
   #section-name([WHAT MAKES A DESIGN READY?],dark:false,s:29pt)
   #place-it(0,24,134,deck([“Passed” only makes sense alongside the question a tool was asked. Two checks of this very circuit had different starting points.],f:lead))
-  #hair(0,42,136,edge)
+  #for x in (0,45,92) {hair(x,42,42,teal,wt:1.4pt)}
   #stat(0,47,42,[13 / 13],[Timing corners read],f:teal,low:coal)
   #stat(45,47,44,[+0.936 ns],[Worst setup slack],f:teal,low:coal)
   #stat(92,47,44,[+0.116 ns],[Worst hold slack],f:teal,low:coal)

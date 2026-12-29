@@ -9,7 +9,7 @@
 #import "../assets/community/motion.typ": profile
 #let frame = json("../assets/community/frames.json")
 #let source-code = read("/"+a.program)
-#let face(mood,wide,shade:clover) = {
+#let face(mood,wide,shade:clover,inspect:false) = {
   let unit = wide/frame.width
   let rows = frame.frames.at(mood)
   block(fill:black,width:wide,height:frame.height*unit)[
@@ -20,14 +20,17 @@
         }
       }
     }
+    #if inspect {
+      place(top+left,dy:10*unit,rect(width:wide,height:unit,fill:gold.transparentize(76%)))
+      place(top+left,dx:11*unit,dy:10*unit,rect(width:unit,height:unit,stroke:.65pt+gold,fill:none))
+    }
   ]
 }
 #let robot-line = small[#ecos("robot")[© ECOS   /   Desktop robot photograph. Original watermark retained.]]
 #leaf[
   #bookmark(a)
-  #block(height:94mm)[
-    #place(top+left,dx:-9mm,block(width:154mm,fill:rgb("#cee5de"),inset:(y:2mm),picture("ecos-robot",width:154mm)))
-  ]
+  #block(fill:rgb("#cee5de"),width:136mm,inset:(y:2mm),picture("ecos-robot",width:136mm))
+  #v(2mm)
   #robot-line
   #v(3mm)
   #big("Bungee",38pt,[A FACE IN PIXELS],color:clover)
@@ -44,7 +47,11 @@
     The ECOS photo inspired these three expressions. Run our grid animation in a terminal. We haven’t loaded these frames onto the robot.
   ])
   #v(3.1mm)
-  #grid(columns:(1fr,1fr,1fr),gutter:2mm,..("happy","blink","curious").map(k=>align(center,face(k,38mm))))
+  #grid(columns:(1fr,1fr,1fr),gutter:3.5mm,..("happy","blink","curious").enumerate().map(((i,k))=>[
+    #face(k,43mm)
+    #v(2.2mm)
+    #label([#page-number(i+1)   /   #upper(k)],color:clover)
+  ]))
   #v(1fr)
   #author-bio(a)
 ]
@@ -53,31 +60,33 @@
   #maker("01","Look behind the smile",ecos("robot")[ECOS photo])
   #intro[Identify the parts of the machine that will matter when the drawing has to share a real enclosure with moving parts.]
   #v(5mm)
-  #grid(columns:(66mm,1fr),gutter:4mm,row-gutter:5mm,
-    detail-window("ecos-robot",(.58,.05),66mm,57mm,285mm),
-    [
-      #label([At the front],color:clover,size:12pt)
-      #v(2mm)
-      Look for the angled strokes above the cheeks. How much of the dark window does the face use? The display board has holes near its corners. A bezel, a mounting screw or a ribbon cable can steal the space a drawing program treats as available.
-
-      The photograph gives us a viewing angle. The actual pixel count, controller and initialization sequence need the module record.
-    ],
-
-    [
-      #label([On the upper deck],color:clover,size:12pt)
-      #v(2mm)
-      Follow the loops of wire below the stack of boards. Some components disappear behind connectors. Draw the path a cable would need if you removed the top board for service. Leave clearance for the plug as well as the wire.
-    ],
-    detail-window("ecos-robot",(.25,.035),66mm,50mm,220mm),
-    detail-window("ecos-robot",(.262,.485),66mm,61mm,213mm),
-    [
-      #label([Under the frame],color:clover,size:12pt)
-      #v(2mm)
-      A pale horn projects from a blue servo case. Trace an arc around its center on a copy of the photograph. Does the horn approach a cable or the edge of the frame?
-
-      This is a clearance question. The motion range and safe pulse settings need the exact actuator specification.
-    ])
+  #grid(columns:(1fr,),row-gutter:10mm,..(
+    ("A","The display",(.58,.05),57,285,[How much of the dark window does the face use? Look at the strokes above the cheeks, then at the corner holes. A bezel, a screw or a ribbon cable can reduce the usable area.],[Confirm the pixel count, controller and startup sequence in the module record.]),
+    ("B","The upper deck",(.25,.035),50,220,[A loop of wire disappears behind the connectors. On paper, lift the top board away for service. Draw the path the cable would have to take. Leave room for the plug as well as the wire.],[Check the connector drawings and the space needed to remove each plug.]),
+    ("C","The moving joint",(.262,.485),61,213,[Find the pale horn on the blue servo. On a copy of the photo, draw an arc around its centre. Which part might the horn approach first, a cable or the edge of the frame?],[Confirm the travel limits and safe pulse settings in the actuator specification.])
+  ).map(t=>[
+    #let (id,title,pos,h,w,observation,question)=t
+    #rule(color:rgb("#47685e"),weight:.5pt)
+    #v(3mm)
+    #grid(columns:(42mm,1fr),gutter:5mm,
+      block(width:42mm)[
+        #detail-window("ecos-robot",pos,42mm,h*42mm/66,w*42mm/66)
+      ],[
+        #display(14pt,[#text(fill:gold,id)    /    #upper(title)],color:clover)
+        #v(2mm)
+        #set par(leading:5.7pt)
+        #text(size:10.45pt,observation)
+        #v(2.1mm)
+        #text(size:9.8pt,weight:600,fill:rgb("#aef4d5"),question)
+      ])
+  ]))
   #v(1fr)
+  #block(width:136mm,inset:3.2mm,fill:clover)[
+    #label([Working copy   /   Desktop only],color:night,size:10.8pt)
+    #v(1.6mm)
+    #text(fill:night,size:10pt)[The 48 × 32 grid on the next page belongs to our software example. The ECOS photograph shows the viewing angle. The panel resolution remains unconfirmed.]
+  ]
+  #v(3mm)
   #small[Three details from #ecos("robot")[the ECOS original]. Full photograph and watermark on the facing page.]
 ]
 #pagebreak(weak:true)
@@ -86,17 +95,17 @@
   #set text(size:10pt)
   #intro[Choose 48 columns and 32 rows. A pixel is either lit or dark. The grid is ours, so we get to choose how the bytes work.]
   #v(4mm)
-  #grid(columns:(81mm,1fr),gutter:4mm,face("happy",81mm),[
+  #grid(columns:(81mm,1fr),gutter:4mm,face("happy",81mm,inspect:true),[
     #display(32pt,[192 BYTES],color:clover)
     #v(3mm)
     #label([48 × 32    /    1 BIT PER PIXEL],color:white)
     #v(4mm)
-    Eight pixels share a byte. One row takes six bytes. Multiply by 32 rows for the whole face.
+    Each row packs eight pixels per byte. Six bytes per row times 32 rows gives the whole face. The yellow outline lies at (11, 10).
 
   ])
   #v(2mm)
   #let bits=frame.frames.happy.at(10)
-  #label([Row 10    /    Six bytes],color:clover) #h(1fr)#label([MSB first   ·   Column 11 in yellow],color:white)
+  #label([Row 10    /    Six bytes],color:gold) #h(1fr)#label([MSB first   ·   Column 11 in yellow],color:white)
   #v(2mm)
   #grid(columns:(1fr,)*6,gutter:1.4mm,..range(6).map(n=>block[
     #let tile=bits.slice(n*8,n*8+8)
@@ -138,6 +147,8 @@
     #display(13.4pt,[#f.last() ms],color:if n==3 {gold}else{clover})
     #v(1.5mm)
     #label([#(n+1)   /   #f.first()],color:white)
+    #v(1.6mm)
+    #text(font:mono,size:8.45pt,fill:clover)[t = #frame.timeline.slice(0,n).map(pair=>pair.last()).sum(default:0) ms]
   ]))
   #v(5mm)
   #grid(columns:frame.timeline.map(t=>t.last()*1fr),..frame.timeline.enumerate().map(((i,t))=>block(width:100%,fill:(clover,white,rgb("#88bad1"),gold).at(i),inset:(y:3mm),align(center,display(12pt,str(i+1),color:night)))))
@@ -174,13 +185,17 @@
   #pair([
     #label([01  /  Humanoid],color:clover,size:10pt)
     #v(1mm)
-    #display(20pt,[POPPY],color:white)
+    #display(22pt,[POPPY],color:white)
     #v(2mm)
     Look at the spaces in this robot’s legs. You can see the joints, the cables and the structure that ties them together. Try to trace the load from one foot up to the hip.
 
     Poppy Humanoid is a research and education project with printed parts and 25 actuators. Its public repository includes assembly resources and a bill of materials. Count the actuators in that list before estimating what it takes to reproduce the build.
 
-    Start small. Choose one joint, find the parts that surround it and sketch where the cable will bend. A good drawing includes the space a moving part will need.
+    #rule(color:clover)
+    #v(1.7mm)
+    #label([Pick a joint],color:gold)
+    #v(1.7mm)
+    Find the parts around it and sketch where the cable bends. Include the space a moving part needs.
     #v(2mm)
     #text(fill:clover,weight:700,source("poppy")[Project repository])
   ],[
@@ -213,7 +228,7 @@
   #v(1fr)
   #rule(color:clover)
   #v(2mm)
-  #label([Field notes   /   What would you record?],size:12pt,color:clover)
+  #grid(columns:(1fr,1fr,1fr),gutter:2mm,..("Starting pose","Request","Observation").enumerate().map(((i,t))=>block(width:100%,fill:clover,inset:2mm,label([#page-number(i+1)   /   #t],color:night,size:10pt))))
   #v(1.5mm)
   Keep a description of the starting pose, the motion you requested and what you observed. A short clip can show a hesitation that a final photograph hides. A simulator can reveal an awkward sequence, but a physical build adds cable tension, friction and weight. Tell other makers which version you tried.
   #v(2.5mm)

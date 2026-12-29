@@ -27,19 +27,19 @@
     ])
   ])
 ]
-#sheet-r(26,[MINI   /   Functional architecture],reading:("publications/datasheets/soc-architecture.json",[Connection data]))[
+#sheet-r(26,[MINI   /   Functional architecture],beside:("mini-functional",),reading:("publications/datasheets/soc-architecture.json",[Connection data]))[
   #deck([Meet in the middle],size:25pt)
   #v(1.6mm)
   #align(center,pic("mini-functional",w:132mm))
-  #note[1   Find LP at upper left.   2   Trace the HP bridge on the right.   3   Follow the central AXI64 path into MEM. Use the legend for crossings and gateways. See plate 28 at full scale.]
+  #note[#fig("mini-functional")#h(1.3mm)1   Find LP at upper left.   2   Trace the HP bridge on the right.   3   Follow the central AXI64 path into MEM. Use the legend for crossings and gateways. See plate 28 at full scale.]
 ]
-#sheet-r(27,[MINI   /   Startup],reading:("docs/ip/hp-platform.md",[HP platform]))[
+#sheet-r(27,[MINI   /   Startup],beside:("mini-boot",),reading:("docs/ip/hp-platform.md",[HP platform]))[
   #deck([Who boots Linux?],size:40pt)
   #v(3mm)
   #intro[The first processor to run is the one that never enters Linux.]
   #v(3mm)
   #pic("mini-boot")
-  #note[The supplied boot chain. Follow the top row to the right, then read back along the lower row. The LP loader keeps authority over the application.]
+  #note[#fig("mini-boot")#h(1.3mm)The supplied boot chain. Follow the top row to the right, then read back along the lower row. The LP loader keeps authority over the application.]
   #v(4mm)
   #pair([
     #signpost([Before release])
@@ -60,9 +60,9 @@
   #v(3mm)
   #small[*Interrupt check*   /   The RT-Thread run exercises the C906 internal timer and the PLIC path for the mailbox interrupt. Match the interrupt controller and hart to the active profile before reusing an older test. See the #doc("docs/hp-rv64-validation.md",[10 October OpenC906 record]).]
 ]
-#sheet-r(28,[MINI   /   Evidence],fill:mist,reading:("docs/hp-rv64-validation.md",[HP test records]))[
+#sheet-r(28,[MINI   /   Evidence],fill:mist,beside:("sdram-detail-axi-channels",),reading:("docs/hp-rv64-validation.md",[HP test records]))[
   #pic("sdram-detail-axi-channels")
-  #note[The SDRAM controller buffers five AXI channels. A write address, write data and the corresponding response have distinct paths.]
+  #note[#fig("sdram-detail-axi-channels")#h(1.3mm)The SDRAM controller buffers five AXI channels. A write address, write data and the corresponding response have distinct paths.]
   #v(3.4mm)
   #deck[The last line of the log]
   #v(3mm)

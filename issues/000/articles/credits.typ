@@ -5,14 +5,14 @@
 #let fonts = json("/fonts/manifest.json").fonts
 #let rev = sys.inputs.at("revision",default:"unversioned source")
 #let capline(title) = {
-  v(2.65mm)
-  grid(columns:(2.2mm,1fr),gutter:1.7mm,align:horizon,
-    rect(width:2mm,height:3.5mm,fill:plum),label(title,color:black,size:11pt))
-  v(1.5mm)
+  v(2.8mm)
+  block(width:100%,stroke:(top:.65pt+plum),inset:(top:1.75mm),above:0pt,below:0pt,
+    label(title,color:plum,size:11.5pt))
+  v(1.45mm)
 }
 #page-body(a.section,[Editorial record],tint:black,fill:rgb("#fbfaf4"))[
   #bookmark(a)
-  #display(35pt,upper(a.title),color:black)
+  #big("Anton",30pt,upper(a.title),color:black)
   #v(3mm)
   #block(fill:black,width:100%,inset:4mm)[
     #set text(fill:white)
@@ -71,11 +71,10 @@
 ]
 #pagebreak(weak:true)
 #page-body(a.section,[Photography and sources],tint:black)[
-  #set par(leading:5pt,spacing:4pt)
-  #big("Anton",31pt,[BEHIND THE PICTURES],color:black)
-  #v(3mm)
-  #rule(color:black,weight:1.2pt)
-  #v(2mm)
+  #set par(leading:4.65pt,spacing:4.5pt)
+  #let small(t)=text(size:8.95pt,t)
+  #big("Anton",30pt,[BEHIND THE PICTURES],color:black)
+  #v(3.5mm)
   #text(size:11.5pt,weight:600)[Follow a credit to its source. Keep the notice with each crop.]
   #v(3mm)
   #pair([
@@ -101,14 +100,14 @@
     ]
   ],[
     #capline([Photography])
-    #for id in ("wafer","diode","pico","poppy","k3-kit","th1520"){
+    #for (i,id) in ("wafer","diode","pico","poppy","k3-kit","th1520").enumerate(){
       let f = find-art(id)
-      block(width:100%,inset:(left:2mm),stroke:(left:.6pt+plum))[
+      grid(columns:(6mm,1fr),gutter:1mm,label(page-number(i+1),color:plum,size:8.6pt),[
         #text(size:9.2pt,weight:700,f.at("photo_label",default:f.title))
         #linebreak()
         #photo-credit(id)
-      ]
-      v(1.25mm)
+      ])
+      v(1.5mm)
     }
     #small[The Pico, Poppy and TH1520 crops retain their respective ShareAlike terms. The PDF carries the original Apache notice for the K3 carrier photo. Follow each product link for the technical source.]
     #capline([Founders gallery])

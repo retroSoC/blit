@@ -33,19 +33,19 @@
   #v(5mm)
   #grid(columns:(94mm,36mm),gutter:6mm,[
     #set text(size:10.3pt)
-    #set par(leading:4.5pt,spacing:7pt)
+    #set par(leading:5.05pt,spacing:8pt)
     #text(weight:650,size:12.3pt)[The name Blit comes from graphics. Copy a patch of bits to a screen and something visible happens. We like experiments that give you that kind of feedback.]
     #v(4mm)
-          Try finding one of the repeated rectangles with a fingertip. Now cover its label. How much can you still say about it? This is the first habit we hope you take away. Learn to separate an observation from the explanation somebody has attached to it.
+          *Cover a label with your fingertip.* Find one of the repeated rectangles on the cover. How much can you still say about it? We want you to be able to separate what you can see from the explanation someone has attached to it.
 
       ECOS supplied the layout, board and robot imagery. The retroSoC project opens another door by publishing designs, software and technical manuals. In these pages we move between a picture you can inspect and a family of designs you can study. A link between any particular die and a product needs its own record.
 
-      If you have never written hardware, turn to the blinking light. Change one number. Watch the spacing between transitions change. Then see what happens when we deliberately get the comparison wrong.
+      *Change a number.* If you have never written hardware, try the blinking light. Watch the spacing between transitions change. Then see what happens when we get the comparison wrong on purpose.
 
 
           Someone with a little more time can follow the counter through a chip design flow. What survives synthesis? How far does the clock have to travel? Which parts of a drawing came from your program, and which arrived with the technology library?
 
-      We also want to hear from people who find a different answer. A short note with the exact inputs, one unexpected observation and a reproducible test can teach as much as a polished project.
+      *Tell us what surprised you.* A note with your inputs, one unexpected observation and a reproducible test can teach as much as a polished project.
 
       In future issues we plan to follow individual designs from front end to back end, revisit embedded boards as software changes and ask what a robot needs from its controller. We welcome corrections to the pages you are reading now.
     #v(4mm)
@@ -55,18 +55,19 @@
     #label([From the editors],color:plum)
     #v(8mm)
     #big("Kalam",20pt,[What changes between the switch and the screen?],weight:700,color:plum)
-    #v(14mm)
+    #v(9mm)
     #rule(color:ink)
     #v(3mm)
     #label([At the bench],color:ink)
     #v(3mm)
-    Start with the cover. Follow one result. Then change one thing and send us what you find.
-    #v(12mm)
+    #for (i,name) in ([Predict a result],[Run the test],[Save the trace]).enumerate(){
+      block(width:36mm,above:0pt,below:2.6mm)[#display(12pt,page-number(i+1),color:plum)#h(2.5mm)#text(size:9pt,weight:600,name)]
+    }
+    #v(5mm)
     #text(weight:700,editorial)
     #v(1mm)
     #small[Issue #issue.id   /   Inaugural special]
   ])
-  #v(1fr)
   #v(1fr)
   #grid(columns:(1fr,1fr,1fr),gutter:3mm,
     ..(("layout","Read a die"),("tools","Route a block"),("community","Draw a face")).map(((k,t))=>

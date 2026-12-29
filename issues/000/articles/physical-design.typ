@@ -57,6 +57,7 @@
   ])
   #line-at(47)
   #for (j,title) in ("The city beneath the surface","How the series works").enumerate() {
+    point(j*70,47,line(length:18mm,stroke:1.8pt+sea))
     on(j*70,52,66,[
       #display(14.3pt,title,color:sea)
       #v(3mm)
@@ -101,9 +102,10 @@
   let y=s.y
   let c=rgb(s.color)
   let num=page-number(i+1)
-  point(0,y,micro([#num   /   #upper(s.landmark)],sz:9pt,c:c))
+  point(0,y - 1.5,box(fill:c,inset:(x:1.8mm,y:1.35mm),micro(num,sz:9pt,c:white)))
+  point(11,y,micro(upper(s.landmark),sz:9pt,c:c))
   on(99,y,37,align(right,link(home,micro([← MAP  /  #page-number(a.page+1)],c:sea,sz:8.4pt))))
-  point(0,y+6.6,display(20.7pt,s.title,color:c))
+  point(0,y+7,display(20.7pt,s.title,color:c))
   point(0,y+19,landmark(s,31mm))
   on(35,y+17.6,101,[
     #set par(leading:4.2pt)
@@ -135,8 +137,9 @@
     }
   }
   #line-at(149)
-  #point(0,154,micro([REFERENCE DESK],c:rust))
-  #point(0,160,note(10.65pt,book.references.join("     /     "),wt:600))
+  #point(0,150,rect(width:frame,height:17mm,fill:wash))
+  #point(2.8,154,micro([REFERENCE DESK],c:rust))
+  #point(2.8,160,note(10.65pt,book.references.join("     /     "),wt:600))
   #line-at(168)
   #point(0,173,pen(17pt,[In each installment]))
   #on(0,182,69,note(10.45pt,[Before each change, make a prediction. When the next result comes in, compare it with the one you saved. Which part of your explanation still holds?]))
