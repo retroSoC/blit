@@ -35,8 +35,63 @@ def handout(reader, rows, authors, path):
                 and original.extract_text() == page.extract_text(), f"Check byline reader page {n}")
 
 
-def render(folder, tool, pdf, number, form):
-    """Measure the solid left inset, including the raised R1 panel above its credits."""
+def band_box(image, page, number, form):
+    """Measure the flat left inset. A matching paper colour can hide the lower edge."""
+    pixels = 300 / 25.4
+    left = round(16 * pixels)
+    probe = round(221 * pixels)
+    start = end = probe
+    fill = image.getpixel((left + 5, probe))
+    while start > 0 and image.getpixel((left + 5, start - 1)) == fill:
+        start -= 1
+    while end < image.height and image.getpixel((left + 5, end)) == fill:
+        end += 1
+
+    if image.getpixel((left - 5, probe)) == fill:
+        # Use the filled frame under the top rule when the scan reaches the footer.
+        top, bottom = frame_bounds(page, start / pixels, number)
+        require(start <= probe < round(bottom * pixels) <= end + 1,
+                f"Check author fill on page {number}")
+        end = round(bottom * pixels)
+        height = bottom - top
+    else:
+        height = (end - start) / pixels
+    require(24 <= height <= 27 if form == "full" else 18 <= height <= 21,
+            f"Check author bar on page {number}")
+    return left, start - 4, left + round(136 * pixels), end
+
+
+def frame_bounds(page, start_mm, number):
+    """Find the unique 136 mm fill at the measured top of the byline in Typst's PDF."""
+    found = []
+    points = []
+    scale = 25.4 / 72
+    height = float(page.mediabox.height)
+
+    def visit(op, args, matrix, _text_matrix):
+        if op == b"m":
+            points.clear()
+        if op in (b"m", b"l"):
+            a, b, c, d, e, f = matrix
+            x, y = map(float, args)
+            points.append(((a * x + c * y + e) * scale, (height - b * x - d * y - f) * scale))
+        elif op == b"f" and len(points) == 4:
+            (x0, y0), (x1, y1), (x2, y2), (x3, y3) = points
+            if (x0 == x3 and x1 == x2 and y0 == y1 and y2 == y3
+                    and abs(x0 - 16) < .02 and abs(x1 - 152) < .02
+                    and abs(y0 - start_mm) < .25 and y0 < 221 < y2):
+                found.append((y0, y2))
+            points.clear()
+        elif op != b"h":
+            points.clear()
+
+    page.extract_text(visitor_operand_before=visit)
+    require(len(found) == 1, f"Check author frame on page {number}")
+    return found[0]
+
+
+def render(folder, tool, pdf, number, form, page=None):
+    """Render one article opener and extract its measured byline for the contact sheet."""
     from PIL import Image
 
     target = folder / f"page-{number:03}"
@@ -47,18 +102,7 @@ def render(folder, tool, pdf, number, form):
     path = target.with_suffix(".png")
     if form:
         with Image.open(path) as image:
-            pixels = 300 / 25.4
-            x = round(16*pixels)
-            start = end = round(221*pixels)
-            fill = image.getpixel((x+5, start))
-            while start > 0 and image.getpixel((x+5, start-1)) == fill:
-                start -= 1
-            while end < image.height and image.getpixel((x+5, end)) == fill:
-                end += 1
-            height = (end-start) / pixels
-            require(24 <= height <= 27 if form == "full" else 18 <= height <= 21,
-                    f"Check author bar on page {number}")
-            image.crop((x, start-4, x+round(136*pixels), end)).save(folder / f"band-{number}.png")
+            image.crop(band_box(image, page, number, form)).save(folder / f"band-{number}.png")
     return path
 
 
@@ -82,7 +126,8 @@ def make_review(args):
     with TemporaryDirectory(dir=out) as scratch:
         folder = Path(scratch)
         part = folder / "article-authors.pdf"
-        handout(PdfReader(pdf, strict=True), rows, authors, part)
+        reader = PdfReader(pdf, strict=True)
+        handout(reader, rows, authors, part)
         pages = [render(folder, tool, pdf, directory["page"], None)]
         data = []
         for row in rows:
@@ -91,7 +136,8 @@ def make_review(args):
             data.append(dict(article=row["id"], title=row["title"], page=row["page"],
                              author=person["id"], name=person["name"], role=person["role"],
                              organization=person["organization"], **bio))
-            pages.append(render(folder, tool, pdf, row["page"], bio["format"]))
+            pages.append(render(folder, tool, pdf, row["page"], bio["format"],
+                                reader.pages[row["page"] - 1]))
         table = folder / "bands.json"
         write_json(table, data)
         source = folder / "authors-overview.typ"
