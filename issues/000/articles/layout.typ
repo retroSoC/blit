@@ -5,12 +5,15 @@
 #import "/templates/journal.typ": journal
 #let page-body=journal.with("cover")
 #let leaf=page-body.with(a.section,[Reading the ECOS layout],tint:sea)
+#let visit(t,body)=page-body(a.section,t,tint:sea,body)
 #let panel-title(n, words) = {
   let i=int(n)-1
   let has-locator=i < 4
   let w=if has-locator {109mm} else {136mm}
   block(height:if has-locator {23mm}else{18mm},width:136mm)[
-    #label([Cover detail   /   #n],color:sea,size:10pt)
+    #let focus=("Perimeter","Clock","Array","Rows","Layers","Evidence").at(i)
+    #box(inset:(x:2.1mm,y:1.05mm),fill:black,label([#n   /   #focus],color:acid,size:9pt))
+    #h(2mm)#label(if i < 4 {[ECOS layout   /   Reading guide]}else{[Blit   /   Teaching example]},color:sea,size:9pt)
     #v(2mm)
     #context {
       let width=measure(big("Anton",32pt,upper(words)),width:300mm).width
@@ -87,9 +90,9 @@
   ])
 ]
 #pagebreak(weak:true)
-#leaf[
+#visit([Inside the Chip])[
   #panel-title("01",[The pad ring])
-  #intro[How can a signal leave the world of microscopic wires and reach a board you can hold? Start at the perimeter.]
+  #intro[How does a signal leave the die and reach a circuit board? Start at the perimeter and look for a repeating shape.]
   #v(4mm)
   #marked(.19,.795,65,328,.44,.97)
   #observe[Bottom edge. The arrow lands on the repeated perimeter band. Follow the boundary sideways to find the next unit.]
@@ -111,26 +114,46 @@
 
 ]
 #pagebreak(weak:true)
-#leaf[
+#visit([Clock reference])[
   #panel-title("02",[Where the clock begins])
-  #marked(.022,.023,90,294,.18,.18,leftward:true)
-  #observe[The square on the upper left is marked PLL on the cover. Its border makes it easy to locate again even if the viewer changes the colors.]
+  #intro[Can you tell where a clock comes from by looking at a square? Start with its boundary, then look for the evidence.]
+  #v(4mm)
+  #marked(.022,.023,65,294,.18,.18,leftward:true)
+  #observe[The cover marks this square PLL. Find it by its border even if the colors change.]
   #pair([
     #subhead[Listen for a beat]
-    A phase-locked loop compares a reference signal with a signal fed back from an oscillator. If the feedback edges drift, the loop changes the oscillator. A divider in the feedback path can make the output run faster than the reference.
+    A phase-locked loop adjusts an oscillator when its feedback edges drift relative to a reference. A divider in the feedback path lets the oscillator run faster than the reference.
 
-    As a pencil exercise, put a divide-by-four block in that path. If the feedback has one rising edge for every reference edge in lock, the oscillator must have supplied four. This example describes a principle. It specifies no frequency for ECOS.
+    Put a divide-by-four block in the feedback path. In lock, four oscillator cycles correspond to one reference cycle.
   ],[
     #subhead[Why a separate square?]
-    Some functions need an internal layout that a digital cell placer could disturb. Designers can prepare the block separately, then give the placement tools a boundary and named connection points.
+    A cell placer could disturb the internal geometry of some circuits. Designers can build a block separately, then supply its outline and pin locations.
 
-    From this view you can locate an edge, compare the pitch inside and outside it, and notice the surrounding bands. You cannot determine which of those bands carries power or provides isolation simply from its color.
+    Compare the pitch on either side of the border. The colors of the surrounding bands cannot tell you which ones carry power or provide isolation.
   ])
   #v(1fr)
-  #press-line([Ask the designer],[Which instance occupies the marked box? Trace its reference input and output in the matching design hierarchy before assigning a clock source or a multiplication ratio.])
+  #block(width:frame,height:19mm,fill:rgb("#e4f4ef"))[
+    #point(3,3.2,label([Example   /   Locked loop],color:sea))
+    #point(3,9.2,text(size:9pt)[No ECOS frequency is implied.])
+    #for (j,cycles) in (1,4).enumerate() {
+      let y=7+j*7.3
+      point(54,y - 3.7,label(if j==0 {[Reference]}else{[Oscillator]},size:8.4pt,color:sea))
+      let w=53/cycles
+      for k in range(cycles){
+        let x=80+w*k
+        for (px,py,dx,dy) in ((x,y,0,-3.6),(x,y - 3.6,w*.5,0),(x+w*.5,y - 3.6,0,3.6),(x+w*.5,y,w*.5,0)){
+          point(px,py,line(end:(dx*1mm,dy*1mm),stroke:1pt+sea))
+        }
+      }
+    }
+  ]
+  #v(3mm)
+  #grid(columns:(32mm,1fr),gutter:3mm,label([Ask the designer],color:sea,size:10pt),[
+    Which instance is this? Trace the reference input and output in the design hierarchy before assigning a clock source or ratio.
+  ])
 ]
 #pagebreak(weak:true)
-#leaf[
+#visit([Inside the Chip])[
   #panel-title("03",[A sea of memory])
   #marked(.335,.019,79,288,.60,.20)
   #observe[Upper array. Pick the marked block and compare its striped interior with its neighbors. The cover calls these RAM macros.]
@@ -141,7 +164,14 @@
     Trace one outline on transparent paper. Slide it along the row. Does it line up with the next outline? Mirror it and try the lower row. Notice the narrow gaps between groups as well as the repeated shapes themselves.
   ],[
     #subhead[Count bits with care]
-    Suppose a design instantiates four memories, each 256 words deep and 32 bits wide. The raw capacity would be 4 × 256 × 32 bits, or 4 KiB. To work that out you needed a word count and width as well as an instance count.
+    For a capacity estimate you need the number of instances, words per instance and bits per word.
+    #v(1.4mm)
+    #block(fill:rgb("#e4f4ef"),inset:2.4mm,width:100%)[
+      #label([Example   /   Four memories],color:sea)
+      #v(1.1mm)
+      #display(12.1pt,[4 × 256 × 32 bits   =   4 KiB],color:sea)
+    ]
+    #v(1.2mm)
 
     None of those numbers follows from the colored stripes. Extra circuitry for repair, checking or decoding can take space too. A large rectangle need not store more user data than a smaller rectangle in another design.
   ])
@@ -152,9 +182,9 @@
   ]
 ]
 #pagebreak(weak:true)
-#leaf[
+#visit([Cell placement])[
   #panel-title("04",[The standard cell fabric])
-  #marked(.245,.28,92,270,.43,.52)
+  #marked(.245,.28,79,270,.43,.52)
   #observe[Center field. The label points inside the orange region. This is the editorial target, with no individual gate boundaries resolved at this scale.]
   #pair([
     #subhead[From expressions to rows]
@@ -168,13 +198,17 @@
     At the Tool Bench we have a design whose inputs you can inspect. Compare the register names in its netlist with their physical instances. Keep its results separate from the ECOS artwork.
   ])
   #v(1fr)
+  #grid(columns:(1fr,1fr,1fr),gutter:2mm,..(([Synthesis],[Cells]),([Placement],[Sites]),([Routing],[Wires])).map(t=>block(width:100%,fill:rgb("#e4f4ef"),inset:2mm)[
+    #label(t.first(),color:sea,size:8.8pt)#h(1fr)#display(10pt,t.last(),color:ink)
+  ]))
+  #v(3mm)
   #press-line([Take it to the bench],[#footlink("tools")[From RTL to GDS   /   page #page-ref("tools")] #h(1mm) See the floorplan and routes of the small counter used in this issue.])
 ]
 #pagebreak(weak:true)
-#leaf[
+#visit([Inside the Chip])[
   #panel-title("05",[Following the metal])
   #intro[Two strips overlap in a top view. Can you turn the corner without leaving the conductor?]
-  #v(5mm)
+  #v(4mm)
   #pair(cross(),cross(via:true))
   #cap("A")[Separate teaching geometry. A V1 cut joins M1 and M2 on the right. The ECOS image does not supply these layer assignments.]
   #v(5mm)
@@ -195,7 +229,7 @@
   #links("layers","lvs")
 ]
 #pagebreak(weak:true)
-#leaf[
+#visit([Lab exercise])[
   #panel-title("06",[Read it yourself])
   #pair([
     #picture("wafer",width:66mm,height:60mm,fit:"cover")

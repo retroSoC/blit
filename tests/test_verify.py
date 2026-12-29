@@ -233,7 +233,7 @@ class Integration(unittest.TestCase):
         names = [p["name"] for p in roster["editors"] + roster["contributors"]]
         printed = texts[5].splitlines()
         self.assertEqual([word for word in printed if word in names], names)
-        self.assertIn("Sample contributor profiles for layout review only.", printed)
+        self.assertIn("SAMPLE CONTRIBUTOR PROFILES FOR LAYOUT REVIEW ONLY.", printed)
         self.assertIn("06–07", texts[1])
         self.assertIn("WRITE FOR BLIT", " ".join(texts[6].split()))
         urls = [a.get_object()["/A"]["/URI"] for a in directory["/Annots"] if "/A" in a.get_object()]

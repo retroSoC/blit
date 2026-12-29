@@ -81,13 +81,17 @@ from `teasers`. The R1 family is reached through the contents and outline.
   titles and 8.3 pt captions. Select Barlow Semi Condensed with the Barlow
   family and 87.5% stretch in Typst. Use weights 700 and 900 for hierarchy.
 - Use unligated IBM Plex Mono, 8.6 pt for inline code and 9.65 pt for the divider listing.
-  Place captions immediately below diagrams. Figure numbers identify feature
-  diagrams, letters identify lab figures and numbered circles sequence steps.
+  Keep captions next to their diagrams. Use linked figure numbers for feature
+  diagrams, letters for lab figures and two-digit step numbers in Workshop.
 - Use the [running page](../templates/journal.typ) for department marks and
   the [spread helpers](../templates/pilot.typ) for full-trim compositions.
   Keep the page number outside and the publication name in the footer. Physical page 1 stands
   alone. Pair 2–233, display the map on 234 alone, then pair 235–314. The back cover is 315. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
+- Give each side of a spread a complete reading task. Keep the caption and
+  source on the same leaf as the image. Align adjacent captions when the
+  pictures form a comparison. Repeat a photograph when the second use
+  helps locate a detail or check a claim.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
 
@@ -129,7 +133,7 @@ gutter, palette, fonts, type sizes, section line and outside folios.
 | Headline | Two display lines with light and dark treatments | Choose the word break, size and optical gap on the page. |
 | Caption | A numbered or lettered marker and 8.3 pt text | Keep the caption adjacent to the drawing. Preserve the dark opener's inline credit. |
 | Sidebar | An unbroken tinted panel with a label | Choose the fill, inset and gap for the actual column. |
-| Step | Number tile and instruction | Keep the divider step and its listing together. |
+| Step | Number and instruction | Keep the divider step and its listing together. |
 | Code | Unligated inline text and unbroken source or shell panels | Import the original code. Check line widths before changing the panel. |
 | Page reference | Minimum two digits in folios and contents, ordinary numbers in prose | Plan the article start and reference a page relative to it. |
 
@@ -190,6 +194,8 @@ handwritten line clear of the photographs. Use full frames for certificates
 and diagrams. Retain the source names on the Shenzhen images. Use the
 two vector sketches for the video reports and keep their captions visible.
 Keep the last event explicitly labeled as a preview.
+Separate the hardware checks on 22 from the exhibition on 23. Keep the
+UART1 and I²C findings beside the display test and the event date in the report.
 
 ## Project Spotlight
 
@@ -274,6 +280,9 @@ facing pair for each stop’s strongest material. Its position varies.
 Keep each image, caption and linked credit together on its registered leaf.
 Identify the design, event or test conditions next to the evidence so that
 different records on the same spread cannot be mistaken for a single run.
+On the story pages, place the eight-position progress mark at the outside
+edge. Keep the city opener intact. On page 181, use the two dates to
+distinguish the conference from the workshop.
 
 ## In Brief
 

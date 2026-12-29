@@ -10,11 +10,14 @@
   block(width:136mm,height:19mm)[
     #point(0,0,block(width:15mm,height:14mm,fill:yellow,align(horizon+center,display(23pt,n,color:carbon))))
     #point(19,1.4,big("Anton",29pt,upper(title),color:carbon))
-    #point(80,2,block(width:56mm,align(right,[
-       #label([OUTPUT FILE],color:carbon)
+    #point(80,1,block(width:56mm,align(right,[
+       #label([OUTPUT   /   #n],color:carbon)
        #v(1.3mm)
-       #code(file)
+       #text(font:mono,weight:600,size:9.15pt,fill:carbon,file)
     ])))
+    #for i in range(5) {
+      point(i*27.6,15.8,rect(width:25.6mm,height:.65mm,fill:if i==int(n)-1{carbon}else{rgb("#d7d5cb")}))
+    }
   ]
 }
 #let sdc = read("/"+a.evidence.last())
@@ -44,7 +47,7 @@
     #stat(str(run.vias),[Router vias])
   ])
   #v(2mm)
-  #small[01   /   Blit’s blink block. KLayout read the final GDS. Blue, amber and green show the first three metal drawings. Pink and violet show upper metals. White marks first-level vias.]
+  #small[#text(weight:700,fill:yellow)[01   /   BLINK]   Blit’s blink block. KLayout read the final GDS. Blue, amber and green show the first three metal drawings. Pink and violet show upper metals. White marks first-level vias.]
   #v(4mm)
   #pair([
     #label([Start at the output],color:yellow)
@@ -63,7 +66,18 @@
   #tool("01","Yosys","1_2_yosys.v")
   #intro[What does it cost to remember the state of a blinking light? Read the declaration before counting the cells.]
   #v(4mm)
-  #code-panel(read("/"+item("blink").example.rtl).trim(),title:[Shared input   /   blink.v])
+  #block(width:frame,inset:3.2mm,fill:carbon)[
+    #label([Shared input   /   blink.v],color:yellow)
+    #h(1fr)#label([Count the state bits],color:white)
+    #v(1.8mm)
+    #set text(font:mono,size:8.6pt,ligatures:false,fill:white)
+    #set par(leading:5.45pt,spacing:0pt)
+    #for s in read("/"+item("blink").example.rtl).trim().split("\n"){
+      let state=s.contains("output reg led") or s.contains("integer count")
+      box(text(fill:if state {yellow} else {white},s))
+      linebreak()
+    }
+  ]
   #v(4mm)
   #pair([
     #subhead([Find the width],color:carbon)
@@ -126,12 +140,13 @@
       ..run.passes.enumerate().map(((k,t))=>[
         #display(22pt,str(t),color:if k==3 {yellow}else{white})
         #h(1mm)#text(font:mono,size:8.3pt)[PASS #k]
+        #v(1.8mm)
+        #block(width:29mm,height:1.7mm,fill:rgb("#46535c"))[#if t>0 {point(0,0,rect(width:29mm*t/run.passes.first(),height:1.7mm,fill:yellow))}]
       ]))
     #v(2.6mm)
     #text(size:9.5pt)[Zero is the router’s last count. Foundry checks and independent circuit extraction need separate evidence.]
   ]
-  #v(4mm)
-  #v(4mm)
+  #v(5mm)
   #pair([
     #subhead([A path with constraints],color:carbon)
     Moving between layers costs a via. Passing close to another line can break a spacing rule. The global router chooses regions. The detailed router then needs particular tracks, widths and legal cuts.
@@ -155,7 +170,7 @@
   #block(width:100%,fill:carbon,inset:5mm)[
     #pair(stat([+#run.setup ns],[Worst setup slack]),stat([+#run.hold ns],[Worst hold slack]))
     #v(3mm)
-    #text(fill:white,size:9pt)[OpenROAD finish report   /   typical library   /   25 °C   /   1.80 V]
+    #text(fill:white,size:9.55pt)[OpenROAD finish report   /   typical library   /   25 °C   /   1.80 V]
   ]
   #v(4mm)
   #code-panel(sdc.trim(),title:[Input   /   clock.sdc])
@@ -183,7 +198,14 @@
     #subhead([05   /   Count the layers],color:carbon)
     We opened #code[6_final.gds] with KLayout #run.klayout. The top cell is #code(run.top). The database unit is one nanometer.
 
-    Find the blue first metal (68/20), the amber second metal (69/20) and the small white cuts (68/44). The drawing layers here follow the technology file in the pinned platform.
+    The layer numbers come from the pinned platform. Find each color in the window.
+    #v(3mm)
+    #for (tone,title,num) in ((rgb("#357ac2"),"Metal 1","68/20"),(rgb("#f9ba40"),"Metal 2","69/20"),(white,"Cuts","68/44")){
+      block(width:100%,inset:(x:2mm,y:1.6mm),fill:carbon,above:1pt,below:0pt)[
+        #box(width:2mm,height:2mm,fill:tone) #h(1mm)#label(title,color:white)
+        #h(1fr)#text(font:mono,size:8.5pt,fill:white,num)
+      ]
+    }
   ])
   #v(4mm)
   #subhead([Repeat the run],color:carbon)

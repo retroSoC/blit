@@ -61,7 +61,8 @@
   ]
 }
 #let chapter(index,slug,title,subtitle,s:32pt) = {
-  point(0,4,block(fill:cobalt,width:15mm,height:16mm,align(center+horizon,display(22pt,index,color:white))))
+  point(0,4,block(fill:navy,width:15mm,height:16mm,align(center+horizon,display(24pt,index,color:white))))
+  point(0,20,line(length:15mm,stroke:2pt+cobalt))
   at(19,5,113,line-code(upper(slug),colour:cobalt,s:9pt))
   at(19,10,117,context {
     let w=measure(headline(title,s:s),width:300mm).width
@@ -131,11 +132,9 @@
 ]
 // A selected step and a completed check belong to two different captures.
 #leaf(2,"Flow DAG",(("flow","Workspace tabs"),("faq","Run state"),("notes","Capture notes")))[
-  #shot("actions",8,5)
-  #at(8,48.2,123,credit("actions",[Synthesis is queued. The inspector has no saved results yet.]))
-  #point(0,52,block(width:136mm,height:43mm)[
-    #chapter([02],[Flow],[Follow the arrows],[A counter tells you how much has finished. The arrows tell you which results the next tool needs.])
-  ])
+  #chapter([02],[Flow],[Follow the arrows],[A counter tells you how much has finished. The arrows tell you which results the next tool needs.])
+  #shot("actions",8,44)
+  #at(8,87.2,123,credit("actions",[Synthesis is queued. The inspector has no saved results yet.]))
   #pair-at(97,[
     #sub[Start with a dependency]
     The Flow DAG is a directed acyclic graph. Follow the arrows from synthesis to floorplanning, then through placement and clock work to routing. One output can feed several checks.
@@ -208,7 +207,7 @@
     #sub[Find the object]
     For a supported finding, Locate takes you from an analysis to the corresponding geometry. Select an object in the connected viewer to see its net, instance or layer in Studio.
   ])
-  #note(176,[TWO VIEWS])[
+  #note(176,[VIEWER OR GDS?])[
     Chip Viewer reads geometry saved by a flow step. To examine the exported GDS, Studio opens KLayout when its graphical application is available.
   ]
   #at(0,196,136,tab(5,display(10.5pt,[PLAY BACK THE RUN   /   #(story.page+5)   →],color:cobalt)))
@@ -219,7 +218,7 @@
   #for (i,key) in ("place","clock","route").enumerate() {
     let x=i*(140/3)
     let f=plate(key)
-    at(x,48,42.66,[#line-code(f.time) #h(1fr) #line-code("REPLAY 0"+str(i+3),colour:smoke,s:8.1pt)])
+    at(x,46.5,42.66,block(width:100%,fill:navy,inset:1.55mm)[#line-code(f.time,colour:white) #h(1fr) #line-code("REPLAY 0"+str(i+3),colour:rgb("#bddfff"),s:8.1pt)])
     shot(key,x,54,outline:false)
     at(x,81.8,42.66,[
       #sub(f.title)

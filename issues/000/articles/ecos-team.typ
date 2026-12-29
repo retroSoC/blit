@@ -44,14 +44,14 @@
   #tag(name,color:mist)
 ]
 #let plate(index, id, heading, caption, body) = {
-  rule(color:wire,weight:.6pt)
+  grid(columns:(39mm,1fr),gutter:5mm,rule(color:ember,weight:1.1pt),rule(color:wire,weight:.65pt))
   v(3mm)
   grid(columns:(39mm,1fr), gutter:5mm, [
     #link(find-art(id).source_url,picture(id,width:39mm))
     #v(1mm)
     #locator(id)#h(1.5mm)#link(find-art(id).source_url,text(size:8.3pt,fill:mist,caption))
   ], [
-    #tag(index,size:13pt)#h(2mm)#display(16pt,upper(heading),color:paper)
+    #display(16pt,upper(heading),color:paper)#h(1fr)#tag(index,size:12pt)
     #v(2.5mm)
     #body
   ])
@@ -118,9 +118,9 @@
   #rule(color:ember,weight:1.2pt)
   #v(2.6mm)
   #grid(columns:(48mm,1fr),gutter:4mm,align:horizon,[
-    #big("Anton",32pt,[44],color:ember) #display(16pt,[DESIGNS],color:paper)
+    #big("Anton",32pt,[44],color:ember) #display(15pt,[DESIGNS],color:paper)
     #v(1.8mm)
-    #tag([ONE COMMUNITY SHUTTLE])
+    #tag([ONE SHUTTLE   /   ECOS2512])
   ],[
     Our #visit("ecos-talk")[ECOS2512] shuttle brought 44 designs together on about 32 mm² of silicon. We counted student processors, accelerators and even test structures for individual circuits.
   ])

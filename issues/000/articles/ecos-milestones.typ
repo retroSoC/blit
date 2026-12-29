@@ -247,34 +247,32 @@
     ],
   ),
   (
-    deck: [Five community designs went back to their designers. By September we had received test results from three, alongside our own board checks.],
+    deck: [Five community designs came back as silicon. By September we had test results for three, alongside our own board checks.],
     note: [A lit screen is one test.],
-    legend: [YSYX-8-C2   /   Layout, package, test board and QSPI display on the StarrySky L4.],
+    legend: [StarrySky L4   /   QSPI display],
     left: [
-      *Bands of color filled the display.* The YSYX-8-C2 on our StarrySky L4 board could send pixels to a screen through its QSPI interface. That gave us a visible result from the first open ICsprout 55 nm shuttle.
+      *Those stripes came from our chip.* The YSYX-8-C2 sent pixels over QSPI to the screen on a StarrySky L4. We could see one working path through silicon from the first open ICsprout 55 nm shuttle.
 
-      Testing began in mid-July 2026 after packaging. We also sent five community designers their own parts to check. Digital designs went out as packaged chips. Analog designers received bare dies. In September we reported what the different teams had found.
+      Our tests began in mid-July 2026, after packaging. We sent each designer their parts to check. The digital designs went out as packaged chips, the analog designs as bare dies.
     ],
     right: [
-      Our C1 held four student processor cores. C2 and C3 held thirteen each. On each chip the cores shared a system of memory and peripherals. We checked external memory, timers, general-purpose pins and serial interfaces as separate items.
-
-      The C2 and C3 tests turned up problems with UART1 and I²C. The other items in that test list passed. The color bars tell us something useful about one route through the chip. We still have to ask how every other route behaved.
+      Four student processor cores shared memory and peripherals on C1. C2 and C3 each held thirteen. We checked external memory, timers, general-purpose pins and serial interfaces separately.
     ],
+    finding: [*C2 and C3* both showed problems with UART1 and I²C. The other checks on that list passed.]
   ),
   (
-    deck: [At a hardware fair in Shenzhen we put an open chip within reach of visitors who already knew how to assemble a circuit board.],
+    deck: [Visitors in Shenzhen knew how to read a circuit board. We wanted to show them where the copper trace goes next.],
     note: [Follow a trace off the board.],
-    legend: [The ECOS table and the soldering contest at the JLC Spark Conference.],
+    legend: [At the ECOS table   /   JLC Spark Conference],
     left: [
-      *Start with the board layout an embedded developer already knows.* At the JLC Spark Conference on 19 September 2026, we added a live chip layout demonstration to our table in Shenzhen. Visitors could compare a familiar circuit board with the much denser arrangement of cells and wires inside a chip.
+      *On 19 September 2026,* we put a live chip layout demonstration on our table at the JLC Spark Conference in Shenzhen. Beside a familiar board layout, the much denser pattern of cells and wires inside a chip came into focus.
 
-      Our table held 55 nm chips, StarrySky boards and a GameZero handheld. Visitors could also steer the XiaoXin arm themselves or try giving the Mambo robot a voice command.
+      We brought 55 nm chips, StarrySky boards and a GameZero handheld. Visitors could steer the XiaoXin arm or give the Mambo robot a voice command.
     ],
     right: [
-      A fine soldering iron drew another crowd. At the same conference, our teammate Mingju Liu joined a soldering contest with a hundred competitors. A row of irons and a row of tiny pads made the connection between the drawing and the hardware very tangible.
-
-      We like a question that works at either scale. Pick a signal on the board. Where does the trace stop, which pad takes it into the package and what would you need to follow it farther inside?
+      A row of soldering irons drew another crowd. Our teammate Mingju Liu was one of a hundred competitors working over tiny pads in the soldering contest.
     ],
+    finding: [Pick a signal. Where does its trace end? Which pad takes it into the package? What would you need to follow it inside?]
   ),
   (
     deck: [More than sixty people signed up for a meetup where a wafer, a fine wire and a running program belonged to one story.],
@@ -454,16 +452,6 @@
     photo(0,0,1.4,78,-1.2deg,tab:.32)
     photo(1,81,8.8,55.1,2deg,tab:.62)
     point(86,54,hand(12pt,[27–29 March 2026]))
-  } else if e.offset==10 {
-    photo(0,54.6,1.5,81.3,1.25deg,tab:.78)
-    photo(1,0,.8,47,-1.5deg)
-    photo(2,2.2,30,46,2.3deg,tab:.3)
-  } else if e.offset==11 {
-    photo(0,-1,2.4,78,-1.6deg,tab:.28)
-    photo(1,81,.7,55,1deg,tab:.73)
-    photo(2,74,34.4,36.8,-3deg,tab:.26)
-    point(116,46,hand(13pt,[100]))
-    point(116,51.6,type(8.4pt,[IRONS],tone:lake))
   } else if e.offset==12 {
     photo(0,0,2.2,89,-1.5deg,tab:.27)
     photo(1,94.5,0,41.5,2.6deg)
@@ -493,14 +481,65 @@
     #topage(0,base(9.4pt,[← Back to the timeline],tone:burnt,bold:700))
   ])
 ]
+#import "/templates/pilot.typ": words
+
+// Two consecutive reports. A bench sequence reads down, a field report reads across.
+#let field-notes(e,entry) = {
+  let lab = e.offset == 10
+  let photo = photograph.with(e)
+  let label-at(x,y,t) = point(x,y,base(8.75pt,t,tone:lake,bold:650))
+  let title(y) = point(-.4,y,context {let t=upper(e.title); display(head-size(t,37pt,135.6mm),t,color:carbon)})
+  let copy(x,y,w,h,txt) = words(x,y,w,h,10.35pt,carbon,[
+    #set par(spacing:2.5mm)
+    #txt
+  ],lead:.51em)
+  if lab {
+    title(12)
+    words(0,25,136,12,11.75pt,pencil,entry.deck,wt:600)
+    photo(1,0,44,40.8,-1deg,tape:false)
+    photo(2,0,79.5,40.8,.7deg,tape:false)
+    label-at(0,67.8,[01   Layout + package])
+    label-at(0,112,[02   Test board])
+    photo(0,47,43,89,-.4deg,tab:.75)
+    label-at(47,112,[03   #entry.legend])
+    dash(0,120,136,tone:cm)
+    copy(0,125,65,69,entry.left)
+    copy(70,125,66,26,entry.right)
+    point(70,151.8,block(width:66mm,fill:rgb("#f3dfc7"),inset:3mm)[
+      #label([Test log   /   Exceptions],color:burnt,size:9pt)
+      #v(1.7mm)
+      #set par(leading:4pt)
+      #base(10pt,entry.finding)
+    ])
+  } else {
+    photo(0,-1,15.5,94,-.6deg,tab:.26)
+    photo(1,98.6,15.2,37.4,1.4deg,tab:.64)
+    label-at(98.2,44.7,[Soldering contest])
+    photo(2,98.6,53,37.4,-1.1deg,tape:false)
+    label-at(98.2,85.3,[Board display])
+    label-at(0,90,entry.legend)
+    title(100)
+    words(0,113,136,12,11.75pt,pencil,entry.deck,wt:600)
+    dash(0,126,136,tone:cm)
+    copy(0,131,73,62,entry.left)
+    copy(79,131,57,32,entry.right)
+    dash(79,162,57,tone:tangerine)
+    words(79,166,57,25,10.1pt,lake,entry.finding,wt:600,lead:.48em)
+  }
+  point(0,195,rotate(-1deg,hand(14.4pt,entry.note)))
+  point(91,197,trail(e.offset))
+  point(0,206.6,source-foot(e))
+}
 #let story(e,entry) = {
   point(0,0,stamp(e))
   point(33.5,2.8,type(8.6pt,if e.offset==1 {e.tag} else {upper(e.tag)},tone:lake))
   point(105,2.4,block(width:31mm,align(right,base(10.3pt,[#if e.kind=="preview" [PREVIEW   ]#page-number(e.offset) / 13],tone:burnt,bold:700))))
-  let photo-led=e.offset in (3,4,5,6,9,11,12,13)
-  let stage=if photo-led {12} else if e.video!=none {24}else{42}
-  let headline=if photo-led {94}else{11}
-  let deck-y=if photo-led {106}else if e.video!=none {106}else{24.5}
+  if e.offset in (10,11) { field-notes(e,entry) } else {
+  let photo-led=e.offset in (3,5,9,12)
+  let lesson=e.video!=none
+  let stage=if photo-led {13} else if lesson {26} else {41}
+  let headline=if photo-led {91}else{12}
+  let deck-y=if photo-led or lesson {104}else{25.8}
   point(0,headline,context {
     let title=upper(e.title).replace("55 NM","55 nm")
     let size=head-size(title,34pt,135.5mm)
@@ -511,20 +550,23 @@
     #base(11.5pt,entry.deck,tone:pencil,bold:600)
   ])
   point(0,stage,block(width:frame,height:65mm,bench(e)))
-  point(0,stage+68.2,context {
+  let caption-y=stage+68.8
+  point(0,caption-y,block(width:frame,base(8.85pt,entry.legend,tone:lake,bold:600)))
+  let body-y=if photo-led or lesson {124.5}else{119.2}
+  point(0,194.8,context {
     let msg=hand(14.2pt,entry.note)
     assert(measure(msg).width < 88mm,message:"Handwriting crosses progress marks")
     rotate(-1deg,msg)
   })
-  point(91,stage+70,trail(e.offset))
-  point(0,stage+76,block(width:frame,base(8.8pt,entry.legend,tone:lake,bold:600)))
-  dash(0,124,136,tone:cm,weight:.28mm)
-  point(0,129,block(width:frame)[
-    #set par(leading:5.6pt,spacing:11pt)
-    #set text(size:10.5pt,fill:carbon)
-    #pair(entry.left,entry.right,widths:(1fr,1fr))
-  ])
+  point(91,196,trail(e.offset))
+  dash(0,body-y - 4.6,136,tone:cm,weight:.28mm)
+  dash(0,body-y - 4.6,14,tone:burnt,weight:.58mm)
+  for (i,t) in (entry.left,entry.right).enumerate() {
+    words(i*70,body-y,66,191 - body-y,10pt,carbon,[#set par(spacing:7pt)
+      #t],lead:.51em)
+  }
   point(0,206.6,source-foot(e))
+  }
 }
 #assert(entries.len()==events.len())
 #paper-page(timeline)

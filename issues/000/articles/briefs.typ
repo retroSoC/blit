@@ -19,11 +19,11 @@
 #let art(k,w) = picture("brief-"+k,width:w)
 #let credit(t) = text(size:8.4pt,fill:ash,t)
 #let when(k,topic) = {
-  rule(color:red,weight:1.55pt)
-  v(1.6mm)
-  label(stamp(k),color:pop,size:10.4pt)
-  h(1fr)
-  label(topic,color:carbon,size:10.4pt)
+  block(width:136mm,above:0pt,below:0pt)[
+    #grid(columns:(54mm,1fr),gutter:5mm,
+      block(fill:pop,inset:(x:2.5mm,y:1.4mm),width:100%,label(stamp(k),color:white,size:10pt)),
+      block(width:100%,stroke:(top:.8pt+pop),inset:(top:1.4mm),label(topic,color:carbon,size:10pt)))
+  ]
 }
 #let desk(kicker,headline,size:29pt) = {
   grid(columns:(1fr,auto),align:horizon,
@@ -34,17 +34,17 @@
   when(k,topic)
   v(2.5mm)
   let visual=[
-    #align(center,art(figure,52.5mm))
+    #align(left,art(figure,52.5mm))
     #v(1.3mm)
-    #align(center,credit(cap))
+    #align(left,credit(cap))
   ]
   let copy=[
-    #display(15.65pt,upper(title),color:carbon)
+    #display(15.35pt,upper(title),color:carbon)
     #v(1.65mm)
-    #set par(leading:4.35pt,spacing:4pt)
+    #set par(leading:4.85pt,spacing:6.4pt)
     #story
     #v(1.7mm)
-    #text(size:8.75pt)[#go(k,by)]
+    #text(size:8.85pt)[#go(k,by)]
   ]
   grid(columns:(54mm,1fr),gutter:5mm,visual,copy)
 }
@@ -65,19 +65,19 @@
   #credit[MakerUSP, São Paulo   /   #byline("brief-usp")#h(1fr)Process sketch   /   Blit]
   #v(4mm)
   #when("video",[Workshop replay   /   Zephyr])
-  #v(3.2mm)
+  #v(2.7mm)
   #face([A PUPPY THAT RUNS ZEPHYR],size:35pt)
   #v(3.4mm)
     #intro([A traffic light changes. A tiny barrier moves. Somewhere between those two events, a program made a decision.],size:12.3pt)
   #v(4mm)
   #set par(leading:5.15pt,spacing:4.9pt)
   #pair([
-    #flag[At the crossing]
+    #flag[01   /   At the crossing]
     If the light changes but the arm stays put, where would you look first? Start with two clues you can see. Does the signal change on cue? Does the arm move at the same point in every cycle?
 
     At a November workshop in São Paulo, visitors tried a miniature crossing controlled by Poodle Toy. The team at the University of São Paulo built the board around its own Puppy V2 RISC-V microcontroller. The #go("usp")[university’s report] describes seven experimental units. The photo shows that session. Look for the red lights beside the jumper wires and trace the cable to the gate.
   ],[
-    #flag[At the keyboard]
+    #flag[02   /   At the keyboard]
     A separate #go("video")[workshop recording] from RISC-V Summit Europe takes you from the Puppy project to a working Zephyr application. Start with a message you can recognize on the console. Marcelo Zuffo and Laisa Costa De Biase walk through the files behind a first program, then move on to sensors and actuators.
 
     Try a small debugging exercise as you watch. Mark the point where the program reads an input, then the point where it asks an output to change. What could a console message at each point tell you about a stalled gate?
@@ -136,19 +136,19 @@
     plate("pick-com",k3,"K3","RVA23",cut("com",48mm)))
   #v(5mm)
   #when("yocto",[Yocto Project   /   RISC-V profiles])
-  #v(4mm)
+  #v(2.6mm)
   #face([ONE LINE, A DIFFERENT RISC-V TARGET],size:26.5pt)
   #v(4mm)
     #intro([Both boards run 64-bit RISC-V code. So why would you build a Linux software package twice?],size:13pt)
   #v(4mm)
   #set par(leading:4.8pt,spacing:4.45pt)
   #pair([
-    #flag[What the compiler knows]
+    #flag[01   /   The compiler]
     A compiler has to decide which instructions it may put in a program. Aim at a very broad target and it may leave useful instructions on the table. Assume an extension the board lacks and the program could stop at an illegal instruction.
 
     A RISC-V profile names a set of requirements that software can count on across compatible processors. In its #go("yocto")[December update], the Yocto Project reports that OpenEmbedded-Core now has configurations for RVA20, RVA22 and RVA23.
   ],[
-    #flag[Where the board fits]
+    #flag[02   /   The board]
     The project pairs SpacemiT’s K1 with RVA22 and K3 with RVA23. Board support packages (BSPs) describe the two machines. A tuning choice tells the build system which instructions it can use for packages. The K1 and K3 tunings account for X60 and X100 cores, respectively.
 
     Compare two builds of one small program. Keep the source and compiler fixed. Save the compiler flags and compare the disassembly of a hot loop. Can you find a difference that you could test on the matching board?

@@ -1,11 +1,11 @@
 #import "style.typ": *
-#sheet-r(35,[06   /   First build],reading:("docs/development-environment.md",[Linux host setup]))[
+#sheet-r(35,[06   /   First build],beside:("board-minimum",),reading:("docs/development-environment.md",[Linux host setup]))[
   #chapter-mark(34)[#deck([Start building with retroSoC],size:30pt)]
   #v(2.5mm)
   #intro[You can learn a lot about a board before you own one. Make your first experiment small enough to explain in a bug report.]
   #v(2mm)
   #pic("board-minimum")
-  #note[Minimum TINY connection example. Find the clock, supervisor, boot memory and debug port. The diagram leaves final power, strap and passive values for board review.]
+  #note[#fig("board-minimum")#h(1.3mm)Minimum TINY connection example. Find the clock, supervisor, boot memory and debug port. The diagram leaves final power, strap and passive values for board review.]
   #v(3mm)
   #pair([
     #signpost([Choose TINY])
@@ -27,12 +27,12 @@
   #signpost([01   /   Get the source])
   #code-panel("git clone " + repo + ".git\ncd retroSoC\ngit checkout --detach " + supplement.commit)
   #v(2mm)
-  Follow the #doc("docs/development-environment.md",strong[environment guide]) to activate the locked tools. Allow network access for setup. From the project root, run the block for your chosen profile.
+  Follow the #doc("docs/development-environment.md",strong[environment guide]) to activate the locked tools. Allow network access for setup. From the project root, run only the block for your chosen profile.
   #v(3mm)
-  #signpost([02   /   TINY   /   IHP130])
+  #signpost([02A   /   TINY   /   IHP130])
   #code-panel("make CONFIG=configs/ci/ihp130-tiny.mk setup\nmake CONFIG=configs/ci/ihp130-tiny.mk doctor\nmake CONFIG=configs/ci/ihp130-tiny.mk firmware sim")
   #v(3mm)
-  #signpost([Or MINI   /   IHP130   /   Icarus Verilog])
+  #signpost([02B   /   MINI   /   IHP130   /   Icarus Verilog])
   #code-panel("make CONFIG=configs/ci/ihp130.mk SIMU=IVERILOG setup\nmake CONFIG=configs/ci/ihp130.mk SIMU=IVERILOG doctor\nmake CONFIG=configs/ci/ihp130.mk SIMU=IVERILOG firmware sim")
   #v(3mm)
   #pair([

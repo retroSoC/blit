@@ -35,9 +35,9 @@
     ])
   ])
 ]
-#sheet-r(8,[TINY   /   At a glance],reading:("docs/ip/tiny-ics55-platform.md",[Platform notes]))[
+#sheet-r(8,[TINY   /   At a glance],beside:("tiny-gen1-highlights",),reading:("docs/ip/tiny-ics55-platform.md",[Platform notes]))[
   #pic("tiny-gen1-highlights")
-  #note[The Gen1 highlights plate groups functions around an illustrative chip mark. Several of these functions share physical pins.]
+  #note[#fig("tiny-gen1-highlights")#h(1.3mm)The Gen1 highlights plate groups functions around an illustrative chip mark. Several of these functions share physical pins.]
   #v(3.4mm)
   #deck([Let the peripherals do it],size:29pt)
   #v(3mm)
@@ -60,11 +60,11 @@
   #v(2mm)
   #intro(size:11pt)[Bench question   /   After a transfer, which event proves the final word arrived? Keep that question open as you turn the page.]
 ]
-#sheet-r(9,[TINY   /   The fabric],reading:("rtl/tiny/integration/soc_topology.json",[RTL topology]))[
+#sheet-r(9,[TINY   /   The fabric],beside:("tiny-soc-functional",),reading:("rtl/tiny/integration/soc_topology.json",[RTL topology]))[
   #deck[Inside a tiny MCU]
   #v(2mm)
   #pic("tiny-soc-functional")
-  #note[Start at Hazard3. Local instruction and data traffic can reach SRAM through the memory front end. Follow the separate path down to the system fabric for peripheral access.]
+  #note[#fig("tiny-soc-functional")#h(1.3mm)Start at Hazard3. Local instruction and data traffic can reach SRAM through the memory front end. Follow the separate path down to the system fabric for peripheral access.]
   #v(2mm)
   #pair([
     A register write travels over AXI32 and through a bridge into an APB4 region. The peripheral answers in its own clock domain. The crossing logic keeps the two sides in step.
@@ -72,7 +72,7 @@
     Clock, reset and interrupt state matter just as much as the address. A disabled block cannot respond the way your driver expects. Find the RCU before blaming the data path.
   ])
 ]
-#sheet-r(10,[TINY   /   Address decoding],reading:("docs/ip/tiny-soc.md",[Memory contract]))[
+#sheet-r(10,[TINY   /   Address decoding],beside:("address-map","dma",),reading:("docs/ip/tiny-soc.md",[Memory contract]))[
   #deck[Where does a write go?]
   #v(3mm)
   #grid(columns:(60mm,1fr),gutter:5mm,
@@ -91,11 +91,11 @@
       A stream can end while a write response is still outstanding. Before handing a filled buffer to another task, check the transfer result and the peripheral’s error flags. A word entering a FIFO proves only that one step succeeded.
 
       #v(3mm)
-      #small[*Map detail.* Bar heights are schematic. The XPI range describes an aperture. Its usable capacity depends on the device and slot configuration.]
+      #small[#fig("address-map")#h(1.3mm)*Map detail.* Bar heights are schematic. The XPI range describes an aperture. Its usable capacity depends on the device and slot configuration.]
     ])
   #v(2mm)
   #align(center,detail("dma",28.4,148,123,26.8,128mm))
-  #note[*DMA detail.* Follow the write grant to the response on the right. The eight channels share a single AXI master.]
+  #note[#fig("dma")#h(1.3mm)*DMA detail.* Follow the write grant to the response on the right. The eight channels share a single AXI master.]
 ]
 #chart(11,"r1-spec-memory",[Memory changes everything])[
   #signpost([Room for a second frame])

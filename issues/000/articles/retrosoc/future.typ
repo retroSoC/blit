@@ -6,7 +6,7 @@
   grid(columns:(46mm,1fr),gutter:5mm,[
     #portrait(i,46mm)
     #v(2mm)
-    #text(font:mono,size:8.6pt,fill:shade)[#status]
+    #block(width:46mm,inset:(x:2mm,y:1.6mm),fill:shade,text(font:mono,size:8.6pt,fill:white,status))
   ],[
     #display(29pt,name,color:shade)
     #v(1.8mm)

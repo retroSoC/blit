@@ -22,7 +22,7 @@
   #intro[A divider can compile, run and blink at the wrong rate. What should an automated assistant be allowed to call a success?]
   #v(4mm)
   #pipeline
-  #caption("01  /  CONCEPT",color:signal)[A proposal goes around the loop only when a decision calls for another attempt. A clean result or an exhausted budget should lead to a report.]
+  #caption("01  /  CONCEPT",color:signal)[Follow one proposed edit around the loop. Retry only if the verdict permits it. Report a clean result or an exhausted budget.]
   #v(3mm)
   #pair([
     You ask a coding agent to make a light change state every four rising edges. It writes a counter, chooses a comparison and runs a compiler. The process returns zero. Does the light change on time?
@@ -42,21 +42,26 @@
   #v(3mm)
   #intro[Give the agent one editable file. Put the definition of success somewhere else. Then see whether a broken candidate can fool the test.]
   #v(4mm)
+  #block(width:frame,fill:navy,inset:3.4mm)[
+    #label([Contract   /   HALF = 4],color:signal)
+    #h(1fr)#text(font:mono,size:9.2pt,fill:white)[RESET   0     EDGE 4   1     EDGE 8   0]
+  ]
+  #v(4mm)
   #pair([
     #chapter("01","Write the contract")
-    In this example, reset is active high and synchronous. An edge with reset asserted clears the counter and output. After release the LED must change on the fourth rising edge and toggle again on the eighth. Reset must also work in the middle of a cycle.
+    The active-high reset is synchronous. A rising edge with reset high clears both registers, even in the middle of a cycle. Count from the first rising edge after release.
 
-    That paragraph gives a reviewer something to challenge. Is an edge counted before or after reset is released? At what instant should the test sample the registers? Agree on those details before a tool starts generating alternatives.
+    Decide exactly when to sample the registers before a tool starts generating alternatives.
 
     #chapter("02","Separate the files")
-    The candidate is a Verilog module. The fixed testbench supplies a clock, drives reset and checks the result. A third piece of software chooses a parameter, launches the simulator and records the outcome.
+    The candidate module is editable. A fixed testbench drives clock and reset and checks the result. A script sets the parameter, starts simulation and records the outcome.
 
-    If a proposed patch changes both the module and the expected values, pause. There may be a legitimate reason to update both. It deserves a separate review of the requirement.
+    If a patch also changes the expected result, review that requirement separately.
   ],[
     #chapter("03","Ask for a witness")
-    A report that says “timing looks wrong” leaves a lot to reconstruct. A record that says the LED was low at edge four, when the test expected it high, gives a new attempt a concrete starting point.
+    “Timing looks wrong” gives you little to investigate. “LED low at edge four, expected high” identifies the first mismatch.
 
-    Capture the smallest input that reproduces the finding. Include the exact source revision, simulator version, parameter and command. Preserve the original failing run alongside the repair so a second person can try both.
+    Save the smallest failing input, source revision, simulator version, parameter and command. Keep the failed run and the repair so a second person can try both.
     #v(2mm)
     #band([What belongs in the harness?])[
       *Stable inputs* include the interface, reset sequence, expected behavior and test cases.
@@ -102,6 +107,8 @@
   }
   #let ticks=(1,2,3,4,5)
   #slab(107,103,23,42,fault)
+  #slab(130,103,19,42,rgb("#253246"))
+  #put(120,98,38,align(center,slug([PREDICTION],ice,sz:7.9pt)))
   #for (k,s) in ("RISING EDGE","EXPECTED LED","LATE LED").enumerate(){
     mark(11,108+k*13,if k==0 {quiet} else if k==1 {ice}else{fault},s,sz:10pt)
     for i in ticks {
@@ -111,7 +118,7 @@
     }
     if k!=2 {pen(11,115+k*13,157,115+k*13,rgb("#566079"))}
   }
-  #words(11,148,145,11,9.1pt,quiet,[*FIG. 02*  /  Settled values after reset. The first mismatch stops the run at edge 4. Both values at edge 5 are predictions.])
+  #words(11,148,145,11,9.45pt,quiet,[*FIG. 02*  /  Values after reset. The run stops at the mismatch on edge 4. Both values in the shaded fifth column are predictions.])
   #words(11,160,146,18,11pt,white,[The count climbs through 1, 2 and 3. At edge 4 the original clears the count and flips the LED. The edit increments to 4 and leaves the LED low. It would see 4 and flip only on the next edge.])
   #mark(11,180,fault,[05  /  FIRST FAILURES     ICARUS VERILOG  #data.iverilog])
   #for (k,row) in data.failures.enumerate() {
@@ -141,6 +148,7 @@
     if k!=2 {pen(11,(95,128).at(k),157,(95,128).at(k),rgb("#bdc0bf"))}
   }
   #slab(0,170,168,47,midnight)
+  #pen(11,190.5,157,190.5,ice,t:.45pt)
   #mark(11,175,ice,[REPLAY    /    ICARUS VERILOG + YOSYS ON PATH])
   #words(11,182,145,10,10pt,white,[From the repository root, run the lab first. Then rebuild the Yosys counts and reproduce the three deliberate failures.])
   #mark(11,194,white,"python scripts/check_examples.py 000",sz:10pt)
@@ -163,7 +171,7 @@
     v(2.5mm)
     grid(columns:(32mm,1fr),gutter:4mm,
       display(18pt,title,color:ice),[
-        #text(font:mono,size:9pt,fill:white,mark)
+        #text(font:mono,size:9pt,fill:if title==[TEST] {fault}else{ice},mark)
         #v(2mm)
         #words
       ])
@@ -209,7 +217,16 @@
     A clean result still belongs to the tests you ran. An engineer must decide whether the interface covers reset, startup, parameter range and the failure behavior that matters on the board.
   ])
   #v(1fr)
+  #block(width:frame,inset:3.2mm,fill:navy)[
+    #label([Sample order   /   Published testbench],color:signal)
+    #v(2.7mm)
+    #grid(columns:(1fr,1fr,1fr),gutter:3mm,
+      text(fill:white)[*1*   Rising edge],
+      text(fill:white)[*2*   Wait 1 ns],
+      text(fill:white)[*3*   Check output])
+  ]
+  #v(3mm)
   #band([Build the reference first],[
-    Turn to page #page-ref("blink",offset:2) for the source and page #page-ref("blink",offset:4) for the repair exercise. Preserve the unedited output beside the first failure.
+    Compare the divider on page #page-ref("blink",offset:2) and the repair exercise on page #page-ref("blink",offset:4). Keep the original result beside the first failure.
   ])
 ]

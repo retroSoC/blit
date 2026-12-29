@@ -8,65 +8,6 @@
 #import "../assets/trace.typ": chart
 #let rtl = read("/" + a.example.rtl).trim()
 #let bench = read("/" + a.example.testbench)
-#leaf[
-  #bookmark(a)
-  #opener(a)
-  #intro[A clock can tick millions of times between flashes. Watch a divider at work, one simulated edge at a time.]
-  #v(3mm)
-  #pair([
-    #picture("diode",width:100%,height:85mm,fit:"cover")
-    #caption([BENCH PHOTO],color:marine)[A red through-hole LED. Photo by #photo-credit("diode").]
-  ],[
-    #kit([Gather your tools])[
-      A text editor, Icarus Verilog with SystemVerilog support and its #code[vvp] runtime are enough to run the experiment.
-
-      Take both the module and the testbench from #code[examples/blink/] in the Blit source tree. Open a terminal at the repository root.
-
-      *Optional hardware*   A development board, a clock, a suitable LED and a series resistor. Check the board documentation before wiring anything.
-    ]
-    #v(1.5mm)
-    #align(right,picture("led",width:21mm))
-  ])
-  #v(4mm)
-  #instruction(1,[Pick a rate])
-  #pair([
-    A blink takes two changes. The light goes on, then off. If the output flips every #code[HALF] rising edges, a full cycle takes twice as many clocks. Choose how frequently you want that cycle to repeat.
-  ],[
-    Suppose a clock runs at 12 MHz. For one blink per second, set #code[HALF] to 6,000,000. To see the same counting rule in a short simulation, start with four. You can trace every change on paper.
-  ])
-  #v(1fr)
-  #author-bio(a)
-]
-#pagebreak(weak:true)
-#leaf[
-  #instruction(2,[Draw the current path])
-  #circuit
-  #cap("A")[*Active-high example.* Current flows from the output through the resistor and LED, anode (A) to cathode (K), to ground. Check the board schematic for an inverted LED or a built-in resistor.]
-  #v(4mm)
-  #pair([
-    #subhead([Follow the symbol],color:marine)
-    In the drawing the bar marks the cathode. The two small arrows represent light leaving the device. A board with a prewired indicator may instead connect the resistor and LED to a supply. In that arrangement the pin can turn the LED on by pulling low.
-
-    Sketch the connection for your particular board beside Figure A. Predict whether a register value of one will light the indicator.
-  ],[
-    #kit([Before you wire it])[
-      Size the resistor using the pin voltage, LED forward voltage and target current. Check worst-case current against both ratings. Verify the pin mapping, I/O voltage and clock constraint for your board.
-
-      This exercise verifies digital behavior in simulation. There is no board-specific pin assignment in the module.
-    ]
-  ])
-  #v(4mm)
-  #instruction(3,[Count the transitions])
-  #divider
-  #cap("B")[*Idealized timing.* The first rising tick after reset is edge one. At HALF = 4 the LED changes state at edges four, eight, twelve and sixteen. The tick marks are evenly spaced.]
-  #v(3mm)
-  #pair([
-    Write four numbers on a slip of paper, starting with zero. Point to the first number. Each rising edge moves your finger to the next one. At three, turn the slip over and start at zero again.
-  ],[
-    Which number were you pointing to just before turning the paper? Three. That is the value to compare against when the module decides whether to clear the counter and toggle the output.
-  ])
-]
-#pagebreak(weak:true)
 #import "/templates/pilot.typ": *
 #import "../assets/trace.typ": rows
 #let pencil=rgb("#102e40")
@@ -74,10 +15,108 @@
 #let glint=rgb("#ffe385")
 #let pad=rgb("#f4fbff")
 #let sky=rgb("#b4d7e6")
+#let lab-step(y,n,txt) = {
+  mark(0,y+1.5,oxide,page-number(n),sz:11pt)
+  banner(9,y,127,20pt,marine,txt,face:"Kalam",wt:700)
+}
+// One complete active-high cycle. Labels count edges, not nanoseconds.
+#let cycle = block(width:frame,height:39mm,above:0pt,below:0pt)[
+  #slab(0,0,136,39,white)
+  #mark(3,3,marine,[DESIGN TARGET    /    12 MHz])
+  #put(84,3,48,align(right,slug([1 BLINK PER SECOND],pencil)))
+  #slab(4,11,64,16,pencil)
+  #slab(68,11,64,16,glint)
+  #for (i,title) in ("OFF","ON").enumerate() {
+    let x=4+64*i
+    let c=if i==0 {white} else {pencil}
+    ribbon(x+4,15.8,22pt,c,title)
+    words(x+23,15,39,9,10.2pt,c,[*6,000,000*\ rising edges],lead:3.3pt)
+  }
+  #for x in (4,68,132) {pen(x,27,x,30,marine,t:1pt)}
+  #mark(4,32,marine,[0 s])
+  #put(43,32,50,align(center,slug([0.5 s   /   TOGGLE],oxide)))
+  #put(94,32,38,align(right,slug([1 s   /   REPEAT],marine)))
+]
+#leaf[
+  #bookmark(a)
+  #block(width:frame,height:215.8mm,above:0pt,below:0pt)[
+    #put(0,0,136,opener(a))
+    #words(0,41,136,12,12.9pt,pencil,[It takes two changes of state to make a blink. How many clock ticks should pass between them?],wt:650)
+    #lab-step(58,1,[Pick a rate])
+    #point(0,69,cycle)
+    #words(0,113,65,32,10pt,pencil,[At 12 MHz the clock ticks 12 million times each second. To blink once a second, split that count in two. Set #code[HALF] to 6,000,000.],lead:.56em)
+    #words(70,113,66,32,10pt,pencil,[The divider flips its output every #code[HALF] rising edges. For a quick simulation, set #code[HALF] to 4. You can follow all eight ticks of a cycle on paper.],lead:.56em)
+    #pen(0,141,136,141,marine,t:1pt)
+    #point(0,146,picture("diode",width:28mm,height:33mm,fit:"cover"))
+    #words(0,184,136,5,8.5pt,marine,[#label([Red LED],color:marine,size:8.5pt)   /   #photo-credit("diode")])
+    #ribbon(33,146,11.8pt,marine,[GATHER YOUR TOOLS])
+    #words(33,153,49,40,9.65pt,pencil,[Use an editor, Icarus Verilog with SystemVerilog support and #code[vvp]. Get the module and testbench from #code[examples/blink/]. Open a terminal at the repository root.],lead:.52em)
+    #ribbon(87,146,11.8pt,marine,[OPTIONAL HARDWARE])
+    #words(87,153,49,40,9.65pt,pencil,[For a board test, you’ll need a development board, a clock, an LED and a series resistor. Check the board documentation before wiring anything.],lead:.52em)
+    #put(0,196,136,author-bio(a))
+  ]
+]
+#pagebreak(weak:true)
+// The circuit caption and its notes stay with step 2. If they need more
+// space, move step 3 as one unit. Use one origin per step for the callouts.
+#let circuit-caption = block(width:frame,above:0pt,below:0pt)[
+  #cap("A")[*Active-high example.* Current flows from the output through the resistor and the LED, from anode (A) to cathode (K), then to ground.]
+]
+#let transitions(y) = [
+  #lab-step(y,3,[Count the transitions])
+  #mark(108,y+2,oxide,[HALF = 4])
+  #point(0,y+11,divider)
+  #for i in range(4,17,step:4) {
+    let x=22+(i - 1)*6.8
+    slab(x - 1.6,y+13,3.2,25,glint.transparentize(64%))
+    point(x - .8,y+31.2,circle(radius:.8mm,fill:oxide))
+  }
+  #put(0,y+48,136,cap("B")[*Idealized timing.* Count the first rising edge after reset as one. The LED flips on edges 4, 8, 12 and 16. One cycle spans eight ticks.])
+  #pen(0,y+64,136,y+64,sky)
+  #ribbon(0,y+68,11.8pt,marine,[TRY IT ON PAPER])
+  #words(0,y+75,65,26,9.9pt,pencil,[Write 0, 1, 2, 3 on a slip of paper. Point to zero. Advance on each rising edge. At three, flip the slip on the next edge and return to zero.],lead:.52em)
+  #ribbon(70,y+68,11.8pt,marine,[WHAT DID YOU COMPARE?])
+  #words(70,y+75,51,28,9.9pt,pencil,[Three. The divider tests that old count, then clears the counter and flips the output.],lead:.51em)
+  #point(123,y+82,picture("led",width:13mm))
+]
+#leaf[
+  #context {
+    let notes = calc.max(55,45 + measure(circuit-caption).height/1mm)
+    let combined = notes + 51 + 109.8 <= 216
+    block(width:frame,height:if combined {215.8mm} else {(notes+51)*1mm},
+          breakable:false,above:0pt,below:0pt)[
+      #lab-step(0,2,[Draw the current path])
+      #point(0,11,circuit)
+      #point(0,43,circuit-caption)
+      #ribbon(0,notes+4,11.6pt,marine,[FOLLOW THE SYMBOL])
+      #words(0,notes+11,65,39,9.85pt,pencil,[
+        #set par(spacing:8pt)
+        The bar marks the cathode. The arrows show light leaving the LED. If a board connects the LED and resistor to a supply, pulling the pin low may light the LED.
+
+        Sketch your board’s circuit beside A. Will a high output turn it on?
+      ],lead:.5em)
+      #slab(70,notes,66,51,marine)
+      #ribbon(73.6,notes+4,11.6pt,rgb("#9afaff"),[BEFORE YOU WIRE IT])
+      #words(73.6,notes+11,58.8,38,9.7pt,white,[
+        #set par(spacing:7pt)
+        Check for a built-in resistor. Use pin voltage, LED forward voltage and target current to size a resistor. Check worst-case current against both ratings.
+
+        Verify the pin mapping, I/O voltage and clock constraint. This simulation assigns no board pins.
+      ],lead:.47em)
+      #if combined {transitions(notes+58)}
+    ]
+    if not combined {
+      block(width:frame,height:109.8mm,breakable:false,above:0pt,below:0pt,transitions(7))
+    }
+  }
+]
+#pagebreak(weak:true)
+#let step-title(n,t)={block(width:frame,height:11mm,above:0pt,below:0pt,lab-step(0,n,t))}
 #let pen-title(x,y,w,sz,t)=banner(x,y,w,sz,marine,t,face:"Kalam",wt:700)
 #plate(pad,[
-  #mark(11,9,marine,[WORKSHOP   /   04     BLINK.V])
-  #pen-title(10,18,145,34pt,[Write the divider])
+  #mark(11,9,marine,[WORKSHOP   /   BLINK.V])
+  #mark(10,22,oxide,[04],sz:11pt)
+  #pen-title(19,18,136,31pt,[Write the divider])
   #slab(10,36,94,95,white)
   #for (i,line) in rtl.split("\n").enumerate() {
     let y=40+i*4.94
@@ -96,7 +135,7 @@
   #pen(101,95.6,106,95.6,oxide,t:1.3pt)
   #pen(106,95.6,106,74,oxide,t:1.3pt)
   #pen(106,74,108,74,oxide,t:1.3pt)
-  #pen-title(10,138,145,22pt,[05    Make the test check itself])
+  #point(11,138,step-title(5,[Make the test check itself]))
   #words(11,149,146,11,10.4pt,pencil,[At the repository root, compile with SystemVerilog enabled in #cite("icarus")[Icarus Verilog]. Then run the simulation with #code[vvp].])
   #slab(10,160,148,16,pencil)
   #mark(13,163.5,white,"iverilog -g2012 -o sim "+a.example.rtl+" "+a.example.testbench,sz:9.1pt)
@@ -114,12 +153,13 @@
   #mark(11,229,oxide,bench.split("\n").find(line=>line.contains("expected =")).trim(),sz:9.7pt)
   #ribbon(87,203,12.2pt,marine,[Check the verdict])
   #words(87,209,70,24,10.3pt,pencil,[*PASS* includes a second reset while the LED is high. A mismatch stops the test and reports the failing edge. Compare your first ten edges with figure D.])
-  #folio-line(true,[WORKSHOP   /   VERILOG],pencil,marine)
+  #folio-line(true,[WORKSHOP   /   VERILOG],pencil,marine,folio-y:242.1)
 ])
 #pagebreak(weak:true)
 #plate(pad,[
-  #mark(11,9,marine,[WORKSHOP   /   06     HALF = 4])
-  #pen-title(10,18,146,32pt,[Read the first ten edges])
+  #mark(11,9,marine,[WORKSHOP   /   HALF = 4])
+  #mark(10,22,oxide,[06],sz:11pt)
+  #pen-title(19,18,136,31pt,[Read the first ten edges])
   #slab(0,36,168,76,white)
   #let dx=12.4
   #let x(i)=33+i*dx
@@ -158,7 +198,7 @@
   #ribbon(87,195,12.8pt,oxide,[Try the limit])
   #words(87,201,70,24,10.1pt,pencil,[With HALF = 1 every active edge should flip the LED. This catches a one-cycle lag. For a board, recalculate HALF from its actual clock.])
   #put(11,228,146,[#ref("icarus")#h(1fr)#label([A deliberately late counter   /   page #page-ref("agent-harness",offset:2)],color:marine)])
-  #folio-line(false,[WORKSHOP   /   TIMING],pencil,marine)
+  #folio-line(false,[WORKSHOP   /   TIMING],pencil,marine,folio-y:242.1)
 ])
 #pagebreak(weak:true)
 #leaf[
@@ -167,7 +207,7 @@
   #intro[You have a passing divider. Can you recognize a failure from just one line of output?]
   #v(4mm)
   #let trial = json("../assets/tools/bench.json")
-  #instruction(7,[Write a prediction])
+  #step-title(7,[Write a prediction])
   #pair([
     With HALF set to four, list the old count seen by the circuit at the first four active rising edges. Circle the edge on which you expect the LED to change. The first old count is zero.
   ],[
@@ -181,7 +221,7 @@
       #text(font:mono,size:10pt,fill:pencil,k.last())
     ]))
   #v(5mm)
-  #instruction(8,[Run both experiments])
+  #step-title(8,[Run both experiments])
   These commands use the repository root. You need Python, Yosys and Icarus Verilog with its runtime. The second command builds the modified source in a temporary directory.
   #v(2mm)
   #code-panel("python scripts/check_examples.py 000\npython examples/blink/probe.py")
@@ -195,7 +235,7 @@
     ]
   }
   #v(4mm)
-  #instruction(9,[Read from the right])
+  #step-title(9,[Read from the right])
   #pair([
     The last two numbers are the expected count and LED state. The middle line says the output should already be high at edge four. The counter still holds four instead of zero. That points us back to the condition.
   ],[
@@ -210,7 +250,7 @@
   #v(4mm)
   #intro[Prepare a one-page board plan. Leave a blank wherever the schematic or a device document still has to answer a question.]
   #v(4mm)
-  #instruction(10,[Find three nets])
+  #step-title(10,[Find three nets])
   #table(columns:(24mm,1fr,1fr),inset:2.3mm,stroke:none,fill:(x,y)=>if y==0 {marine} else if calc.odd(y){white},
     ..("RTL port","Find in the board files","Record before mapping").map(t=>label(t,color:white)),
     code("clk"),[Oscillator and clock path],[Frequency and period],
@@ -229,6 +269,14 @@
     A mechanical button may bounce or change between edges. Plan the input conditioning and reset synchronization for the chosen board before using it to control a synchronous circuit.
   ])
   #v(5mm)
+  #block(width:frame,inset:3mm,fill:white)[
+    #grid(columns:(1fr,1fr,1fr),gutter:5mm,..("Board revision","Clock frequency","HALF").map(s=>[
+      #label(s,color:marine,size:10.4pt)
+      #v(6.5mm)
+      #line(length:100%,stroke:.55pt+marine)
+    ]))
+  ]
+  #v(4mm)
   #kit([A result a second person could repeat])[
     Record the board revision, constraints, clock source, divider parameter and programming tool. Save the build report. If you later measure a period, keep the instrument settings and trace with it. This issue records simulated LED transitions and a separate ASIC implementation exercise.
   ]
