@@ -1,13 +1,13 @@
 #import "style.typ": *
 
-#sheet-r(7,[02   /   TINY Gen1],dark:true,reading:("docs/ip/tiny-soc.md",[TINY design contract]))[
+#sheet-r(7,[02   /   TINY Gen1],dark:true,reading:("docs/ip/tiny-soc.md",[TINY design contract]), credits=>[
   #signpost([In development   /   Compact control MCU],color:orchid)
   #v(4mm)
   #chapter-mark(6)[#deck([Small by design],size:53pt,color:white)]
   #v(5mm)
   #pair([
     #portrait(0,83mm)
-    #note[The TINY badge from the family portrait.]
+
   ],[
     #set par(leading:5pt)
     #display(30pt,[128 KiB],color:orchid)
@@ -23,7 +23,7 @@
     #intro[Hazard3 RV32IMC]
   ],widths:(83mm,1fr))
   #v(5mm)
-  #small[*Which channel count?*   /   One #doc("docs/ip/tiny-soc.md#L72",[earlier paragraph]) still says four. The #doc("rtl/tiny/top/retrosoc_tiny.sv#L1399",[DMA parameter]) and #doc("rtl/tiny/top/retrosoc_tiny.sv#L1369",[its matching guard]) both specify eight in this revision. The Gen1 highlights opposite use that count.]
+  #small[*Which channel count?*  One #doc("docs/ip/tiny-soc.md#L72",[earlier paragraph]) still says four. The #doc("rtl/tiny/top/retrosoc_tiny.sv#L1399",[DMA parameter]) and #doc("rtl/tiny/top/retrosoc_tiny.sv#L1369",[its matching guard]) both specify eight in this revision. The Gen1 highlights opposite use that count. #credits]
   #v(1fr)
   #lift([The smallest useful camera], color:orchid,[
     #intro[How much of a picture can you keep if your entire machine has 128 KiB of local SRAM?]
@@ -34,10 +34,10 @@
       A vivid preview can still be possible. Sample one pixel in two along both axes and the image needs 38,400 bytes before padding. You just bought enough room to ask a better question. Who will move those bytes while the CPU reads a button?
     ])
   ])
-]
-#sheet-r(8,[TINY   /   At a glance],beside:("tiny-gen1-highlights",),reading:("docs/ip/tiny-ics55-platform.md",[Platform notes]))[
+])
+#sheet-r(8,[TINY   /   At a glance],beside:("tiny-gen1-highlights",),reading:("docs/ip/tiny-ics55-platform.md",[Platform notes]), credits=>[
   #pic("tiny-gen1-highlights")
-  #note[#fig("tiny-gen1-highlights")#h(1.3mm)The Gen1 highlights plate groups functions around an illustrative chip mark. Several of these functions share physical pins.]
+  #note[#fig("tiny-gen1-highlights")#h(1.3mm)Several functions share pins. The chip mark is illustrative. #credits]
   #v(3.4mm)
   #deck([Let the peripherals do it],size:29pt)
   #v(3mm)
@@ -58,21 +58,21 @@
   #v(1fr)
   #rule(color:violet)
   #v(2mm)
-  #intro(size:11pt)[Bench question   /   After a transfer, which event proves the final word arrived? Keep that question open as you turn the page.]
-]
-#sheet-r(9,[TINY   /   The fabric],beside:("tiny-soc-functional",),reading:("rtl/tiny/integration/soc_topology.json",[RTL topology]))[
+  #intro(size:11pt)[Which event proves the last word of a transfer arrived?]
+])
+#sheet-r(9,[TINY   /   The fabric],beside:("tiny-soc-functional",),reading:("rtl/tiny/integration/soc_topology.json",[RTL topology]), credits=>[
   #deck[Inside a tiny MCU]
   #v(2mm)
   #pic("tiny-soc-functional")
-  #note[#fig("tiny-soc-functional")#h(1.3mm)Start at Hazard3. Local instruction and data traffic can reach SRAM through the memory front end. Follow the separate path down to the system fabric for peripheral access.]
+  #note[#fig("tiny-soc-functional")#h(1.3mm)Start at Hazard3. Local instruction and data traffic can reach SRAM through the memory front end. Follow the separate path down to the system fabric for peripheral access. #credits]
   #v(2mm)
   #pair([
     A register write travels over AXI32 and through a bridge into an APB4 region. The peripheral answers in its own clock domain. The crossing logic keeps the two sides in step.
   ],[
     Clock, reset and interrupt state matter just as much as the address. A disabled block cannot respond the way your driver expects. Find the RCU before blaming the data path.
   ])
-]
-#sheet-r(10,[TINY   /   Address decoding],beside:("address-map","dma",),reading:("docs/ip/tiny-soc.md",[Memory contract]))[
+])
+#sheet-r(10,[TINY   /   Address decoding],beside:("address-map","dma",),reading:("docs/ip/tiny-soc.md",[Memory contract]), credits=>[
   #deck[Where does a write go?]
   #v(3mm)
   #grid(columns:(60mm,1fr),gutter:5mm,
@@ -95,8 +95,8 @@
     ])
   #v(2mm)
   #align(center,detail("dma",28.4,148,123,26.8,128mm))
-  #note[#fig("dma")#h(1.3mm)*DMA detail.* Follow the write grant to the response on the right. The eight channels share a single AXI master.]
-]
+  #note[#fig("dma")#h(1.3mm)*DMA detail.* Follow the write grant to the response on the right. The eight channels share a single AXI master. #credits]
+])
 #chart(11,"r1-spec-memory",[Memory changes everything])[
   #signpost([Room for a second frame])
   Two sampled frames from our example occupy 76,800 bytes before padding. That leaves 54,272 bytes in TINY’s SRAM for everything else, assuming no other reservations. A linker map tells you how much is really free.

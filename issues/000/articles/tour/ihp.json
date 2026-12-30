@@ -33,7 +33,9 @@
         },
         {
           "name": "Open PDK",
-          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement"
+          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement",
+          "anchor": "process design kit",
+          "paragraph": 2
         }
       ]
     },
@@ -84,7 +86,9 @@
         },
         {
           "name": "Expansion",
-          "url": "https://www.ihp-microelectronics.com/about-us/cleanroom"
+          "url": "https://www.ihp-microelectronics.com/about-us/cleanroom",
+          "anchor": "extension",
+          "paragraph": 4
         },
         {
           "name": "Campus",
@@ -137,7 +141,9 @@
         },
         {
           "name": "Equipment",
-          "url": "https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room"
+          "url": "https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room",
+          "anchor": "wafer",
+          "paragraph": 2
         }
       ]
     },
@@ -173,7 +179,9 @@
         },
         {
           "name": "Fabrication",
-          "url": "https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room"
+          "url": "https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room",
+          "anchor": "libraries",
+          "paragraph": 2
         }
       ]
     },
@@ -216,7 +224,9 @@
         },
         {
           "name": "Design support",
-          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement"
+          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement",
+          "anchor": "process",
+          "paragraph": 2
         }
       ]
     },
@@ -265,7 +275,9 @@
         },
         {
           "name": "Process kit",
-          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement"
+          "url": "https://www.ihp-microelectronics.com/services/research-and-prototyping-service/open-source-design-enablement",
+          "anchor": "assembly design kit",
+          "paragraph": 2
         }
       ]
     },
@@ -301,7 +313,9 @@
         },
         {
           "name": "Chile partnership",
-          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-ac3e-launch-collaboration-open-source-semiconductor-research"
+          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-ac3e-launch-collaboration-open-source-semiconductor-research",
+          "anchor": "AC3E",
+          "paragraph": 2
         }
       ]
     }

@@ -102,7 +102,9 @@ def analyze(issue, doc, markers):
         flags.append("missing-marker")
     if any(page["outside"] for page in pages):
         flags.append("text-origin")
-    starts = article_starts(issue, texts)
+    # The facing-page imprint occupies its own line. Keep line boundaries
+    # for the start detector, as the build and PDF verifier do.
+    starts = article_starts(issue, [page["text"] for page in pages])
     destinations = toc_targets(pages)
     actual = {row["id"]: pos for row, pos in zip(issue["articles"][2:], starts) if row["in_toc"]}
     if destinations != planned_links(issue, actual):
@@ -146,7 +148,9 @@ def apply_edit(src, extend):
     # Exchange the four introductory pages. Keep the closing field exercises
     # in the expanded story and permit the two-page paper exercise in between.
     current = (src / feature["file"]).read_text(encoding="utf-8")
-    shared, opening, _ = current.partition("#page-body(a.section")
+    shared, opening, _ = current.partition("#article-page(a.section")
+    if not opening:
+        shared, opening, _ = current.partition("#page-body(a.section")
     _, marker, tail = current.partition('#panel-title("03"')
     require(opening and marker, "Check the cover story exercise boundaries")
     story += "\n#pagebreak(weak:true)\n" + shared + "#leaf[\n  " + marker + tail

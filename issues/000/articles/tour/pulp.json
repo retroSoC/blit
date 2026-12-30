@@ -5,11 +5,11 @@
       "type": "opening",
       "category": "Research / Zürich + Bologna",
       "title": "A LAB ACROSS THE ALPS",
-      "intro": "At a summer school in Zürich, an audience looks up from its laptops. Much of what brought people to that room began with a question about how little electricity a processor could live on.",
+      "intro": "How much work can a processor do on a few milliwatts?",
       "images": [
         {
           "key": "pg-12",
-          "caption": "In the audience at the 2024 EFCL Summer School.",
+          "caption": "EFCL Summer School, Zürich, 2024.",
           "fit": "cover",
           "x": 0.5,
           "y": 0.46
@@ -45,7 +45,7 @@
       "type": "faces",
       "category": "People / The first chip",
       "title": "The people behind PULP",
-      "intro": "The team gathered in Bologna eight years after the first Pulp chip. A look across the benches gives a sense of the work a die photograph leaves out.",
+      "intro": "Eight years after the first Pulp chip, the workbenches tell a story a die photograph leaves out.",
       "images": [
         {
           "key": "team-00",
@@ -63,7 +63,7 @@
         },
         {
           "key": "pg-72",
-          "caption": "Cables, screens and instruments fill the benches at a PULP gathering.",
+          "caption": "PULP gathering, Bologna, 2021.",
           "fit": "cover",
           "x": 0.5,
           "y": 0.5
@@ -162,7 +162,7 @@
       "images": [
         {
           "key": "p13-01",
-          "caption": "The early Pulp die with fine bond wires around its edges.",
+          "caption": "Pulp, 2013 · Bond wires at the die edge.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -199,7 +199,9 @@
         },
         {
           "name": "Origins",
-          "url": "https://pulp-platform.org/projectinfo.html"
+          "url": "https://pulp-platform.org/projectinfo.html",
+          "anchor": "team",
+          "paragraph": 1
         }
       ]
     },
@@ -253,7 +255,9 @@
         },
         {
           "name": "Adopters",
-          "url": "https://pulp-platform.org/pulp_users.html"
+          "url": "https://pulp-platform.org/pulp_users.html",
+          "anchor": "GreenWaves Technologies",
+          "paragraph": 3
         },
         {
           "name": "Gallery",
@@ -300,7 +304,9 @@
         },
         {
           "name": "News archive",
-          "url": "https://pulp-platform.org/latestnews.html"
+          "url": "https://pulp-platform.org/latestnews.html",
+          "anchor": "Linux",
+          "paragraph": 2
         }
       ]
     },
@@ -343,11 +349,15 @@
         },
         {
           "name": "News archive",
-          "url": "https://pulp-platform.org/latestnews.html"
+          "url": "https://pulp-platform.org/latestnews.html",
+          "anchor": "announcement",
+          "paragraph": 2
         },
         {
           "name": "Origins",
-          "url": "https://pulp-platform.org/projectinfo.html"
+          "url": "https://pulp-platform.org/projectinfo.html",
+          "anchor": "PULP",
+          "paragraph": 0
         }
       ]
     }

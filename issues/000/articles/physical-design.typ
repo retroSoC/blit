@@ -1,3 +1,4 @@
+#import "/templates/reading.typ": article-page
 // Original editorial design by Blit. SPDX-License-Identifier: CC-BY-4.0
 #import "../layout.typ": *
 #import "../assets/classroom/city-map.typ": landmark, vector
@@ -15,7 +16,7 @@
 #let micro(body,c:dim,sz:8.6pt) = text(font:mono,size:sz,weight:600,fill:c,ligatures:false,top-edge:"cap-height",bottom-edge:"baseline",body)
 #let note(size,body,wt:400) = text(font:sans,weight:wt,size:size,fill:deep,top-edge:"cap-height",bottom-edge:"baseline",body)
 #let line-at(y,c:dim) = point(0,y,line(length:136mm,stroke:.6pt+c))
-#let leaf(body) = page-body(a.section,[Physical design    /    Series preview],fill:paper,tint:sea)[
+#let leaf(body) = article-page(a.section,a.title,fill:paper,tint:sea)[
   #set text(fill:deep,hyphenate:false)
   #set par(leading:4.3pt,spacing:0pt)
   #body

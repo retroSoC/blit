@@ -7,7 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from common import cli, compiler, digest, parser, output_path, read_json, write_json
-from pdfcheck import inspect_pdf, planned_links, toc_targets
+from pdfcheck import frame_bounds, inspect_pdf, planned_links, toc_targets
 from publish import replace
 from structure import records, require
 from verify import verify
@@ -36,7 +36,14 @@ def vector_pages(reader, start, count, *, author_photo=None):
         require(step == b"cm" and mark == b"BDC" and tag[1].get("/Alt") == author_photo["title"],
                 "Expected the tagged author avatar in the byline")
         a, b, c, d, x, y = [float(v)*25.4/72 for v in matrix]
-        require(abs(a - 15) < .02 and abs(d - 15) < .02 and b == c == 0 and abs(x - 19) < .02 and 25 < y < 27,
+        require(abs(a - 15) < .02 and abs(d - 15) < .02 and b == c == 0 and abs(x - 19) < .02,
+                "Portrait must stay inside the R1 byline")
+        # Measure the 2.25 mm compact inset from the actual credit box.
+        # An inline figure credit changes the box position on the page.
+        portrait_top = float(page.mediabox.height) * 25.4 / 72 - y - d
+        top, bottom = frame_bounds(page, portrait_top - 2.25, i + 1)
+        require(abs(portrait_top - top - 2.25) < .02 and
+                abs(bottom - portrait_top - d - 2.25) < .02,
                 "Portrait must stay inside the R1 byline")
         links = [v.get_object() for v in page["/Annots"]
                  if v.get_object().get("/A", {}).get("/URI") == author_photo["source_url"]]
@@ -196,8 +203,14 @@ def make_review(args):
                 vector_pages(doc, start - first + 1, count, author_photo=avatar)
             handouts[name] = digest(path)
 
-        words = sum(len(re.findall(r"[A-Za-z0-9]+(?:[’-][A-Za-z]+)*",
-                        p["text"].split("MONTHLY", 1)[-1].split(spec["credit"], 1)[0]))
+        def reading_text(text):
+            # New pages put the credit beside the figure, before the body.
+            if "MONTHLY" in text:
+                return text.split("MONTHLY", 1)[1].split(spec["credit"], 1)[0]
+            body = re.sub(r"^(?:PROJECT SPOTLIGHT[^\n]*\n\d+ Blit|Blit ·[^\n]+)\n", "", text)
+            return body.replace(spec["credit"], "")
+
+        words = sum(len(re.findall(r"[A-Za-z0-9]+(?:[’-][A-Za-z]+)*", reading_text(p["text"])))
                     for p in chapter)
         result = dict(scope="public-proof", issue=info["issue"], revision=info["revision"],
                       dirty=info["dirty"], issue_pages=info["pages"], start=start, length=count,

@@ -29,15 +29,21 @@
       "refs": [
         {
           "name": "Launch",
-          "url": "https://www.prnewswire.com/news-releases/openhw-group-created-and-announces-core-v-family-of-open-source-cores-for-use-in-high-volume-production-socs-300862693.html"
+          "url": "https://www.prnewswire.com/news-releases/openhw-group-created-and-announces-core-v-family-of-open-source-cores-for-use-in-high-volume-production-socs-300862693.html",
+          "anchor": "launch statement",
+          "paragraph": 2
         },
         {
           "name": "Eclipse",
-          "url": "https://newsroom.eclipse.org/eclipse-newsletter/2022/january/openhw-group-open-approach-microprocessor-design"
+          "url": "https://newsroom.eclipse.org/eclipse-newsletter/2022/january/openhw-group-open-approach-microprocessor-design",
+          "anchor": "OpenHW Group",
+          "paragraph": 2
         },
         {
           "name": "Verification",
-          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html",
+          "anchor": "verification record",
+          "paragraph": 1
         },
         {
           "name": "Event notice",
@@ -87,15 +93,21 @@
       "refs": [
         {
           "name": "Launch",
-          "url": "https://www.prnewswire.com/news-releases/openhw-group-created-and-announces-core-v-family-of-open-source-cores-for-use-in-high-volume-production-socs-300862693.html"
+          "url": "https://www.prnewswire.com/news-releases/openhw-group-created-and-announces-core-v-family-of-open-source-cores-for-use-in-high-volume-production-socs-300862693.html",
+          "anchor": "launch",
+          "paragraph": 1
         },
         {
           "name": "Profile",
-          "url": "https://openhwfoundation.org/april-committer-profile-jerome-quevremont/"
+          "url": "https://openhwfoundation.org/april-committer-profile-jerome-quevremont/",
+          "anchor": "Jérôme Quevremont",
+          "paragraph": 2
         },
         {
           "name": "Eclipse",
-          "url": "https://newsroom.eclipse.org/eclipse-newsletter/2022/january/openhw-group-open-approach-microprocessor-design"
+          "url": "https://newsroom.eclipse.org/eclipse-newsletter/2022/january/openhw-group-open-approach-microprocessor-design",
+          "anchor": "Eclipse",
+          "paragraph": 1
         },
         {
           "name": "Latch-Up",
@@ -146,19 +158,27 @@
       "refs": [
         {
           "name": "Core history",
-          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/intro.html"
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/intro.html",
+          "anchor": "RI5CY",
+          "paragraph": 1
         },
         {
           "name": "Verification",
-          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html",
+          "anchor": "functional freeze",
+          "paragraph": 2
         },
         {
           "name": "Announcement",
-          "url": "https://newsroom.eclipse.org/news/announcements/openhw-group-join-eclipse-foundation-expanding-open-source-risc-v-innovation"
+          "url": "https://newsroom.eclipse.org/news/announcements/openhw-group-join-eclipse-foundation-expanding-open-source-risc-v-innovation",
+          "anchor": "Eclipse",
+          "paragraph": 3
         },
         {
           "name": "Minutes",
-          "url": "https://www.eclipse.org/lists/openhw/msg00013.html"
+          "url": "https://www.eclipse.org/lists/openhw/msg00013.html",
+          "anchor": "steering committee",
+          "paragraph": 4
         }
       ]
     },
@@ -203,7 +223,9 @@
       "refs": [
         {
           "name": "Verification",
-          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html",
+          "anchor": "CV32E40P",
+          "paragraph": 1
         },
         {
           "name": "Test benches",
@@ -246,7 +268,9 @@
       "refs": [
         {
           "name": "Verification",
-          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html",
+          "anchor": "verification team",
+          "paragraph": 1
         },
         {
           "name": "CVA6 study",
@@ -290,7 +314,9 @@
         },
         {
           "name": "DevKit",
-          "url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/"
+          "url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/",
+          "anchor": "OpenHW",
+          "paragraph": 0
         }
       ]
     },
@@ -333,11 +359,15 @@
         },
         {
           "name": "Profile",
-          "url": "https://openhwfoundation.org/april-committer-profile-jerome-quevremont/"
+          "url": "https://openhwfoundation.org/april-committer-profile-jerome-quevremont/",
+          "anchor": "Quevremont",
+          "paragraph": 2
         },
         {
           "name": "Verification",
-          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html"
+          "url": "https://docs.openhwgroup.org/projects/cv32e40p-user-manual/en/latest/verification.html",
+          "anchor": "CV32E40P",
+          "paragraph": 2
         },
         {
           "name": "Board guide",

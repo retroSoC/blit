@@ -1,8 +1,8 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
 #let a = item("classroom")
 #import ("/templates/sections/" + a.template + ".typ"): *
-#import "/templates/journal.typ": journal
-#let leaf=journal.with("class",a.section,a.topics.first(),fill:mint,tint:teal)
+#let leaf=article-page.with(a.section,a.title,fill:mint,tint:teal)
 #import "../assets/classroom/maps.typ": trace, maze
 #let program = read("/"+a.program)
 #let route-script = read("/"+a.evidence.first())
@@ -40,7 +40,7 @@
     The first square costs zero. Its eastern neighbor costs one. If you come back to the start by another route, you can safely discard the new offer. You already know a cheaper way.
 
     #subhead([Distance still to go],color:teal)
-    Count the horizontal moves between a square and G. Add the vertical moves. That sum is the Manhattan distance, our estimate *h*. It tells us how far we would have to walk if all the walls disappeared.
+    Count the horizontal moves between a square and G. Add the vertical moves. That sum is the #cite("star")[Manhattan distance], our estimate *h*. It tells us how far we would have to walk if all the walls disappeared.
   ],[
     #maze(15,unit:5.2)
     #caption("B",color:teal)[Processed cells and the frontier after 15 visits. The orange marks are still waiting.]
@@ -66,7 +66,7 @@
   #v(4mm)
   #pair([
     #task("01","Keep alternatives")[
-      The frontier holds squares waiting for a turn. Remove the entry with the lowest *f*. In our program an equal score favors a smaller *h*, then the smaller coordinate pair in Python tuple order. This rule makes the drawings repeatable.
+      The #cite("nx")[frontier] holds squares waiting for a turn. Remove the entry with the lowest *f*. In our program an equal score favors a smaller *h*, then the smaller coordinate pair in Python tuple order. This rule makes the drawings repeatable.
     ]
   ],[
     #task("02","Improve the offer")[
@@ -78,7 +78,7 @@
   #table(columns: (1fr,1fr,1fr,1fr),stroke:none,inset:1.4mm,fill: (x,y)=>if y==0 {rgb("#b3e3d6")} else if calc.odd(y) {white},
     [*Square*],[*Spent • g*],[*Estimate • h*],[*Score • f*],
     ..trace.steps.slice(2,6).map(t=>(str(t.cell.first())+", "+str(t.cell.last()),str(t.g),str(t.h),str(t.g+t.h))).flatten())
-  #links("star","nx")
+
 ]
 #pagebreak(weak: true)
 #leaf[
@@ -278,7 +278,7 @@
     #put(0,162,136,code-panel("python "+a.evidence.first()+"\npython "+a.evidence.first()+" --via "+str(tie)))
     #words(0,178,136,5,8.3pt,ink,[Source   /   #code(route-script.split("\n").find(l=>l.starts-with("PORTALS =")))])
     #ribbon(0,186,10.7pt,teal,[FROM A PATH TO A NET])
-    #words(0,191.5,136,15,9.6pt,ink,[A real router must respect track directions, widths, spacing and legal via patterns. Several sinks can turn one path into a tree. Open the #footlink("tools")[next story] to inspect real wires. Which rule of this puzzle would you change first?],lead:.51em)
-    #point(0,207.5,block(width:frame,height:8.3mm,links("flow","star")))
+    #words(0,191.5,136,15,9.6pt,ink,[A #cite("flow")[real router] must respect track directions, widths, spacing and legal via patterns. Several sinks can turn one path into a tree. Open the #footlink("tools")[next story] to inspect real wires. Which rule of this #cite("star")[puzzle] would you change first?],lead:.51em)
+
   ]
 ]

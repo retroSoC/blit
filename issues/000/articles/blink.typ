@@ -1,14 +1,15 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
 #let a = item("blink")
 #import ("/templates/sections/" + a.template + ".typ"): *
-#import "/templates/journal.typ": journal
-#let leaf=journal.with("workshop",a.section,a.topics.first(),tint:marine,fill:rgb("#f4fbff"))
+#let leaf=article-page.with(a.section,a.title,short:[Blink in Verilog],tint:marine,fill:rgb("#f4fbff"))
 #import "../assets/workshop/divider.typ": divider, sample
 #import "../assets/circuit.typ": circuit
 #import "../assets/trace.typ": chart
 #let rtl = read("/" + a.example.rtl).trim()
 #let bench = read("/" + a.example.testbench)
 #import "/templates/pilot.typ": *
+#import "/templates/reading.typ": reading-head, reading-foot
 #import "../assets/trace.typ": rows
 #let pencil=rgb("#102e40")
 #let oxide=rgb("#9f3520")
@@ -114,7 +115,7 @@
 #let step-title(n,t)={block(width:frame,height:11mm,above:0pt,below:0pt,lab-step(0,n,t))}
 #let pen-title(x,y,w,sz,t)=banner(x,y,w,sz,marine,t,face:"Kalam",wt:700)
 #plate(pad,[
-  #mark(11,9,marine,[WORKSHOP   /   BLINK.V])
+  #point(11,7.1,reading-head(a.section,a.title,marine,pencil))
   #mark(10,22,oxide,[04],sz:11pt)
   #pen-title(19,18,136,31pt,[Write the divider])
   #slab(10,36,94,95,white)
@@ -153,11 +154,10 @@
   #mark(11,229,oxide,bench.split("\n").find(line=>line.contains("expected =")).trim(),sz:9.7pt)
   #ribbon(87,203,12.2pt,marine,[Check the verdict])
   #words(87,209,70,24,10.3pt,pencil,[*PASS* includes a second reset while the LED is high. A mismatch stops the test and reports the failing edge. Compare your first ten edges with figure D.])
-  #folio-line(true,[WORKSHOP   /   VERILOG],pencil,marine,folio-y:242.1)
+  #reading-foot([Blink in Verilog],pencil,marine,inset:11)
 ])
 #pagebreak(weak:true)
 #plate(pad,[
-  #mark(11,9,marine,[WORKSHOP   /   HALF = 4])
   #mark(10,22,oxide,[06],sz:11pt)
   #pen-title(19,18,136,31pt,[Read the first ten edges])
   #slab(0,36,168,76,white)
@@ -177,7 +177,7 @@
     }
   }
   #for (y,n) in ((42,"EDGE"),(60,"rst"),(77,"count"),(97,"led")) {mark(11,y,pencil,n,sz:11pt)}
-  #words(11,116,146,12,9.4pt,marine,[*D   /   Simulation at 10 ns per clock.*  Read each column after the rising edge settles. Edge 0 samples reset. The LED rises at 4 and falls at 8. We took no hardware measurements.])
+  #words(11,116,146,12,9.5pt,marine,[*D   /   HALF = 4 · 10 ns per clock.*  #cite("icarus")[Icarus Verilog] simulation only. Read after each rising edge settles. Edge 0 samples reset. The LED rises at 4 and falls at 8.])
   #pen-title(10,130,146,24pt,[Four ticks on, four ticks off])
   #words(11,141,145,14,11pt,pencil,[Four ticks make 40 ns. Two such intervals give an 80 ns cycle at 12.5 MHz, fast enough to look steady. Try #code("-Ptb.HALF=7") before the filenames. Predict the next two flips, then rerun.])
   #let columns=(11,39,82,128)
@@ -196,9 +196,8 @@
   #ribbon(11,195,12.8pt,oxide,[One clock out?])
   #words(11,201,70,24,10.1pt,pencil,[Count from reset. The first active edge takes 0 to 1 unless HALF is 1. A sample taken too early may still show the old output.])
   #ribbon(87,195,12.8pt,oxide,[Try the limit])
-  #words(87,201,70,24,10.1pt,pencil,[With HALF = 1 every active edge should flip the LED. This catches a one-cycle lag. For a board, recalculate HALF from its actual clock.])
-  #put(11,228,146,[#ref("icarus")#h(1fr)#label([A deliberately late counter   /   page #page-ref("agent-harness",offset:2)],color:marine)])
-  #folio-line(false,[WORKSHOP   /   TIMING],pencil,marine,folio-y:242.1)
+  #words(87,201,70,31,10.1pt,pencil,[With HALF = 1 every active edge should flip the LED. This catches a one-cycle lag, as in the deliberately late counter on page #page-ref("agent-harness",offset:2). For a board, recalculate HALF from its actual clock.])
+  #reading-foot([Blink in Verilog],pencil,marine,inset:11)
 ])
 #pagebreak(weak:true)
 #leaf[
@@ -242,7 +241,7 @@
     The probe expects all three edited runs to fail. The ordinary lab expects all three originals to pass. Repeat the first command. If it now fails, check which file you edited before changing the bench.
   ])
   #v(1fr)
-  #strip([Keep the evidence],[The harness story starts on page #page-ref("agent-harness")],fill:marine)
+  #small[Verification harness · p. #page-ref("agent-harness")]
 ]
 #pagebreak(weak:true)
 #leaf[
@@ -281,5 +280,5 @@
     Record the board revision, constraints, clock source, divider parameter and programming tool. Save the build report. If you later measure a period, keep the instrument settings and trace with it. This issue records simulated LED transitions and a separate ASIC implementation exercise.
   ]
   #v(1fr)
-  #small[Next   /   #footlink("hardware")[Read the ECOS board on page #page-ref("hardware")]. Use its markings to build a list of questions for the schematic.]
+  #small[#footlink("hardware")[ECOS board → #page-ref("hardware")]]
 ]

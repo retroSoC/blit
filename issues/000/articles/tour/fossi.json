@@ -22,7 +22,7 @@
         },
         {
           "sub": "Behind the name",
-          "text": "The Free and Open Source Silicon Foundation brings volunteers together around work that a project cannot always do alone. It is registered in the UK. Sydney gives us a way to follow the people who turn a network of distant engineers into a room full of potential collaborators."
+          "text": "The Free and Open Source Silicon Foundation brings volunteers together around work that a project cannot always do alone. It is registered in the UK. Sydney gives us a way to follow the people who turn a network of distant engineers into a room full of potential collaborators. See the Sydney prospectus."
         }
       ],
       "metrics": [
@@ -42,15 +42,21 @@
       "refs": [
         {
           "name": "Sydney programme",
-          "url": "https://fossi-foundation.org/downunderflow/2026"
+          "url": "https://fossi-foundation.org/downunderflow/2026",
+          "anchor": "Down Underflow",
+          "paragraph": 1
         },
         {
           "name": "Foundation",
-          "url": "https://fossi-foundation.org/about-us"
+          "url": "https://fossi-foundation.org/about-us",
+          "anchor": "Silicon Foundation",
+          "paragraph": 2
         },
         {
           "name": "Prospectus",
-          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf"
+          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+          "anchor": "Sydney prospectus",
+          "paragraph": 2
         }
       ]
     },
@@ -97,15 +103,21 @@
       "refs": [
         {
           "name": "Event archive",
-          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf"
+          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+          "anchor": "Stockholm",
+          "paragraph": 1
         },
         {
           "name": "Welcome",
-          "url": "https://fossi-foundation.org/blog/2015-10-10-welcome"
+          "url": "https://fossi-foundation.org/blog/2015-10-10-welcome",
+          "anchor": "introduced itself",
+          "paragraph": 2
         },
         {
           "name": "Hebden Bridge",
-          "url": "https://fossi-foundation.org/blog/2017-09-14-orconf_2017_roundup"
+          "url": "https://fossi-foundation.org/blog/2017-09-14-orconf_2017_roundup",
+          "anchor": "Hebden Bridge",
+          "paragraph": 3
         }
       ]
     },
@@ -148,7 +160,9 @@
         },
         {
           "name": "Volunteer work",
-          "url": "https://fossi-foundation.org/about-us"
+          "url": "https://fossi-foundation.org/about-us",
+          "anchor": "Julius Baxter",
+          "paragraph": 1
         }
       ]
     },
@@ -184,11 +198,15 @@
         },
         {
           "name": "Event photographs",
-          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf"
+          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+          "anchor": "photographs",
+          "paragraph": 1
         },
         {
           "name": "Archive",
-          "url": "https://fossi-foundation.org/events/archive"
+          "url": "https://fossi-foundation.org/events/archive",
+          "anchor": "schedule",
+          "paragraph": 1
         }
       ]
     },
@@ -233,7 +251,9 @@
       "refs": [
         {
           "name": "Talk abstract",
-          "url": "https://fossi-foundation.org/downunderflow/2026"
+          "url": "https://fossi-foundation.org/downunderflow/2026",
+          "anchor": "Racquet",
+          "paragraph": 2
         },
         {
           "name": "GD03 archive",
@@ -269,11 +289,15 @@
       "refs": [
         {
           "name": "Talks and workshop",
-          "url": "https://fossi-foundation.org/downunderflow/2026"
+          "url": "https://fossi-foundation.org/downunderflow/2026",
+          "anchor": "Sydney notice",
+          "paragraph": 1
         },
         {
           "name": "Archive",
-          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf"
+          "url": "https://fossi-foundation.org/downunderflow/Down-Underflow-2026-Sponsorship-Prospectus.pdf",
+          "anchor": "sponsored",
+          "paragraph": 1
         }
       ]
     },
@@ -309,11 +333,15 @@
         },
         {
           "name": "Organisers",
-          "url": "https://fossi-foundation.org/about-us/core-team/"
+          "url": "https://fossi-foundation.org/about-us/core-team/",
+          "anchor": "foundation",
+          "paragraph": 1
         },
         {
           "name": "Other meetings",
-          "url": "https://fossi-foundation.org/events/archive"
+          "url": "https://fossi-foundation.org/events/archive",
+          "anchor": "Ghent",
+          "paragraph": 1
         }
       ]
     }

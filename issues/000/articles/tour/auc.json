@@ -42,11 +42,15 @@
       "refs": [
         {
           "name": "Silicon Sprint",
-          "url": "https://www.asic-hub.org/silicon-sprint"
+          "url": "https://www.asic-hub.org/silicon-sprint",
+          "anchor": "Silicon Sprint",
+          "paragraph": 1
         },
         {
           "name": "Shared chip",
-          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html"
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html",
+          "anchor": "OpenFrame",
+          "paragraph": 2
         },
         {
           "name": "Afretec",
@@ -89,7 +93,9 @@
       "refs": [
         {
           "name": "Lab projects",
-          "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html"
+          "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html",
+          "anchor": "Mohamed Shalan",
+          "paragraph": 1
         },
         {
           "name": "Publications",
@@ -101,7 +107,9 @@
         },
         {
           "name": "Programme",
-          "url": "https://www.asic-hub.org/silicon-sprint"
+          "url": "https://www.asic-hub.org/silicon-sprint",
+          "anchor": "Silicon Sprint",
+          "paragraph": 2
         }
       ]
     },
@@ -133,11 +141,15 @@
       "refs": [
         {
           "name": "Fault",
-          "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html"
+          "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html",
+          "anchor": "Fault",
+          "paragraph": 2
         },
         {
           "name": "Research record",
-          "url": "https://www.aucegypt.edu/fac/mohamed-shalan"
+          "url": "https://www.aucegypt.edu/fac/mohamed-shalan",
+          "anchor": "Manar Abdelatty",
+          "paragraph": 2
         },
         {
           "name": "Placement",
@@ -190,7 +202,9 @@
         },
         {
           "name": "Workshop guide",
-          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/"
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/",
+          "anchor": "Silicon Sprint",
+          "paragraph": 1
         }
       ]
     },
@@ -284,7 +298,9 @@
         },
         {
           "name": "OpenFrame",
-          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html"
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html",
+          "anchor": "OpenFrame",
+          "paragraph": 2
         }
       ]
     },
@@ -331,7 +347,9 @@
         },
         {
           "name": "Project selection",
-          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html"
+          "url": "https://silicon-sprint-auc.readthedocs.io/en/latest/MODULE6.html",
+          "anchor": "handoff",
+          "paragraph": 1
         }
       ]
     }

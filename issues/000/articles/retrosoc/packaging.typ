@@ -1,11 +1,11 @@
 #import "style.typ": *
 #let pack = "publications/datasheets/tiny/sections/packaging.typ"
-#sheet-r(19,[03   /   Packaging],metal:true,fill:wheat,reading:(pack,[Package sources]))[
+#sheet-r(19,[03   /   Packaging],metal:true,fill:wheat,reading:(pack,[Package sources]), credits=>[
   #signpost([TINY   /   QFN64],color:brass)
   #chapter-mark(18)[#deck([From silicon to package],size:36pt)]
   #v(2mm)
   #align(center,pic("qfn-marking",w:122mm))
-  #note[The marking study pairs the underside with the visible face. This is a reference illustration. Artwork, package dimensions and bonding still need supplier approval.]
+  #note[Reference views. Artwork, package dimensions and bonding still need supplier approval. #credits]
   #v(3mm)
   #move(dx:-10mm,block(width:156mm)[
     #pair(pic("qfn-top",w:76mm),pic("qfn-bottom",w:76mm))
@@ -20,10 +20,10 @@
   ])
   #v(3mm)
   #small[*A bench check*   /   Write the corner numbers on a slip of translucent paper and turn it over. This little exercise catches an easy library error. A bottom view needs a reflection to match the board viewed from above.]
-]
-#sheet-r(20,[Packaging   /   Pin assignment],beside:("qfn-pinout",),reading:("docs/ip/tiny-soc.md",[Signal definitions]))[
+])
+#sheet-r(20,[Packaging   /   Pin assignment],beside:("qfn-pinout",),reading:("docs/ip/tiny-soc.md",[Signal definitions]), credits=>[
   #pic("qfn-pinout")
-  #note[#fig("qfn-pinout")#h(1.3mm)*Frozen design target.* The electrical pad qualification and die-to-package bond map remain open. The outline in the legend is for reference.]
+  #note[#fig("qfn-pinout")#h(1.3mm)*Frozen design target.* The electrical pad qualification and die-to-package bond map remain open. The outline in the legend is for reference. #credits]
   #v(3.4mm)
   #deck([Find pin 35],size:28pt)
   #v(2mm)
@@ -37,12 +37,12 @@
   ])
   #v(3mm)
   #small[*Reset state*   /   The target starts GPIO pins as inputs with alternate selection and output drive off. Check any external bias required before the firmware takes control.]
-]
-#sheet-r(21,[Packaging   /   Mechanical drawing],metal:true,beside:("qfn-mechanical",),reading:(pack,[ADI UP64   /   Rev C]))[
+])
+#sheet-r(21,[Packaging   /   Mechanical drawing],metal:true,beside:("qfn-mechanical",),reading:(pack,[ADI UP64   /   Rev C]), credits=>[
   #deck([Designing the PCB footprint],size:29pt)
   #v(2mm)
   #pic("qfn-mechanical")
-  #note[#fig("qfn-mechanical",color:brass)#h(1.3mm)Mechanical study based on #link("https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/ltc-legacy-qfn/qfn_64_05-08-1705.pdf")[*ADI UP64 drawing 05-08-1705 Rev C*]. These dimensions illustrate the reading method. A released TINY outline is still required.]
+  #note[#fig("qfn-mechanical",color:brass)#h(1.3mm)Mechanical study based on #link("https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/ltc-legacy-qfn/qfn_64_05-08-1705.pdf")[*ADI UP64 drawing 05-08-1705 Rev C*]. These dimensions illustrate the reading method. A released TINY outline is still required. #credits]
   #v(3mm)
   #pair([
     #signpost([Follow a letter],color:brass)
@@ -53,8 +53,8 @@
   ])
   #v(3mm)
   #small[*Review in pairs*   /   Ask a second person to identify pin 1 and the pad pitch directly from the supplier drawing before looking at the library symbol. Two copies of the same footprint can share the same mistake.]
-]
-#sheet-r(22,[Packaging   /   Board artwork],metal:true,captioned:true,fill:wheat,reading:(pack,[Assembly references]))[
+])
+#sheet-r(22,[Packaging   /   Board artwork],metal:true,captioned:true,fill:wheat,reading:(pack,[Assembly references]), credits=>[
   #deck[Four layers, one footprint]
   #v(3mm)
   #grid(columns:(85mm,1fr),gutter:4mm,pic("qfn-copper"),[
@@ -86,11 +86,11 @@
   #v(1fr)
   #rule(color:brass)
   #v(1.6mm)
-  #small[*Reference only.* These example layers illustrate separate manufacturing decisions. Obtain the supplier land pattern and the fabricator’s tolerances before routing a board.]
-]
-#sheet-r(23,[Assembly   /   Handling],beside:("qfn-carrier-tape",),reading:(pack,[TI packing data]))[
+  #small[*Reference only.* Obtain the supplier land pattern and fabrication tolerances before routing. #credits]
+])
+#sheet-r(23,[Assembly   /   Handling],beside:("qfn-carrier-tape",),reading:(pack,[TI packing data]), credits=>[
   #pic("qfn-carrier-tape")
-  #note[#fig("qfn-carrier-tape")#h(1.3mm)The sprocket holes define one edge. The arrow establishes the feed direction. Read the pocket orientation relative to both.]
+  #note[#fig("qfn-carrier-tape")#h(1.3mm)The sprocket holes define one edge. The arrow establishes the feed direction. Read the pocket orientation relative to both. #credits]
   #v(3.4mm)
   #deck[Beyond the chip]
   #v(3mm)
@@ -103,8 +103,8 @@
   ])
   #v(1fr)
   #small[*Reference only.* Tape, reel and carton examples use TI’s TUSB8041IRGCR packing data. The drawings make no claim about TINY shipments.]
-]
-#sheet-r(24,[Assembly   /   Process limits],metal:true,beside:("qfn-reflow",),reading:(pack,[ADI and TI references]))[
+])
+#sheet-r(24,[Assembly   /   Process limits],metal:true,beside:("qfn-reflow",),reading:(pack,[ADI and TI references]), credits=>[
   #deck([The journey through the oven],size:29pt)
   #v(3mm)
   #grid(columns:(74mm,1fr),gutter:4mm,
@@ -114,7 +114,7 @@
     ])
   #v(4mm)
   #pic("qfn-reflow")
-  #note[#fig("qfn-reflow",color:brass)#h(1.3mm)The carton uses the same TI example as the opposite page. The separate Pb-free classification curve follows ADI Surface Mount Products, Rev J. Neither specifies a TINY production process.]
+  #note[#fig("qfn-reflow",color:brass)#h(1.3mm)The carton uses the same TI example as the opposite page. The separate Pb-free classification curve follows ADI Surface Mount Products, Rev J. Neither specifies a TINY production process. #credits]
   #v(3mm)
   #pair([
     #signpost([Read from left to right],color:brass)
@@ -123,4 +123,4 @@
     #signpost([Ask the assembler],color:brass)
     A component classification curve and an oven program serve different purposes. The production team needs the actual component limits, solder paste data and temperatures measured on the populated board before accepting a profile.
   ])
-]
+])

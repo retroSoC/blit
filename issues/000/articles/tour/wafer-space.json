@@ -29,11 +29,15 @@
       "refs": [
         {
           "name": "Team",
-          "url": "https://wafer.space/about"
+          "url": "https://wafer.space/about",
+          "anchor": "Tim Ansell",
+          "paragraph": 2
         },
         {
           "name": "Launch",
-          "url": "https://wafer.space/news/gf180mcu-run1-live"
+          "url": "https://wafer.space/news/gf180mcu-run1-live",
+          "anchor": "wafer.space",
+          "paragraph": 2
         },
         {
           "name": "Assembly",
@@ -84,7 +88,9 @@
       "refs": [
         {
           "name": "Launch",
-          "url": "https://wafer.space/news/gf180mcu-run1-live"
+          "url": "https://wafer.space/news/gf180mcu-run1-live",
+          "anchor": "Crowd Supply",
+          "paragraph": 1
         },
         {
           "name": "Run 1",
@@ -92,11 +98,15 @@
         },
         {
           "name": "Assembly",
-          "url": "https://wafer.space/news/chip-on-board-progress"
+          "url": "https://wafer.space/news/chip-on-board-progress",
+          "anchor": "assembled boards",
+          "paragraph": 3
         },
         {
           "name": "Test fixture",
-          "url": "https://wafer.space/news/testing-dies"
+          "url": "https://wafer.space/news/testing-dies",
+          "anchor": "wire bonds",
+          "paragraph": 4
         }
       ]
     },
@@ -145,11 +155,15 @@
         },
         {
           "name": "Launch",
-          "url": "https://wafer.space/news/gf180mcu-run1-live"
+          "url": "https://wafer.space/news/gf180mcu-run1-live",
+          "anchor": "launch",
+          "paragraph": 1
         },
         {
           "name": "FAQ",
-          "url": "https://wafer.space/faq"
+          "url": "https://wafer.space/faq",
+          "anchor": "transistor",
+          "paragraph": 2
         }
       ]
     },
@@ -185,7 +199,9 @@
         },
         {
           "name": "Run 1",
-          "url": "https://wafer.space/news/run1-wafers-arrived"
+          "url": "https://wafer.space/news/run1-wafers-arrived",
+          "anchor": "wafer",
+          "paragraph": 1
         }
       ]
     },
@@ -239,7 +255,9 @@
         },
         {
           "name": "Team",
-          "url": "https://wafer.space/about"
+          "url": "https://wafer.space/about",
+          "anchor": "Andrew Wingate",
+          "paragraph": 0
         }
       ]
     },
@@ -282,7 +300,9 @@
         },
         {
           "name": "Assembly",
-          "url": "https://wafer.space/news/chip-on-board-progress"
+          "url": "https://wafer.space/news/chip-on-board-progress",
+          "anchor": "BondTest72",
+          "paragraph": 2
         }
       ]
     },
@@ -325,7 +345,9 @@
         },
         {
           "name": "Launch",
-          "url": "https://wafer.space/news/gf180mcu-run1-live"
+          "url": "https://wafer.space/news/gf180mcu-run1-live",
+          "anchor": "pooled order",
+          "paragraph": 1
         }
       ]
     }

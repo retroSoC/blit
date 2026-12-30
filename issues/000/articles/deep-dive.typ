@@ -1,8 +1,8 @@
+#import "/templates/reading.typ": article-page, reading-head, reading-foot
 #import "../layout.typ": *
 #let a = item("agent-harness")
 #import ("/templates/sections/" + a.template + ".typ"): *
-#import "/templates/journal.typ": journal
-#let leaf(body,night:false)=journal("deep",a.section,[Verification   /   Controlled fault],body,fill:if night {rgb("#101628")}else{rgb("#f6f3ee")},dark:night,tint:if night {rgb("#7bf1ef")}else{rgb("#a4212d")})
+#let leaf(body,night:false)=article-page(a.section,[The RTL Verification Harness],body,fill:if night {rgb("#101628")}else{rgb("#f6f3ee")},dark:night,tint:if night {rgb("#7bf1ef")}else{rgb("#a4212d")})
 #let chapter(n,title) = {
   label([#n   /   #title],color:rgb("#a4212d"),size:13pt)
   v(1.7mm)
@@ -72,17 +72,17 @@
     ]
   ])
   #v(5mm)
-  #strip([A question for the reviewer], [The boundary of a test],fill:navy)
+  #subhead([The boundary of a test],color:navy)
   #v(2.2mm)
   #pair([
-    Ask which part of the task the agent can change. In a software repository the surrounding tools may include a linter and a build. A design harness also needs a notion of simulated time.
+    Ask which part of the task the agent can change. In a software repository the surrounding tools may include a linter and a build. A #cite("harness")[design harness] also needs a notion of simulated time.
   ],[
-    An evaluation suite such as VerilogEval supplies a set of problems. Before comparing any two published scores, check the task version, allowed attempts and definition of a pass.
+    An evaluation suite such as #cite("eval")[VerilogEval] supplies a set of problems. Before comparing any two published scores, check the task version, allowed attempts and definition of a pass.
   ])
   #v(1fr)
   #rule(color:navy)
   #v(2mm)
-  #small[*Further reading*   #ref("harness")   /   #ref("eval")  #h(1mm) The diagram is Blit’s teaching model. We used a controlled edit for this experiment. No language model was evaluated.]
+  #small[Blit teaching model with a controlled edit. No language model was evaluated.]
 ]
 #pagebreak(weak:true)
 #import "/templates/pilot.typ": *
@@ -92,8 +92,8 @@
 #let quiet=rgb("#c4d7ed")
 #let verdict-red=rgb("#a4212d")
 #plate(midnight,[
-  #mark(11,10,ice,[DEEP DIVE  /  04     CONTROLLED EDIT])
-  #mark(131,10,quiet,[HALF = 4])
+  #point(11,7.1,reading-head(a.section,[The RTL Verification Harness],ice,white))
+  #mark(136,8,quiet,[HALF = 4])
   #banner(10.4,22,96,50pt,white,[ONE EDGE])
   #banner(10.4,42,96,50pt,white,[TOO LATE])
   #banner(113,21,44,101pt,fault,[04])
@@ -120,18 +120,17 @@
   }
   #words(11,148,145,11,9.45pt,quiet,[*FIG. 02*  /  Values after reset. The run stops at the mismatch on edge 4. Both values in the shaded fifth column are predictions.])
   #words(11,160,146,18,11pt,white,[The count climbs through 1, 2 and 3. At edge 4 the original clears the count and flips the LED. The edit increments to 4 and leaves the LED low. It would see 4 and flip only on the next edge.])
-  #mark(11,180,fault,[05  /  FIRST FAILURES     ICARUS VERILOG  #data.iverilog])
+  #mark(11,180,fault,[05  /  FIRST FAILURES     #source("icarus",underline[ICARUS VERILOG])  #source("iv13",underline(str(data.iverilog)))])
   #for (k,row) in data.failures.enumerate() {
     mark(11,188+k*6,ice,[HALF = #((1,4,7).at(k))],sz:9.5pt)
     mark(36,188+k*6,white,row,sz:9.5pt)
   }
   #words(11,209,146,16,10.4pt,quiet,[Each run missed its first toggle. Read count and LED, then the expected pair. Keep HALF = 1 in the next round. It demands a flip on every active edge and exposes the delay immediately.])
-  #put(11,228,146,[#set text(fill:ice);#slug([SOURCES],quiet) #h(2mm) #for id in ("icarus","iv13") { let item=issue.sources.find(s=>s.id==id); link(item.url,text(fill:ice,weight:650,size:9pt,underline(offset:1.7pt,item.title))); h(3mm) }])
-  #folio-line(true,[DEEP DIVE    /    FAILURE TRACE],quiet,ice)
+  #reading-foot([The RTL Verification Harness],quiet,ice,inset:11)
 ])
 #pagebreak(weak:true)
 #plate(rgb("#f6f3ee"),[
-  #mark(11,10,verdict-red,[DEEP DIVE  /  06     THE VERDICT])
+
   #banner(10.4,21,146,41pt,midnight,[PASS, WITH LIMITS])
   #words(11,41,144,24,14pt,midnight,[Restoring the original comparison puts the LED back on time for the three tested settings. A short simulation cannot cover every reset sequence or catch a missing board clock constraint.],wt:600)
   #pen(11,66,157,66,verdict-red,t:1.4pt)
@@ -155,7 +154,7 @@
   #mark(11,200,white,"python examples/blink/probe.py",sz:10pt)
   #words(11,208,146,6,9pt,ice,[The probe passes only for the expected failures. It leaves the workshop module untouched.])
   #words(11,222,145,12,9.6pt,midnight,[*Scope*   We tested the harness around a possible agent. These results give no performance estimate for a model, a benchmark suite or a fabricated device.])
-  #folio-line(false,[DEEP DIVE    /    VERIFICATION],midnight,verdict-red)
+  #reading-foot([The RTL Verification Harness],midnight,verdict-red,inset:11)
 ])
 #pagebreak(weak:true)
 #leaf(night:true)[

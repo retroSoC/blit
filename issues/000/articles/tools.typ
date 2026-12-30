@@ -1,9 +1,9 @@
+#import "/templates/reading.typ": article-page, reading-page, anchor
 #import "../layout.typ": *
 #let a = item("tools")
 #import ("/templates/sections/" + a.template + ".typ"): *
 #import "../assets/tools/geometry.typ": chip,run
-#import "/templates/journal.typ": journal
-#let leaf(body,dark:false)=journal("tool",a.section,[Design record   /   sky130hd],dark:dark,fill:if dark {carbon}else{rgb("#fffdf5")},tint:if dark {yellow}else{carbon},[
+#let leaf(body,dark:false)=article-page(a.section,a.title,dark:dark,fill:if dark {carbon}else{rgb("#fffdf5")},tint:if dark {yellow}else{carbon},[
   #if dark {set text(fill:white); body} else {body}
 ])
 #let tool(n,title,file)={
@@ -11,7 +11,7 @@
     #point(0,0,block(width:15mm,height:14mm,fill:yellow,align(horizon+center,display(23pt,n,color:carbon))))
     #point(19,1.4,big("Anton",29pt,upper(title),color:carbon))
     #point(80,1,block(width:56mm,align(right,[
-       #label([OUTPUT   /   #n],color:carbon)
+       #label([sky130hd],color:carbon)
        #v(1.3mm)
        #text(font:mono,weight:600,size:9.15pt,fill:carbon,file)
     ])))
@@ -81,31 +81,44 @@
   #v(4mm)
   #pair([
     #subhead([Find the width],color:carbon)
-    The source declares an integer counter. In this run the mapped netlist contains #run.flops flip-flops of type #code[dfxtp_1]. Thirty-two hold the count and one holds the output. The counter uses far more storage than a designer would need for this particular half-period.
+    The #cite("primer")[source] declares an integer counter. In this run the mapped netlist contains #run.flops flip-flops of type #code[dfxtp_1]. Thirty-two hold the count and one holds the output. The counter uses far more storage than a designer would need for this particular half-period.
 
     Search for #code[.Q(led)] in the netlist. The flip-flop drives a wire with the same name as the output port. Follow its input back to the logic that decides when to toggle it.
   ],[
     #subhead([Count at the right stage],color:carbon)
-    We ran Yosys 0.68+post, revision #code[a5af9d690], inside a pinned flow. The statistics list #run.mapped mapped cells. They implement arithmetic, comparison and reset behavior.
+    We ran #cite("yosys")[Yosys] 0.68+post, revision #code[a5af9d690], inside a pinned flow. The statistics list #run.mapped mapped cells. They implement arithmetic, comparison and reset behavior.
 
     #takeaway([An earlier snapshot],[
       The separate failure probe uses #source("yv",strong[Yosys 0.58]) and stops after process conversion and optimization. Its six intermediate operators are a different count. A single operator can map to many cells.
     ])
   ])
-  #links("yosys","primer")
+
 ]
 #pagebreak(weak:true)
-#leaf[
-  #tool("02","Floorplan","2_1_floorplan.odb")
-  #block(height:16mm,width:136mm)[
-    #intro[Before a cell has an address, the placer needs legal addresses. Rows of sites supply them.]
+#let record-page(n,title,file,body) = reading-page(a.section,a.title,
+  fill:rgb("#fffdf5"),fg:carbon,accent:carbon)[
+  #grid(columns:(14mm,1fr,auto),gutter:3.4mm,align:horizon,
+    block(width:14mm,height:13mm,fill:yellow,align(horizon+center,display(22pt,n,color:carbon))),
+    big("Anton",29pt,upper(title),color:carbon),
+    align(right,[
+      #text(font:mono,size:8.7pt,fill:rgb("#595950"))[sky130hd]
+      #v(1.35mm)
+      #text(font:mono,size:9.5pt,weight:600,fill:carbon,file)
+    ]))
+  #v(5mm)
+  #set text(size:10pt)
+  #body
+]
+#record-page("02","Floorplan","2_1_floorplan.odb")[
+  #block(height:13mm,width:136mm)[
+    #intro[Each row gives the placer a set of legal addresses for cells.]
   ]
   #pair([
     #chip(view:"floor",width:66mm)
-    #caption([02   /   Rows],color:carbon)[Site rows from the floorplan DEF. Stroke thickness is illustrative.]
+    #caption([02   /   Rows],color:carbon)[Sites from the floorplan DEF. Line widths are illustrative.]
   ],[
     #chip(view:"cells",width:66mm)
-    #caption([03   /   Placement],color:carbon)[Final instance bounds. Gold marks registers, rose clock cells and green other logic. Fillers and decaps are omitted.]
+    #caption([03   /   Placement],color:carbon)[Final bounds. Gold marks registers, rose marks clock cells and green marks other logic. Fillers and decaps omitted.]
   ])
   #v(4mm)
   #pair([
@@ -123,14 +136,13 @@
   #code-panel(config.split("\n").filter(l=>l.contains("_AREA =")).join("\n"),title:[Requested boundaries   /   micrometers])
 ]
 #pagebreak(weak:true)
-#leaf[
-  #tool("03","Routing","5_route.odb")
-  #block(height:16mm,width:136mm)[
-    #intro[Begin with the lower metal levels. Add the upper layers without moving the viewport.]
+#record-page("03","Routing","5_route.odb")[
+  #block(height:13mm,width:136mm)[
+    #intro[What connects when the upper metal layers come into view?]
   ]
   #let region = "5000 11900 13000 9800"
   #pair(chip(view:(0,1,5),area:region),chip(area:region))
-  #caption([04   /   Same window],color:carbon)[Left, metals 1 and 2 plus the cuts between them. Right, the same area with metals 3–5 visible. The geometry comes from the final stream. Colors are editorial.]
+  #caption([04   /   Same window],color:carbon)[Left, metals 1–2 and the cuts between them. Right, metals 3–5 added. Geometry from the final stream, colors by Blit.]
   #v(4mm)
   #block(fill:carbon,width:136mm,inset:(x:4mm,y:3mm))[
     #set text(fill:white)
@@ -146,7 +158,7 @@
     #v(2.6mm)
     #text(size:9.5pt)[Zero is the router’s last count. Foundry checks and independent circuit extraction need separate evidence.]
   ]
-  #v(5mm)
+  #v(6mm)
   #pair([
     #subhead([A path with constraints],color:carbon)
     Moving between layers costs a via. Passing close to another line can break a spacing rule. The global router chooses regions. The detailed router then needs particular tracks, widths and legal cuts.
@@ -156,10 +168,9 @@
     #subhead([Watch the count fall],color:carbon)
     The first detailed routing iteration reported #run.passes.first() violations. Later passes repaired conflicts until the router reported #run.drc. The run log gives #run.wire µm of wire and #run.vias vias.
 
-
+    #v(2mm)
+    #link((page:page-of(item("classroom"),offset:4),x:0pt,y:0pt),anchor([Routing exercise → #page-ref("classroom",offset:4)],carbon))
   ])
-  #v(1fr)
-  #strip([Compare scales],[The classroom routing exercise starts on page #link((page:page-of(item("classroom"),offset:4),x:0pt,y:0pt),page-ref("classroom",offset:4)).],fill:carbon)
 ]
 #pagebreak(weak:true)
 #leaf[
@@ -209,7 +220,7 @@
   ])
   #v(4mm)
   #subhead([Repeat the run],color:carbon)
-  Use a Linux x86-64 Docker host and run this command from the checkout. The wrapper pins the tool image, creates a fresh directory and prints its location.
+  Use a Linux x86-64 Docker host and run this command from the checkout. The #cite("flow")[wrapper] pins the tool image, creates a fresh directory and prints its location.
   #v(2mm)
   #code-panel("sh "+a.program)
   #v(1mm)
@@ -218,9 +229,9 @@
   #pair([
     We ran the inner script in an isolated Linux root built from the same image. A repeat reproduced the extracted paths and report values. The GDS bytes differed only in library and structure timestamp records.
   ],[
-    Open the stream under #code[blit/results/sky130hd/blink/base/]. Load the platform’s layer information. Hide the cut layer. Now repeat the separate teaching experiment on page #page-ref("layout",offset:6).
+    Open the stream under #code[blit/results/sky130hd/blink/base/]. Load the platform’s #cite("layers")[layer information]. Hide the cut layer. Now repeat the separate teaching experiment on page #page-ref("layout",offset:6).
   ])
   #v(1fr)
   #small[*First GDS digest, prefix*   /   #code(run.sha256.at("6_final.gds").slice(0,20))   ·   ORFS #code[1ee90fe7a]   ·   OpenROAD #code[e545fa7c8a]]
-  #links("flow","layers")
+
 ]

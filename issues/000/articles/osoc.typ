@@ -1,7 +1,6 @@
+#import "/templates/reading.typ": article-page
 // One Student One Chip / Blit Issue 000. Editorial copy and diagrams: CC BY 4.0.
 // Photographs and the project mark retain their original rights.
-#import "/templates/journal.typ": journal
-#let page-body=journal.with("campus")
 #import "../layout.typ": *
 #let story = item("osoc")
 #let course = json("../osoc.json")
@@ -43,7 +42,7 @@
 }
 
 // The opening photograph is documentary. The student exercise is a separate example.
-#page-body(story.section,[Open education],fill:blue,dark:true,tint:bright)[
+#article-page(story.section,story.title,fill:blue,dark:true,tint:bright)[
   #bookmark(story)
   #map-return(bright)
   #pos(-16,-1.2,168,cut("zurich",168,120,168,0,3))
@@ -57,7 +56,7 @@
   #pos(0,208,136,[#text(size:10pt,fill:white,weight:700)[By #editorial]#h(1fr)#origin("mark",text(size:8.6pt,fill:white)[Project mark © One Student One Chip])])
 ]
 #pagebreak(weak:true)
-#page-body(story.section,[One Student One Chip],tint:blue)[
+#article-page(story.section,[One Student One Chip],tint:blue)[
   #pos(0,0,136,face([It starts with a question],34pt))
   #pos(0,17.8,136,para([*Your processor has added the numbers from 1 to 10. You see 55 in a register. How would you show a friend?*],sz:14pt,lead:5.4pt))
   #pos(0,35,136,cut("founders",136,51,142.4,3.55,25.5))
@@ -65,9 +64,9 @@
   #pos(0,99,65,[
     #display(16pt,[The gap after class],color:blue)
     #v(2.4mm)
-    #para[You can pass a computer architecture exam without ever finding out whether your own processor works in silicon. In August 2019, the University of Chinese Academy of Sciences and the Institute of Computing Technology, CAS, launched One Student One Chip to close that gap.
+    #para[You can pass a computer architecture exam without ever finding out whether your own processor works in silicon. In August 2019, the University of Chinese Academy of Sciences and the Institute of Computing Technology, CAS, launched #wordbar("start",[One Student One Chip]) to close that gap.
 
-      Five undergraduates built a processor together. Their chip ran GNU/Linux and printed the university logo on a terminal.]
+      #wordbar("history",[Five undergraduates]) built a processor together. Their chip ran GNU/Linux and printed the university logo on a terminal.]
   ])
   #pos(70,98.4,66,block(fill:navy,inset:3.55mm,radius:0pt)[
     #tag([F6   /   THE FIRST OUTPUT],c:bright)
@@ -84,9 +83,9 @@
   #pos(57,171,79,[
     #display(15.5pt,[The next teachers],color:blue)
     #v(2.2mm)
-    #para([All five came back to mentor the next cohort. Today, One Student One Chip (OSOC) is an open-source processor design program within ECOS. A student asking for help learns to show a failing test and explain what should have happened.],sz:9.8pt,lead:4.2pt)
+    #para([All five came back to mentor the next cohort. Today, One Student One Chip (#wordbar("home",[OSOC])) is an open-source processor design program within ECOS. A student asking for help learns to show a failing test and explain what should have happened.],sz:9.8pt,lead:4.2pt)
   ])
-  #pos(57,209,79,note([#wordbar("start",[Project overview])   /   #wordbar("history",[First cohorts])   /   #wordbar("home",[OSOC])]))
+
 ]
 
 // A two-page field guide. The stage letters, tasks and links share one ordered record.
@@ -148,7 +147,7 @@
   pos(31,y+44,105,[#src(row.entry,tag([#row.link  →],c:link-color,s:8.6pt))])
 }
 #pagebreak(weak:true)
-#page-body(story.section,[OSOC   /   Course map],tint:blue)[
+#article-page(story.section,[OSOC   /   Course map],tint:blue)[
   #pos(0,0,136,[
     #box(fill:bright,inset:(x:2.3mm,y:1.5mm),tag([#course.version],c:navy,s:10pt))
     #h(2mm)#tag([SEVEN STAGES])
@@ -159,7 +158,7 @@
   #for (i,row) in course.stages.slice(0,3).enumerate() {entry(row,53.5+i*53.5)}
 ]
 #pagebreak(weak:true)
-#page-body(story.section,[OSOC   /   Course map],fill:rgb("#f2f7ff"),tint:blue)[
+#article-page(story.section,[OSOC   /   Course map],fill:rgb("#f2f7ff"),tint:blue)[
   #for (i,row) in course.stages.slice(3).enumerate(){entry(row,i*53.5,right:true)}
 ]
 
@@ -194,10 +193,10 @@
   ]
 }
 #pagebreak(weak:true)
-#page-body(story.section,[One Student One Chip],dark:true,fill:navy,tint:bright)[
+#article-page(story.section,[One Student One Chip],dark:true,fill:navy,tint:bright)[
   #pos(0,0,136,[#tag([STUDENT PROFILE    /    COHORT 02],c:bright)#h(1fr)#tag([2020–21],c:white)])
   #pos(0,9,136,face([Nine designs on one die],34pt,c:white))
-  #pos(0,27,136,para([*Yuheng Yang wanted to build his own processor. Eight other designs would share the same piece of silicon.*],sz:13.4pt,c:white,lead:4pt))
+  #pos(0,27,136,para([*#wordbar("yang",[Yuheng Yang],c:bright) wanted to build his own processor. Eight other designs would share the same piece of silicon.*],sz:13.4pt,c:white,lead:4pt))
   #pos(0,46,74,multi-die())
   #pos(81,46,55,[
     #tag([MULTI-DESIGN DIE],c:bright)
@@ -210,7 +209,7 @@
     #v(3mm)
     #note([The numbers are examples. They don’t identify individual students.],c:mist)
   ])
-  #pos(0,124,136,note([Blit schematic   /   Each block stands for a design. The arrangement is illustrative.],c:mist))
+  #pos(0,124,136,note([Blit schematic · One block per design. Positions are illustrative.],c:mist))
   #sep(133,c:sky)
   #pos(0,139,136,display(18pt,[Who decides whether it works?],color:bright))
   #pos(0,151,66,para([When Yang saw what the first five students had built together, he signed up for the next round. The assignment had changed. Each student would now design an entire processor core.
@@ -219,11 +218,10 @@
   #pos(70,151,66,para([Yang could ask his classmates for help. He still had to build a test environment and decide what evidence would convince him that his processor worked.
 
     Try that question on the eight LEDs. A test that ends when the lights show 55 misses a possible bug. Reuse the source register, then look again. Did the lights stay on the same pattern?],c:white))
-  #sep(205,c:sky)
-  #pos(0,209,136,[#src("yang",tag([READ YANG’S STORY   /   UCAS  →],c:bright))#h(1fr)#text(size:8.5pt,fill:mist)[Second cohort   /   Archive]])
+
 ]
 #pagebreak(weak:true)
-#page-body(story.section,[One Student One Chip],tint:blue)[
+#article-page(story.section,[One Student One Chip],tint:blue)[
   #pos(0,0,136,face([The test in Beijing],33.5pt))
   #pos(0,18,136,cut("beijing",136,65,136,0,31))
   #pos(0,86,136,note([Beijing, March 2025. Olzhas’s processor passed its test. #h(1fr)#origin("beijing",strong[Photo © ECOS Team])]))

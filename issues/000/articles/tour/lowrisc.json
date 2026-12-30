@@ -42,7 +42,9 @@
       "refs": [
         {
           "name": "History",
-          "url": "https://lowrisc.org/history/"
+          "url": "https://lowrisc.org/history/",
+          "anchor": "Cambridge",
+          "paragraph": 1
         },
         {
           "name": "Ten years",
@@ -50,7 +52,9 @@
         },
         {
           "name": "Google",
-          "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html"
+          "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html",
+          "anchor": "OpenTitan",
+          "paragraph": 2
         }
       ]
     },
@@ -93,11 +97,15 @@
         },
         {
           "name": "History",
-          "url": "https://lowrisc.org/history/"
+          "url": "https://lowrisc.org/history/",
+          "anchor": "Robert Mullins",
+          "paragraph": 1
         },
         {
           "name": "Leadership",
-          "url": "https://lowrisc.org/news/lowrisc-welcomes-javier-orensanz-martinez-as-ceo/"
+          "url": "https://lowrisc.org/news/lowrisc-welcomes-javier-orensanz-martinez-as-ceo/",
+          "anchor": "Javier",
+          "paragraph": 2
         }
       ]
     },
@@ -144,15 +152,21 @@
       "refs": [
         {
           "name": "History",
-          "url": "https://lowrisc.org/history/"
+          "url": "https://lowrisc.org/history/",
+          "anchor": "zero-riscy",
+          "paragraph": 1
         },
         {
           "name": "Ten years",
-          "url": "https://lowrisc.org/news/lowrisc-a-decade-of-bringing-open-silicon-to-reality/"
+          "url": "https://lowrisc.org/news/lowrisc-a-decade-of-bringing-open-silicon-to-reality/",
+          "anchor": "OpenTitan",
+          "paragraph": 2
         },
         {
           "name": "Google",
-          "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html"
+          "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html",
+          "anchor": "Chromebooks",
+          "paragraph": 4
         }
       ]
     },
@@ -197,11 +211,15 @@
       "refs": [
         {
           "name": "Ibex",
-          "url": "https://lowrisc.org/ibex/"
+          "url": "https://lowrisc.org/ibex/",
+          "anchor": "Ibex executes",
+          "paragraph": 2
         },
         {
           "name": "Core story",
-          "url": "https://lowrisc.org/news/ibex-inside-how-and-why-we-built-opentitans-risc-v-core/"
+          "url": "https://lowrisc.org/news/ibex-inside-how-and-why-we-built-opentitans-risc-v-core/",
+          "anchor": "ETH",
+          "paragraph": 1
         },
         {
           "name": "OpenTitan",
@@ -295,15 +313,21 @@
       "refs": [
         {
           "name": "Sonata",
-          "url": "https://lowrisc.org/news/sonata-v1-0-release/"
+          "url": "https://lowrisc.org/news/sonata-v1-0-release/",
+          "anchor": "Sonata brings",
+          "paragraph": 1
         },
         {
           "name": "Board launch",
-          "url": "https://lowrisc.org/news/unveiling-sonata-affordable-cheri-hardware-for-embedded-systems/"
+          "url": "https://lowrisc.org/news/unveiling-sonata-affordable-cheri-hardware-for-embedded-systems/",
+          "anchor": "Cambridge",
+          "paragraph": 0
         },
         {
           "name": "Hardware",
-          "url": "https://lowrisc.org/tools/"
+          "url": "https://lowrisc.org/tools/",
+          "anchor": "FPGA board",
+          "paragraph": 1
         }
       ]
     },
@@ -315,7 +339,7 @@
       "images": [
         {
           "key": "lo22-00",
-          "caption": "The part shown in lowRISC’s shipping report.",
+          "caption": "The part in lowRISC’s March 2026 report.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -346,7 +370,9 @@
         },
         {
           "name": "Google",
-          "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html"
+          "url": "https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html",
+          "anchor": "Chromebook",
+          "paragraph": 1
         },
         {
           "name": "Leadership",
@@ -354,7 +380,9 @@
         },
         {
           "name": "History",
-          "url": "https://lowrisc.org/history/"
+          "url": "https://lowrisc.org/history/",
+          "anchor": "lowRISC",
+          "paragraph": 2
         }
       ]
     }

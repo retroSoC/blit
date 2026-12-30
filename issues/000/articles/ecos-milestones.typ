@@ -1,3 +1,4 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
 #import "/templates/sections/milestones.typ": *
 #let a = item("ecos-milestones")
@@ -7,13 +8,14 @@
 #let founding-day = datetime(year:publication-day.at(0),month:publication-day.at(1),day:publication-day.at(2))
 #let location(k) = (page:a.page+k,x:0pt,y:0pt)
 #let topage(k,body) = link(location(k),body)
-#import "/templates/journal.typ": journal
-#let page-body=journal.with("journal")
-#let paper-page(body) = page-body(a.section,[ECOS Team],fill:parchment,tint:burnt)[
+#let paper-page(body,index:false) = {
+  let title=if index {[ECOS Team]} else {[Milestones · #topage(0,underline[Back to the timeline])]}
+  article-page(a.section,title,fill:parchment,tint:burnt)[
   #set text(fill:carbon)
   #set par(leading:4.2pt,spacing:4pt)
   #block(width:frame,height:215.95mm)[#texture #body]
-]
+  ]
+}
 #let plate(id,x,y,w,h,angle,fit:"contain",mount:1.55,anchor:center+horizon,sticky:true,tab:.5,sticker:false) = {
   let total=w+2*mount
   let height=h+2*mount
@@ -82,7 +84,7 @@
     #base(10pt,[We mark the publication of our first ECOS post as the beginning of our team.],tone:pencil)
   ])
   point(0,23.5,base(11.6pt,history.deck,bold:600))
-  point(0,32.5,type(8.3pt,[2025    /    FOLLOW THE DATES  ↓],tone:lake))
+  point(0,32.5,type(8.3pt,[2025],tone:lake))
   path()
   for (r,coords) in ((22,114),(114,22),(18,68,118),(118,68,18),(18,68,118)).enumerate() {
     for (col,c) in coords.enumerate(){
@@ -95,9 +97,9 @@
     (10,43,140.4,17.75,13.05,-5deg),(12,43,174.9,18,12,6deg)){
     plate(events.at(n - 1).sticker,c - w/2,y - h/2,w,h,ang,mount:1,sticker:true)
   }
-  point(4,100.2,type(8.3pt,[2026    /    FIELD NOTES],tone:lake))
-  point(0,202.6,base(9pt,[Dates mark publication. Tap a title to read the story or a photo for its source.],tone:pencil))
-  point(0,209.5,block(width:frame)[
+  point(4,100.2,type(8.3pt,[2026],tone:lake))
+  point(0,206,block(width:frame)[
+    #base(8.6pt,[Dates of publication],tone:pencil)#h(1fr)
     #link(find-art(events.first().images.first()).source_url,base(8.4pt,[© ECOS Team],bold:700))
     #base(8.4pt," / ",tone:lake)
     #for (j,n) in (1,4,6,9,10,12).enumerate(){
@@ -129,7 +131,7 @@
   (
     deck: [An open processor tells you how the logic works. A process kit tells the design tools how to build that logic in silicon.],
     note: [What fits in a cell row?],
-    legend: [A process design kit connects a drawing to a particular fabrication process.],
+    legend: [ICsprout 55 nm process design kit.],
     left: [
       *Imagine moving a logic gate just a little to the right.* Will it still fit the row? Can a metal track reach its input without getting too close to another wire? The answers depend on how a particular factory makes chips.
 
@@ -189,7 +191,7 @@
   (
     deck: [One group made a circuit fit a layout. Another changed how a processor executes instructions. We tried both approaches at the EFCL Winter School.],
     note: [Two ways to test an idea.],
-    legend: [EFCL Winter School   /   A lab bench, a chip and a conversation over coffee.],
+    legend: [EFCL Winter School · Lab bench and chip demonstration.],
     left: [
       *At the winter school in Zurich we became students again.* Our team joined both practical tracks in February 2026. Each asked what happens when a design leaves the page, but the two groups looked for their answers in different places.
 
@@ -204,7 +206,7 @@
   (
     deck: [A question about the way China teaches chip design reached a national press conference. Here is what one student actually has to build.],
     note: [Keep your first test program.],
-    legend: [Blit teaching sketch   /   One possible route from an idea to a running chip.],
+    legend: [Blit teaching sketch · One path to a working chip.],
     left: [
       *What would you save from the first week of a processor course?* We’d keep a tiny program and a list of the register values it should produce. That pair can follow a student all the way from a simulator to a chip.
 
@@ -219,7 +221,7 @@
   (
     deck: [To help university study groups grow, we brought experienced teaching assistants and a first class of processor designers together at a new base.],
     note: [A study group can travel home.],
-    legend: [Blit teaching sketch   /   Each symbol represents one participant in the first cohort.],
+    legend: [Blit teaching sketch · One symbol per participant.],
     left: [
       *Twelve students came to Xiong’an from five universities.* Eight teaching assistants joined them. When our first training group met here in January 2026, we had a second goal beyond helping the people in the room. We wanted more places where students could learn together after they went home.
 
@@ -277,7 +279,7 @@
   (
     deck: [More than sixty people signed up for a meetup where a wafer, a fine wire and a running program belonged to one story.],
     note: [How do you wire a die?],
-    legend: [Chaihuo Maker Space   /   The talk, a wafer and a working demonstration.],
+    legend: [Chaihuo Maker Space · Wafer and live demonstration.],
     left: [
       *Put a wafer next to a working board.* The space between them is where an entire part of chip making can disappear from view. At Shenzhen’s first Open Source Silicon Meetup, speakers filled in the steps between finishing a layout and running a program.
 
@@ -292,7 +294,7 @@
   (
     deck: [We put a handheld, a robot and a set of new layouts on the list for our first appearance at Maker Faire Shenzhen.],
     note: [What would you try first?],
-    legend: [Exhibitor preview   /   Six layout views and three projects on the packing list.],
+    legend: [Exhibitor preview · Six layouts and three projects.],
     left: [
       *If we could put a design flow on a table, what would you pick up first?* For our first Maker Faire Shenzhen appearance we planned a table with several possible starting points. Our invitation went out on 12 December 2026 for the fair on 12 and 13 December.
 
@@ -467,20 +469,18 @@
 }
 
 // A fixed photo stage leaves a full measure for two independently sized story columns.
-#let source-foot(e) = block(width:frame)[
-  #dash(0,0,136,tone:cm,weight:.32mm)
-  #point(0,3,block(width:frame)[
-    #link(e.source,base(8.8pt,[Original post   /   #e.author],tone:lake,bold:700))
-    #h(1fr)
-    #if e.video!=none {
-      link(e.video,base(8.6pt,[Watch the original video ↗],tone:lake,bold:700))
-    } else {
-      link(find-art(e.images.first()).source_url,base(8.5pt,if e.offset==12 {[Images © Outerfab & MaxClerkwell]}else{[Images © ECOS Team]},tone:pencil,bold:600))
-    }
-    #h(1fr)
-    #topage(0,base(9.4pt,[← Back to the timeline],tone:burnt,bold:700))
-  ])
-]
+#let photo-note(e,legend) = {
+  base(8.65pt,legend,tone:lake,bold:600)
+  h(1.5mm)
+  if e.video!=none {
+    link(e.video,base(8.6pt,[Watch video ↗],tone:burnt,bold:700))
+  } else {
+    let credit=if e.offset==12 {[© Outerfab & MaxClerkwell]} else {[© ECOS Team]}
+    link(find-art(e.images.first()).source_url,base(8.5pt,credit,tone:pencil,bold:600))
+  }
+}
+#let signed(e) = point(90,198,block(width:46mm,align(right,
+  link(e.source,base(9pt,[Report · #e.author],tone:lake,bold:700)))))
 #import "/templates/pilot.typ": words
 
 // Two consecutive reports. A bench sequence reads down, a field report reads across.
@@ -501,7 +501,7 @@
     label-at(0,67.8,[01   Layout + package])
     label-at(0,112,[02   Test board])
     photo(0,47,43,89,-.4deg,tab:.75)
-    label-at(47,112,[03   #entry.legend])
+    point(47,112,photo-note(e,[03   #entry.legend]))
     dash(0,120,136,tone:cm)
     copy(0,125,65,69,entry.left)
     copy(70,125,66,26,entry.right)
@@ -517,7 +517,7 @@
     label-at(98.2,44.7,[Soldering contest])
     photo(2,98.6,53,37.4,-1.1deg,tape:false)
     label-at(98.2,85.3,[Board display])
-    label-at(0,90,entry.legend)
+    point(0,90,photo-note(e,entry.legend))
     title(100)
     words(0,113,136,12,11.75pt,pencil,entry.deck,wt:600)
     dash(0,126,136,tone:cm)
@@ -527,8 +527,7 @@
     words(79,166,57,25,10.1pt,lake,entry.finding,wt:600,lead:.48em)
   }
   point(0,195,rotate(-1deg,hand(14.4pt,entry.note)))
-  point(91,197,trail(e.offset))
-  point(0,206.6,source-foot(e))
+  signed(e)
 }
 #let story(e,entry) = {
   point(0,0,stamp(e))
@@ -551,25 +550,24 @@
   ])
   point(0,stage,block(width:frame,height:65mm,bench(e)))
   let caption-y=stage+68.8
-  point(0,caption-y,block(width:frame,base(8.85pt,entry.legend,tone:lake,bold:600)))
+  point(0,caption-y,block(width:frame,photo-note(e,entry.legend)))
   let body-y=if photo-led or lesson {124.5}else{119.2}
   point(0,194.8,context {
     let msg=hand(14.2pt,entry.note)
     assert(measure(msg).width < 88mm,message:"Handwriting crosses progress marks")
     rotate(-1deg,msg)
   })
-  point(91,196,trail(e.offset))
   dash(0,body-y - 4.6,136,tone:cm,weight:.28mm)
   dash(0,body-y - 4.6,14,tone:burnt,weight:.58mm)
   for (i,t) in (entry.left,entry.right).enumerate() {
     words(i*70,body-y,66,191 - body-y,10pt,carbon,[#set par(spacing:7pt)
       #t],lead:.51em)
   }
-  point(0,206.6,source-foot(e))
+  signed(e)
   }
 }
 #assert(entries.len()==events.len())
-#paper-page(timeline)
+#paper-page(timeline,index:true)
 #for (e,entry) in events.zip(entries) {
   pagebreak(weak:true)
   paper-page(story(e,entry))

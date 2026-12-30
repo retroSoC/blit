@@ -1,5 +1,5 @@
 #import "style.typ": *
-#sheet-r(25,[04   /   MINI Gen2],dark:true,reading:("docs/lp-hp-architecture.md",[LP and HP roles]))[
+#sheet-r(25,[04   /   MINI Gen2],dark:true,reading:("docs/lp-hp-architecture.md",[LP and HP roles]), credits=>[
   #signpost([In development   /   Heterogeneous Linux SoC],color:orchid)
   #v(4mm)
   #chapter-mark(24)[#deck([Two cores, \ two roles],size:54pt,color:white)]
@@ -15,7 +15,7 @@
     #v(2mm)
     A 64-bit application hart can run a Linux image or a separate RT-Thread build.
   ])
-  #note[MINI’s design portrait. Its package remains undecided.]
+  #note[MINI’s package remains undecided. #credits]
   #v(5mm)
   #small[*Hart*   /   A RISC-V hardware thread has its own instruction stream and registers. Here the two harts also have different word sizes. The management software cannot simply pass a native pointer and assume that both sides interpret it the same way.]
   #v(1fr)
@@ -26,20 +26,20 @@
       Think of two firmware images with different responsibilities. One establishes the conditions in which the other may run. That division gives a designer a place to enforce a recovery policy even if the application stops answering. It also creates a communication problem.
     ])
   ])
-]
-#sheet-r(26,[MINI   /   Functional architecture],beside:("mini-functional",),reading:("publications/datasheets/soc-architecture.json",[Connection data]))[
+])
+#sheet-r(26,[MINI   /   Functional architecture],beside:("mini-functional",),reading:("publications/datasheets/soc-architecture.json",[Connection data]), credits=>[
   #deck([Meet in the middle],size:25pt)
   #v(1.6mm)
   #align(center,pic("mini-functional",w:132mm))
-  #note[#fig("mini-functional")#h(1.3mm)1   Find LP at upper left.   2   Trace the HP bridge on the right.   3   Follow the central AXI64 path into MEM. Use the legend for crossings and gateways. See plate 28 at full scale.]
-]
-#sheet-r(27,[MINI   /   Startup],beside:("mini-boot",),reading:("docs/ip/hp-platform.md",[HP platform]))[
+  #note[#fig("mini-functional")#h(1.3mm)LP at left, HP at right. Trace AXI64 to MEM. #credits]
+])
+#sheet-r(27,[MINI   /   Startup],beside:("mini-boot",),reading:("docs/ip/hp-platform.md",[HP platform]), credits=>[
   #deck([Who boots Linux?],size:40pt)
   #v(3mm)
   #intro[The first processor to run is the one that never enters Linux.]
   #v(3mm)
   #pic("mini-boot")
-  #note[#fig("mini-boot")#h(1.3mm)The supplied boot chain. Follow the top row to the right, then read back along the lower row. The LP loader keeps authority over the application.]
+  #note[#fig("mini-boot")#h(1.3mm)Read the top row to the right and return along the lower row. The LP loader controls the application. #credits]
   #v(4mm)
   #pair([
     #signpost([Before release])
@@ -59,10 +59,10 @@
   ])
   #v(3mm)
   #small[*Interrupt check*   /   The RT-Thread run exercises the C906 internal timer and the PLIC path for the mailbox interrupt. Match the interrupt controller and hart to the active profile before reusing an older test. See the #doc("docs/hp-rv64-validation.md",[10 October OpenC906 record]).]
-]
-#sheet-r(28,[MINI   /   Evidence],fill:mist,beside:("sdram-detail-axi-channels",),reading:("docs/hp-rv64-validation.md",[HP test records]))[
+])
+#sheet-r(28,[MINI   /   Evidence],fill:mist,beside:("sdram-detail-axi-channels",),reading:("docs/hp-rv64-validation.md",[HP test records]), credits=>[
   #pic("sdram-detail-axi-channels")
-  #note[#fig("sdram-detail-axi-channels")#h(1.3mm)The SDRAM controller buffers five AXI channels. A write address, write data and the corresponding response have distinct paths.]
+  #note[#fig("sdram-detail-axi-channels")#h(1.3mm)The SDRAM controller buffers five AXI channels. A write address, write data and the corresponding response have distinct paths. #credits]
   #v(3.4mm)
   #deck[The last line of the log]
   #v(3mm)
@@ -82,7 +82,7 @@
   #lift([Read the dated OpenC906 section],[
     The same validation file includes older VexiiRiscv runs. Keep them separate. The Linux result cited above is upstream simulation evidence for a specific configuration. Blit did not repeat the run or measure hardware.
   ])
-]
+])
 #chart(29,"r1-spec-graphics",[Graphics, media and edge AI])[
   #signpost([A still image])
   A camera on MINI writes a buffer through its capture path. JPEG reads from memory. The two engines have no private wire between them. The application has to agree with each about where one row ends and the next starts.

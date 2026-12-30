@@ -33,11 +33,15 @@
         },
         {
           "name": "Marín",
-          "url": "https://ac3e.usm.cl/es/people/jorge-marin"
+          "url": "https://ac3e.usm.cl/es/people/jorge-marin",
+          "anchor": "Jorge Marín",
+          "paragraph": 2
         },
         {
           "name": "Rojas",
-          "url": "https://ac3e.usm.cl/es/people/christian-rojas"
+          "url": "https://ac3e.usm.cl/es/people/christian-rojas",
+          "anchor": "Christian Rojas",
+          "paragraph": 2
         }
       ]
     },
@@ -74,7 +78,9 @@
         },
         {
           "name": "Later school",
-          "url": "https://ac3e.usm.cl/es/news/con-exito-finalizo-la-escuela-lassoss-de-open-source-sobre-diseno-de-circuitos-integrados-y"
+          "url": "https://ac3e.usm.cl/es/news/con-exito-finalizo-la-escuela-lassoss-de-open-source-sobre-diseno-de-circuitos-integrados-y",
+          "anchor": "Valparaíso",
+          "paragraph": 2
         }
       ]
     },
@@ -113,7 +119,9 @@
       "refs": [
         {
           "name": "Research account",
-          "url": "https://ac3e.usm.cl/es/news/grupo-de-microelectronica-ac3e-usm-publica-su-primer-paper-en-revista-con-resultados-experimentales"
+          "url": "https://ac3e.usm.cl/es/news/grupo-de-microelectronica-ac3e-usm-publica-su-primer-paper-en-revista-con-resultados-experimentales",
+          "anchor": "paper",
+          "paragraph": 2
         },
         {
           "name": "Analogue ICs",
@@ -170,7 +178,9 @@
         },
         {
           "name": "Local network",
-          "url": "https://ac3e.usm.cl/es/news/ac3e-realiza-primer-seminario-sobre-diseno-de-circuitos-integrados-con-software-libre"
+          "url": "https://ac3e.usm.cl/es/news/ac3e-realiza-primer-seminario-sobre-diseno-de-circuitos-integrados-con-software-libre",
+          "anchor": "Chilean RISC-V community",
+          "paragraph": 1
         }
       ]
     },
@@ -178,7 +188,7 @@
       "type": "wide",
       "category": "Workshop / April 2026",
       "title": "TWO DAYS TO A FIRST DESIGN",
-      "intro": "On 1 April a group met at the engineering school of the Pontifical Catholic University of Valparaíso. More than fifteen people had come to try chip design.",
+      "intro": "On 1 April 2026 a group met at the engineering school of the Pontifical Catholic University of Valparaíso. More than fifteen people had come to try chip design.",
       "images": [
         {
           "key": "css-5",
@@ -206,7 +216,9 @@
         },
         {
           "name": "Instructor",
-          "url": "https://ac3e.usm.cl/es/people/jorge-marin"
+          "url": "https://ac3e.usm.cl/es/people/jorge-marin",
+          "anchor": "Marín",
+          "paragraph": 2
         }
       ]
     },
@@ -242,7 +254,9 @@
         },
         {
           "name": "IHP account",
-          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-ac3e-launch-collaboration-open-source-semiconductor-research"
+          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-ac3e-launch-collaboration-open-source-semiconductor-research",
+          "anchor": "IHP brings",
+          "paragraph": 2
         }
       ]
     },
@@ -278,7 +292,9 @@
         },
         {
           "name": "Assembly kit",
-          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit"
+          "url": "https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit",
+          "anchor": "silicon platform",
+          "paragraph": 2
         }
       ]
     }

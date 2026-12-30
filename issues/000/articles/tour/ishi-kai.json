@@ -29,7 +29,9 @@
       "refs": [
         {
           "name": "Society",
-          "url": "https://ishi-kai.org/about/"
+          "url": "https://ishi-kai.org/about/",
+          "anchor": "ISHI-KAI",
+          "paragraph": 1
         },
         {
           "name": "Tokyo",
@@ -37,7 +39,9 @@
         },
         {
           "name": "Group archive",
-          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf",
+          "anchor": "introduction",
+          "paragraph": 2
         }
       ]
     },
@@ -84,19 +88,27 @@
       "refs": [
         {
           "name": "Group archive",
-          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf",
+          "anchor": "first",
+          "paragraph": 1
         },
         {
           "name": "2023 diary",
-          "url": "https://ishi-kai.org/information/2023/12/24/ISHI-KAI_2023_report.html"
+          "url": "https://ishi-kai.org/information/2023/12/24/ISHI-KAI_2023_report.html",
+          "anchor": "Maker Faire Tokyo",
+          "paragraph": 2
         },
         {
           "name": "2024 diary",
-          "url": "https://ishi-kai.org/information/2024/12/24/ISHI-KAI_2024_report.html"
+          "url": "https://ishi-kai.org/information/2024/12/24/ISHI-KAI_2024_report.html",
+          "anchor": "PTC06-1",
+          "paragraph": 3
         },
         {
           "name": "2026 diary",
-          "url": "https://ishi-kai.org/information/2026/12/24/ISHI-KAI_2026_report.html"
+          "url": "https://ishi-kai.org/information/2026/12/24/ISHI-KAI_2026_report.html",
+          "anchor": "December review",
+          "paragraph": 4
         }
       ]
     },
@@ -108,7 +120,7 @@
       "images": [
         {
           "key": "ifaire-02",
-          "caption": "The transparent version of the puzzle.",
+          "caption": "Transparent puzzle · 2023 diary.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -139,11 +151,15 @@
         },
         {
           "name": "Group archive",
-          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf",
+          "anchor": "CMOS",
+          "paragraph": 1
         },
         {
           "name": "2023 diary",
-          "url": "https://ishi-kai.org/information/2023/12/24/ISHI-KAI_2023_report.html"
+          "url": "https://ishi-kai.org/information/2023/12/24/ISHI-KAI_2023_report.html",
+          "anchor": "Professor Akita",
+          "paragraph": 1
         }
       ]
     },
@@ -155,7 +171,7 @@
       "images": [
         {
           "key": "i24-03",
-          "caption": "The society’s annotated PTC06-1 plan. The labels identify the individual contributions.",
+          "caption": "PTC06-1 plan · 2024 diary. The labels identify the individual contributions.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -192,7 +208,9 @@
         },
         {
           "name": "Group archive",
-          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf",
+          "anchor": "introductory exercise",
+          "paragraph": 1
         }
       ]
     },
@@ -242,11 +260,15 @@
       "refs": [
         {
           "name": "Group archive",
-          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf",
+          "anchor": "carrier",
+          "paragraph": 2
         },
         {
           "name": "Society",
-          "url": "https://ishi-kai.org/about/"
+          "url": "https://ishi-kai.org/about/",
+          "anchor": "assembly",
+          "paragraph": 3
         }
       ]
     },
@@ -258,7 +280,7 @@
       "images": [
         {
           "key": "jp-2011",
-          "caption": "Measurement sessions, as documented in the society’s Open Source Silicon Magazine.",
+          "caption": "Measurement sessions · Open Source Silicon Magazine.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -267,7 +289,7 @@
       "blocks": [
         {
           "sub": "Before the parcel",
-          "text": "Noritsuna Imamura describes a rhythm that is easy to miss in a photograph of a single workshop. First comes a prediction. A learner makes a circuit and sees how a model responds. Months can pass between that afternoon and the moment the corresponding piece of silicon is ready to measure."
+          "text": "In the 2026 diary, Noritsuna Imamura describes a rhythm that is easy to miss in a photograph of a single workshop. First comes a prediction. A learner makes a circuit and sees how a model responds. Months can pass between that afternoon and the moment the corresponding piece of silicon is ready to measure."
         },
         {
           "sub": "After the parcel",
@@ -282,11 +304,15 @@
         },
         {
           "name": "2026 diary",
-          "url": "https://ishi-kai.org/information/2026/12/24/ISHI-KAI_2026_report.html"
+          "url": "https://ishi-kai.org/information/2026/12/24/ISHI-KAI_2026_report.html",
+          "anchor": "2026 diary",
+          "paragraph": 1
         },
         {
           "name": "Group archive",
-          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf",
+          "anchor": "traces",
+          "paragraph": 2
         }
       ]
     },
@@ -325,15 +351,21 @@
       "refs": [
         {
           "name": "2026 diary",
-          "url": "https://ishi-kai.org/information/2026/12/24/ISHI-KAI_2026_report.html"
+          "url": "https://ishi-kai.org/information/2026/12/24/ISHI-KAI_2026_report.html",
+          "anchor": "year-end report",
+          "paragraph": 1
         },
         {
           "name": "Group archive",
-          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf"
+          "url": "https://ishi-kai.org/assets/presentation/2026/ISHI-KAI_JP_2026.pdf",
+          "anchor": "Kyushu University",
+          "paragraph": 0
         },
         {
           "name": "Society",
-          "url": "https://ishi-kai.org/about/"
+          "url": "https://ishi-kai.org/about/",
+          "anchor": "society",
+          "paragraph": 2
         }
       ]
     }

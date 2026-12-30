@@ -46,7 +46,9 @@
         },
         {
           "name": "Team tutorial",
-          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf"
+          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf",
+          "anchor": "Yanqihu",
+          "paragraph": 2
         }
       ]
     },
@@ -85,7 +87,9 @@
       "refs": [
         {
           "name": "ISCA tutorial",
-          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf"
+          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf",
+          "anchor": "ISCA 2025",
+          "paragraph": 1
         },
         {
           "name": "First generation",
@@ -122,15 +126,21 @@
       "refs": [
         {
           "name": "Versions",
-          "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/"
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+          "anchor": "Yanqihu",
+          "paragraph": 1
         },
         {
           "name": "Collaboration",
-          "url": "https://www.ict.ac.cn/xwgg/mtwz/202502/t20250207_7525345.html"
+          "url": "https://www.ict.ac.cn/xwgg/mtwz/202502/t20250207_7525345.html",
+          "anchor": "Institute of Computing Technology",
+          "paragraph": 2
         },
         {
           "name": "Launch",
-          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf"
+          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf",
+          "anchor": "XiangShan",
+          "paragraph": 1
         }
       ]
     },
@@ -179,7 +189,9 @@
         },
         {
           "name": "Generation notes",
-          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf"
+          "url": "https://tutorial.xiangshan.cc/isca25/slides/20250621-ISCA25-1-Introduction-XiangShan.pdf",
+          "anchor": "V2 core",
+          "paragraph": 1
         }
       ]
     },
@@ -215,7 +227,9 @@
         },
         {
           "name": "Project guide",
-          "url": "https://docs.xiangshan.cc/zh-cn/latest/"
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/",
+          "anchor": "Innosilicon",
+          "paragraph": 2
         }
       ]
     },
@@ -301,7 +315,9 @@
         },
         {
           "name": "Documentation",
-          "url": "https://docs.xiangshan.cc/zh-cn/latest/"
+          "url": "https://docs.xiangshan.cc/zh-cn/latest/",
+          "anchor": "Kunminghu V2",
+          "paragraph": 1
         }
       ]
     }
