@@ -6,6 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from common import cli, compiler, digest, output_path, parser, read_json, write_json
+from pdfcheck import frame_bounds
 from publish import replace
 from structure import require
 from team_review import links, jumps
@@ -59,35 +60,6 @@ def band_box(image, page, number, form):
     require(24 <= height <= 27 if form == "full" else 18 <= height <= 21,
             f"Check author bar on page {number}")
     return left, start - 4, left + round(136 * pixels), end
-
-
-def frame_bounds(page, start_mm, number):
-    """Find the unique 136 mm fill at the measured top of the byline in Typst's PDF."""
-    found = []
-    points = []
-    scale = 25.4 / 72
-    height = float(page.mediabox.height)
-
-    def visit(op, args, matrix, _text_matrix):
-        if op == b"m":
-            points.clear()
-        if op in (b"m", b"l"):
-            a, b, c, d, e, f = matrix
-            x, y = map(float, args)
-            points.append(((a * x + c * y + e) * scale, (height - b * x - d * y - f) * scale))
-        elif op == b"f" and len(points) == 4:
-            (x0, y0), (x1, y1), (x2, y2), (x3, y3) = points
-            if (x0 == x3 and x1 == x2 and y0 == y1 and y2 == y3
-                    and abs(x0 - 16) < .02 and abs(x1 - 152) < .02
-                    and abs(y0 - start_mm) < .25 and y0 < 221 < y2):
-                found.append((y0, y2))
-            points.clear()
-        elif op != b"h":
-            points.clear()
-
-    page.extract_text(visitor_operand_before=visit)
-    require(len(found) == 1, f"Check author frame on page {number}")
-    return found[0]
 
 
 def render(folder, tool, pdf, number, form, page=None):

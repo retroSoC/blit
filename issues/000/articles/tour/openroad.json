@@ -30,11 +30,15 @@
       "refs": [
         {
           "name": "UC San Diego",
-          "url": "https://today.ucsd.edu/story/open-source-semiconductor-chip-design-tool-celebrates-success"
+          "url": "https://today.ucsd.edu/story/open-source-semiconductor-chip-design-tool-celebrates-success",
+          "anchor": "UC San Diego",
+          "paragraph": 0
         },
         {
           "name": "Project history",
-          "url": "https://openroad.org/about/history"
+          "url": "https://openroad.org/about/history",
+          "anchor": "DARPA",
+          "paragraph": 2
         },
         {
           "name": "People",
@@ -77,7 +81,9 @@
       "refs": [
         {
           "name": "Origins",
-          "url": "https://openroad.org/about/history"
+          "url": "https://openroad.org/about/history",
+          "anchor": "OpenDB",
+          "paragraph": 2
         },
         {
           "name": "Tool guide",
@@ -121,7 +127,9 @@
         },
         {
           "name": "Flow tutorial",
-          "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html"
+          "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
+          "anchor": "placement",
+          "paragraph": 2
         }
       ]
     },
@@ -133,7 +141,7 @@
       "images": [
         {
           "key": "oc-7",
-          "caption": "Routing congestion. This example is separate from the Ibex views opposite.",
+          "caption": "Routing congestion. The Ibex views opposite come from a separate example.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -178,7 +186,7 @@
       "type": "sequence",
       "category": "Workbench / Clock distribution",
       "title": "One run, three questions",
-      "intro": "Keep the Ibex design in place and change the view. Each tool answers a different question.",
+      "intro": "Keep the Ibex layout fixed and switch views in OpenROAD.",
       "images": [
         {
           "key": "ort-4",
@@ -269,7 +277,9 @@
       "refs": [
         {
           "name": "Chip gallery",
-          "url": "https://openroad.org/gallery"
+          "url": "https://openroad.org/gallery",
+          "anchor": "gallery",
+          "paragraph": 1
         },
         {
           "name": "OpenROAD",
@@ -312,7 +322,9 @@
       "refs": [
         {
           "name": "Project history",
-          "url": "https://openroad.org/about/history"
+          "url": "https://openroad.org/about/history",
+          "anchor": "OpenROAD",
+          "paragraph": 1
         },
         {
           "name": "Gallery",
@@ -320,7 +332,9 @@
         },
         {
           "name": "Try the flow",
-          "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html"
+          "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html",
+          "anchor": "command",
+          "paragraph": 2
         }
       ]
     }

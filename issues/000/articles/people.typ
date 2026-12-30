@@ -1,3 +1,4 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
 #import "/templates/sections/people.typ": directory, directory-label
 #let a = item("people")
@@ -6,15 +7,21 @@
 #let visit(offset, body) = link((page:page-of(a, offset:offset),x:0pt,y:0pt), body)
 #let title-line(t, c:black, s:44pt) = big("Anton",s,t,color:c)
 
-#page-body(a.section,[The editorial desk], fill:ivory, tint:black)[
+#article-page(a.section,a.title, fill:ivory, tint:black)[
   #bookmark(a)
   #title-line([TEAM &])
   #v(1.6mm)
   #title-line([CONTRIBUTORS])
+  #h(1fr)#visit(guide.offset,text(fill:plum,weight:700,size:9.5pt)[Write for Blit → #page-number(page-of(a,offset:guide.offset))])
   #v(7mm)
   #directory-label([Blit Editorial Team], roster.editors.len(), acid)
   #v(5mm)
-  #directory(roster.editors, picture)
+  #let editors=roster.editors.map(person=>{
+    let copy=person
+    if person.avatar_type=="github" { copy.insert("credit",find-art(person.avatar).credit_text) }
+    copy
+  })
+  #directory(editors, picture)
   #v(1fr)
   #directory-label([External Contributors], roster.contributors.len(), acid)
   #v(2.5mm)
@@ -30,16 +37,8 @@
     p
   })
   #directory(entries, picture, columns:5)
-  #v(1fr)
-  #rule(color:ink,weight:.65pt)
-  #v(2.1mm)
-  #text(size:8.6pt,fill:ink)[
-    #let portrait = roster.editors.find(person => person.avatar_type == "github")
-    #if portrait != none [
-      Editor portrait · #link(portrait.github, strong[GitHub / #find-art(portrait.avatar).credit_text])
-    ]
-    #h(1fr)#visit(guide.offset, text(fill:plum,weight:700,size:9.5pt)[Write for Blit  /  #page-number(page-of(a,offset:guide.offset)) →])
-  ]
+  #v(6mm)
+
 ]
 
 #pagebreak(weak:true)
@@ -55,7 +54,7 @@
     #text(size:10.15pt,fill:white,body)
   ])
 #let divider = line(length:100%,stroke:.6pt + rgb("#8674b4"))
-#page-body([Get Involved],[Contributing to Blit], dark:true,fill:grape,tint:acid)[
+#article-page([Get Involved],[Write for Blit], dark:true,fill:grape,tint:acid)[
   #bookmark((section:a.section,title:guide.title.split(" / ").last()))
   #set text(fill:white)
   #set par(leading:4.55pt,spacing:3pt)

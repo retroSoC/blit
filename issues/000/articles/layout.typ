@@ -1,11 +1,10 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
 #import ("/templates/sections/" + item("layout").template + ".typ"): *
 #import "../assets/atlas.typ": cross
 #let a = item("layout")
-#import "/templates/journal.typ": journal
-#let page-body=journal.with("cover")
-#let leaf=page-body.with(a.section,[Reading the ECOS layout],tint:sea)
-#let visit(t,body)=page-body(a.section,t,tint:sea,body)
+#let leaf=article-page.with(a.section,a.title,tint:sea)
+#let visit(t,body)=article-page(a.section,a.title,tint:sea,body)
 #let panel-title(n, words) = {
   let i=int(n)-1
   let has-locator=i < 4
@@ -49,7 +48,7 @@
   die-credit(words)
   v(4mm)
 }
-#page-body(a.section,[Open silicon],fill:black,tint:acid,dark:true)[
+#article-page(a.section,a.title,fill:black,tint:acid,dark:true)[
   #bookmark(a)
   #set text(fill:white)
   #let (first, second) = title-parts(a, a.break_after)
@@ -202,7 +201,7 @@
     #label(t.first(),color:sea,size:8.8pt)#h(1fr)#display(10pt,t.last(),color:ink)
   ]))
   #v(3mm)
-  #press-line([Take it to the bench],[#footlink("tools")[From RTL to GDS   /   page #page-ref("tools")] #h(1mm) See the floorplan and routes of the small counter used in this issue.])
+  #small[Counter floorplan and routing · #footlink("tools")[From RTL to GDS → #page-ref("tools")]]
 ]
 #pagebreak(weak:true)
 #visit([Inside the Chip])[
@@ -221,12 +220,12 @@
     #subhead[Follow both ends]
     Two wires that pass at different heights could still meet somewhere else. To decide, follow them to the next branch or extract the connections with a technology-specific rule set.
 
-    A layout-versus-schematic check compares the extracted network with the intended one. The colored marks are useful for finding a question to ask that check.
+    A #cite("lvs")[layout-versus-schematic check] compares the extracted network with the intended one. The colored marks are useful for finding a question to ask that check.
   ])
   #v(1fr)
   #picture("klayout",width:100%)
-  #caption([B   /   KLayout export])[A separate Blit exercise using synthetic layers 1/0, 2/0 and 3/0. The small cut appears only on the right. The scale bar belongs to this exercise.]
-  #links("layers","lvs")
+  #caption([B   /   KLayout export])[A separate Blit exercise using synthetic #cite("layers")[layers] 1/0, 2/0 and 3/0. The small cut appears only on the right. The scale bar belongs to this exercise.]
+
 ]
 #pagebreak(weak:true)
 #visit([Lab exercise])[

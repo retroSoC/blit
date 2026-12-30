@@ -1,7 +1,6 @@
+#import "/templates/reading.typ": article-page
 // Blit Issue 000. Editorial copy CC BY 4.0. Blit run in the issue000 workspace.
 #import "../layout.typ": *
-#import "/templates/journal.typ": journal
-#let page-body=journal.with("ecc")
 #let story = item("ecc")
 #let obs = json("../ecc-data.json")
 #let carbon = rgb("#141c22")
@@ -40,7 +39,7 @@
   place-it(0,y,65,a)
   place-it(71,y,65,b)
 }
-#let leaf(n,slug,refs,body) = {
+#let leaf(n,body) = {
   let dark = n < 6
   let i = calc.rem(n,6)
   let accent = if dark {flare} else {rust}
@@ -49,7 +48,9 @@
   let records=("","RTL   /   TWO OPERANDS","MAPPED NETLIST","PLACED DEF","ROUTED DEF","HARDEN OUTPUTS","","WORKSPACE FILES","STEP REGISTER","DEPENDENCY GRAPH","CHECK REPORTS","GDS DETAIL")
   let txt = if dark {cream} else {lead}
   if n > 0 {pagebreak(weak:true)}
-  page-body(story.section, if i==0 {"By "+editorial} else {"ECC   /   "+slug}, fill:ground,dark:dark,tint:accent)[
+  let topic=if dark {[ECC · RTL to GDS]} else {[ECC · Architecture]}
+  let title=if i==0 {[ECC · By #editorial]}else{topic}
+  article-page(story.section,title,short:topic,fill:ground,dark:dark,tint:accent)[
     #set text(size:10pt,fill:txt)
     #set par(leading:5pt,spacing:5pt)
     #if i==0 {
@@ -57,27 +58,11 @@
       place(top+left,heading(level:1,bookmarked:true,story.chapters.at(if dark {0} else {1}).title))
     }
     #block(width:136mm,height:215mm,above:0pt,below:0pt)[
-      #if i==0 {
-        place-it(0,0,104,tag(if dark {[GCD    /    RTL TO GDS    +    #page-number(i+1)   #upper(slug)]} else {[ECC    /    ARCHITECTURE    +    #page-number(i+1)   #upper(slug)]},f:accent))
-      } else {
-        place-it(0,-1,104,[
-          #box(fill:accent,inset:(x:1.9mm,y:1mm),tag([#if dark [PART I] else [PART II]  /  #page-number(i+1)],f:ground))
-          #h(2mm)#tag(records.at(n),f:low,s:9pt)
-        ])
-      }
-      #for p in range(6) {
-        point(104+p*5.5,0,rect(width:4.2mm,height:2.25mm,fill:if p==i {accent} else if dark {rgb("#40535b")} else {rgb("#d8d6ce")}))
-      }
-      #body
-      #hair(0,205,136,if dark {rgb("#63747a")} else {edge})
-      #place-it(0,208.3,136,[
-        #set text(size:8.5pt,weight:600,fill:low)
-        #for (j,r) in refs.enumerate() {
-          if j!=0 {h(3mm)}
-          source(r.first(),underline(stroke:.33pt,offset:1.5pt,r.last()))
-        }
-        #h(1fr)#turn(if dark {6} else {0},display(9pt,if dark {[INSIDE ECC   /   #(story.page+6)]} else {[RTL TO GDS   /   #story.page]},color:accent))
+      #place-it(0,0,136,[
+        #if i==0 {tag(if dark {[PART I   /   RTL TO GDS]} else {[PART II   /   ARCHITECTURE]},f:accent)} else {tag(records.at(n),f:low)}
+        #h(1fr)#turn(if dark {6} else {0},display(9pt,if dark {[Inside ECC → #(story.page+6)]} else {[RTL to GDS → #story.page]},color:accent))
       ])
+      #body
     ]
   ]
 }
@@ -119,40 +104,40 @@
   }
 }
 // 42
-#leaf(0,"The design",(("ecos-ecc","ECOS Chip Compiler"),("ecc-rtl","GCD RTL"),("ecc-kit","ICsprout55 v2")))[
+#leaf(0)[
   #map-return(rgb("#ff924e"))
   #place-it(0,8,136,cap(44pt,[ECOS CHIP #text(fill:flare)[COMPILER]]))
   #place-it(0,26.4,133,deck([How does a question as simple as “What’s the largest number that divides both 12 and 8?” turn into a pattern of metal?],s:13.5pt))
   #pict("gcd",0,44,108)
   #place-it(112,44,26,cap(26pt,[ECC],f:flare))
-  #place-it(112,57,24,micro[The ECOS flow, seen through one tiny circuit.])
+  #place-it(112,57,24,micro[The #source("ecos-ecc",underline(offset:1.45pt,stroke:.42pt,[ECOS flow])), seen through one tiny circuit.])
   #hair(112,83,24,flare)
   #place-it(112,87,24,tag([GCD],f:mint))
   #place-it(112,93,25,micro[Greatest common divisor])
   #place-it(112,115,24,tag([ICS55],f:mint))
-  #place-it(112,121,24,micro[55 nm library \ 9-track cells])
+  #place-it(112,121,24,micro[#source("ecc-kit",underline(offset:1.45pt,stroke:.42pt,[55 nm library])) \ 9-track cells])
   #place-it(112,139,24,tag([10 ns],f:mint))
   #place-it(112,145,25,micro[Clock target])
   #place-it(0,156,136,micro[01   /   #plot-credit("gcd")[Blit’s GCD run.] Metal and via shapes from the exported GDS, in editorial colours.])
   #row-pair(166,[
     #sub[Start with an answer]
-    The answer is four. The interesting part is how the circuit knows when to say so. We followed two numbers through a Verilog design, then followed the design all the way to this layout.
+    The answer is four. When is it ready? We followed two numbers through a #source("ecc-rtl",underline(offset:1.45pt,stroke:.42pt,[Verilog design])), then followed the design all the way to this layout.
   ],[
     #sub[Read the layers]
     The fine lines connect small pieces of logic. The broad grid carries power across the block. ECC organised the steps that put them together. Let’s go back to the very first clock edge.
   ])
 ]
 // 43
-#leaf(1,"Simulation",(("ecc-rtl","ECOS / gcd.v"),("ecc-guide","ICS55 tutorial"),("ecos-ecc","ECC project")))[
+#leaf(1)[
   #section-name([IT STARTS WITH RTL])
   #place-it(0,25,132,deck[The output already reads 4 at the first subtraction. Would you take it? Watch the two wires that tell you when to trust it.])
   #hair(0,42,136,flare)
   #place-it(0,46,136,tag([01   /   ONE TRANSACTION     •     10 ns BETWEEN SAMPLES],f:ash))
   #point(0,55,block(width:136mm,height:56mm,clock-plot))
-  #place-it(0,112,136,micro[Blit simulation   /   Values sampled at rising edges. The shaded columns mark accepted transfers.])
+  #place-it(0,112,136,micro[#source("ecc-guide",underline(offset:1.45pt,stroke:.42pt,[ICS55 flow])) · #source("ecos-ecc",underline[ECC]) · Blit simulation   /   Rising-edge samples. Shading marks accepted transfers.])
   #row-pair(121,[
     #sub[One request, two numbers]
-    In register-transfer level (RTL) code, two 16-bit operands share a 32-bit request. The upper half holds 12 and the lower half holds 8. At 35 ns both request signals are high. The unit takes the pair.
+    In #source("ecc-rtl",underline(offset:1.45pt,stroke:.42pt,[register-transfer level])) (RTL) code, two 16-bit operands share a 32-bit request. The upper half holds 12 and the lower half holds 8. At 35 ns both request signals are high. The unit takes the pair.
   ],[
     #sub[Subtract or swap]
     Subtract the smaller number from the larger one. Swap the registers when the left one is smaller. The common divisors stay the same. When the right register reaches zero, the left one holds the answer.
@@ -168,14 +153,14 @@
   ])
 ]
 // 44
-#leaf(2,"Synthesis",(("ecc-rtl","GCD source"),("ecc-guide","ECC tutorial"),("ecc-kit","ICS55 libraries")))[
+#leaf(2)[
   #section-name([FROM LOGIC TO LAYOUT])
-  #place-it(0,26,132,deck[Where did the two registers go? Ask the synthesis tool for its inventory, then find those same bits on the opposite page.])
+  #place-it(0,26,132,deck[Where did the two registers go? Ask the #source("ecc-guide",underline(offset:1.45pt,stroke:.42pt,[synthesis tool])) for its inventory, then find those same bits on the opposite page.])
   #place-it(0,44,66,cap(84pt,str(obs.cell_count),f:flare))
   #place-it(0,74,66,display(15pt,[MAPPED CELLS],color:cream))
   #place-it(67,45,69,[
     #sub[One design, two counts]
-    An early Yosys report counts 271 generic cells. After mapping, a new tally describes actual library parts. We counted the instances in the final synthesis netlist and checked them against the log.
+    An early Yosys report counts 271 generic cells. After mapping, a new tally describes actual #source("ecc-kit",underline(offset:1.45pt,stroke:.42pt,[library parts])). We counted the instances in the final synthesis netlist and checked them against the log.
   ])
   #let share = 136*obs.mix.LVT/obs.cell_count
   #point(0,87,rect(width:share*1mm,height:7mm,fill:mint))
@@ -184,7 +169,7 @@
   #place-it(0,105,136,micro[Blit tally   /   Cell names in the mapped Verilog identify the two threshold-voltage families.])
   #row-pair(118,[
     #sub[The memory of a calculation]
-    The two 16-bit words need 32 bits of storage. The controller keeps two more bits to remember its state. Look up the mapped flip-flops and you’ll find 34, all of the same type.
+    The #source("ecc-rtl",underline(offset:1.45pt,stroke:.42pt,[two 16-bit words])) need 32 bits of storage. The controller keeps two more bits to remember its state. Look up the mapped flip-flops and you’ll find 34, all of the same type.
   ],[
     #sub[The cost of a choice]
     A low-threshold cell generally switches faster but leaks more current. A library gives the mapper alternatives. Our tally describes this run alone. A new constraint can change which parts it picks.
@@ -198,7 +183,7 @@
   ])
 ]
 // 45
-#leaf(3,"Placement",(("ecc-kit","ICsprout55 / 9T"),("ecc-arch","ECC flow builder")))[
+#leaf(3)[
   #section-name([06   /   FIND A HOME FOR EACH BIT],s:28pt)
   #place-it(0,25,134,deck[Put two related cells close together and the connection can be short. Crowd too many cells together and the wires can’t get through.])
   #pict("placement",30,43,106)
@@ -212,14 +197,14 @@
   #place-it(0,153.5,136,micro[#plot-credit("placement")[Blit drawing from placed DEF and cell LEFs.] Orange marks flip-flops, ivory the two clock gates.])
   #row-pair(165,[
     #sub[Read a row]
-    Each strip has sites 0.2 μm wide. The cells share a height of 1.8 μm but take up different numbers of sites. The dark gaps leave room for later changes.
+    Each strip has #source("ecc-kit",underline(offset:1.45pt,stroke:.42pt,[sites 0.2 μm wide])). The cells share a height of 1.8 μm but take up different numbers of sites. The dark gaps leave room for later changes.
   ],[
     #sub[Count again]
-    The placement file lists 410 components, including 91 tap cells. It counts physical objects as well as logic. Look for the registers before comparing totals across steps.
+    The #source("ecc-arch",underline(offset:1.45pt,stroke:.42pt,[placement file])) lists 410 components, including 91 tap cells. It counts physical objects as well as logic. Look for the registers before comparing totals across steps.
   ])
 ]
 // 46
-#leaf(4,"Clock and routing",(("ecc-config","Routing settings"),("ecc-policy","ECC step inputs")))[
+#leaf(4)[
   #section-name([11   /   DRAWING THE FINAL WIRES],s:28pt)
   #place-it(0,25,134,deck[Follow the orange line in from the left. The clock arrives on one pin, but it has to reach storage elements all over the block.])
   #pict("clocks",0,43,106)
@@ -232,19 +217,19 @@
   #place-it(110,106,27,tag([444.2 μm],f:flare))
   #place-it(110,113,26,micro[Clock wiring, summed over all seven nets.])
   #place-it(110,139,26,tag([ROUTED DEF],f:ash))
-  #place-it(0,153.5,136,micro[#plot-credit("clocks")[Blit trace]   /   Clock routes from DEF over GDS metal. Lines widened for clarity. Orange is the input net.])
+  #place-it(0,153.5,136,micro[#plot-credit("clocks")[Blit trace]   /   #source("ecc-policy",underline(offset:1.45pt,stroke:.42pt,[Clock routes])) from DEF over GDS metal. Lines widened for clarity. Orange is the input net.])
   #row-pair(165,[
     #sub[A clock splits]
     The input net feeds two clock gates and a buffer. Follow their outputs in mint. Buffers and gates divide one clock distribution network into several named nets.
   ],[
     #sub[A route changes layers]
-    The pin starts on MET3. At the first bend a via carries the signal down to MET2. A turn in the drawing can also be a step in the third dimension.
+    The pin starts on #source("ecc-config",underline(offset:1.45pt,stroke:.42pt,[MET3])). At the first bend a via carries the signal down to MET2. A turn in the drawing can also be a step in the third dimension.
   ])
 ]
 // 47
-#leaf(5,"Handoff",(("ecc-guide","Harden outputs"),("ecc-shuttle","FSiC / p. 8"),("ecc-talk","COSCUP 2026")))[
+#leaf(5)[
   #section-name([WHAT LEAVES THE TOOL?])
-  #place-it(0,25,134,deck[Three views of one reusable block. Pick the file that answers the question the next designer needs to ask.])
+  #place-it(0,25,134,deck[Three views of one #source("ecc-guide",underline(offset:1.45pt,stroke:.42pt,[reusable block])). Pick the file that answers the question the next designer needs to ask.])
   #for (j,t) in (("GDS","Which shapes belong on each layer?","The detailed geometry, including the cells inside this block."),
                 ("LEF","How much space should I reserve?","Our abstract defines 56 pins, including power and ground."),
                 ("LIB","How will this block affect timing?","The exported Liberty model describes timing for 54 signal pins.")).enumerate() {
@@ -259,17 +244,17 @@
   #place-it(0,171,55,micro[#link(find-art("team-shuttle").source_url,[Layout © ECOS Team])])
   #place-it(56,118,80,[
     #sub[When the chips came back]
-    A 55 nm test shuttle took a retroSoC design through fabrication. ECOS reports about 73,000 cell instances and 128 KB of on-chip memory in a 4 mm² die. The team used a board to test the returned silicon.
+    ECOS tested a retroSoC design from a 55 nm #source("ecc-shuttle",underline[test shuttle]) on a board. At #source("ecc-talk",underline[COSCUP 2026]), the team reported about 73,000 cell instances and 128 KB of memory on a 4 mm² die.
 
-    Our GCD run ends with files. The team’s shuttle went further. Its exact tool versions are undocumented here.
+    Our GCD run ends with files. The shuttle’s exact tool versions remain undocumented here.
     #v(1.7mm)
     #jump(founders,tag([SEE THE SHUTTLE   /   08],f:mint))
   ])
   #hair(0,184,136,flare)
-  #place-it(0,189,135,turn(6,display(14pt,[Which step made these files?   Follow 21 / HARDEN.],color:flare)))
+  #place-it(0,189,135,turn(6,display(14pt,[21 / HARDEN →],color:flare)))
 ]
 // 48
-#leaf(6,"Architecture",(("ecos-ecc","ECOS / ECC"),("ecc-arch","Flow builder"),("ecc-protocol","Tool interface")))[
+#leaf(6)[
   #section-name([INSIDE THE COMPILER],dark:false,s:39pt)
   #place-it(0,28,134,deck([Start from a tiny patch of that metal grid. Who put it there? To answer, work backwards through the records that ECC keeps.],f:lead))
   #pict("junction",0,45,136)
@@ -277,10 +262,10 @@
   #place-it(0,116,136,micro([#plot-credit("junction")[Blit]   /   GDS detail, 32 × 16 μm. The orange label marks the export step. Routing took place earlier.],f:coal))
   #row-pair(128,[
     #sub([Two ways in],f:rust)
-    We ran the command-line version of ECOS Chip Compiler. A developer can also use its Python library, #tag([chipcompiler],f:teal), to build a flow. ECOS Studio supplies a separate graphical interface.
+    We ran the command-line version of #source("ecos-ecc",underline(offset:1.45pt,stroke:.42pt,[ECOS Chip Compiler])). A developer can also use its Python library, #tag([chipcompiler],f:teal), to build a flow. ECOS Studio supplies a separate graphical interface.
   ],[
     #sub([One record to follow],f:rust)
-    The flow builder assembles a sequence of named steps. Each has a tool, inputs and a place to write results. A record of the run lets us trace this image back to the design that produced it.
+    The #source("ecc-arch",underline(offset:1.45pt,stroke:.42pt,[flow builder])) assembles a sequence of #source("ecc-protocol",underline(offset:1.45pt,stroke:.42pt,[named steps])). Each has a tool, inputs and a place to write results. A record of the run lets us trace this image back to the design that produced it.
   ])
   #point(0,169,block(fill:lead,width:136mm,height:30mm)[
     #place-it(4,4,128,tag([READ BACKWARDS   /   OUR GCD WORKSPACE],f:mint))
@@ -292,9 +277,9 @@
   ])
 ]
 // 49
-#leaf(7,"Workspace",(("ecc-lock","Tool versions"),("ecc-guide","Workspace guide"),("ecc-config","Parameters")))[
+#leaf(7)[
   #section-name([WHERE THE RUN LIVES],dark:false)
-  #place-it(0,25,132,deck([A project describes what to build. Each workspace contains a run. We kept our failed attempt and started fresh in issue000.],f:lead))
+  #place-it(0,25,132,deck([A project describes what to build. Each #source("ecc-guide",underline(offset:1.45pt,stroke:.42pt,[workspace])) contains a run. We kept our failed attempt and started fresh in issue000.],f:lead))
   #point(0,44,block(width:136mm,height:44mm,fill:lead)[
     #place-it(4,4,130,tag([AT THE PROJECT ROOT   /   LINUX x86-64],f:mint))
     #for (j,cmd) in ("ecc project set design.rtl gcd.v","ecc run --preset rtl2gds --workspace issue000","ecc status --workspace issue000").enumerate() {
@@ -310,16 +295,16 @@
   ).enumerate() {
     let y=101+i*21
     hair(0,y,136,edge)
-    place-it(0,y+3,43,[#tag(line.at(0),f:rust) #tag(line.at(1),f:lead,s:8.3pt)])
+    place-it(0,y+3,43,[#tag(line.at(0),f:rust) #if i==3 {source("ecc-config",underline(tag(line.at(1),f:lead,s:8.3pt)))} else {tag(line.at(1),f:lead,s:8.3pt)}])
     place-it(45,y+3,91,text(size:9.5pt,line.last()))
   }
   #hair(0,185,136,rust,wt:1pt)
-  #place-it(0,189,136,micro([Run identity   /   ECC build 8fd2355 · CLI reports 0.1.0a12 · OSS CAD Suite 2026-10-14 · ICS55 v2, revision 525ac37. The bundle’s older PDK was left unused.],f:coal))
+  #place-it(0,189,136,micro([Run identity   /   ECC build 8fd2355 · CLI reports 0.1.0a12 · #source("ecc-lock",underline(offset:1.45pt,stroke:.42pt,[OSS CAD Suite])) 2026-10-14 · ICS55 v2, revision 525ac37. The bundle’s older PDK was left unused.],f:coal))
 ]
 // 50
-#leaf(8,"Toolchain",(("ecc-arch","Step definitions"),("ecc-protocol","Tool contract"),("ecc-lock","Build pins")))[
+#leaf(8)[
   #section-name([THE TOOLS BEHIND THE FLOW],dark:false,s:29pt)
-  #place-it(0,24,134,deck([ECC delegates. To see the division of labour, follow one small design through the first twelve entries in its run record.],f:lead))
+  #place-it(0,24,134,deck([ECC delegates. To see the division of labour, follow one small design through the #source("ecc-arch",underline(offset:1.45pt,stroke:.42pt,[first twelve entries])) in its run record.],f:lead))
   #point(0,40,rect(width:136mm,height:9mm,fill:lead))
   #place-it(1,43,12,tag([STEP],f:mint))
   #place-it(14,43,73,tag([OPERATION],f:mint))
@@ -333,17 +318,17 @@
     place-it(91,y+2.5,45,tag(step.at(1),f:teal))
   }
   #hair(0,153,136,edge)
-  #place-it(0,156,136,micro([Blit   /   Workspace issue000. The preset skips optional differential optimisation. Step 07 still sizes cells.],f:coal))
+  #place-it(0,156,136,micro([Blit   /   Workspace issue000. The #source("ecc-lock",underline(offset:1.45pt,stroke:.42pt,[preset])) skips optional differential optimisation. Step 07 still sizes cells.],f:coal))
   #row-pair(166,[
     #sub([A common interface],f:rust)
-    Each module implements the same contract. For example, #tag([build_step],f:teal) declares inputs and outputs. Once the workspace and configuration are ready, #tag([run_step],f:teal) hands the job to the tool.
+    Each module implements the #source("ecc-protocol",underline(offset:1.45pt,stroke:.42pt,[same contract])). For example, #tag([build_step],f:teal) declares inputs and outputs. Once the workspace and configuration are ready, #tag([run_step],f:teal) hands the job to the tool.
   ],[
     #sub([A visible change],f:rust)
     At 06 the placer chooses locations. At 08 the clock tool adds four buffers. At 09 the legaliser brings cells onto valid sites. The sizer revisits timing before routing.
   ])
 ]
 // 51
-#leaf(9,"Dependencies",(("ecc-policy","Input selection"),("ecc-arch","Step order"),("ecc-guide","Run reports")))[
+#leaf(9)[
   #section-name([ONE LAYOUT, MANY READERS],dark:false,s:30pt)
   #place-it(0,25,134,deck([Four jobs can run in parallel here. What lets one checker start before another has finished? Look at what they read.],f:lead))
   #point(0,43,block(width:136mm,height:92mm,fill:lead)[
@@ -365,35 +350,35 @@
   ])
   #row-pair(142,[
     #sub([Follow the input],f:rust)
-    Multiple steps can read the same design. ECC’s input policy directs checks back to the filler output. For logic equivalence, the checker also needs a reference netlist. We traced that file to synthesis.
+    #source("ecc-arch",underline(offset:1.45pt,stroke:.42pt,[Multiple steps])) can read the same design. ECC’s #source("ecc-policy",underline(offset:1.45pt,stroke:.42pt,[input policy])) directs checks back to the filler output. For logic equivalence, the checker also needs a reference netlist. We traced that file to synthesis.
   ],[
     #sub([Follow the numbers],f:rust)
-    Extraction estimates the resistance and capacitance of wires. Timing analysis uses those estimates to revisit a question first asked before placement. Can the signals arrive in time?
+    Extraction estimates the resistance and capacitance of wires. #source("ecc-guide",underline(offset:1.45pt,stroke:.42pt,[Timing analysis])) uses those estimates to revisit a question first asked before placement. Can the signals arrive in time?
   ])
   #hair(0,182,136,rust,wt:1pt)
   #place-it(0,186,136,[#tag([18  TIMING   /   19  POWER   /   20  EMIR   /   21  HARDEN],f:rust)
     #v(1.8mm)#micro([With modelled activity at 1.2 V, 25 °C and typical RC, power was estimated at 39.93 μW. EMIR checked 6,419 applicable items for electromigration and found zero violations.],f:coal)])
 ]
 // 52
-#leaf(10,"Evidence",(("ecc-guide","Checks and reports"),("ecc-config","Corner selection"),("ecc-rtl","Original RTL")))[
+#leaf(10)[
   #section-name([WHAT MAKES A DESIGN READY?],dark:false,s:29pt)
   #place-it(0,24,134,deck([“Passed” only makes sense alongside the question a tool was asked. Two checks of this very circuit had different starting points.],f:lead))
   #for x in (0,45,92) {hair(x,42,42,teal,wt:1.4pt)}
   #stat(0,47,42,[13 / 13],[Timing corners read],f:teal,low:coal)
   #stat(45,47,44,[+0.936 ns],[Worst setup slack],f:teal,low:coal)
   #stat(92,47,44,[+0.116 ns],[Worst hold slack],f:teal,low:coal)
-  #place-it(0,69,136,micro([Blit   /   10 ns target. Tightest setup at MAX_125/Cworst (125 °C), hold at MIN_m40/Cbest (−40 °C). These are static timing estimates.],f:coal))
+  #place-it(0,69,136,micro([Blit   /   #source("ecc-config",underline(offset:1.45pt,stroke:.42pt,[10 ns target])). Tightest setup at MAX_125/Cworst (125 °C), hold at MIN_m40/Cbest (−40 °C). These are static timing estimates.],f:coal))
   #hair(0,82,136,edge)
   #intro-pair(86,[RTL vs gates \ #tag([UNPROVEN],f:rust)],[
     An optional check stopped when the mapper split a bus into individually named ports. Even with matching port names, Kepler could not model a clock gate. All eight test cases matched in the RTL and gate simulations.
   ],accent:rust)
   #hair(0,114,136,edge)
   #intro-pair(118,[After routing \ #tag([PROVEN],f:teal)],[
-    Kepler proved equivalence between the synthesised netlist and the netlist after filler insertion. This comparison starts downstream of the RTL question. A proof here leaves the earlier question open.
+    Kepler proved equivalence between the synthesised netlist and the netlist after filler insertion. This comparison starts downstream of the #source("ecc-rtl",underline(offset:1.45pt,stroke:.42pt,[RTL question])). A proof here leaves the earlier question open.
   ],accent:teal)
   #hair(0,144,136,edge)
   #intro-pair(148,[Physical checks],[
-    The in-flow design rule and antenna checks each reported zero violations. The connectivity comparison found no discrepancies between the DEF and the netlist. These checks precede final GDS export.
+    The in-flow #source("ecc-guide",underline[design rule and antenna checks]) each reported zero violations. The connectivity comparison found no discrepancies between the DEF and the netlist. These checks precede final GDS export.
   ],accent:lead)
   #point(0,177,block(fill:lead,width:136mm,height:24mm)[
     #place-it(4,4,129,[#tag([ECC CHECKLIST   /   68 PASSED   ·   3 ATTENTION   ·   0 BLOCKED],f:flare)
@@ -401,9 +386,9 @@
   ])
 ]
 // 53
-#leaf(11,"Process rules",(("ecc-kit","ICS55 v2 / layer map"),("ecc-config","Routing and EMIR"),("ecos-ecc","ECC project")))[
+#leaf(11)[
   #section-name([THE MISSING FIRST LAYER],dark:false)
-  #place-it(0,25,135,deck([Our router started on MET2. Open the GDS and the first layer of metal is everywhere. How did it get there?],f:lead))
+  #place-it(0,25,135,deck([Our #source("ecos-ecc",underline(offset:1.45pt,stroke:.42pt,[router])) started on MET2. Open the GDS and the first layer of metal is everywhere. How did it get there?],f:lead))
   #pict("first-metal",0,43,66)
   #pict("stack",70,43,66)
   #place-it(0,97,66,tag([A   /   MET1 ALONE],f:teal))
@@ -414,13 +399,13 @@
     A library cell arrives with its own geometry. Metal inside it joins devices and gives the outside world places to connect. The GDS includes those shapes along with the routes between cells.
   ],[
     #sub([A different question],f:rust)
-    The routing report counts zero length on MET1 for ordinary nets. Our signal routing range was MET2 to MET5. Those limits describe the router’s choices, not every shape in the finished layout.
+    The #source("ecc-config",underline(offset:1.45pt,stroke:.42pt,[routing report])) counts zero length on MET1 for ordinary nets. Our signal routing range was MET2 to MET5. Those limits describe the router’s choices, not every shape in the finished layout.
   ])
   #hair(0,159,136,edge)
   #place-it(0,164,136,[
     #tag([READ THE PROCESS KIT],f:rust)
     #v(1.7mm)
-    A process design kit connects the names used by a router with the layer numbers in a file. In this kit, MET1 drawing shapes live on layer 81, datatype 1. Try isolating that pair in a layout viewer.
+    A #source("ecc-kit",underline(offset:1.45pt,stroke:.42pt,[process design kit])) connects the names used by a router with the layer numbers in a file. In this kit, MET1 drawing shapes live on layer 81, datatype 1. Try isolating that pair in a layout viewer.
   ])
   #point(0,188,jump(item("studio"),block(width:136mm,fill:lead,inset:3mm)[
     #tag([NEXT   /   #page-ref("studio")]) #h(3mm)#display(11.5pt,item("studio").title,color:cream)

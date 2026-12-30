@@ -1,3 +1,4 @@
+#import "/templates/reading.typ": article-page
 #import "../../layout.typ": *
 #import "/templates/sections/spotlight.typ": *
 #let head = item("retrosoc")
@@ -29,31 +30,28 @@
   let paper = if fill != none {fill} else if dark {charcoal} else {white}
   let accent = if dark {if metal {honey} else {orchid}} else if metal {brass} else {violet}
   let sources = if credit.len() > 0 [
-    #doc(credit.first().last().source, [retroSoC / ECOS Team])
-    #h(2mm)
+    #doc(credit.first().last().source, box[retroSoC / ECOS Team])
     #if not captioned {for (i,f) in credit.filter(((i,p))=>p.id not in beside) {
-      doc(f.source, text(weight:700,[Fig. #page-number(i + 1)]))
-      h(1.8mm)
+      h(1.6mm)
+      doc(f.source, box[Fig. #page-number(i + 1)])
     }}
   ] else { doc("README.md",[retroSoC / ECOS Team]) }
-  let chapter=if n<=6 {"FAMILY"}else if n<=12 {"TINY"}else if n<=18 {"APPLICATIONS"}else if n<=24 {"PACKAGE"}else if n<=28 {"MINI"}else if n<=32 {"SELECTION"}else if n<=34 {"FUTURE"}else{"BUILD"}
-  let x=if calc.odd(n) {-13.2} else {146}
-  let guide=[
-    #place(top+left,dx:x*1mm,dy:if n==2 {126mm} else {106mm},rotate(-90deg,origin:left+top,reflow:true,
-       text(font:mono,weight:600,fill:accent,size:8.6pt,[R1   /   #chapter    +    #page-number(n) OF 36])))
-    #for i in range(6) {
-      point(x,if n==2 {174+i*4.8} else {164+i*4.8},rect(width:2.9mm,height:3.5mm,fill:if i==calc.rem(n - 1,6){accent}else{if dark {rgb("#474649")}else{rgb("#dfdbe2")}}))
-    }
-    #body
+  let credits=text(size:8.4pt,weight:650,fill:accent)[
+    #sources#if reading!=none [#h(1mm)· #doc(reading.first(),box(reading.last()))]
   ]
-  leaf(issue.id, head.section, name, guide, paper, accent, dark, sources,
-    if reading != none {doc(reading.first(),reading.last())} else {[R1  /  #page-number(n)]},
-    byline:if n == 1 {author-bio(head)})
+  pagebreak(weak:true)
+  let section-name=if n<=6 {"Family"} else if n<=12 {"TINY"} else if n<=18 {"Applications"} else if n<=24 {"Package"} else if n<=28 {"MINI"} else if n<=32 {"Specifications"} else if n<=34 {"Roadmap"} else {"First build"}
+  article-page(head.section,[retroSoC R1 · #section-name],short:[retroSoC R1],fill:paper,tint:accent,dark:dark)[
+    #set text(fill:if dark {white} else {charcoal},hyphenate:false)
+    #set par(leading:5pt,spacing:6pt)
+    #body(credits)
+    #if n==1 {v(1fr);author-bio(head)}
+  ]
 }
 #let chart(n, id, title, words, pro:false) = {
   let color = if pro {brass} else {violet}
-  sheet-r(n,[Selection guide   /   #if pro [Professional Compute] else [Embedded & Edge]], metal:pro,beside:(id,),
-    reading:("publications/datasheets/tiny/r1-specifications.json",[Planning draft   /   27 Nov 2026]), [
+  sheet-r(n,[Specifications], metal:pro,beside:(id,),
+    reading:("publications/datasheets/tiny/r1-specifications.json",[Planning draft   /   27 Nov 2026]), credits=>[
     #grid(columns:(12mm,1fr),gutter:3mm,align:horizon,
       block(width:12mm,height:10mm,fill:color,align(center+horizon,display(16pt,if pro {"B"}else{"A"},color:white))),
       context {let w=measure(deck(title,size:27pt),width:300mm).width;deck(title,size:calc.min(27pt,27pt*(120mm/w)))})
@@ -65,7 +63,7 @@
       #v(2mm)
       #rule(color:color)
       #v(1.5mm)
-      #small[#fig(id,color:color)  *Planning key*  /  Maximums where given. Target means planned. TBD is undecided. None means absent.]
+      #small[#fig(id,color:color)  *Planning key*  /  Maximums where given. Target means planned. TBD is undecided. None means absent. #credits]
     ]
     #grid(columns: if pro {(1fr,77mm)} else {(77mm,1fr)},gutter:4.5mm,
           if pro {rail} else {plate}, if pro {plate} else {rail})

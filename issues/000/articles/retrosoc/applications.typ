@@ -20,9 +20,9 @@
   #set par(leading:4pt)
   #intro(copy,size:11.9pt)
 ]
-#sheet-r(13,[Applications   /   Imaging],fill:mist,captioned:true,reading:("docs/ip/ppalite.md",[Pixel contract]))[
+#sheet-r(13,[Applications   /   Imaging],fill:mist,captioned:true,reading:("docs/ip/ppalite.md",[Pixel contract]), credits=>[
   #camera-head([From camera to display],[The sensor sets the pace. If software has to fetch every pixel as it arrives, one long interrupt can spoil a line.])
-  #camera-plate("dvp")[The digital video port (DVP) samples the camera inputs at left. Configuration crosses into the sensor clock domain. A queue carries pixels back out.]
+  #camera-plate("dvp")[The digital video port (DVP) samples the camera inputs at left. Configuration crosses into the sensor clock domain. A queue carries pixels back out. #credits]
   #v(4.2mm)
   #pair([
     #signpost([01   /   Read the sensor])
@@ -35,10 +35,10 @@
 
     If the frame breaks up, check sync and the drop status first. A larger buffer cannot recover a byte lost at capture.
   ])
-]
-#sheet-r(14,[Applications   /   Pixel processing],captioned:true,reading:("docs/ip/ppalite-verification.md",[PPALite evidence]))[
+])
+#sheet-r(14,[Applications   /   Pixel processing],captioned:true,reading:("docs/ip/ppalite-verification.md",[PPALite evidence]), credits=>[
   #camera-head([The row that grew by a byte],[A row of 159 grayscale pixels takes 159 bytes. The next row starts 160 bytes later. Where did the extra byte come from?])
-  #camera-plate("ppalite")[PPALite selects rows and pixels, then packs the result. On the right, the raw bypass and the processed stream share one exit to DMA.]
+  #camera-plate("ppalite")[PPALite selects rows and pixels, then packs the result. On the right, the raw bypass and the processed stream share one exit to DMA. #credits]
   #v(3mm)
   #block(width:100%,fill:mist,inset:(x:3mm,y:2mm))[
     #display(12pt,[159 active bytes   +   1 byte of padding],color:charcoal)
@@ -62,33 +62,45 @@
     At revision #code[a46543a2], the P4 record reports seven frames and one recovery on both TINY profiles under Verilator and Icarus. These are digital tests. Physical qualification remains open.
   ])
   #v(3mm)
-]
-#sheet-r(15,[Applications   /   Wearables],beside:("smartwatch",),reading:("publications/datasheets/tiny/sections/product-use.typ",[Application notes]))[
+])
+#import "/templates/reading.typ": reading-page, anchor
+#let watch-page(body,ground:white) = {
+  pagebreak(weak:true)
+  reading-page(head.section,[retroSoC R1 · Applications],short:[retroSoC R1],fill:ground,fg:charcoal,accent:violet)[
+    #set text(fill:charcoal,hyphenate:false)
+    #set par(leading:5pt,spacing:6pt)
+    #body
+  ]
+}
+#let watch-credit = doc(art("smartwatch").source,
+  text(fill:violet,weight:650,supplement.credit))
+#watch-page[
   #deck([A smartwatch on a single MCU],size:30pt)
   #v(2mm)
   #pic("smartwatch")
-  #note[#fig("smartwatch")#h(1.3mm)Reference architecture. Dashed outlines indicate options. The camera strip along the bottom replaces part of the watch assembly.]
-  #v(2mm)
+  #note[#fig("smartwatch")#h(1.3mm)#doc("publications/datasheets/tiny/sections/product-use.typ",anchor([Reference architecture],violet)). Dashed outlines mark options. The camera strip at the bottom replaces part of the watch assembly. #watch-credit]
+  #v(5mm)
   #pair([
     Start at the battery and work inwards. The charger, protection devices and regulators are external. A 24 MHz oscillator feeds the controller. A reset supervisor holds it until the board is ready.
   ],[
     Now trace the connections to the edge of the drawing. A radio, a storage card and a display each make a different claim on the same small collection of pins. Which options can coexist?
   ])
 ]
-#sheet-r(16,[Applications   /   Pin budgeting],fill:mist,beside:("smartwatch",),reading:("docs/ip/tiny-soc.md",[Pin assignment table]))[
+#watch-page(ground:mist)[
   #detail("smartwatch",3.5,172.7,173,26.7,136mm)
-  #note[#fig("smartwatch")#h(1.3mm)Detail of the reference assembly. The camera takes GPIO12–23 in alternate mode 1. Its image data can reach SRAM or initialized external PSRAM.]
-  #v(3.4mm)
+  #note[#fig("smartwatch")#h(1.3mm)The camera uses GPIO12–23 in alternate mode 1. Its data can reach SRAM or initialized external PSRAM. #watch-credit]
+  #v(5mm)
   #deck[The price of a camera]
   #v(3mm)
   #intro[Keep the camera. Where will you put a service console, and which radio connection will you give up?]
-  #v(4mm)
-  #block(width:frame,fill:violet,inset:(x:3mm,y:2.2mm))[
-    #display(11pt,[PIN 35    /    GPIO12],color:white)
+  #v(5.5mm)
+  #block(width:frame,fill:violet,inset:(x:3mm,y:2.6mm))[
+    #doc("docs/ip/tiny-soc.md",underline(stroke:.45pt+white,offset:1.5pt,display(11pt,[PIN 35    /    GPIO12],color:white)))
     #h(1fr)#display(11pt,[AUDIO    I²S bit clock],color:white)
     #h(1fr)#display(11pt,[CAMERA    Data 0],color:white)
   ]
-  #v(4mm)
+  #v(5mm)
+  #set text(size:10pt)
   #pair([
     #lift([Build the watch],[
       A write-only SPI display needs a stream of pixels. A touch controller has much less to say. Put it on the I²C bus with the sensors and check for duplicate device addresses. Reserve pins for interrupts as well as the clock and data pair.
@@ -108,17 +120,17 @@
   ])
   #v(1fr)
   #lift([Check your choice],[
-    Start the console on GPIO8 and GPIO9. Moving UART0 to GPIO24 and GPIO25 still gives you only one serial stream. Which additional capture functions would you give up on those pads?
+    Start the console on GPIO8 and GPIO9. Moving UART0 to GPIO24 and GPIO25 still gives you only one serial stream. Which other capture functions would you lose?
   ])
   #v(2.2mm)
 ]
-#sheet-r(17,[Applications   /   PIOLITE],beside:("piolite",),reading:("docs/ip/piolite.md",[PIOLITE contract]))[
+#sheet-r(17,[Applications   /   PIOLITE],beside:("piolite",),reading:("docs/ip/piolite.md",[PIOLITE contract]), credits=>[
   #deck([Programmable I/O in action],size:31pt)
   #v(1mm)
   #label([Read left to right   /   Shared storage   →   State machines   →   Queues],color:violet)
   #v(2mm)
   #pic("piolite")
-  #note[#fig("piolite")#h(1.3mm)Two state machines share instruction storage. Each has its own transmit and receive queues. The general-purpose I/O bank still controls which pads they can drive.]
+  #note[#fig("piolite")#h(1.3mm)Two state machines share instruction storage. Each has its own transmit and receive queues. The general-purpose I/O bank still controls which pads they can drive. #credits]
   #v(3mm)
   #pair([
     #signpost([Listen first])
@@ -127,8 +139,8 @@
     #signpost([Spend 32 words])
     Both programs must fit in the shared 32-word instruction memory. Count the instructions in a transmitter and its matching receiver together. Then check how long each can run before its queue needs service.
   ])
-]
-#sheet-r(18,[Applications   /   Pad control],captioned:true,reading:("docs/ip/piolite-verification.md",[Verification ledger]))[
+])
+#sheet-r(18,[Applications   /   Pad control],captioned:true,reading:("docs/ip/piolite-verification.md",[Verification ledger]), credits=>[
   #deck([Who owns the wire?],size:26pt)
   #v(2.3mm)
   #pair([#fig("piolite-detail-gpio-ownership")  #label([Pad ownership],color:violet)],[#fig("piolite-detail-dma-transport")  #label([DMA transport],color:violet)])
@@ -138,7 +150,7 @@
       pic("piolite-detail-gpio-ownership",w:76mm),
       pic("piolite-detail-dma-transport",w:76mm))
   ])
-  #note[*Drive and drain.* Compare the two enlarged details below. The figure numbers link to the source.]
+  #note[*Drive and drain.* The two details show pad control and DMA traffic. #credits]
   #v(2mm)
   #pair(detail("piolite-detail-gpio-ownership",101,69,66.5,25,64mm),
         detail("piolite-detail-dma-transport",101,25,66.5,25,64mm))
@@ -162,4 +174,4 @@
     label([P4   Candidate],color:violet),small[28 November. Logic capture, serial protocols and contention tests on IHP130 and ICS55. The record still says #code[phase_accepted=false].],
     label([P5   Open],color:brass),small[Timing and physical qualification remain open.])
   #v(2mm)
-]
+])

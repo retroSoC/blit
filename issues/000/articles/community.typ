@@ -1,8 +1,8 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
 #let a = item("community")
 #import ("/templates/sections/" + a.template + ".typ"): *
-#import "/templates/journal.typ": journal
-#let leaf(body)=journal("maker",a.section,[Build log    /    Robots],fill:rgb("#102820"),tint:clover,dark:true,[
+#let leaf(body)=article-page(a.section,a.title,fill:rgb("#102820"),tint:clover,dark:true,[
   #set text(fill:white)
   #body
 ])
@@ -84,10 +84,10 @@
   #block(width:136mm,inset:3.2mm,fill:clover)[
     #label([Working copy   /   Desktop only],color:night,size:10.8pt)
     #v(1.6mm)
-    #text(fill:night,size:10pt)[The 48 × 32 grid on the next page belongs to our software example. The ECOS photograph shows the viewing angle. The panel resolution remains unconfirmed.]
+    #text(fill:night,size:10pt)[Our software uses a 48 × 32 grid. The robot’s panel resolution remains unconfirmed.]
   ]
   #v(3mm)
-  #small[Three details from #ecos("robot")[the ECOS original]. Full photograph and watermark on the facing page.]
+  #small[Three details from #ecos("robot")[the ECOS original] opposite.]
 ]
 #pagebreak(weak:true)
 #leaf[
@@ -189,15 +189,14 @@
     #v(2mm)
     Look at the spaces in this robot’s legs. You can see the joints, the cables and the structure that ties them together. Try to trace the load from one foot up to the hip.
 
-    Poppy Humanoid is a research and education project with printed parts and 25 actuators. Its public repository includes assembly resources and a bill of materials. Count the actuators in that list before estimating what it takes to reproduce the build.
+    Poppy Humanoid is a research and education project with printed parts and 25 actuators. Its #source("poppy",text(fill:clover,weight:700,[public repository])) includes assembly resources and a bill of materials. Count the actuators in that list before estimating what it takes to reproduce the build.
 
     #rule(color:clover)
     #v(1.7mm)
     #label([Pick a joint],color:gold)
     #v(1.7mm)
     Find the parts around it and sketch where the cable bends. Include the space a moving part needs.
-    #v(2mm)
-    #text(fill:clover,weight:700,source("poppy")[Project repository])
+
   ],[
     #picture("poppy",width:100%,height:145mm,fit:"cover")
   ],widths:(span(2),1fr))

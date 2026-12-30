@@ -98,6 +98,18 @@
   ]
 }
 #import "/templates/pilot.typ": *
+#import "/templates/reading.typ": reading-head, reading-foot, anchor
+// A linked project name on the right, a linked department on the left.
+#let station-head(r,ac,fg)=directory(reading-head([World Tour  #num(r)],r.title,ac,fg))
+#let station-foot(r,fg,ac)=reading-foot(directory(anchor(r.title,ac)),fg,ac,inset:11)
+#let in-copy(v,source,phrase,copy,ac) = {
+  let parts=copy.split(phrase)
+  assert(parts.len()==2,message:"Expected one link anchor for "+source)
+  let ref=v.refs.find(x=>x.name==source)
+  parts.first()
+  link(ref.url,anchor(phrase,ac))
+  parts.last()
+}
 #let artbox(x,y,w,im,high:none,pin:.5) = {
   let pic=photo(im.key)
   let height=if high==none {w*pic.height/pic.width} else {high}
@@ -110,35 +122,34 @@
 #let credit(x,y,w,im,col:carbon,accent:red) = words(x,y,w,10,8.6pt,col,[
   #im.caption #h(.6mm)#photo-line(im.key,photo(im.key).by,c:accent,size:8.45pt)
 ],wt:550,lead:3pt)
-#let tail(r,v,j,fg,hi) = {
-  pen(11,226,157,226,hi)
-  put(11,229,146,[
-    #for (n,q) in v.refs.enumerate() {
-      if n>0 {h(3mm)}
-      link(q.url,underline(stroke:.33pt,offset:1.6pt,text(size:8.8pt,weight:600,fill:fg,q.name)))
+// Keep each reference on its original leaf. Photo sources already have
+// credits, so only additional reading needs an inline anchor.
+#let annotated(leaf, tone) = {
+  let mark-copy(value, paragraph) = {
+    let refs=leaf.refs.filter(r=>r.at("paragraph",default:none)==paragraph)
+    if refs.len()==0 {return value}
+    let fragments=refs.map(r=>{
+      let bits=value.split(r.anchor)
+      assert(bits.len()>1,message:"Missing source phrase: "+r.anchor)
+      (at:bits.first().len(), name:r.anchor, url:r.url)
+    }).sorted(key:x=>x.at)
+    let offset=0
+    for f in fragments {
+      assert(f.at>=offset,message:"Intersecting references in "+leaf.title)
+      value.slice(offset,f.at)
+      link(f.url,text(fill:tone,underline(offset:1.4pt,stroke:.38pt+tone,f.name)))
+      offset=f.at+f.name.len()
     }
-    #h(1fr)#directory(slug([TOUR INDEX  /  03],hi))
-  ])
-  if r.id=="fossi" and j==0 {
-    folio-line(false,[#num(r)  /  #upper(r.title)    +    #upper(r.city)     #(j+2)/8],fg,hi)
-  } else {
-    // The outer edge locates a leaf in its eight-page story. The inner label identifies the project.
-    let verso=calc.odd(j)
-    let number=display(12pt,str(r.page+j+1),color:hi)
-    put(11,240,146,[
-      #if verso [#number #h(3mm)]
-      #label([Blit   /   Open Silicon Monthly],color:fg,size:8.4pt)
-      #h(1fr)
-      #slug([#num(r)    #upper(r.title)    /    #upper(r.city)],fg,sz:8pt)
-      #h(2.4mm)
-      #slug([#(j+2)/8],hi)
-      #if not verso [#h(3mm)#number]
-    ])
-    for k in range(8) {
-      let w=if k==j+1 {3.5} else {1.15}
-      slab(if verso {0}else{168 - w},174+k*5,w,3.6,if k==j+1 {hi}else{fg.transparentize(79%)})
-    }
+    value.slice(offset)
   }
+  let decorated=leaf
+  decorated.intro=mark-copy(leaf.intro,0)
+  decorated.blocks=leaf.blocks.enumerate().map(((i,entry))=>{
+    let block-copy=entry
+    block-copy.text=mark-copy(entry.text,i+1)
+    block-copy
+  })
+  decorated
 }
 #let press(r,v,j) = {
   let b=v.blocks
@@ -149,40 +160,42 @@
   plate(cream,[
     #if j==1 {
       artbox(0,0,168,im.last(),high:93,pin:.44)
-      slab(0,83.7,57,9.3,rust)
-      mark(11,87,rgb("#ffffff"),[BOLOGNA  /  2021],sz:9pt)
+      slab(0,83.5,72,9.5,rust)
+      point(11,86.55,station-head(r,white,white))
       credit(11,96,146,im.last(),col:face,accent:rust)
       banner(10.4,105,147,45pt,face,v.title,face:"Barlow",wt:900)
-      words(11,123,143,20,13.1pt,rust,v.intro,wt:600)
-      pen(11,145,157,145,rust)
+      words(11,123,143,20,13.4pt,rust,v.intro,wt:600)
+      pen(11,146,157,146,rust)
       for (k,pic) in im.slice(0,2).enumerate() {
-        let y=150+k*38
+        let y=151+k*41
         artbox(11,y,25,pic)
         ribbon(11,y+26.7,10pt,face,pic.caption)
         point(11,y+31.1,photo-line(pic.key,photo(pic.key).by,c:rust))
         let note=b.at(k)
         ribbon(44,y,13pt,rust,note.sub)
-        words(44,y+6.5,113,29,10.9pt,face,note.text)
+        let prose=if k==0 {in-copy(v,"First chip","first Pulp chip",note.text,rust)} else {note.text}
+        words(44,y+6.5,113,32,11.05pt,face,prose,lead:.44em)
       }
     } else {
-      mark(11,10,rust,[PULP   /   THE CHIP ARCHIVE])
       banner(10.6,20,146,46pt,face,v.title,face:"Barlow",wt:900)
-      words(11,38,141,14,12.7pt,rust,v.intro,wt:600)
+      words(11,38,141,14,13.4pt,rust,v.intro,wt:600)
       for (k,pic) in im.enumerate() {
         let x=11+k*81
         artbox(x,54,65,pic)
         credit(x,122,66,pic,col:face,accent:rust)
       }
-      pen(13,137,13,216,rust,t:1pt)
+      pen(13,139,13,224,rust,t:1pt)
       for (k,row) in b.enumerate() {
-        let y=134+k*22.4
+        let y=136+k*24.2
         point(11,y+2,circle(fill:rust,radius:2mm))
         banner(18,y,26,26pt,rust,row.sub,face:"Kalam",wt:700)
-        words(48,y,109,20,11pt,face,row.text)
-        if k!=3 {pen(48,y+18,157,y+18,rgb("#dfbda8"))}
+        let prose=if k==1 {in-copy(v,"Core history","RI5CY",row.text,rust)}
+          else if k==3 {in-copy(v,"News archive","Basilisk",row.text,rust)} else {row.text}
+        words(48,y,109,21,11.15pt,face,prose,lead:.44em)
+        if k!=3 {pen(48,y+20,157,y+20,rgb("#dfbda8"))}
       }
     }
-    #tail(r,v,j,face,rust)
+    #station-foot(r,face,rust)
   ])
 }
 #let inspect(r,v,j) = {
@@ -196,69 +209,70 @@
   let chartreuse=rgb("#dcff62")
   if j==3 {
     plate(night,[
-      #mark(11,10,seafoam,[OPENROAD    /    GLOBAL ROUTING])
-      #mark(126,10,white,[CONGESTION])
+      #point(11,7.1,station-head(r,seafoam,white))
       #banner(10.5,20,147,36pt,white,upper(v.title))
       #words(11,37,139,14,12.3pt,mist,v.intro,wt:500)
-      #for z in range(26) {
-        let x=13+z*5.68
-        pen(x,52,x,if calc.rem(z,5)==0 {49.6}else{50.8},seafoam)
-      }
       #artbox(14,54,140,im.first())
       #credit(14,127,140,im.first(),col:mist,accent:seafoam)
       #for (k,m) in v.metrics.enumerate() {
-        let x=11+k*49.3
+        let x=11+k*49.7
         let tint=(seafoam,white,chartreuse).at(k)
         pen(x,139,x+46,139,tint,t:1.35pt)
         ribbon(x,143,17pt,tint,m.value)
-        words(x,151.5,47,10,9.7pt,white,m.label)
+        words(x,153,47,11,10pt,white,m.label)
       }
       #for (k,n) in b.enumerate() {
         let x=11+k*76
-        ribbon(x,167,14.4pt,if k==0 {seafoam} else {chartreuse},n.sub)
-        words(x,175.5,69.5,47,11.4pt,white,n.text,lead:.45em)
+        ribbon(x,174,14.4pt,if k==0 {seafoam} else {chartreuse},n.sub)
+        let prose=if k==1 {in-copy(v,"Heat maps","maps",n.text,seafoam)} else {n.text}
+        words(x,182.5,69.5,51,11.55pt,white,prose,lead:.48em)
       }
-      #tail(r,v,j,white,seafoam)
+      #station-foot(r,white,seafoam)
     ])
   } else {
     plate(rgb("#eff6ff"),[
-      #mark(11,10,azure,[OPENROAD    /    IBEX TUTORIAL])
-      #banner(10.4,19,146,33pt,night,upper(v.title))
-      #words(11,35,144,13,12pt,cobalt,v.intro,wt:550)
-      #artbox(14,49,140,im.first())
-      #credit(14,105,140,im.first(),col:night,accent:azure)
+      #banner(10.4,20,146,36pt,night,upper(v.title))
+      #words(11,37,144,13,12.3pt,cobalt,in-copy(v,"Documentation","OpenROAD",v.intro,azure),wt:550)
+      #artbox(14,54,140,im.first())
       #for k in range(3) {
         let x=if k==2 {87}else{11}
         let row=b.at(k)
-        let y=if k==0 {114}else{182}
+        let y=if k==0 {111}else{185}
         if k>0 {
-          artbox(x,if k==1 {145.3} else {135},70,im.at(k))
-          credit(x,175,70,im.at(k),col:night,accent:azure)
+          artbox(x,if k==1 {154.3} else {144},70,im.at(k))
         }
-        mark(x,y+1,azure,([A /],[B /],[C /]).at(k),sz:10pt)
-        ribbon(x+9.5,y,12.4pt,night,row.sub)
-        words(x,y+6.4,if k==0 {146} else {69},if k==0 {13}else{32},11pt,night,row.text)
+        let pic=im.at(k)
+        let width=if k==0 {146} else {70}
+        put(x,y,width,[
+          #display(10.3pt,([A],[B],[C]).at(k),color:azure)#h(2mm)
+          #text(size:9pt,weight:600,fill:cobalt,pic.caption)
+          #h(1fr)#photo-line(pic.key,photo(pic.key).by,c:azure,size:8.45pt)
+        ])
+        words(x,y+7.5,width,if k==0 {17}else{38},11.25pt,night,[
+          #text(weight:750,row.sub) #row.text
+        ],lead:.45em)
       }
-      #pen(11,131,157,131,azure)
-      #tail(r,v,j,night,azure)
+      #pen(11,138,157,138,azure)
+      #station-foot(r,night,azure)
     ])
   }
 }
 #let production(r,v,j) = {
-  let b=v.blocks
-  let im=v.images
   let sun=rgb("#ffcf34")
   let blacktop=rgb("#181916")
   let shade=if j==3 {sun} else {blacktop}
   let col=if j==3 {blacktop} else {white}
+  let linked=annotated(v,if j==3 {rgb("#573507")} else {sun})
+  let b=linked.blocks
+  let im=v.images
   plate(shade,[
     #if j==3 {
       artbox(0,0,168,im.first(),high:119)
-      slab(0,0,61,13,blacktop)
-      mark(11,5.1,sun,[01   DIE SORTING],sz:9.8pt)
+      slab(0,0,86,13,blacktop)
+      point(11,5,station-head(r,sun,white))
       credit(11,123,146,im.first(),col:col,accent:col)
       banner(10.5,135,147,52pt,col,upper(v.title))
-      words(11,158,142,18,12.8pt,col,v.intro,wt:650)
+      words(11,158,142,18,12.8pt,col,linked.intro,wt:650)
       for (k,n) in b.enumerate() {
         let x=11+76*k
         pen(x,176,x+70,176,col,t:1.5pt)
@@ -266,9 +280,8 @@
         words(x,186.5,70,38,10.95pt,col,n.text)
       }
     } else {
-      mark(11,10,sun,[02   CHIP ON BOARD],sz:9.8pt)
       banner(10.5,20,146,40pt,col,upper(v.title))
-      words(11,38,143,19,12pt,col,v.intro,wt:550)
+      words(11,38,143,19,12pt,col,linked.intro,wt:550)
       for k in range(2) {
         let x=11+k*75
         artbox(x,58,71,im.at(k))
@@ -287,7 +300,7 @@
       mark(11,211,sun,[SEPARATE ACCOUNTS])
       words(11,216,103,8,8.8pt,col,[The sorting and assembly records do not track a single die.])
     }
-    #tail(r,v,j,col,col)
+     #station-foot(r,col,col)
   ])
 }
 #let studio(r,v,j) = {
@@ -301,7 +314,7 @@
   plate(chalk,[
     #if j==3 {
       slab(0,0,168,35,corn)
-      mark(11,7,marine,[SILICON SPRINT    /    OPENFRAME])
+      point(11,7.1,station-head(r,claret,marine))
       script(10,15,145,44pt,v.title)
       words(11,41,141,15,13.6pt,marine,v.intro,wt:550)
       artbox(11,59,80,im.first())
@@ -319,7 +332,6 @@
         words(x,194,70,30.8,9.95pt,marine,n.text,lead:.37em)
       }
     } else {
-      mark(11,9,claret,[SILICON SPRINT   /   PHYSICAL DESIGN])
       script(10,18,106,38pt,v.title)
       words(11,35,138,14,12pt,marine,v.intro,wt:500)
       for (k,n) in b.enumerate() {
@@ -339,7 +351,7 @@
       pen(11,110,157,110,claret)
       pen(11,164,157,164,claret)
     }
-    #tail(r,v,j,marine,claret)
+    #station-foot(r,marine,claret)
   ])
 }
 // A stop's reading order is data. Keep the sequence and credits on their source leaves.
@@ -359,9 +371,11 @@
   let fg=if night {white}else{(rgb("#2c2420"),rgb("#13263e"),rgb("#171917"),rgb("#133952")).at(kind)}
   let ac=if night {if kind==1 {rgb("#77f1d8")} else {rgb("#ffd447")}}else{(rgb("#a93412"),rgb("#005aaa"),rgb("#802304"),rgb("#9c3525")).at(kind)}
   let bg=if night {if kind==1 {rgb("#101b2b")} else {rgb("#191a18")}}else{(rgb("#fff8eb"),rgb("#eff6ff"),if lead or j==1 {rgb("#ffd44a")}else{rgb("#fcf8e9")},rgb("#fff9e8")).at(kind)}
-  let b=v.blocks
+  let linked=annotated(v,ac)
+  let b=linked.blocks
   let pics=v.images
-  let stop=if final {205} else {223}
+  let pulp-start=r.id=="pulp" and j==0
+  let stop=if final {211} else {232}
   let id=r.id
   let face=("Barlow","Anton","Anton","Kalam").at(kind)
   let wt=(900,400,400,700).at(kind)
@@ -369,7 +383,7 @@
   let heading(x,y,w,sz)=banner(x,y,w,sz,fg,if v.title.contains("PULP") or v.title.contains("GHz") or v.title.contains("EDA") {v.title}else{f},face:face,wt:wt)
   let micro(x,y,s)=mark(x,y,ac,s,sz:8.6pt)
   let passage(x,y,w,ht,t,sz:11pt,weight:400,col:fg)=put(x,y,w,copy(w,ht,t,sz:sz,minsz:if weight==400 {9.5pt} else {10pt},wt:weight,c:col))
-  let leadin(x,y,w,ht,sz:12.6pt)=passage(x,y,w,ht,v.intro,sz:sz,weight:600)
+  let leadin(x,y,w,ht,sz:12.6pt)=passage(x,y,w,ht,linked.intro,sz:sz,weight:600)
   let paragraph(x,y,w,ht,i)={
     let n=b.at(i)
     put(x,y,w,sized(w,ht,sz=>[
@@ -377,8 +391,8 @@
       #set text(fill:fg,size:sz,hyphenate:false)
       #display(sz+2.7pt,n.sub,color:ac)
       #std.v(2mm)
-      #n.text
-    ],9.5pt,11.3pt,n.sub))
+      #if pulp-start and i==1 {in-copy(v,"Origins","PULP",n.text,ac)} else {n.text}
+    ],9.5pt,if pulp-start {12.2pt} else {11.3pt},n.sub))
   }
   let filled(x,y,w,ht,k,align-x:.5,align-y:.5)={
     let pic=pics.at(k)
@@ -438,31 +452,21 @@
       col(x,157 - x,1)
     }
   }
-  let start(s,level:35pt)={
-    micro(11,9,s)
+  let start(level:35pt)={
     heading(10.6,18,146,level)
     leadin(11,35,145,20)
   }
   let framed(c,body)=plate(c,[
     #body
+    #if left {point(11,7.1,station-head(r,ac,fg))}
     #if final {
       let next=if next-stop(r) {tour.at(group(r)+1)} else {item("physical-design")}
       let page=if next-stop(r){next.page}else{next.page - next.opener.pages}
       let place=if next-stop(r){next.city+"   /   "+next.at("short",default:next.title)}else{"Classroom"}
-      let bridge=(
-        chipyard:[How far can the tools go in a day?],
-        ac3e:[Who puts a workshop together?],
-        shakti:[Who gets to use the pins?],
-        auc:[How would you plan the streets?],
-      ).at(r.id,default:none)
-      point(11,209,target(page,block(width:146mm,height:12mm,fill:fg,inset:(x:3mm),align(horizon,[
-        #slug([#if next-stop(r){[NEXT]}else{[NEXT SECTION]}   /   #upper(place)],bg,sz:9.1pt)
-        #h(1fr)#if bridge!=none {text(size:9.7pt,weight:600,fill:bg,bridge);h(4mm)}#display(13pt,[#page   →],color:bg)
-      ]))))
+      put(11,218,146,align(right,target(page,display(11pt,[#place  →  #page],color:ac))))
     }
-    #tail(r,v,j,fg,ac)
+    #station-foot(r,fg,ac)
   ])
-  let tag=[#num(r)  /  #upper(v.category)]
   let caprow(y,ht)={
     for i in range(2) {
       let px=11+i*75
@@ -525,8 +529,6 @@
     if id=="fossi" and j==0 {
       // Keep the two programme dates together and the harbour view with its source.
       let (sat,sun,edition)=v.metrics
-      micro(11,9,tag)
-      micro(115,9,[FOSSi FOUNDATION])
       heading(10.6,18,146,39pt)
       leadin(11,34,146,20,sz:12.8pt)
       slab(0,55,168,49,fg)
@@ -545,11 +547,10 @@
       note(11,114+h,w,0)
       paragraph(103,112,54,63,0)
       pen(11,179,157,179,ac,t:.9pt)
-      micro(11,185,[FOSSi])
       banner(11,191,44,21pt,ac,b.last().sub,face:sans,wt:800)
       passage(61,185,96,36,b.last().text,sz:11.4pt)
     } else if j==0 and id=="auc" {
-      start([14   /   SILICON SPRINT    +    CAIRO])
+      start()
       let c=rgb("#124568")
       // Twelve possible locations. The highlighted rectangle illustrates a choice, not a pin assignment.
       let w=5.55
@@ -566,7 +567,7 @@
       note(116,94,41,0)
       two(148,variant:1)
     } else if j==0 and id in ("chipyard","xiangshan","shakti") {
-      start(tag)
+      start()
       let w=if id=="shakti" {88} else if id=="chipyard" {95} else {86}
       let high=w*photo(pics.first().key).height/photo(pics.first().key).width
       let top=if id=="xiangshan" {71} else {57}
@@ -587,7 +588,6 @@
       }
       two(131,variant:1)
     } else if j==0 and id=="lowrisc" {
-      micro(11,9,tag)
       heading(11,18,146,34pt)
       leadin(11,34,145,20)
       artbox(0,55,168,pics.first())
@@ -595,7 +595,6 @@
       nums(11,137,46.5,0)
       two(159,variant:1)
     } else if j==0 and id=="tiny-tapeout" {
-      micro(11,9,[04    /    VALENCIA, SPAIN    +    RIGA, LATVIA])
       heading(11,18,146,35pt)
       leadin(11,34,145,21)
       artbox(11,57,106,pics.first())
@@ -608,7 +607,7 @@
       }
       two(142,variant:1)
     } else if j==0 and id=="openroad" {
-      start(tag)
+      start()
       artbox(11,56,59,pics.first())
       note(11,103,59,0)
       banner(76,56,81,38pt,ac,[24 hours])
@@ -616,7 +615,6 @@
       two(125)
     } else if lead and id=="ihp" {
       if left {
-        micro(11,9,[FRANKFURT (ODER)   /   INSTITUTE ARCHIVE])
         heading(11,18,146,34pt)
         leadin(11,34,145,19)
         filled(0,54,106,60,0)
@@ -625,7 +623,6 @@
         note(108,85,49,1)
         years(126)
       } else {
-        micro(11,9,[DEVICE   /   WAFER   /   CLEANROOM])
         artbox(11,19,146,pics.first())
         note(11,94.5,146,0)
         heading(10.7,104,146,29pt)
@@ -635,7 +632,6 @@
       }
     } else if lead and id=="lowrisc" {
       if left {
-        micro(11,8,[EARL GREY   /   LOOK FOR IBEX INSIDE THE SYSTEM])
         heading(11,16,146,30pt)
         leadin(11,29,146,16,sz:11.4pt)
         artbox(16,46,136,pics.first())
@@ -643,20 +639,20 @@
         nums(11,148,46.5,0)
         two(169,variant:1)
       }else{
-        start([OPENTITAN   /   THREE KINDS OF EVIDENCE])
+        start()
         triad(56,("SOFTWARE MODEL","RECONFIGURABLE LOGIC","RETURNED PARTS"))
       }
     } else if lead and id=="tiny-tapeout" {
       if left {
-        start([RIGA   /   CHIPATHON     16–18 OCT 2026])
+        start()
         triad(56,("TRY LOGIC","SEE THE DEVICES","COUNT SUBMISSIONS"))
       }else{
-        start([TWO MORE CLASSROOMS   /   NOVEMBER 2026])
+        start()
         stagger()
       }
     } else if lead and id=="openhw" {
       if left {
-        start([OPENHW   /   THE CONTRIBUTORS])
+        start()
         for k in range(2) {
           let x=11+k*35
           artbox(x,62,24,pics.at(k))
@@ -666,13 +662,12 @@
         note(88,108,69,2)
         two(122)
       }else{
-        start([TWO RECORDS   /   ONE FOUNDATION])
+        start()
         caprow(55,40)
         years(110,level:1)
       }
     } else if lead and id=="chipyard" {
       if left {
-        micro(11,8,[BERKELEY ENGINEERING   /   16 WEEKS TO TAPEOUT])
         heading(11,16,146,30pt)
         leadin(11,30,144,15,sz:11.8pt)
         for (k,pic) in pics.enumerate(){
@@ -687,7 +682,6 @@
           passage(40,y+3,117,21,n.text,sz:10.6pt)
         }
       }else{
-        micro(11,9,[SPRING 2023   /   A SEPARATE RADIO PROJECT])
         heading(11,19,146,38pt)
         leadin(11,37,146,18)
         caprow(57,35)
@@ -696,7 +690,7 @@
       }
     } else if lead and id=="ac3e" {
       if left {
-        start([AC3E   ×   IHP    /    JULY 2026 AGREEMENT])
+        start()
         artbox(11,56,104,pics.first())
         note(11,136,104,0)
         for (k,n) in ("DESIGN","FABRICATION","TEST").enumerate(){
@@ -715,7 +709,6 @@
       }
     } else if lead and id=="fossi" {
       if left {
-        micro(11,8,[SYDNEY   /   WORKSHOP NOTICE])
         heading(11,18,146,36pt)
         leadin(11,33,145,20)
         filled(11,55,99,66,0)
@@ -730,7 +723,6 @@
           paragraph(x,155,70,65,k)
         }
       }else{
-        micro(11,10,[GHENT   /   SEPTEMBER 2026])
         heading(11,20,146,39pt)
         artbox(11,40,146,pics.first())
         note(11,85,146,0)
@@ -739,19 +731,18 @@
       }
     } else if lead and id=="ishi-kai" {
       if left {
-        start([PTC06-1   /   FIND YOUR BLOCK])
+        start()
         filled(11,55,94,63,0)
         note(11,120,94,0)
         nums(111,56,46,23,horizontal:false)
-        micro(11,134,[FIND THE REGION   /   ORIENT THE DIE   /   CHECK THE EDGE])
-        two(144,variant:1)
+          two(144,variant:1)
       }else{
-        start([BONDING   /   FOLLOW THE ORIENTATION])
+        start()
         triad(56,("MICROSCOPE","CARRIER","WIRE BONDS"))
       }
     } else if lead and id=="xiangshan" {
       if left {
-        start([NANHU V2    /    TEST CHIP])
+        start()
         artbox(11,56,53,pics.first())
         note(11,127,55,0)
         banner(73,56,83,42pt,ac,[2 GHz])
@@ -764,7 +755,6 @@
         }
         two(142)
       }else{
-        micro(11,10,[NANHU V3   /   SYSTEM INTEGRATION])
         artbox(11,20,146,pics.first())
         note(11,85,146,0)
         heading(11,96,146,32pt)
@@ -773,7 +763,7 @@
       }
     } else if lead and id=="shakti" {
       if left {
-        start([C-CLASS    /    COMPARE THE PACKAGES])
+        start()
         for k in range(2){
           let x=11+k*76
           artbox(x+10,54,50,pics.at(k))
@@ -782,7 +772,7 @@
         micro(11,101,[SAME IMAGE WIDTH   /   PHYSICAL SIZES MAY DIFFER])
         years(111,level:1)
       }else{
-        start([NO SERIAL OUTPUT?    /    TWO PLACES TO CHECK])
+        start()
         stagger()
       }
     } else if v.type=="opening" {
@@ -791,18 +781,28 @@
       let ht=calc.min(photo(pics.first().key).height*size-limit, if tall {93} else {80})
       let y=if tall {0}else{54}
       artbox((168 - w)/2,y,w,pics.first(),high:ht,pin:if id=="openhw" {.19}else{.5})
-      note(11,y+ht+2,146,0)
-      if tall {
-        micro(11,ht+11,tag)
+      if pulp-start {
+        let im=pics.first()
+        put(12.5,ht+2.5,143,[
+          #text(size:8.65pt,weight:500,fill:fg,im.caption)
+          #h(.6mm)#photo-line(im.key,photo(im.key).by,c:ac,size:8.65pt)
+          #h(1fr)#link(v.refs.find(x=>x.name=="News archive").url,anchor(text(size:8.65pt)[News archive],ac))
+        ])
+      } else {note(11,y+ht+2,146,0)}
+      if pulp-start {
+        heading(10.5,ht+15,147,40pt)
+        leadin(11,ht+35,138,17,sz:14.7pt)
+        two(ht+55,variant:1)
+      } else if tall {
         heading(10.5,ht+18,147,36pt)
         leadin(11,ht+34,144,21)
         two(ht+56,variant:1)
       }else{
-        start(tag)
+        start()
         two(y+ht+13,variant:2)
       }
     }else if v.type=="dates" {
-      start(tag)
+      start()
       caprow(56,42)
       let base=114
       pen(12.4,base+1,12.4,base+82,ac,t:.7pt)
@@ -813,17 +813,17 @@
         passage(49,y,108,25,row.text,sz:10.4pt)
       }
     }else if v.type=="notebook" {
-      start(tag)
+      start()
       let w=if id=="shakti" {45} else {68}
       photo-box(11,56,w,53,0)
       pen(16+w,56,157,56,ac,t:2pt)
       passage(16+w,62,141 - w,54,v.aside,sz:14pt,weight:600,col:ac)
       two(126)
     }else if v.type=="sequence" {
-      start(tag)
+      start()
       triad(56,("TRANSFER","MEMORY BANKS","GAPUINO"))
     }else if v.type=="portraits" {
-      start(tag)
+      start()
       for (i,n) in b.enumerate(){
         let y=56+i*83
         let x=if i==0 {11} else {114}
@@ -832,29 +832,28 @@
         paragraph(if i==0 {62}else{11},y+7,95,70,i)
       }
     }else if v.type=="pairs" {
-      start(tag)
+      start()
       stagger()
     }else if final {
       if kind==0 {
         caprow(10,58)
-        micro(11,82,tag)
         heading(11,92,146,33pt)
         leadin(11,107,143,19)
         two(131,variant:1)
       }else if kind==1 {
-        start(tag)
+        start()
         caprow(57,54)
         two(125)
       }else if kind==2 {
-        start(tag)
+        start()
         if pics.len()==2 {caprow(55,51)}else{photo-box(11,55,146,51,0)}
         two(121,variant:2)
       }else{
-        start(tag)
+        start()
         stagger(y:53)
       }
     }else if id=="chipyard" and j==3 {
-      start(tag)
+      start()
       artbox(11,57,68,pics.first())
       note(11,77,68,0)
       for (k,val) in v.metrics.enumerate() {
@@ -866,7 +865,7 @@
       two(122)
     }else if v.type in ("panorama","focus") {
       let stacked=v.type=="focus" or id in ("openroad","shakti","xiangshan")
-      start(tag)
+      start()
       if stacked {
         photo-box(11,56,84,72,0)
         nums(101,57,56,27,horizontal:false)
@@ -887,23 +886,21 @@
       let h=w*p.height/p.width
       let col=146 - w
       if col>=35 {
-        micro(11,9,tag)
         heading(11,18,146,33pt)
         artbox(11,36,w,pics.first())
         note(11,38+h,w,0)
         pen(16+w,36,157,36,ac,t:1.6pt)
-        passage(16+w,41,col - 5,83,v.intro,sz:12.2pt,weight:600)
+        passage(16+w,41,col - 5,83,linked.intro,sz:12.2pt,weight:600)
         two(132,variant:1)
       } else {
-        artbox(11,8,w,pics.first())
-        note(11,10+h,w,0)
-        micro(11,19+h,tag)
+        artbox(11,if left {14.5} else {8},w,pics.first())
+        note(11,(if left {16.5} else {10})+h,w,0)
         heading(11,26+h,146,31pt)
         leadin(11,39+h,146,21,sz:12pt)
         two(62+h,variant:1)
       }
     }else{
-      start(tag)
+      start()
       if id in ("ac3e","fossi","shakti","ishi-kai") {
         photo-box(11,55,146,75,0)
         two(145)
@@ -921,7 +918,7 @@
     if id=="pulp" and j in (1,2) {pagebreak(weak:true);press(r,v,j)}
     else if id in ("openroad","wafer-space","auc") and j in (3,4) {
       pagebreak(weak:true)
-      (openroad:inspect,wafer-space:production,auc:studio).at(id)(r,v,j)
+      (openroad:inspect,wafer-space:production,auc:studio).at(id)(r,if id=="auc" {annotated(v,rgb("#8d2717"))} else {v},j)
     } else {series(r,v,j)}
   }
 }

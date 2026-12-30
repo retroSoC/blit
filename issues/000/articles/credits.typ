@@ -1,6 +1,5 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
-#import "/templates/journal.typ": journal
-#let page-body=journal.with("ledger")
 #let a = item("credits")
 #let fonts = json("/fonts/manifest.json").fonts
 #let rev = sys.inputs.at("revision",default:"unversioned source")
@@ -10,7 +9,7 @@
     label(title,color:plum,size:11.5pt))
   v(1.45mm)
 }
-#page-body(a.section,[Editorial record],tint:black,fill:rgb("#fbfaf4"))[
+#article-page(a.section,a.title,tint:black,fill:rgb("#fbfaf4"))[
   #bookmark(a)
   #big("Anton",30pt,upper(a.title),color:black)
   #v(3mm)
@@ -70,7 +69,7 @@
   ])
 ]
 #pagebreak(weak:true)
-#page-body(a.section,[Photography and sources],tint:black)[
+#article-page(a.section,a.title,tint:black)[
   #set par(leading:4.65pt,spacing:4.5pt)
   #let small(t)=text(size:8.95pt,t)
   #big("Anton",30pt,[BEHIND THE PICTURES],color:black)

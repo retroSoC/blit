@@ -1,3 +1,4 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
 
 #let a = item("ecos-team")
@@ -9,7 +10,7 @@
 #let ember = rgb("#FF7738")
 #let ice = rgb("#40D9ED")
 #let wire = rgb("#526070")
-#let leaf = page-body.with(a.section, [ECOS Open Silicon], fill:graphite, dark:true, tint:ember)
+#let leaf = article-page.with(a.section, a.title, fill:graphite, dark:true, tint:ember)
 #let tag(body, color:ice, size:8.6pt) = text(font:mono, size:size, fill:color,
   top-edge:"cap-height", bottom-edge:"baseline", body)
 #let visit(id, body) = source(id, text(fill:ice,weight:700,body))
@@ -50,6 +51,7 @@
     #link(find-art(id).source_url,picture(id,width:39mm))
     #v(1mm)
     #locator(id)#h(1.5mm)#link(find-art(id).source_url,text(size:8.3pt,fill:mist,caption))
+    #if index=="03" {linebreak();credit-line(id)}
   ], [
     #display(16pt,upper(heading),color:paper)#h(1fr)#tag(index,size:12pt)
     #v(2.5mm)
@@ -110,9 +112,9 @@
   ]
   #v(1fr)
   #plate("03","team-compiler",[Open tools, real silicon],[ECC tape-out])[
-    We use #visit("ecos-ieda")[iEDA] to develop the individual tools that work on a layout. Our ECOS Chip Compiler, #visit("ecos-ecc")[ECC], brings tools together in a flow from register-transfer level code to a GDS layout.
+    We use #visit("ecos-ieda")[iEDA] to develop the individual tools that work on a layout. Our #visit("ecos-home")[ECOS] Chip Compiler, #visit("ecos-ecc")[ECC], brings tools together in a flow from register-transfer level code to a GDS layout.
 
-    The tools need a description of the process. The #visit("ecos-pdk")[ICsprout55] design kit supplies cell sizes and timing data. In ECOS Studio we can run the flow and inspect the result. Move two cells apart and the extra wire can change a signal’s delay.
+    The tools need a description of the process. The #visit("ecos-pdk")[ICsprout55] design kit supplies cell sizes and timing data. In ECOS Studio we can run the flow and inspect the result. Moving two cells apart can change a signal’s delay. #visit("ecos-retro")[Explore retroSoC].
   ]
   #v(1fr)
   #rule(color:ember,weight:1.2pt)
@@ -120,16 +122,12 @@
   #grid(columns:(48mm,1fr),gutter:4mm,align:horizon,[
     #big("Anton",32pt,[44],color:ember) #display(15pt,[DESIGNS],color:paper)
     #v(1.8mm)
-    #tag([ONE SHUTTLE   /   ECOS2512])
+    #target(a.chapters.last().offset,tag([CHIP WALL →]))
   ],[
-    Our #visit("ecos-talk")[ECOS2512] shuttle brought 44 designs together on about 32 mm² of silicon. We counted student processors, accelerators and even test structures for individual circuits.
+    Our #visit("ecos-talk")[ECOS2512] shuttle brought 44 designs together on about 32 mm² of silicon. It included student processors, accelerators and test structures for individual circuits. #visit("ecos-talk")[Biwei Xie, slides 21–22].
   ])
-  #v(2.5mm)
-  #text(size:8.3pt,fill:mist)[Gallery #credit-line("team-compiler")#h(1fr)#source("ecos-talk")[ECOS2512  /  Biwei Xie  /  slides 21–22]#h(1fr)#target(a.chapters.last().offset,text(weight:700,fill:ice,size:9.5pt)[Explore the chip wall →])]
-  #v(2.5mm)
-  #rule(color:wire)
-  #v(2.3mm)
-  #label([Start here],color:ember,size:11pt)#h(1fr)#visit("ecos-osoc")[OSOC course]#h(4mm)#visit("ecos-ecc")[ECC]#h(4mm)#visit("ecos-retro")[retroSoC]#h(4mm)#visit("ecos-home")[ECOS Open Silicon]
+  #v(2mm)
+
 ]
 
 
@@ -145,7 +143,7 @@
   let c = a.collections.at(n - 1)
   point(0,y,rule(color:wire,weight:.5pt))
   point(0,y+1.75,block(width:frame)[
-    #tag(page-number(n),size:10pt,color:ember)#h(2mm)#label(c.title,color:paper,size:11pt)
+    #tag(page-number(n),size:10pt,color:ember)#h(2mm)#if n==1 {source("ecos-osoc",label(c.title,color:paper,size:11pt))} else {label(c.title,color:paper,size:11pt)}
     #h(1fr)#tag([#page-number(c.plates.len()) LAYOUTS],size:8.5pt,color:mist)
   ])
 }
@@ -195,7 +193,7 @@
       #text(size:9.5pt)[We ask students to trace a short program by hand, then check it against their own processor in simulation. Once the logic works, we place the cells and route the wires. Compare *S07* and *S08*. Look for a shape they share. Can you spot it in a different position?]
     ])
     #point(0,213.5,block(width:frame)[
-      #by-team #h(1fr)#source("ecos-osoc",tag([ONE STUDENT ONE CHIP   /   COURSE]))
+      #by-team
     ])
   ]
 ]

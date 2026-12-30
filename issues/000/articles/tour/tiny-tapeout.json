@@ -29,15 +29,21 @@
       "refs": [
         {
           "name": "Matt Venn",
-          "url": "https://mattvenn.net/"
+          "url": "https://mattvenn.net/",
+          "anchor": "Valencia",
+          "paragraph": 1
         },
         {
           "name": "ORConf",
-          "url": "https://fossi-foundation.org/blog/2025-09-21-orconf-2025-review"
+          "url": "https://fossi-foundation.org/blog/2025-09-21-orconf-2025-review",
+          "anchor": "ORConf",
+          "paragraph": 1
         },
         {
           "name": "Workshops",
-          "url": "https://tinytapeout.com/workshops/"
+          "url": "https://tinytapeout.com/workshops/",
+          "anchor": "classroom",
+          "paragraph": 1
         },
         {
           "name": "Riga",
@@ -88,11 +94,15 @@
       "refs": [
         {
           "name": "TT01",
-          "url": "https://tinytapeout.com/chips/tt01/"
+          "url": "https://tinytapeout.com/chips/tt01/",
+          "anchor": "first call",
+          "paragraph": 1
         },
         {
           "name": "TT02",
-          "url": "https://tinytapeout.com/news/tt02-silicon-bringup/"
+          "url": "https://tinytapeout.com/news/tt02-silicon-bringup/",
+          "anchor": "TT02",
+          "paragraph": 3
         },
         {
           "name": "Yearbook",
@@ -121,7 +131,7 @@
         },
         {
           "sub": "The long way round",
-          "text": "On the early chip a chain of small registers let the outside world reach the designs. Moving a bit along that chain takes time. A single inverter can finish its work very quickly, yet the student still has to wait while the test equipment sends the input in and brings the result back."
+          "text": "On the early chip a chain of small registers let the outside world reach the designs. Moving a bit along that chain takes time. A single inverter can finish its work very quickly, yet the student still has to wait while the test equipment sends the input in and brings the result back. Compare the TT02 bring-up."
         }
       ],
       "metrics": [
@@ -145,7 +155,9 @@
         },
         {
           "name": "TT02",
-          "url": "https://tinytapeout.com/news/tt02-silicon-bringup/"
+          "url": "https://tinytapeout.com/news/tt02-silicon-bringup/",
+          "anchor": "TT02 bring-up",
+          "paragraph": 2
         }
       ]
     },
@@ -157,7 +169,7 @@
       "images": [
         {
           "key": "t123-04",
-          "caption": "At the laptop in Riga.",
+          "caption": "Riga · 16–18 October 2026.",
           "fit": "full",
           "x": 0.5,
           "y": 0.5
@@ -199,7 +211,9 @@
         },
         {
           "name": "Workshops",
-          "url": "https://tinytapeout.com/workshops/"
+          "url": "https://tinytapeout.com/workshops/",
+          "anchor": "Chipathon",
+          "paragraph": 0
         }
       ]
     },
@@ -207,7 +221,7 @@
       "type": "pairs",
       "category": "Two classrooms / November 2026",
       "title": "THE PEOPLE AT THE KEYBOARD",
-      "intro": "When the workshop travels, the person in the yellow cap need not travel with it. The next class can have a different teacher and a different idea of what success looks like.",
+      "intro": "In November 2026, two more classrooms took up the challenge. Each teacher had a different idea of what success looked like.",
       "images": [
         {
           "key": "t119-03",
@@ -278,7 +292,9 @@
         },
         {
           "name": "Wire bonding",
-          "url": "https://tinytapeout.com/news/wirebonding-bts/"
+          "url": "https://tinytapeout.com/news/wirebonding-bts/",
+          "anchor": "wires",
+          "paragraph": 2
         }
       ]
     },
@@ -321,7 +337,9 @@
         },
         {
           "name": "Workshops",
-          "url": "https://tinytapeout.com/workshops/"
+          "url": "https://tinytapeout.com/workshops/",
+          "anchor": "kit",
+          "paragraph": 0
         }
       ]
     }

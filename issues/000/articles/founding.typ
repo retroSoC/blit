@@ -1,8 +1,7 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
 #let a = item("founding")
-#import "/templates/journal.typ": journal
-#let page-body=journal.with("letter")
-#page-body(a.section,[A letter from the editors],dark:true,fill:black,tint:acid)[
+#article-page(a.section,a.title,dark:true,fill:black,tint:acid)[
   #bookmark(a)
   #big("Anton",70pt,[WHY BLIT?],color:acid)
   #v(4mm)
@@ -28,7 +27,7 @@
   ])
 ]
 #pagebreak(weak:true)
-#page-body(a.section,[The first experiment],tint:black)[
+#article-page(a.section,a.title,tint:black)[
   #big("Kalam",29pt,[A small change you can see],weight:700,color:plum)
   #v(5mm)
   #grid(columns:(94mm,36mm),gutter:6mm,[

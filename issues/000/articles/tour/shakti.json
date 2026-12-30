@@ -42,7 +42,9 @@
       "refs": [
         {
           "name": "Origins",
-          "url": "https://shakti.org.in/"
+          "url": "https://shakti.org.in/",
+          "anchor": "RISE",
+          "paragraph": 1
         },
         {
           "name": "Team",
@@ -50,7 +52,9 @@
         },
         {
           "name": "Tapeouts",
-          "url": "https://shakti.org.in/tapeout.html"
+          "url": "https://shakti.org.in/tapeout.html",
+          "anchor": "processor core",
+          "paragraph": 1
         }
       ]
     },
@@ -101,7 +105,9 @@
         },
         {
           "name": "Media archive",
-          "url": "https://shakti.org.in/media.html"
+          "url": "https://shakti.org.in/media.html",
+          "anchor": "SHAKTI archive",
+          "paragraph": 0
         }
       ]
     },
@@ -144,7 +150,9 @@
         },
         {
           "name": "Design records",
-          "url": "https://shakti.org.in/tapeout.html"
+          "url": "https://shakti.org.in/tapeout.html",
+          "anchor": "SHAKTI",
+          "paragraph": 2
         }
       ]
     },
@@ -177,7 +185,9 @@
       "refs": [
         {
           "name": "Boot announcement",
-          "url": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-develops-and-boots-moushik-microprocessor-iot"
+          "url": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-develops-and-boots-moushik-microprocessor-iot",
+          "anchor": "MOUSHIK",
+          "paragraph": 0
         },
         {
           "name": "Motherboard",
@@ -230,7 +240,9 @@
         },
         {
           "name": "Specifications",
-          "url": "https://shakti.org.in/tapeout.html"
+          "url": "https://shakti.org.in/tapeout.html",
+          "anchor": "ISRO",
+          "paragraph": 1
         }
       ]
     },
@@ -262,7 +274,9 @@
       "refs": [
         {
           "name": "Production record",
-          "url": "https://www.iitm.ac.in/hi/node/17019"
+          "url": "https://www.iitm.ac.in/hi/node/17019",
+          "anchor": "SCL",
+          "paragraph": 1
         },
         {
           "name": "Team photographs",
@@ -309,7 +323,9 @@
         },
         {
           "name": "IRIS",
-          "url": "https://www.iitm.ac.in/hi/node/17019"
+          "url": "https://www.iitm.ac.in/hi/node/17019",
+          "anchor": "IRIS",
+          "paragraph": 2
         },
         {
           "name": "Team",

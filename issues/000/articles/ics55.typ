@@ -1,6 +1,5 @@
+#import "/templates/reading.typ": article-page
 #import "../layout.typ": *
-#import "/templates/journal.typ": journal
-#let page-body=journal.with("pdk")
 #let kit = item("ics55")
 #let tomato = rgb("#ed5555")
 #let cherry = rgb("#ad292f")
@@ -8,7 +7,7 @@
 #let ash = rgb("#555158")
 #let paper = rgb("#faf9f4")
 #let rose = rgb("#ffe6e1")
-#let leaf = page-body.with(kit.section, "By " + author-of(kit).name, fill:paper, tint:cherry)
+#let leaf = article-page.with(kit.section, [ICsprout 55 nm · By #author-of(kit).name], short:[ICsprout 55 nm · By #author-of(kit).name], fill:paper, tint:cherry)
 #let link-to(id, words) = source(id,text(weight:700,fill:cherry,words))
 #let head(left, right:none) = {
   rule(color:tomato,weight:1pt)

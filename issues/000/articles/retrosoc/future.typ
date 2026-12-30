@@ -15,7 +15,7 @@
     #body
   ])
 }
-#sheet-r(33,[05   /   Future directions],fill:wheat,reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 plan]))[
+#sheet-r(33,[05   /   Future directions],fill:wheat,reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 plan]), credits=>[
   #chapter-mark(32)[#deck([Beyond the embedded edge],size:32pt)]
   #v(3mm)
   #intro[The four portraits on these pages come from the family chart. Use them to compare design briefs. None has a runnable profile in this snapshot.]
@@ -32,9 +32,9 @@
     PRO pairs the idea of four coherent RV64 application cores with a separate manager. The media plan includes hardware video processing. To evaluate the idea, time a seek from the instant the editor requests it until the first correct frame appears. Then repeat while exporting another clip.
   ])
   #v(1fr)
-  #note[The family positioning document groups PRO among future targets. The dated R1 chart uses the more specific Concept label, which we follow here.]
-]
-#sheet-r(34,[Future directions   /   Professional Compute],metal:true,reading:("publications/datasheets/tiny/r1-specifications.json",[R1 concept targets]))[
+  #note[The family positioning document groups PRO among future targets. The dated R1 chart uses the more specific Concept label, which we follow here. #credits]
+])
+#sheet-r(34,[Future directions   /   Professional Compute],metal:true,reading:("publications/datasheets/tiny/r1-specifications.json",[R1 concept targets]), credits=>[
   #deck([How big is the working set?],size:31pt)
   #v(3mm)
   #intro[One way to choose a machine is to watch what it has to throw away and fetch again. That can matter more than the number of cores.]
@@ -51,5 +51,5 @@
     ULTRA pushes the memory target to 512 GB. A large model or a simulation could put that capacity to work. First account for temporary buffers and software overhead. The proposed limit says nothing about how fast a particular solver will converge.
   ])
   #v(1fr)
-  #note[Compare #tag(6)[compute], #tag(12)[memory], #tag(30)[media] and #tag(32)[interfaces]. These are maximum design targets where specified, with no measured performance claim.]
-]
+  #note[Compare #tag(6)[compute], #tag(12)[memory], #tag(30)[media] and #tag(32)[interfaces]. Figures are design targets where specified, without measured performance claims. #credits]
+])

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from common import compiler, digest
 from layout_stress import analyze, check_details, expand, perturb, RATIOS, run_case
-from pdfcheck import LISTING_MM, check_navigation, inspect_pdf, listing_widths
+from pdfcheck import LISTING_MM, article_starts, check_navigation, inspect_pdf, listing_widths
 
 
 class ReflowTests(unittest.TestCase):
@@ -39,6 +39,20 @@ class ReflowTests(unittest.TestCase):
                 svg = ElementTree.parse(src / "die.svg").getroot()
                 self.assertEqual(svg.attrib["viewBox"], f"0 0 {w*100} {h*100}")
 
+    def test_short_imprint_is_not_the_opener_or_the_facing_leaf(self):
+        news = dict(id="briefs", title="Open Silicon Roundup", section="In Brief", page=6, opener={}, in_toc=True)
+        issue = {"articles": [{}, {}, news]}
+        pages = [""] * 3 + ["In Brief Open Silicon Roundup 06", "Notes",
+                            "In Brief Open Silicon Roundup\n06 Blit", "Blit · Open Silicon Roundup 07"]
+        self.assertEqual(article_starts(issue, pages), [6])
+        pages[5] = ""
+        self.assertEqual(article_starts(issue, pages), [None])
+        pages[6] += "\nOpen Silicon Roundup"
+        self.assertEqual(article_starts(issue, pages), [7])
+        pages[6] = "Blit · Open Silicon Roundup 07"
+        pages.append("In Brief Open Silicon Roundup\n08 Blit")
+        self.assertEqual(article_starts(issue, pages), [8])
+
     def test_stale_toc_even_when_count_is_unchanged(self):
         issue = json.loads((ROOT / "issues/000/issue.json").read_text(encoding="utf-8"))
         pages = [dict(text="", links=[], outside=[]) for _ in range(issue["expected_pages"])]
@@ -46,6 +60,7 @@ class ReflowTests(unittest.TestCase):
             pages[article["page"] - 1]["text"] = article["title"] + " OPEN SILICON MONTHLY"
             if "opener" in article:
                 pages[article["page"] - 3]["text"] = article["title"]
+        pages[27]["text"] = "In Brief Open Silicon Roundup\n28 Blit\nThe workshop replay"
         pages[1]["links"] = [dict(page=i) for i in (34, 4, 6, 8, 12, 28, 34, 42, 44, 56, 62, 72, 74, 110, 74, 80, 92, 98, 106, 108)]
         pages[2]["links"] = [dict(page=i) for i in (116, 124, 132, 140, 148, 156, 164, 172, 180, 188, 196, 204, 212, 220, 230, 235, 243, 251, 259, 267, 277, 283, 313)]
         self.assertFalse(analyze(issue, dict(pages=pages), [])["flags"])

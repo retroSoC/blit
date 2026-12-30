@@ -1,7 +1,6 @@
+#import "/templates/reading.typ": article-page
 // Blit Issue 000 / English editorial copy. ECOS Team retains the visual material.
 #import "../layout.typ": *
-#import "/templates/journal.typ": journal
-#let page-body=journal.with("studio")
 #let story = item("studio")
 #let navy = rgb("#10223b")
 #let cobalt = rgb("#114bd7")
@@ -38,25 +37,16 @@
   let p=plate(key)
   hint([#link(p.reference_url,text(weight:700,fill:cobalt,[© #p.credit_text]))  /  #label])
 }
-#let src(id,body) = source("studio-"+id,text(weight:700,fill:cobalt,size:9pt,body))
-#let leaf(n,name,refs,body) = {
+#let leaf(n,body) = {
   if n>0 {pagebreak(weak:true)}
-  page-body(story.section,if n==0 {"By "+editorial} else {"ECOS Studio   /   "+name},tint:cobalt)[
+  let home=tab(0,underline[ECOS Studio])
+  article-page(story.section,if n==0 {[Studio · By #editorial]} else {home},short:home,tint:cobalt)[
     #set text(size:10pt,fill:navy)
     #set par(leading:5.1pt,spacing:5pt)
     #if n==0 {bookmark(story); map-return(cobalt)}
     #block(width:frame,height:215mm,above:0pt,below:0pt)[
       #rule-at(0,0,136,colour:navy,weight:.9pt)
       #body
-      #rule-at(0,205.8,136)
-      #at(0,209,136,[
-        #for (j,rec) in refs.enumerate(){
-          if j>0 {h(3.5mm)}
-          src(rec.first(),underline(stroke:.35pt,offset:1.1pt,rec.last()))
-        }
-        #h(1fr)
-        #if n==0 {tab(4,line-code([VIEWER  /  #(story.page+4)]))} else {tab(0,line-code([STUDIO  /  #story.page]))}
-      ])
     ]
   ]
 }
@@ -79,19 +69,19 @@
 }
 
 // The first screen is the official redesign capture, before execution.
-#leaf(0,"Overview",(("home","ECOS Studio"),("faq","How ECC connects"),("notes","Image history")))[
+#leaf(0)[
   #at(-.55,6,80,headline([ECOS],s:63pt))
   #at(-.55,24,80,headline([Studio],colour:cobalt,s:63pt))
   #at(76,9,60,[
     #line-code([THE WORKSPACE])
     #v(3mm)
-    #lead([Which step is holding up your design? The workbench shows what each tool is waiting for.],s:12.2pt)
+    #lead([Which step holds up a run? Trace its inputs, then open the #tab(4,underline[Chip Viewer]).],s:12.2pt)
   ])
   #point(0,47,rect(width:136mm,height:85.5mm,fill:rgb("#f0f4fb")))
   #shot("bench",8,51)
-  #at(0,135.3,136,credit("bench",[GCD workbench before its first run. The counter reads 0/21, with 20 warnings.]))
+  #at(0,135.3,136,credit("bench",[#source("studio-notes",underline(offset:1.45pt,stroke:.42pt,[GCD workbench])) before its first run. The counter reads 0/21, with 20 warnings.]))
   #at(0,144,135,[
-    ECOS Studio is an open-source desktop app for students and chip designers. It calls the ECOS Chip Compiler (ECC) and reads the files each step leaves behind. Here the ECOS team demonstrates a greatest common divisor (GCD) circuit like the one Blit ran from the command line.
+    #source("studio-home",underline(offset:1.45pt,stroke:.42pt,[ECOS Studio])) is an open-source desktop app for students and chip designers. It calls the #source("studio-faq",underline(offset:1.45pt,stroke:.42pt,[ECOS Chip Compiler])) (ECC) and reads the files each step leaves behind. Here the ECOS team demonstrates a greatest common divisor (GCD) circuit like the one Blit ran from the command line.
   ])
   #rule-at(0,167.8,136,colour:cobalt,weight:1.35pt)
   #for (i,key) in (("Project","Keep a starting point and branch an experiment."),("Flow","Follow a step to the files it needs."),("Reports","Trace a timing margin back to its corner.")).enumerate() {
@@ -105,13 +95,13 @@
     ]))
   }
 ]
-#leaf(1,"Project Hub",(("hub","Project Hub"),("setup","The three steps"),("faq","Desktop bridge")))[
+#leaf(1)[
   #chapter([01],[Project],[One design, two questions],[You want to try a tighter clock. Your lab partner needs yesterday’s settings. How do you keep both?])
   #shot("hub",0,44)
-  #at(0,80,122,credit("hub",[Project Hub. The GCD project has one workspace, marked “Not started”.]))
+  #at(0,80,122,credit("hub",[#source("studio-hub",underline(offset:1.45pt,stroke:.42pt,[Project Hub])). The GCD project has one workspace, marked “Not started”.]))
   #pair-at(90,[
     #sub[Keep the project]
-    A project keeps the source files and design settings together. In Project Hub, the Overview lists its workspaces. Each one gives a set of inputs, settings and results a name of its own.
+    A project keeps the source files and #source("studio-faq",underline(offset:1.45pt,stroke:.42pt,[design settings])) together. In Project Hub, the Overview lists its workspaces. Each one gives a set of inputs, settings and results a name of its own.
   ],[
     #sub[Fork the experiment]
     Keep a completed run as a baseline. Fork a workspace with a new clock constraint. Compare the two after each has run. With more choices to explore, a parameter sweep can queue a family of variants.
@@ -120,7 +110,7 @@
   #at(0,130,48,[
     #headline([Three choices],s:17pt)
     #v(2.6mm)
-    #hint[Choose New Backend Workspace on the dashboard. The wizard groups the decisions that shape your run.]
+    #hint[Choose #source("studio-setup",underline(offset:1.45pt,stroke:.42pt,[New Backend Workspace])) on the dashboard. The wizard groups the decisions that shape your run.]
   ])
   #shot("wizard",52,129)
   #at(52,159.5,85,credit("wizard",[New Workspace, step 1.]))
@@ -131,16 +121,16 @@
   }
 ]
 // A selected step and a completed check belong to two different captures.
-#leaf(2,"Flow DAG",(("flow","Workspace tabs"),("faq","Run state"),("notes","Capture notes")))[
+#leaf(2)[
   #chapter([02],[Flow],[Follow the arrows],[A counter tells you how much has finished. The arrows tell you which results the next tool needs.])
   #shot("actions",8,44)
   #at(8,87.2,123,credit("actions",[Synthesis is queued. The inspector has no saved results yet.]))
   #pair-at(97,[
     #sub[Start with a dependency]
-    The Flow DAG is a directed acyclic graph. Follow the arrows from synthesis to floorplanning, then through placement and clock work to routing. One output can feed several checks.
+    The #source("studio-flow",underline(offset:1.45pt,stroke:.42pt,[Flow DAG])) is a directed acyclic graph. Follow the arrows from synthesis to floorplanning, then through placement and clock work to routing. One output can feed several checks.
   ],[
     #sub[Pick a stopping point]
-    Select Place, then Run To Here to pause after placement. Open the saved layout before routing. Rerunning an earlier step can make results further along the graph stale.
+    Select Place, then #source("studio-faq",underline(offset:1.45pt,stroke:.42pt,[Run To Here])) to pause after placement. Open the saved layout before routing. Rerunning an earlier step can make results further along the graph stale.
   ])
   #rule-at(0,132,136,colour:cobalt,weight:1pt)
   #at(0,137,64,[
@@ -153,11 +143,11 @@
     Did the wires meet the design rules? For that, open the design rule checker’s report. Live Logs can help you find where a tool raised a warning.
   ])
   #shot("checks",70,137)
-  #at(70,186.7,66,credit("checks",[Earlier route checklist.]))
-  #at(70,194.3,66,tab(3,display(10.5pt,[READ A TIMING REPORT   →],color:cobalt)))
+  #at(70,186.7,66,credit("checks",[#source("studio-notes",underline(offset:1.45pt,stroke:.42pt,[Earlier route checklist])).]))
+  #at(70,194.3,66,tab(3,display(10.5pt,[Timing report →],color:cobalt)))
 ]
 
-#leaf(3,"Engineering Analysis",(("timing","Timing in Studio"),("flow","Analysis tabs"),("notes","Image history")))[
+#leaf(3)[
   #chapter([03],[Reports],[Why is that number red?],[The summary says the design met its timing goals. Why would the table highlight two positive margins in red?],s:30pt)
   #shot("timing",0,45)
   #point(91,43,rect(width:45mm,height:52mm,fill:pale))
@@ -174,13 +164,13 @@
     #v(1.7mm)
     #line-code([MIN_m40/Cbest],colour:smoke,s:8.4pt)
   ])
-  #at(0,99.7,136,credit("timing",[Timing overview from an earlier Studio demonstration. Times in nanoseconds.]))
+  #at(0,99.7,136,credit("timing",[Timing overview from an #source("studio-notes",underline(offset:1.45pt,stroke:.42pt,[earlier Studio demonstration])). Times in nanoseconds.]))
   #pair-at(110,[
     #sub[Read down a column]
-    Each row represents a different set of conditions, called a corner. A red cell marks the source of a value in the Worst row. The smallest setup margin and the smallest hold margin come from different rows.
+    Each row represents a different set of conditions, called a #source("studio-flow",underline(offset:1.45pt,stroke:.42pt,[corner])). A red cell marks the source of a value in the Worst row. The smallest setup margin and the smallest hold margin come from different rows.
   ],[
     #sub[Look for a minus sign]
-    Slack is the margin left on a timing check. Both highlighted margins are positive here. A negative value would flag a missed check. A missing corner leaves a gap in the evidence.
+    #source("studio-timing",underline(offset:1.45pt,stroke:.42pt,[Slack])) is the margin left on a timing check. Both highlighted margins are positive here. A negative value would flag a missed check. A missing corner leaves a gap in the evidence.
   ])
   #rule-at(0,145,136)
   #shot("reports",0,151)
@@ -194,12 +184,12 @@
   ])
   #at(0,196,136,link((page:item("ecc").page+10,x:0pt,y:0pt),display(10.6pt,[BLIT’S SEPARATE GCD RUN   /   PAGE #page-ref("ecc",offset:10)   →],color:cobalt)))
 ]
-#leaf(4,"Chip Viewer",(("viewer","Chip Viewer"),("notes","Image history"),("replay","Replay controls")))[
+#leaf(4)[
   #shot("viewer",0,3,outline:false)
   #point(0,98,block(width:136mm,height:41mm)[
       #chapter([04],[Chip Viewer],[Watch silicon take shape],[A timing report gives you a number. A layout lets you ask where a particular wire actually goes.],s:30pt)
   ])
-  #at(0,91,136,credit("viewer",[GCD route in the native 2D viewer. Earlier Studio capture, shown in full.]))
+  #at(0,91,136,credit("viewer",[GCD route in the native #source("studio-viewer",underline(offset:1.45pt,stroke:.42pt,[2D viewer])). #source("studio-notes",underline(offset:1.45pt,stroke:.42pt,[Earlier Studio capture])). #source("studio-replay",underline[Replay controls]).]))
   #pair-at(141,[
     #sub[Take away a layer]
     Look at the tick boxes on the right. Hide MET1 and follow what disappears. Toggle VIA1 to see where a connection can move from the first metal layer to the second.
@@ -210,9 +200,9 @@
   #note(176,[VIEWER OR GDS?])[
     Chip Viewer reads geometry saved by a flow step. To examine the exported GDS, Studio opens KLayout when its graphical application is available.
   ]
-  #at(0,196,136,tab(5,display(10.5pt,[PLAY BACK THE RUN   /   #(story.page+5)   →],color:cobalt)))
+  #at(0,196,136,tab(5,display(10.5pt,[Replay → #(story.page+5)],color:cobalt)))
 ]
-#leaf(5,"Layout Replay",(("replay","Replay guide"),("pdk","Resource Manager"),("home","ECOS Studio")))[
+#leaf(5)[
   #chapter([05],[Layout Replay],[Rewind the layout],[Three moments in the ECOS team’s film show what changes as cells settle, clocks branch and wires climb through the metal stack.],s:32pt)
   #rule-at(0,44,136,colour:cobalt,weight:1.1pt)
   #for (i,key) in ("place","clock","route").enumerate() {
@@ -229,11 +219,11 @@
       ).at(i))
     ])
   }
-  #at(0,111,136,credit("route",[Layout Replay video. Times refer to the film. The link opens the companion guide.]))
+  #at(0,111,136,credit("route",[Layout Replay video. Film timestamps.]))
   #rule-at(0,120,136)
   #pair-at(125,[
     #sub[Record before you run]
-    Select Capture Replay data in Flow & Create. If an earlier step has no recording, turn capture on and rerun that step. Studio can only play back what it recorded.
+    Select #source("studio-replay",underline(offset:1.45pt,stroke:.42pt,[Capture Replay data])) in Flow & Create. If an earlier step has no recording, turn capture on and rerun that step. #source("studio-home",underline(offset:1.45pt,stroke:.42pt,[Studio])) can only play back what it recorded.
   ],[
     #sub[Separate motion from data]
     On supported GPUs, the 2D and 3D views move together. Timeline markers identify saved states. The animation between them adds no new measurements.
@@ -244,9 +234,9 @@
   #at(0,163,50,[
     #display(13pt,[Where do the rules live?],color:cobalt)
     #v(1.6mm)
-    #text(size:9.4pt)[Resource Manager lists the kits that describe a process. Open one to see what the tools need.]
+    #text(size:9.4pt)[#source("studio-pdk",underline(offset:1.45pt,stroke:.42pt,[Resource Manager])) lists the kits that describe a process. Open one to see what the tools need.]
   ])
   #point(0,190,jump(item("factory"),block(width:136mm,fill:cobalt,inset:(x:3mm,y:2.75mm))[
-    #line-code([NEXT   /   #page-ref("factory")],colour:white) #h(3mm) #display(11.4pt,item("factory").title,color:white)#h(1fr)#display(12pt,[→],color:white)
+    #line-code([→ #page-ref("factory")],colour:white) #h(3mm) #display(11.4pt,item("factory").title,color:white)
   ]))
 ]

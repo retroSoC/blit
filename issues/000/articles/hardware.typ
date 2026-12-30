@@ -1,9 +1,9 @@
+#import "/templates/reading.typ": article-page, reading-head, reading-foot
 #import "../layout.typ": *
 #let a = item("hardware")
 #import ("/templates/sections/" + a.template + ".typ"): *
 #import "../assets/hardware/guide.typ": board, pins
-#import "/templates/journal.typ": journal
-#let leaf=journal.with("hardware",a.section,[Component index    /    Inspection],fill:rgb("#f2f8f8"),tint:nblue)
+#let leaf=article-page.with(a.section,[The ECOS Development Board],fill:rgb("#f2f8f8"),tint:nblue)
 #let station(n,label-title)={
   block(width:136mm,height:17mm)[
     #point(0,0,rect(width:13mm,height:12mm,fill:rgb("#dcff3f"),inset:0mm,align(center+horizon,display(20pt,n,color:nblue))))
@@ -43,8 +43,8 @@
 #let letter(x,y,t)=point(x - 3.8,y - 3.8,circle(radius:3.8mm,inset:0pt,stroke:.7pt+deep,fill:lime,align(center+horizon,display(13pt,t,color:deep))))
 #plate(ocean,[
   #bookmark(a)
-  #mark(11,9,lime,[HARDWARE TOUR     /     ECOS])
-  #mark(117,9,water,[COMPONENT SIDE])
+  #point(11,7.1,reading-head(a.section,[The ECOS Development Board],lime,white))
+
   #banner(10.3,18,146,32pt,white,[MEET THE ECOS],face:"Bungee")
   #banner(10.3,30,146,32pt,white,[DEVELOPMENT BOARD],face:"Bungee")
   #ribbon(11,45,13pt,lime,[The first five minutes])
@@ -70,13 +70,13 @@
     ribbon(x,191.6,13pt,lime,[#key.first()   /   #key.at(1)])
     mark(x+21,192.2,white,upper(key.last()),sz:8.7pt)
   }
-  #words(11,201,146,6,8.75pt,water,[#ecos("board",text(fill:lime,weight:650)[© ECOS   /   Board photograph])   #h(1.2mm) Use the four mounting holes to orient the details opposite.])
+  #words(11,201,146,6,8.75pt,water,[#ecos("board",text(fill:lime,weight:650)[© ECOS   /   Board photograph])   #h(1.2mm) Component side. Match the four mounting holes.])
   #put(16,210,136,author-bio(a))
-  #folio-line(true,[HARDWARE TOUR    /    INSPECTION],white,lime)
+  #reading-foot([The ECOS Development Board],white,lime,inset:11)
 ])
 #pagebreak(weak:true)
 #plate(rgb("#eff6f6"),[
-  #mark(11,9,field,[HARDWARE TOUR   /   DETAIL INDEX])
+
   #banner(10.5,18,146,34pt,ocean,[READ THE DESIGNATORS],face:"Bungee")
   #words(11,32,146,12,11.45pt,field,[Begin with the letters on the board. They tell you what to look up. To learn what connects, you need the records for this assembly.],wt:550)
   #let views=(
@@ -107,7 +107,7 @@
     ribbon(x,201,13.3pt,white,n.first())
     words(x,208,69,24,10.25pt,white,n.last(),lead:.51em)
   }
-  #folio-line(false,[HARDWARE TOUR    /    EVIDENCE],ocean,field)
+  #reading-foot([The ECOS Development Board],ocean,field,inset:11)
 ])
 #pagebreak(weak:true)
 #leaf[
@@ -117,7 +117,7 @@
     ("LED15",[Indicator marking]),
     ([FLASH\_SEL],[Selection legend])))
   #v(2mm)
-  #credit-line[Connector, power legend and switch. The photograph shows the orientation of this board at one instant.]
+  #credit-line[Connector, power legend and switch as photographed.]
   #pair([
     #subhead([Trace the label],color:green)
     Find the plus sign by the connector, then the words OFF and ON. A label gives a useful starting point for the power section of a circuit diagram. It leaves out the parts between the connector and the first supply rail.
@@ -142,7 +142,7 @@
     ]))
   ]
   #v(1fr)
-  #strip([An unpowered inspection],[Record what the image can establish.],fill:nblue)
+  #small[*Inspect with power disconnected.*]
   #v(3mm)
   #pair(key("1","Indicator",[A light-colored component appears beside LED15. Its label alone cannot tell you what makes it turn on.]),
         key("2","Source selection",[The nearby FLASH\_SEL legend belongs on a different line of the checklist. Verify that switch against the boot documentation.]))
@@ -159,7 +159,7 @@
     #align(center,crop(.34,.008,42,51*42/66,272*42/66))
     #align(center,caption("SW22",color:green)[USB\_UART at the top edge.])
   ])
-  #credit-line[Two separate crops. The text on the silkscreen supplies the names.]
+  #credit-line[Names as printed on the board.]
   #block(width:100%,fill:nblue,inset:3mm)[
     #display(15pt,[SW3],color:lime) #text(fill:white)[  ·   Chip reset?] #h(1fr)
     #display(15pt,[SW22],color:lime) #text(fill:white)[  ·   Interface reset?]
@@ -267,7 +267,7 @@
     #subhead([Find GP0],color:green)
     #block(width:100%,fill:nblue,inset:2.4mm)[#label([USB up],color:lime) #h(1fr)#label([RP2040],color:white)]
     #v(2mm)
-    This is the original non-wireless RP2040 Pico. The reverse is on the left. With USB up, find GP0 near the top right of the reverse.
+    This is the original non-wireless #cite("rp")[RP2040] #cite("pico")[Pico]. The reverse is on the left. With USB up, find GP0 near the top right of the reverse.
 
     Flip the board about its long axis. That label moves to the upper left of the component view. Check your H1 sketch for the same reversal.
   ],widths:(94.5mm,1fr))
@@ -280,7 +280,7 @@
     key(4,"RP2040",[Look for the Raspberry Pi mark on the processor package.]),
     key(5,"Crystal",[The metal package below the processor supplies a timing reference.]),
     key(6,"Test pads",[Round copper points are marked TP. Identify each one in the schematic.]))
-  #links("pico","rp")
+
 ]
 #pagebreak(weak:true)
 #leaf[
@@ -291,22 +291,22 @@
   #v(4mm)
   #pair([
     #subhead([Read the header],color:green)
-    The Pico board definition names GP0 and GP1 as the default UART transmit and receive pins. It also names GP25 for the on-board LED. The number is a GPIO index, not a position counted down the connector.
+    The Pico #cite("pins")[board definition] names GP0 and GP1 as the default UART transmit and receive pins. It also names GP25 for the on-board LED. The number is a GPIO index, not a position counted down the connector.
 
     A program can select a different function. Before tracing an application, look at its initialization code and make sure the board variant in the build matches the board in the photograph.
   ],[
     #subhead([Try a small test],color:green)
-    Using the official MicroPython guide, choose the firmware for the original Pico. Back up your work before installing firmware. A simple first exercise is to toggle the on-board LED with a delay. Change the delay by a factor of two and predict what you will see.
+    Using the official #cite("mp")[MicroPython guide], choose the firmware for the original Pico. Back up your work before installing firmware. A simple first exercise is to toggle the on-board LED with a delay. Change the delay by a factor of two and predict what you will see.
 
     Compare that delay with a counter that toggles after a known number of edges. Which part of the timing depends on software scheduling?
   ])
   #v(4mm)
   #panel([What we know],fill:rgb("#e1f3e8"))[
-    The board documentation lets us identify the component and its default mapping. We did not program or measure either board for this article. A pin claim for the Pico cannot supply a missing ECOS pin assignment.
+    The #cite("pico")[board documentation] lets us identify the component and its default mapping. We did not program or measure either board for this article. A pin claim for the Pico cannot supply a missing ECOS pin assignment.
   ]
   #v(4mm)
   #press-line([Two meanings of time],[
     A firmware delay starts after the previous instruction finishes. A divider counts clock edges independently of the software running elsewhere. Write the event you would measure first, then choose the implementation.
   ],accent:green)
-  #links("pins","mp","pico")
+
 ]

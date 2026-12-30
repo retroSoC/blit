@@ -1,25 +1,22 @@
 #import "style.typ": *
-#sheet-r(35,[06   /   First build],beside:("board-minimum",),reading:("docs/development-environment.md",[Linux host setup]))[
+#sheet-r(35,[06   /   First build],beside:("board-minimum",),reading:("docs/development-environment.md",[Linux host setup]), credits=>[
   #chapter-mark(34)[#deck([Start building with retroSoC],size:30pt)]
   #v(2.5mm)
   #intro[You can learn a lot about a board before you own one. Make your first experiment small enough to explain in a bug report.]
   #v(2mm)
   #pic("board-minimum")
-  #note[#fig("board-minimum")#h(1.3mm)Minimum TINY connection example. Find the clock, supervisor, boot memory and debug port. The diagram leaves final power, strap and passive values for board review.]
-  #v(3mm)
+  #note[#fig("board-minimum")#h(1.3mm)TINY reference circuit. Confirm power, straps and passive values during board review. #credits]
+  #v(6mm)
   #pair([
     #signpost([Choose TINY])
-    Start here to follow an interrupt into firmware, investigate a pin assignment or fit a buffer into SRAM. The example opposite selects IHP130 compatibility explicitly so that you can follow the Tiny quick start in the project README.
+    Start here to follow an interrupt into firmware, check a pin assignment in the #doc("publications/README.md",text(fill:violet,weight:650)[datasheets]) or fit a buffer into SRAM. The example opposite selects IHP130 compatibility explicitly so that you can follow the TINY #doc("README.md",text(fill:violet,weight:650)[quick start]).
   ],[
     #signpost([Choose MINI])
-    Start here to explore what happens when a second processor needs memory. First reproduce a small management firmware simulation. The HP Linux path needs its own profile, bundle and verification steps. Budget for a substantially longer run.
+    Start here to explore what happens when a second processor needs memory. First reproduce a small management firmware simulation. The HP Linux path needs its own #doc("configs/README.md",text(fill:violet,weight:650)[profile]), bundle and #doc("docs/hp-rv64-validation.md",text(fill:violet,weight:650)[verification steps]). Budget for a substantially longer run.
   ])
-  #v(1fr)
-  #rule(color:violet)
-  #v(2mm)
-  #small[*Read before running*   /   #doc("README.md")[Quick start]   ·   #doc("configs/README.md")[Profiles]   ·   #doc("publications/README.md")[Datasheets]   ·   #doc("docs/hp-rv64-validation.md")[HP validation]]
-]
-#sheet-r(36,[First build   /   Source notebook],fill:mist,reading:("CONTRIBUTING.md",[Contribute upstream]))[
+
+])
+#sheet-r(36,[First build   /   Source notebook],fill:mist,reading:("CONTRIBUTING.md",[Contribute upstream]), credits=>[
   #deck[Keep the first log]
   #v(3mm)
   #intro(size:12.5pt)[Use the project’s Linux x86-64 environment. These are reader instructions, checked against the pinned sources. We did not run the simulations for this article.]
@@ -45,5 +42,5 @@
   #v(1fr)
   #rule(color:violet)
   #v(2mm)
-  #small[Figures by retroSoC / ECOS Team, used with permission. See #doc("LICENSE")[*License*], #doc("NOTICE")[*Notice*] and #doc("ATTRIBUTIONS.md")[*Attributions*] at #code(supplement.commit.slice(0,8)). Manuals RS-TINY-DS 0.2 and RS-MINI-DS 0.5 are drafts. Source links and figure numbers are clickable throughout.]
-]
+  #small[Figures used with permission. #credits. See #doc("LICENSE")[*License*], #doc("NOTICE")[*Notice*] and #doc("ATTRIBUTIONS.md")[*Attributions*] at #code(supplement.commit.slice(0,8)). Manuals RS-TINY-DS 0.2 and RS-MINI-DS 0.5 are drafts.]
+])

@@ -9,6 +9,35 @@ from common import read_json
 from structure import english, require
 
 
+def frame_bounds(page, start_mm, number):
+    """Find the unique 136 mm fill at the measured top of the byline in Typst's PDF."""
+    found = []
+    points = []
+    scale = 25.4 / 72
+    height = float(page.mediabox.height)
+
+    def visit(op, args, matrix, _text_matrix):
+        if op == b"m":
+            points.clear()
+        if op in (b"m", b"l"):
+            a, b, c, d, e, f = matrix
+            x, y = map(float, args)
+            points.append(((a * x + c * y + e) * scale, (height - b * x - d * y - f) * scale))
+        elif op == b"f" and len(points) == 4:
+            (x0, y0), (x1, y1), (x2, y2), (x3, y3) = points
+            if (x0 == x3 and x1 == x2 and y0 == y1 and y2 == y3
+                    and abs(x0 - 16) < .02 and abs(x1 - 152) < .02
+                    and abs(y0 - start_mm) < .25 and y0 < 221 < y2):
+                found.append((y0, y2))
+            points.clear()
+        elif op != b"h":
+            points.clear()
+
+    page.extract_text(visitor_operand_before=visit)
+    require(len(found) == 1, f"Check author frame on page {number}")
+    return found[0]
+
+
 def embedded(page):
     names = []
     resources = page["/Resources"]
@@ -95,10 +124,22 @@ def listing_widths(source, root=Path(".")):
 def article_starts(issue, texts):
     """Find story titles after the cover and linked index, including displaced starts."""
     pages = [compact(text) for text in texts]
-    # The poster repeats the title. Only the story has a regular running footer.
+    # Opening posters quote the story title. A displaced story can start on
+    # either side. Exclude a repeated short title in the right-hand footer.
+    def running_start(row, page, number):
+        if "opensiliconmonthly" in page:
+            return True
+        lines = [compact(line) for line in texts[number - 1].splitlines()]
+        right = [line for line in lines if line.startswith("blit·") and line.endswith(f"{number:02}")]
+        if right:
+            body = "".join(line for line in lines if line not in right)
+            return compact(row["title"]) in body
+        return (any(line.startswith(compact(row["section"])) for line in lines[:2])
+                and f"{number:02}blit" in lines)
+
     return [min((n for n, page in enumerate(pages[3:], 4) if compact(row["title"]) in page
                  and (("opener" not in row and row.get("toc_group") != "classroom")
-                      or "opensiliconmonthly" in page)),
+                      or running_start(row, page, n))),
                 key=lambda n: abs(n-row["page"]), default=None) for row in issue["articles"][2:]]
 
 

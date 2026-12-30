@@ -42,7 +42,9 @@
       "refs": [
         {
           "name": "Bring-up class",
-          "url": "https://ucb-ee290c.github.io/semesters/fa26/"
+          "url": "https://ucb-ee290c.github.io/semesters/fa26/",
+          "anchor": "bring-up course",
+          "paragraph": 1
         },
         {
           "name": "BWRC",
@@ -50,7 +52,9 @@
         },
         {
           "name": "Components",
-          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/"
+          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/",
+          "anchor": "Chipyard gives",
+          "paragraph": 2
         }
       ]
     },
@@ -89,7 +93,9 @@
       "refs": [
         {
           "name": "Rocket Chip report",
-          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-17.html"
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-17.html",
+          "anchor": "Rocket Chip",
+          "paragraph": 1
         },
         {
           "name": "Faculty",
@@ -97,7 +103,9 @@
         },
         {
           "name": "Tutorial",
-          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf"
+          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+          "anchor": "parameter",
+          "paragraph": 2
         }
       ]
     },
@@ -129,15 +137,21 @@
       "refs": [
         {
           "name": "Components",
-          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/"
+          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/",
+          "anchor": "processor cores",
+          "paragraph": 1
         },
         {
           "name": "System view",
-          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf"
+          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+          "anchor": "interconnect",
+          "paragraph": 1
         },
         {
           "name": "Documentation",
-          "url": "https://chipyard.readthedocs.io/en/latest/"
+          "url": "https://chipyard.readthedocs.io/en/latest/",
+          "anchor": "simulator",
+          "paragraph": 2
         }
       ]
     },
@@ -182,11 +196,15 @@
       "refs": [
         {
           "name": "Core catalogue",
-          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/"
+          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/",
+          "anchor": "Rocket",
+          "paragraph": 1
         },
         {
           "name": "Architecture",
-          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf"
+          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+          "anchor": "bookkeeping",
+          "paragraph": 2
         }
       ]
     },
@@ -222,11 +240,15 @@
         },
         {
           "name": "Project notes",
-          "url": "https://fires.im/blog/"
+          "url": "https://fires.im/blog/",
+          "anchor": "FireSim",
+          "paragraph": 1
         },
         {
           "name": "Simulation",
-          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/"
+          "url": "https://chipyard.readthedocs.io/en/latest/chipyard-basics/chipyard-components/",
+          "anchor": "target cycles",
+          "paragraph": 2
         }
       ]
     },
@@ -234,7 +256,7 @@
       "type": "dates",
       "category": "Education / Spring 2021",
       "title": "THE SEMESTER DEADLINE",
-      "intro": "A single academic term put a hard limit on the number of times a class could change its mind. The final handoff had to work for a factory.",
+      "intro": "Berkeley students had 16 weeks to make choices and hand a design to a factory.",
       "images": [
         {
           "key": "c1-3",
@@ -277,11 +299,15 @@
         },
         {
           "name": "ISCA slides",
-          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf"
+          "url": "https://fires.im/isca22-slides-pdf/02_chipyard_basics.pdf",
+          "anchor": "ISCA",
+          "paragraph": 4
         },
         {
           "name": "Origins",
-          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-17.html"
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-17.html",
+          "anchor": "Rocket Chip",
+          "paragraph": 1
         }
       ]
     },
@@ -313,14 +339,16 @@
         },
         {
           "sub": "Where to begin",
-          "text": "A student reading the record can separate several questions. Was a processor generated? Was the radio designed for a particular standard? Did it work on silicon? The answers belong to different parts of the same project. Keep each one with its evidence."
+          "text": "A student reading the record can separate several questions. Was a processor generated? Was the radio designed for a particular standard? Did it work on silicon? The answers belong to different parts of the same project. Keep each one with its evidence. See also the 2026 class schedule."
         }
       ],
       "metrics": [],
       "refs": [
         {
           "name": "Wireless report",
-          "url": "https://bwrc.berkeley.edu/node/210"
+          "url": "https://bwrc.berkeley.edu/node/210",
+          "anchor": "SCµM-V",
+          "paragraph": 1
         },
         {
           "name": "Research centre",
@@ -328,7 +356,9 @@
         },
         {
           "name": "Class schedule",
-          "url": "https://ucb-ee290c.github.io/semesters/fa26/"
+          "url": "https://ucb-ee290c.github.io/semesters/fa26/",
+          "anchor": "2026 class schedule",
+          "paragraph": 2
         }
       ]
     }

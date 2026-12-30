@@ -83,15 +83,23 @@ from `teasers`. The R1 family is reached through the contents and outline.
 - Use unligated IBM Plex Mono, 8.6 pt for inline code and 9.65 pt for the divider listing.
   Keep captions next to their diagrams. Use linked figure numbers for feature
   diagrams, letters for lab figures and two-digit step numbers in Workshop.
-- Use the [running page](../templates/journal.typ) for department marks and
-  the [spread helpers](../templates/pilot.typ) for full-trim compositions.
-  Keep the page number outside and the publication name in the footer. Physical page 1 stands
+- Use the [reading template](../templates/reading.typ) for regular stories
+  and the [spread helpers](../templates/pilot.typ) for full-trim compositions.
+  Set the section and short title together on the left. Start the right
+  page with the story or image. Put Blit beside the outer folio and include
+  the short title in the right footer. Preserve the opening pairs, city
+  portraits, standalone leaves and the complete annual guide.
+  Physical page 1 stands
   alone. Pair 2–233, display the map on 234 alone, then pair 235–314. The back cover is 315. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Give each side of a spread a complete reading task. Keep the caption and
   source on the same leaf as the image. Align adjacent captions when the
   pictures form a comparison. Repeat a photograph when the second use
   helps locate a detail or check a claim.
+- Link sources through the relevant words, figure numbers and visible credits.
+  Combine repeated links only when they serve the same purpose. Compare
+  destination sets on each leaf and keep technical qualifications close
+  to the figure or result they describe.
 - Preserve technical conditions. Recompose pictures, allocate space or propose
   editorial changes when copy grows. Never clip body copy to force a page count.
 
@@ -164,8 +172,8 @@ appears on 231. A fine rule introduces the 136 mm strip.
 Use the section colors, a rounded portrait on the left, an uppercase name,
 the full role and institution and a short article-specific introduction.
 Set the first appearance at 24–27 mm high and later appearances at 18–21 mm.
-Leave the running footer clear. R1 keeps its linked source row below the
-author. Keep the PDK plates at 107.5 mm high and the ECOS board at 136 mm
+Leave the running footer clear. R1 carries figure links and credits in the
+captions. Keep the PDK plates at 107.5 mm high and the ECOS board at 136 mm
 wide. Use the adjacent page for supporting explanations when needed.
 
 ## Founders
@@ -264,7 +272,7 @@ Cairo leads to Classroom on page 228.
 Use two text columns of seven on page 3. Read each column from top to
 bottom. Link each complete row, including its coloured folio and city.
 Use Chipyard and AUC OSHW Lab here and full names on openers and bookmarks.
-Keep each profile self-contained, with the next destination in the footer.
+Keep each profile self-contained, with the next destination above the footer.
 
 The [tour layout](../issues/000/articles/tour/world.typ) pairs a reading
 style with a zero-based offset into the seven story leaves. Reserve one
@@ -280,8 +288,8 @@ facing pair for each stop’s strongest material. Its position varies.
 Keep each image, caption and linked credit together on its registered leaf.
 Identify the design, event or test conditions next to the evidence so that
 different records on the same spread cannot be mistaken for a single run.
-On the story pages, place the eight-position progress mark at the outside
-edge. Keep the city opener intact. On page 181, use the two dates to
+Link the left running title and the short title in the right footer to the
+tour directory. Keep the city opener intact. On page 181, use the two dates to
 distinguish the conference from the workshop.
 
 ## In Brief

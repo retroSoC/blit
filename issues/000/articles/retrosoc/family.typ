@@ -1,5 +1,5 @@
 #import "style.typ": *
-#sheet-r(1,[01   /   The family],dark:true,reading:("docs/soc-family-positioning.md",[Family positioning]))[
+#sheet-r(1,[01   /   The family],dark:true,reading:("docs/soc-family-positioning.md",[Family positioning]), credits=>[
   #map-return(orchid)
   #signpost([Six designs   /   two build profiles], color:orchid)
   #v(4mm)
@@ -8,7 +8,7 @@
   #display(16.7pt,[From Embedded Control to Professional Computing],color:orchid)
   #v(11mm)
   #grid(columns:(1fr,1fr),gutter:4mm,portrait(0,66mm),portrait(1,66mm))
-  #note[Two design portraits from the R1 chart. Both products are in development.]
+  #note[Both designs are in development. #credits]
   #v(10mm)
   #text(size:9pt,fill:orchid,weight:700)[#tag(7)[TINY]  #h(3mm) #tag(19)[QFN64] #h(3mm) #tag(25)[MINI] #h(3mm) #tag(33)[FUTURE DESIGNS] #h(3mm) #tag(35)[BUILD]]
   #v(3.4mm)
@@ -20,15 +20,13 @@
     #signpost([Follow a frame],color:orchid)
     Start with TINY and trace one frame from its pins to memory. Then ask what changes when MINI adds a second processor.
   ])
-]
-#sheet-r(2,[Field guide   /   Six members],reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 product data]))[
+])
+#sheet-r(2,[Field guide   /   Six members],reading:("publications/datasheets/tiny/r1-roadmap.json",[R1 product data]), credits=>[
   #block(width:158mm,inset:0mm)[#move(dx:-11mm,pic("tiny-r1-product-line",w:158mm))]
-  #v(3.4mm)
+  #note[Development, roadmap and concept status · #credits]
+  #v(6mm)
   #deck[Meet the family]
-  #v(3mm)
-  #intro[Look for the small words below each design. They tell you what you can try today and what you can still help shape.]
-  #v(3mm)
-  #v(2mm)
+  #v(4mm)
   #pair([
     #signpost([Embedded & Edge])
     The retroSoC project publishes RISC-V system designs, firmware, tests and manuals. That combination lets you trace a peripheral from a register name in a program to a signal in the hardware description. TINY and MINI have executable profiles. STD sets a direction for machines with a graphical interface.
@@ -38,12 +36,12 @@
   ])
   #v(4mm)
   #text(size:9.5pt)[*Trace the handoff.* On TINY one processor runs the firmware. Who moves the pixels and where do they wait? On MINI a second processor can boot Linux. Which side starts it?]
-]
-#sheet-r(3,[Development history],beside:("r1-roadmap",),reading:("publications/datasheets/tiny/r1-roadmap.json",[Roadmap   /   26 Nov 2026]))[
+])
+#sheet-r(3,[Development history],beside:("r1-roadmap",),reading:("publications/datasheets/tiny/r1-roadmap.json",[Roadmap   /   26 Nov 2026]), credits=>[
   #deck[The road to R1]
   #v(3mm)
   #pic("r1-roadmap")
-  #note[#fig("r1-roadmap")#h(1.3mm)The full planning horizon runs from Q3 2025 to Q4 2028. Read the solid trails as recorded work, the diamonds as individual events and the dashed spans as proposed windows.]
+  #note[#fig("r1-roadmap")#h(1.3mm)Q3 2025–Q4 2028. Solid lines record work, diamonds mark events and dashed lines show proposals. #credits]
   #v(4mm)
   #pair([
     The first line to read is the second one. MINI appears early because the project started with a split between management and application work.
@@ -52,10 +50,10 @@
   ])
   #v(3mm)
   #small[*A date to keep*   /   The chart was frozen on 26 November 2026. An open end marks ongoing development as of that date. It carries no promise about when the design will be available.]
-]
-#sheet-r(4,[Development history],fill:wheat,metal:true,beside:("r1-roadmap",),reading:("docs/soc-family-positioning.md",[Design intent]))[
+])
+#sheet-r(4,[Development history],fill:wheat,metal:true,beside:("r1-roadmap",),reading:("docs/soc-family-positioning.md",[Design intent]), credits=>[
   #detail("r1-roadmap",4,3.5,120,68.5,136mm)
-  #note[#fig("r1-roadmap",color:brass)#h(1.3mm)Detail of the first two lanes, ending in the 2027 portion of the grid. The callouts point back to events in 2026. The complete time axis and legend are opposite.]
+  #note[#fig("r1-roadmap",color:brass)#h(1.3mm)First two lanes through part of 2027, with callouts for 2026. #credits]
   #v(3.4mm)
   #deck[Read the dates twice]
   #v(4mm)
@@ -79,4 +77,4 @@
   #rule(color:brass)
   #v(2mm)
   #intro(size:12pt)[A useful milestone has a verb. Did someone propose an interface, merge its RTL, run a test or qualify a part? Each needs different evidence.]
-]
+])

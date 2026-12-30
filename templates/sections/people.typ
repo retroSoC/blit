@@ -48,6 +48,10 @@
     } else {
       detail(person.organization, tone:plum)
     }
+    #if "credit" in person {
+      v(1.4mm)
+      if-linked(person.github,detail([GitHub · #person.credit],tone:plum))
+    }
   ]
 }
 
