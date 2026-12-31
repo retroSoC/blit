@@ -21,7 +21,8 @@
         "agent-harness",
         "blink",
         "hardware",
-        "community"
+        "community",
+        "pulp"
       ],
       "rights_status": "cleared"
     },
@@ -10773,6 +10774,40 @@
       "tour_offset": 7,
       "license": "Rights-holder permission for Blit public PDFs and previews",
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
+    },
+    {
+      "id": "orbit-plate",
+      "path": "issues/000/assets/atlas/night.svg",
+      "title": "Silicon planet and fourteen-stop orbit",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit / Map data · Natural Earth",
+      "source_url": null,
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original vector art using public-domain Natural Earth 1:110m land polygons. Arcs illustrate the editorial sequence.",
+      "used_in": [
+        "pulp"
+      ],
+      "rights_status": "cleared",
+      "sha256": "07b3b98bcb41dd1eb9b29333cbec7b7738e8097a2c139f0325f98bc417b9f239",
+      "size_bytes": 452165
+    },
+    {
+      "id": "orbit-map",
+      "path": "issues/000/assets/atlas/atlas.svg",
+      "title": "Westbound editorial itinerary",
+      "creator": "Blit Editorial Team",
+      "credit_text": "Blit / Map data · Natural Earth",
+      "source_url": null,
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original vector art using public-domain Natural Earth 1:110m land polygons. Arcs illustrate the editorial sequence.",
+      "used_in": [
+        "pulp"
+      ],
+      "rights_status": "cleared",
+      "sha256": "cf4b34eab4718339ff3c219cd8b9d1a1c966e4dd221082ff3f1b0fd1ec062af8",
+      "size_bytes": 275506
     }
   ]
 }

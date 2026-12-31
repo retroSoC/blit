@@ -8,6 +8,10 @@
     include entry.project_guide.file
     pagebreak(weak: true)
   }
+  if "tour_guide" in entry {
+    include entry.tour_guide.file
+    pagebreak(weak: true)
+  }
   if "opener" in entry {
     include entry.opener.file
     pagebreak(weak: true)

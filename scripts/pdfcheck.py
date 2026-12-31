@@ -163,6 +163,9 @@ def planned_links(issue, actual=None):
     group = [r for r in rows if r.get("toc_group") == "projects" and r.get("project_group") != "external"]
     anchor = group[-1] if group else feature
     for item in rows:
+        if "tour_guide" in item:
+            start = plan[item["id"]]
+            result.append(start - item["tour_guide"]["pages"] if start is not None else None)
         if "project_guide" in item:
             start = plan[item["id"]]
             result.append(start - item["project_guide"]["pages"] if start is not None else None)
@@ -174,6 +177,10 @@ def planned_links(issue, actual=None):
 
 def expected_marks(issue):
     for row in issue["articles"][1:]:
+        if "tour_guide" in row:
+            tour = row["tour_guide"]
+            for i, key in enumerate(("title", "map_title")):
+                yield row["section"] + " / " + tour[key], row["page"] - tour["pages"] + i
         if "project_guide" in row:
             guide = row["project_guide"]
             for i, key in enumerate(("title", "map_title")):
@@ -542,7 +549,33 @@ def check_tour(issue, pages):
         require(asset["source_url"] in urls(n) and compact(asset["credit_text"]) in compact(pages[n-1]["text"]),
                 f"Check photograph {key} and visible credit on {n}")
 
-    require(destinations(3)[:len(tour)] == starts and starts[0] in destinations(starts[0] - 1)
+    index = starts
+    if "tour_guide" in tour[0]:
+        guide = tour[0]["tour_guide"]
+        entry = starts[0] - guide["pages"]
+        index = [entry, *starts]
+        require(destinations(entry) == [entry+1] and destinations(entry+1) == [*starts, starts[-1], starts[0], starts[0]]
+                and entry in destinations(len(pages)-1)
+                and all(guide["data_url"] in urls(n) and "Natural Earth" in pages[n-1]["text"]
+                        for n in (entry, entry+1)), "Check the World Tour map and credits")
+        chart = pages[entry]
+        hotspots = [a for a in chart["links"] if "page" in a][:len(tour)]
+        scale = 25.4 / 72
+        for city, hotspot in zip(tour, hotspots, strict=True):
+            lon, lat = city["route_point"]
+            px = (78 + ((lon - 23) % 360)*1524/360)/10
+            py = chart["size"][1]*scale - (72 + (97 - lat)*.533)
+            left, bottom, right, top = (v*scale for v in hotspot["rect"])
+            require(left < px < right and bottom < py < top, "Missing map pin for " + city["city"])
+        for a, b in combinations(hotspots, 2):
+            x, y, r, t = a["rect"]
+            xx, yy, rr, tt = b["rect"]
+            require(r <= xx or rr <= x or t <= yy or tt <= y, "World Tour map targets overlap")
+        require(compact(guide["title"]) in compact(pages[entry-1]["text"])
+                and "whogetstomakeachip?" in compact(chart["text"])
+                and compact(chart["text"]).endswith(f"{starts[0]}→mapdata·naturalearth{entry+1}"),
+                "Check the World Tour opening title, first stop and map folio")
+    require(destinations(3)[:len(index)] == index and index[0] in destinations(index[0] - 1)
             and not any("url" in link for link in pages[2]["links"]), "Check the text-only World Tour index")
     for stop in tour:
         n = stop["page"]

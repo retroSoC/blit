@@ -39,7 +39,7 @@ from the upper left of the unmodified image.
 These labels follow editorial identification. The supplied PNG alone
 cannot establish physical connectivity or confirm macro functions.
 Crop the same ECOS plate on pages 34–39. Keep the independent metal
-lesson on page 40 and the sky130hd evidence on pages 243–248 distinct.
+lesson on page 40 and the sky130hd evidence on pages 245–250 distinct.
 
 Set the one-line headline in 64 pt Barlow Semi Condensed Black. Reduce
 the point size proportionally for longer rehearsal headlines. Link the
@@ -74,7 +74,7 @@ from `teasers`. The R1 family is reached through the contents and outline.
 
 - Use 16 mm side margins, an 18 mm top and bottom allowance and a 136 mm
   content width. Six divisions with 4 mm gutters combine into two 66 mm columns
-  or three columns of about 42.7 mm. The Workshop listing on 261
+  or three columns of about 42.7 mm. The Workshop listing on 263
   occupies a 94 mm panel with a separate column for the three code notes.
 - Barlow Regular at 9.5 pt yields approximately 12.8 pt between baselines.
   Use 10 pt on the dark feature page, 12–13 pt bold decks, 32–64 pt display
@@ -90,7 +90,7 @@ from `teasers`. The R1 family is reached through the contents and outline.
   the short title in the right footer. Preserve the opening pairs, city
   portraits, standalone leaves and the complete annual guide.
   Physical page 1 stands
-  alone. Pair 2–233, display the map on 234 alone, then pair 235–314. The back cover is 315. Read each page from top to bottom, left to
+  alone. Pair 2–235, display the map on 236 alone, then pair 237–316. The back cover is 317. Read each page from top to bottom, left to
   right within each band. Keep text and signals clear of the center seam.
 - Give each side of a spread a complete reading task. Keep the caption and
   source on the same leaf as the image. Align adjacent captions when the
@@ -164,11 +164,11 @@ deep purple with three numbered steps and linked contribution resources.
 ### Signed article openings
 
 Use [the byline component](../templates/sections/author.typ) on the first
-body page of each signed story except the series preview. On page 230, center
+body page of each signed story except the series preview. On page 232, center
 the complete portrait at 142 mm with 13 mm cream margins and its top at the trim.
 Align the image edges with the section label and the end of the byline.
 Keep both 40 pt title lines and the 17.7 pt subtitle below the artwork. The article profile
-appears on 231. A fine rule introduces the 136 mm strip.
+appears on 233. A fine rule introduces the 136 mm strip.
 Use the section colors, a rounded portrait on the left, an uppercase name,
 the full role and institution and a short article-specific introduction.
 Set the first appearance at 24–27 mm high and later appearances at 18–21 mm.
@@ -261,12 +261,17 @@ explanatory note next to it and label past student work by cohort.
 
 ### Open Silicon World Tour
 
+Open the tour on 116–117 with the midnight-blue silicon globe opposite
+the Pacific-centred map. Keep the two Natural Earth links visible.
+The arcs show reading order. Offset the small European and Californian
+link areas independently of the artwork to keep every pin selectable.
+
 Give each external project an eight-page documentary profile. Use a real city photograph
 at full trim, 168 × 252 mm. Keep the skyline clear of the station tab and title.
 The orange tab returns to the index. Both the city and the project open the story.
 Use the original pixel crop in credits.json at a minimum of 300 ppi. Keep the
 photographer, terms and any crop notice visible. Credit the team in the colophon.
-Cairo leads to Classroom on page 228.
+Cairo leads to Classroom on page 230.
 
 Use two text columns of seven on page 3. Read each column from top to
 bottom. Link each complete row, including its coloured folio and city.
@@ -279,16 +284,16 @@ facing pair for each stop’s strongest material. Its position varies.
 
 | Reading order | Featured spreads |
 | --- | --- |
-| People, then records | PULP 118–119, OpenHW 150–151, AC3E 178–179, FOSSi 186–187 |
-| Engineering question, then evidence | lowRISC 136–137, Chipyard 162–163, OpenROAD 168–169, XiangShan 200–201 |
-| Manufacturing steps | IHP 126–127, ISHI-KAI 192–193, wafer.space 208–209 |
-| Classroom exercise | Tiny Tapeout 144–145, SHAKTI 214–215, AUC 224–225 |
+| People, then records | PULP 120–121, OpenHW 152–153, AC3E 180–181, FOSSi 188–189 |
+| Engineering question, then evidence | lowRISC 138–139, Chipyard 164–165, OpenROAD 170–171, XiangShan 202–203 |
+| Manufacturing steps | IHP 128–129, ISHI-KAI 194–195, wafer.space 210–211 |
+| Classroom exercise | Tiny Tapeout 146–147, SHAKTI 216–217, AUC 226–227 |
 
 Keep each image, caption and linked credit together on its registered leaf.
 Identify the design, event or test conditions next to the evidence so that
 different records on the same spread cannot be mistaken for a single run.
 Link the left running title and the short title in the right footer to the
-tour directory. Keep the city opener intact. On page 181, use the two dates to
+tour directory. Keep the city opener intact. On page 183, use the two dates to
 distinguish the conference from the workshop.
 
 ## In Brief
@@ -304,7 +309,7 @@ See the [news desk guide](IN-BRIEF.md) for reporting and credit checks.
 ## Blit Picks 2026
 
 Give the annual guide one index row and 15 bookmarks. Keep all eight regular
-departments. On page 283 the 55 × 9.5 mm recommendation badge starts at
+departments. On page 285 the 55 × 9.5 mm recommendation badge starts at
 (12 mm, 17 mm). Keep the lettering, the upper margin and the photo credits clear.
 Use the photographed edges to align five boards and the RP2350A on horizontal
 and vertical axes. Calibrate the PCB or package body to 1.10×. Include ports
@@ -312,11 +317,11 @@ in the 5 ± 0.3 mm gaps. Correct camera roll with rotation alone. Keep the
 smallest effective density at or above 300 ppi.
 
 Put the three RP2350 boards together. The two SparkFun photographs illustrate
-scale only. Retain the badge on pages 285–310 and omit it on the guide and
+scale only. Retain the badge on pages 287–312 and omit it on the guide and
 selector leaves. Give each board its own palette. Read the specifications,
 project prompts and comparison rows from the same chapter records.
 Keep the first experiment and limitation above the badge row and the
-support record near the foot. On 311 the page tabs identify uses. On 312
+support record near the foot. On 313 the page tabs identify uses. On 314
 pair each goal with an observable result and a link to the board.
 
 ## Independent profiles
@@ -331,23 +336,23 @@ Use a 0.5 pt black outline on light pages. It marks an
 editorial selection. Keep the independence and sponsorship statements
 visible in `profile-foot` on every leaf.
 
-- On 285–286 and 287–288, pair black (`#080B09`) and lime (`#B5E600`)
+- On 287–288 and 289–290, pair black (`#080B09`) and lime (`#B5E600`)
   with Anton model names. Each left page pairs the package rendering
   and reflection with a product title. Preserve the full K3 carrier
   photograph and V100 count key. Use matching 140 mm white-backed
   diagram panels at right. Keep the K3x series designation.
-- On 289–292, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
+- On 291–294, use deep purple (`#6126B9`) on silver (`#F6F5FA`). The full
   C950 banner spans the trim. The architecture figure is 128 mm wide.
   Place the eight-wide decode illustration and worked example on the
   following leaf. Keep the comparison and TH1520 photograph together.
-- On 293–296, place the Espressif evaluation boards against charcoal and
+- On 295–298, place the Espressif evaluation boards against charcoal and
   red. Pair each board with a warm white explanation of a data path.
   Keep module and package labels distinct. Identify the simplified
   illustrations as Blit artwork. Carry the red into the ESP-Mosaico
-  spread on 309–310. Keep the board revision and feedback together.
+  spread on 311–312. Keep the board revision and feedback together.
 - Link every picture caption to its official source and distinguish the
   manufacturer's illustration from a measured device. Scan the QR codes
-  on 272, 276 and 280 in both the PDF and single-page previews.
+  on 290, 294 and 298 in both the PDF and single-page previews.
 
 ## Front and back matter
 

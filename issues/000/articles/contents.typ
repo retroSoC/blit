@@ -107,7 +107,7 @@
   #grid(columns:(auto,1fr,auto),gutter:2mm,align:horizon,
     label([Project Spotlight],color:tints.spotlight,size:10pt),
     line(length:100%,stroke:.45pt+rgb("#c9c6c3")),
-    label([External Projects],color:accent,size:10.3pt))
+    world-tour(label([External Projects · World Tour / #depart],color:accent,size:10.3pt)))
   #v(1.5mm)
   #let stations(group) = block(width:100%,above:0pt,below:0pt)[
     #for (i, stop) in group.enumerate() {

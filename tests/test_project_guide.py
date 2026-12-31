@@ -55,7 +55,7 @@ class Guide(unittest.TestCase):
         self.assertEqual(planned_links(self.issue)[7:13], [42, 54, 60, 70, 72, 108])
 
     def test_map_and_returns(self):
-        pages = [dict(links=[], text="") for _ in range(315)]
+        pages = [dict(links=[], text="") for _ in range(317)]
         art = {a["id"]: a for a in self.art}
         mark, photo = art["team-mark"], art["factory-t1"]
         pages[1]["links"].append(dict(url=mark["source_url"]))

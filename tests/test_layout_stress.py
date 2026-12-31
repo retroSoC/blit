@@ -62,7 +62,7 @@ class ReflowTests(unittest.TestCase):
                 pages[article["page"] - 3]["text"] = article["title"]
         pages[27]["text"] = "In Brief Open Silicon Roundup\n28 Blit\nThe workshop replay"
         pages[1]["links"] = [dict(page=i) for i in (34, 4, 6, 8, 12, 28, 34, 42, 44, 56, 62, 72, 74, 110, 74, 80, 92, 98, 106, 108)]
-        pages[2]["links"] = [dict(page=i) for i in (116, 124, 132, 140, 148, 156, 164, 172, 180, 188, 196, 204, 212, 220, 230, 235, 243, 251, 259, 267, 277, 283, 313)]
+        pages[2]["links"] = [dict(page=i) for i in (116, 118, 126, 134, 142, 150, 158, 166, 174, 182, 190, 198, 206, 214, 222, 232, 237, 245, 253, 261, 269, 279, 285, 315)]
         self.assertFalse(analyze(issue, dict(pages=pages), [])["flags"])
         pages[33]["text"], pages[34]["text"] = "", pages[33]["text"]
         flags = analyze(issue, dict(pages=pages), ["MISSING"])["flags"]
@@ -73,9 +73,9 @@ class ReflowTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             dest = Path(tmp) / "proof"
             info = run_case("rehearsal", dest, compiler()[0])
-            self.assertEqual(info["pages"], 317)
-            self.assertEqual(info["article_starts"], [4, 6, 8, 12, 28, 34, 46, 58, 64, 74, 76, 112, 118, 126, 134, 142, 150, 158, 166, 174, 182, 190, 198, 206, 214, 222, 232, 237, 245, 253, 261, 269, 279, 285, 287, 291, 295, 299, 313, 315, 317])
-            self.assertEqual(info["destinations"], [34, 4, 6, 8, 12, 28, 34, 44, 46, 58, 64, 74, 76, 112, 76, 82, 94, 100, 108, 110, 118, 126, 134, 142, 150, 158, 166, 174, 182, 190, 198, 206, 214, 222, 232, 237, 245, 253, 261, 269, 279, 285, 315])
+            self.assertEqual(info["pages"], 319)
+            self.assertEqual(info["article_starts"], [4, 6, 8, 12, 28, 34, 46, 58, 64, 74, 76, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 234, 239, 247, 255, 263, 271, 281, 287, 289, 293, 297, 301, 315, 317, 319])
+            self.assertEqual(info["destinations"], [34, 4, 6, 8, 12, 28, 34, 44, 46, 58, 64, 74, 76, 112, 76, 82, 94, 100, 108, 110, 118, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 234, 239, 247, 255, 263, 271, 281, 287, 317])
             self.assertGreater(info["checked_paragraphs"], 0)
             with Image.open(dest / "pages/page-035.png") as png:
                 image = png.convert("RGB")
@@ -115,11 +115,11 @@ class ReflowTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "single heading"):
                 check_navigation(issue, pages)
             pages[1]["text"] = index
-            pages[2]["text"] = pages[2]["text"].replace("277\nCOMMUNITY", "0277\nCOMMUNITY")
+            pages[2]["text"] = pages[2]["text"].replace("279\nCOMMUNITY", "0279\nCOMMUNITY")
             with self.assertRaisesRegex(ValueError, "Contents label for community"):
                 check_navigation(issue, pages)
-            pages[2]["text"] = pages[2]["text"].replace("0277\nCOMMUNITY", "277\nCOMMUNITY")
-            pages[-3]["text"] = pages[-3]["text"].replace("page 262", "page 264")
+            pages[2]["text"] = pages[2]["text"].replace("0279\nCOMMUNITY", "279\nCOMMUNITY")
+            pages[-3]["text"] = pages[-3]["text"].replace("page 264", "page 266")
             with self.assertRaisesRegex(ValueError, "Closing lab reference"):
                 check_navigation(issue, pages)
 

@@ -25,18 +25,18 @@ class FoundersProof(TestCase):
 
     def test_public_spreads_and_navigation(self):
         check_plan(self.issue)
-        self.assertEqual(self.issue["expected_pages"], 315)
+        self.assertEqual(self.issue["expected_pages"], 317)
         rows = self.issue["articles"]
         self.assertEqual([a["id"] for a in rows[2:7]],
                          ["founding", "people", "ecos-team", "ecos-milestones", "briefs"])
         self.assertEqual((self.team["page"], self.team["pages"], rows[5]["page"]), (8, 4, 12))
         self.assertEqual(len({a.get("toc_group", a["id"]) for a in rows if a["in_toc"]}), 14)
         marks = list(expected_marks(self.issue))
-        self.assertEqual(len(marks), 70)
+        self.assertEqual(len(marks), 72)
         self.assertEqual(marks[6], ("Founders / ECOS Team Milestones", 12))
         self.assertEqual(marks[4:6], [("Founders / ECOS Team", 8), ("Founders / The Chip Wall", 10)])
         self.assertEqual(planned_links(self.issue),
-                         [34, 4, 6, 8, 12, 28, 34, 42, 44, 56, 62, 72, 74, 110, 74, 80, 92, 98, 106, 108, 116, 124, 132, 140, 148, 156, 164, 172, 180, 188, 196, 204, 212, 220, 230, 235, 243, 251, 259, 267, 277, 283, 313])
+                         [34, 4, 6, 8, 12, 28, 34, 42, 44, 56, 62, 72, 74, 110, 74, 80, 92, 98, 106, 108, 116, 118, 126, 134, 142, 150, 158, 166, 174, 182, 190, 198, 206, 214, 222, 232, 237, 245, 253, 261, 269, 279, 285, 315])
         self.assertEqual(self.issue["authors"][0]["credit"], "Blit Editorial Team")
         bylines = {a["id"]: a["credit"] for a in self.issue["authors"]}
         self.assertEqual(bylines[self.team["author"]], "ECOS Team")
