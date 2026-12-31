@@ -219,7 +219,7 @@ def install(stream, path, asset, limit):
             from PIL import Image
             with Image.open(temp.name) as picture:
                 expected = {".webp": "WEBP", ".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG"}[path.suffix]
-                if asset["id"] in {"tour-ihpp-7", "tour-valparaiso"}:
+                if asset["id"] in {"tour-ihpp-7", "tour-valparaiso", "tour-skyline-ihp"}:
                     expected = "MPO"  # Camera originals with a JPEG primary frame.
                 require(picture.format == expected and list(picture.size) == asset["dimensions"],
                         f"Wrong image format or dimensions for {asset['id']}")

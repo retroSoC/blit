@@ -547,8 +547,16 @@ def check_tour(issue, pages):
     for stop in tour:
         n = stop["page"]
         story = read_json(directory / "articles/tour" / (stop["id"] + ".json"))
-        require(set(destinations(n)) == set(starts + [3, n + 1])
-                and "bybliteditorialteam" in compact(pages[n-1]["text"]), f"Check stop {n}")
+        if "poster_crop" in photos[stop["photo"]]:
+            display = compact(pages[n-1]["text"])
+            require(sorted(destinations(n)) == [3, n + 1, n + 1]
+                    and all(compact(word) in display for word in
+                            [f"{tour.index(stop)+1:02}", "World Tour", stop["city"], stop["title"]])
+                    and "worldtourbybliteditorialteam" in compact(pages[-2]["text"]),
+                    f"Check poster, links and collective byline for stop {n}")
+        else:
+            require(set(destinations(n)) == set(starts + [3, n + 1])
+                    and "bybliteditorialteam" in compact(pages[n-1]["text"]), f"Check stop {n}")
         for f, leaf in enumerate(story["pages"], n + 1):
             text = compact(pages[f-1]["text"])
             require(3 in destinations(f) and (f < n + 7 or n + 8 in destinations(f))
@@ -559,7 +567,7 @@ def check_tour(issue, pages):
             for art in leaf["images"]:
                 credited(f, art["key"])
         city = photos[stop["photo"]]
-        label = {"CC0-1.0": "CC0", "CC-BY-4.0": "CC BY 4.0",
+        label = {"CC0-1.0": "CC0", "CC-BY-3.0": "CC BY 3.0", "CC-BY-4.0": "CC BY 4.0",
                  "CC-BY-SA-4.0": "CC BY-SA 4.0"}.get(city["license"], city["license"])
         require(city["license_url"] in urls(n) and compact(label) in compact(pages[n - 1]["text"]),
                 f"Missing city license or source on {n}")

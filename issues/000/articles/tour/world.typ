@@ -44,56 +44,48 @@
   at(x,y,w,display(14.2pt,entry.sub,color:accent))
   at(x,y+6.3,w,copy(w,h - 6.3,entry.text,c:c))
 }
+// Keep a single crop in original image pixels. The original remains untouched.
+#let poster-paper = rgb("#fff9eb")
+#let poster-orange = rgb("#ff5120")
+#let poster-title(r, title, x, baseline, width, max-size, project:false) = context {
+  let draw(size) = if project {
+    display(size,title,color:poster-paper,weight:700)
+  } else {
+    text(font:"Anton",size:size,fill:poster-paper,tracking:-.4pt,
+      top-edge:"cap-height",bottom-edge:"baseline",title)
+  }
+  let factor = calc.min(1,width*1mm/measure(draw(max-size),width:900mm).width)
+  let title = box(draw(max-size*factor))
+  point(x,baseline - measure(title).height/1mm,target(r.page+1,title))
+}
 #let city-page(r) = {
-  set page(fill:paper,margin:0mm)
-  let a=photo(r.photo)
+  set page(fill:rgb("#101c23"),margin:0mm)
+  set text(font:sans,top-edge:"cap-height",bottom-edge:"baseline",hyphenate:false)
+  set par(leading:4pt,spacing:0pt,justify:false)
+  let a = photo(r.photo)
+  let (x,y,w,ht) = find-art("tour-"+r.photo).poster_crop
+  let scale = 168 / w
   block(width:168mm,height:252mm,above:0pt,below:0pt)[
     #bookmark(r)
-    #point(0,0,link(a.source,block(width:168mm,height:112mm,clip:true,above:0pt,below:0pt)[
-      #let width=calc.max(168,112*a.width/a.height)*(if r.id=="lowrisc" {1.065}else{1})
-      #let high=width*a.height/a.width
-      #let y=if r.id=="tiny-tapeout" {0.18} else if r.id=="openhw" {1} else if r.id=="fossi" {.96} else if r.id=="ac3e" {.28} else if r.id=="shakti" {.62} else {0}
-      #point((168 - width)*(if r.id=="lowrisc"{1}else{0.5}),(112 - high)*y,box(width:width*1mm,height:width*a.height/a.width*1mm,field-image(r.photo,width:width*1mm)))
+    #point(0,0,block(width:168mm,height:252mm,clip:true,above:0pt,below:0pt)[
+      #point(-x*scale,-y*scale,field-image(r.photo,width:a.width*scale*1mm,height:a.height*scale*1mm,fit:"contain"))
+    ])
+    #point(0,107,rect(width:168mm,height:145mm,stroke:none,
+      fill:gradient.linear(rgb("#09151b00"),rgb("#09151b40"),rgb("#08141bd8"),rgb("#050f16fa"),angle:90deg)))
+    #point(12,0,directory(box(width:22mm,height:26mm,fill:poster-orange)[
+      #at(0,6.4,22,align(center,big("Anton",35pt,num(r),color:poster-paper)))
+      #at(0,20,22,align(center,text(font:sans,stretch:87.5%,size:7.6pt,weight:700,
+        tracking:.55pt,fill:poster-paper)[WORLD TOUR]))
     ]))
-    #point(0,112,rect(width:168mm,height:1.3mm,fill:orange))
-    #at(12,119,144,[#label([PROJECT SPOTLIGHT   /   EXTERNAL PROJECTS],color:carbon,size:9.4pt)
-      #h(1fr)#photo-line(r.photo,a.by,c:gray,size:8.25pt)
-      #h(1mm)#text(fill:gray,size:8.25pt)[/]
-      #h(1mm)#link(a.terms_url,text(weight:600,size:8.25pt,fill:gray)[#a.credit])
-      #if a.credit.starts-with("CC BY") or a.credit=="Pexels" [#h(1mm)#text(size:8pt,fill:gray,"/ crop")]])
-    #hair(12,126,144)
-    #point(12,134,dry(45pt,num(r),c:orange))
-    #at(33,135.3,123,[
-      #display(21pt,upper(r.city),color:carbon)
-      #h(1fr)#mono-line(upper(r.country),c:red,sz:9.4pt)
-      #v(2mm)
-      #mono-line([OPEN SILICON WORLD TOUR],c:gray,sz:9.6pt)
-    ])
-    #at(11.5,158,145,display-fit(144,r.title,maximum:55pt))
-    #hair(12,184,144,tone:carbon,wt:1.2pt)
-    #at(12,190,144,[
-      #text(weight:550,fill:gray,size:10.7pt)[By #editorial]
-      #h(1fr)#target(r.page+1, label([READ THE STORY    #(r.page+1)  →],size:10.7pt,color:red))
-    ])
-    #let spans=(21,30,19.5,17.5,19.5,18,18.5)
-    #for (i,q) in tour.enumerate() {
-      let slot=calc.rem(i,7)
-      let w=spans.at(slot)
-      let x=12+spans.slice(0,slot).sum(default:0)
-      let y=if i < 7 {202.5} else {218.6}
-      let col=if q.id==r.id {red} else {gray}
-      hair(x,y,w - 1.7,tone:if q.id==r.id {orange} else {fog},wt:1.1pt)
-      at(x,y+2.25,w,jump(q,block(width:(w - .6)*1mm)[
-        #mono-line(num(q),c:col,sz:8pt)
-        #v(1.3mm)
-        #label(q.city,color:col,size:9.7pt)
-      ]))
-    }
-    #hair(12,235,144)
-    #at(12,240,144,[
-      #display(12pt,str(r.page),color:carbon)
-      #h(1fr)#directory(mono-line([WORLD TOUR INDEX   /   03],c:red))
-      #h(1fr)#label([BLIT   /   #issue.id],color:carbon,size:10pt)
+    #poster-title(r,upper(r.city),10.7,204,146,112pt)
+    #poster-title(r,r.title,11.6,219,144,27pt,project:true)
+    #at(12,239,144,[
+      #mono-line(str(r.page),c:poster-paper,sz:10pt)
+      #h(1fr)
+      #set text(font:sans,size:8.5pt,fill:poster-paper)
+      #photo-line(r.photo,a.by,c:poster-paper,size:8.5pt)
+      #h(1mm) / #h(1mm) #link(a.terms_url,a.credit)
+      #if (x,y,w,ht)!=(0,0,a.width,a.height) [#h(1mm) / crop]
     ])
   ]
 }

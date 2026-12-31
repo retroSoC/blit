@@ -6236,29 +6236,35 @@
       "plate_mm": 250
     },
     {
-      "id": "tour-gf1-i",
+      "id": "tour-skyline-pulp",
       "title": "Zürich skyline seen from above",
-      "creator": "strecosa",
-      "credit_text": "strecosa",
-      "path": "issues/000/assets/tour/web/gf1-i.jpg",
+      "creator": "Claudio Schwarz",
+      "credit_text": "Claudio Schwarz",
+      "path": "issues/000/assets/tour/web/skyline-pulp.jpg",
       "used_in": [
         "pulp"
       ],
-      "license": "CC0-1.0",
-      "source_url": "https://www.goodfreephotos.com/switzerland/zurich/skyline-over-zurich-switzerland.jpg.php",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "accessed": "2026-12-27",
-      "download_url": "https://www.goodfreephotos.com/albums/switzerland/zurich/skyline-over-zurich-switzerland.jpg",
-      "sha256": "af402b2b566cb84e684bc75a39156e60e2c513718dcc860a66fcbc9bab038fd8",
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/brown-and-white-concrete-buildings-during-daytime-F7g4gho79ds",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1617181131392-2a36034ca818",
+      "sha256": "0d89fe4dfefda027bbed96d1a010fd7bcd5bf40da3e3d46f749b44a9bbf806a1",
       "dimensions": [
-        6000,
-        4000
+        5760,
+        8640
       ],
-      "size_bytes": 5762975,
+      "size_bytes": 7263318,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "tour_offset": 0
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography.",
+      "tour_offset": 0,
+      "poster_crop": [
+        0,
+        0,
+        5760,
+        8640
+      ]
     },
     {
       "id": "tour-pg-12",
@@ -6625,29 +6631,35 @@
       "tour_offset": 7
     },
     {
-      "id": "tour-ott-07",
-      "creator": "Salwa Farwaneh Dameh",
-      "credit_text": "Salwa Farwaneh Dameh",
-      "path": "issues/000/assets/tour/web/ott-07.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Skyline_view_of_Downtown_Ottawa_from_Parliament_Hill_-_July_2010.jpg",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "accessed": "2026-12-27",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Skyline_view_of_Downtown_Ottawa_from_Parliament_Hill_-_July_2010.jpg",
-      "sha256": "eef3129822a9075064c72916cb34511cf6cbda0a2b927d175f3edf081e0e6e68",
-      "dimensions": [
-        2048,
-        1536
-      ],
-      "size_bytes": 1021550,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Scaled proportionally and framed in the layout. Colours preserved.",
-      "license": "CC0-1.0",
+      "id": "tour-skyline-openhw",
       "title": "Ottawa skyline seen from above",
+      "creator": "SGC",
+      "credit_text": "SGC",
+      "path": "issues/000/assets/tour/web/skyline-openhw.jpg",
       "used_in": [
         "openhw"
       ],
-      "tour_offset": 0
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/brown-and-black-tower-on-snow-covered-ground-during-daytime-8r6dlXQog1M",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1487697858741-facd93fffd8d",
+      "sha256": "8efb8cb1c8ad85a38bbc09e02876fee8f7127a520d885311cd89a6ab61d932fe",
+      "dimensions": [
+        6000,
+        4000
+      ],
+      "size_bytes": 2644117,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
+      "tour_offset": 0,
+      "poster_crop": [
+        1727,
+        1,
+        2666,
+        3999
+      ]
     },
     {
       "id": "tour-op-13",
@@ -6968,29 +6980,35 @@
       "tour_offset": 7
     },
     {
-      "id": "tour-cam-07",
-      "creator": "Jean-Christophe BENOIST",
-      "credit_text": "Jean-Christophe BENOIST",
-      "path": "issues/000/assets/tour/web/cam-07.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_King%27s_College_-_View_from_Great_St_Mary.jpg",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "accessed": "2026-12-27",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Cambridge_-_King%27s_College_-_View_from_Great_St_Mary.jpg",
-      "sha256": "2460643175c98699edd2a509677f93da9dc1abca5552269eca23a19360d10040",
-      "dimensions": [
-        4898,
-        3265
-      ],
-      "size_bytes": 2559031,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Cropped to the horizontal city window and uniformly scaled. Original colours retained.",
-      "license": "CC-BY-4.0",
+      "id": "tour-skyline-lowrisc",
       "title": "Cambridge skyline seen from above",
+      "creator": "Dorin Seremet",
+      "credit_text": "Dorin Seremet",
+      "path": "issues/000/assets/tour/web/skyline-lowrisc.jpg",
       "used_in": [
         "lowrisc"
       ],
-      "tour_offset": 0
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/brown-concrete-building-under-cloudy-sky-during-daytime-5iU2A4fW6YA",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1629038767056-cbd4df86332b",
+      "sha256": "d7c7d3e5b57a8631045b53e830ee82f7da74479fbb4b7412d080fc9191b3d658",
+      "dimensions": [
+        5849,
+        3899
+      ],
+      "size_bytes": 3845587,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
+      "tour_offset": 0,
+      "poster_crop": [
+        3146,
+        1,
+        2598,
+        3897
+      ]
     },
     {
       "id": "tour-ld-m3",
@@ -7333,29 +7351,35 @@
       "tour_offset": 7
     },
     {
-      "id": "tour-c17-07",
-      "creator": "Francesc Fort",
-      "credit_text": "Francesc Fort",
-      "path": "issues/000/assets/tour/web/c17-07.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Skyline_Val%C3%A8ncia.jpg",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "accessed": "2026-12-27",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Skyline_Val%C3%A8ncia.jpg",
-      "sha256": "12ba67bafe5b6df92cd6fee19dbb42deb45f9de934e4ea453a7b873cba950b76",
-      "dimensions": [
-        4624,
-        3472
-      ],
-      "size_bytes": 7737423,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Cropped to the horizontal city window and uniformly scaled. The crop retains CC BY-SA 4.0.",
-      "license": "CC-BY-SA-4.0",
+      "id": "tour-skyline-tiny-tapeout",
       "title": "Valencia skyline seen from above",
+      "creator": "Hernan Gonzalez",
+      "credit_text": "Hernan Gonzalez",
+      "path": "issues/000/assets/tour/web/skyline-tiny-tapeout.jpg",
       "used_in": [
         "tiny-tapeout"
       ],
-      "tour_offset": 0
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/a-view-of-a-city-from-the-top-of-a-building-6833UpoSXRA",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1649718686833-d56300951034",
+      "sha256": "b99e70c6aed74d272689c00948cf939e0f9e24316237a75427bd619ef527fd1a",
+      "dimensions": [
+        4000,
+        6000
+      ],
+      "size_bytes": 4956612,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
+      "tour_offset": 0,
+      "poster_crop": [
+        340,
+        1020,
+        3320,
+        4980
+      ]
     },
     {
       "id": "tour-t123-02",
@@ -7670,29 +7694,35 @@
       "tour_offset": 7
     },
     {
-      "id": "tour-asiasg-00",
+      "id": "tour-skyline-wafer-space",
       "title": "Singapore skyline seen from above",
-      "creator": "Jxcacsi",
-      "credit_text": "Jxcacsi",
-      "path": "issues/000/assets/tour/web/asiasg-00.jpg",
+      "creator": "Keming Tan",
+      "credit_text": "Keming Tan",
+      "path": "issues/000/assets/tour/web/skyline-wafer-space.jpg",
       "used_in": [
         "wafer-space"
       ],
-      "license": "Public domain",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Civic_District,_Singapore_River_and_Central_Business_District,_Singapore_-_20080518.jpg",
-      "license_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Civic_District,_Singapore_River_and_Central_Business_District,_Singapore_-_20080518.jpg",
-      "accessed": "2026-12-27",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Aerial_view_of_the_Civic_District%2C_Singapore_River_and_Central_Business_District%2C_Singapore_-_20080518.jpg",
-      "sha256": "cbd34d0d15f78018d0a96299db5399a8d7c5026482aa0b4766354eb81df830a3",
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/marina-bay-sands-in-singapore-hGgM1F_Mq6g",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1628221680019-f28a2716e727",
+      "sha256": "aa6ae5ea0cda13453cb5f77495457dd4b81a72dd2f0ce16b7a07ac3b401bbc10",
       "dimensions": [
-        3264,
-        2448
+        3502,
+        4377
       ],
-      "size_bytes": 1741290,
+      "size_bytes": 3300356,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "tour_offset": 0
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
+      "tour_offset": 0,
+      "poster_crop": [
+        502,
+        0,
+        2918,
+        4377
+      ]
     },
     {
       "id": "tour-w25-14",
@@ -8007,29 +8037,35 @@
       "tour_offset": 7
     },
     {
-      "id": "tour-gf17-i",
+      "id": "tour-skyline-ishi-kai",
       "title": "Tokyo skyline seen from above",
-      "creator": "Cegoh",
-      "credit_text": "Cegoh",
-      "path": "issues/000/assets/tour/web/gf17-i.jpg",
+      "creator": "Christian MacMillan",
+      "credit_text": "Christian MacMillan",
+      "path": "issues/000/assets/tour/web/skyline-ishi-kai.jpg",
       "used_in": [
         "ishi-kai"
       ],
-      "license": "CC0-1.0",
-      "source_url": "https://www.goodfreephotos.com/japan/tokyo/cityscape-view-of-tokyo-with-all-the-buildings-japan.jpg.php",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "accessed": "2026-12-27",
-      "download_url": "https://www.goodfreephotos.com/albums/japan/tokyo/cityscape-view-of-tokyo-with-all-the-buildings-japan.jpg",
-      "sha256": "cd2ca883b720dfeb1e6fc9c7046a6429fe5655ffafb5c1c1bacc9cd1c06ccca2",
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/aerial-view-of-city-buildings-during-daytime-cMTWrbqcESs",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1584660470766-20ac1a28c7fe",
+      "sha256": "116a9ac821d5496d578471079acee96e5241da1b8c10736f74b456943872b4e2",
       "dimensions": [
-        3264,
-        1840
+        3195,
+        4793
       ],
-      "size_bytes": 2211400,
+      "size_bytes": 4370501,
       "repository_and_pdf": true,
       "rights_status": "cleared",
-      "modifications": "Original image, scaled proportionally and framed in the layout. No change to source pixels.",
-      "tour_offset": 0
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
+      "tour_offset": 0,
+      "poster_crop": [
+        1,
+        1,
+        3194,
+        4791
+      ]
     },
     {
       "id": "tour-itbig-02",
@@ -8379,30 +8415,35 @@
       "tour_offset": 7
     },
     {
-      "id": "tour-frankfurt-oder",
-      "title": "Frankfurt (Oder) from above",
-      "creator": "Willi Wallroth",
-      "credit_text": "Willi Wallroth",
-      "path": "issues/000/assets/tour/web/frankfurt-oder.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:01_Luftbild_Frankfurt_oder_Slubice_09072011.jpg",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "accessed": "2026-12-28",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/01_Luftbild_Frankfurt_oder_Slubice_09072011.jpg",
-      "sha256": "82a8e32fdcc87d8e401a23305675599fcbc3bd96f3e13b1f3275da688e9be111",
-      "dimensions": [
-        3732,
-        2021
-      ],
-      "size_bytes": 7743208,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "id": "tour-skyline-ihp",
+      "title": "Frankfurt (Oder) skyline seen from above",
+      "creator": "Sebastian Wallroth",
+      "credit_text": "Sebastian Wallroth",
+      "path": "issues/000/assets/tour/web/skyline-ihp.jpg",
       "used_in": [
         "ihp"
       ],
+      "license": "CC-BY-3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Frankfurt_Oder_from_Orderturm_007.JPG",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "accessed": "2026-12-31",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Frankfurt_Oder_from_Orderturm_007.JPG",
+      "sha256": "6fd3f8ef8e14bee4e50dba6c45500298d5168f7be4806785d3e9a2fd16561438",
+      "dimensions": [
+        4912,
+        3264
+      ],
+      "size_bytes": 4914649,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
       "tour_offset": 0,
-      "license": "CC0-1.0",
-      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+      "poster_crop": [
+        1319,
+        0,
+        2176,
+        3264
+      ]
     },
     {
       "id": "tour-ipht-6",
@@ -8639,30 +8680,35 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-berkeley",
-      "title": "Berkeley from above",
-      "creator": "Aos.1905",
-      "credit_text": "Aos.1905",
-      "path": "issues/000/assets/tour/web/berkeley.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:View_of_the_Berkeley_and_San_Francisco_Bay_from_Sather_Tower_(The_Campanile)_in_UC_Berkeley.jpg",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "accessed": "2026-12-28",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/View_of_the_Berkeley_and_San_Francisco_Bay_from_Sather_Tower_(The_Campanile)_in_UC_Berkeley.jpg",
-      "sha256": "51f73480c27742153861ca7da25e3f2f9367fa6c13f292055192ed13e4c8ab89",
-      "dimensions": [
-        2737,
-        1901
-      ],
-      "size_bytes": 1162662,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "id": "tour-skyline-chipyard",
+      "title": "Berkeley skyline seen from above",
+      "creator": "Yiyi Zhang",
+      "credit_text": "Yiyi Zhang",
+      "path": "issues/000/assets/tour/web/skyline-chipyard.jpg",
       "used_in": [
         "chipyard"
       ],
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/a-view-of-a-city-with-a-clock-tower-X9ebJBI4C14",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1720557685843-ae2831114ec7",
+      "sha256": "ebd2c3553d06b04f1c3c90245af639a9217008d6938c2da4293da3cd156d3b6f",
+      "dimensions": [
+        3024,
+        4032
+      ],
+      "size_bytes": 1233744,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
       "tour_offset": 0,
-      "license": "CC-BY-SA-4.0",
-      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+      "poster_crop": [
+        228,
+        0,
+        2688,
+        4032
+      ]
     },
     {
       "id": "tour-b4-7",
@@ -8957,30 +9003,35 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-san-diego-leonardi",
-      "title": "San Diego from above",
-      "creator": "Stephen Leonardi",
-      "credit_text": "Stephen Leonardi",
-      "path": "issues/000/assets/tour/web/san-diego-leonardi.jpg",
-      "source_url": "https://www.pexels.com/photo/aerial-view-of-san-diego-california-usa-18353678/",
-      "license_url": "https://www.pexels.com/license/",
-      "accessed": "2026-12-28",
-      "download_url": "https://images.pexels.com/photos/18353678/pexels-photo-18353678.jpeg",
-      "sha256": "b1bab5815c4b4ea6ad76483b6cd329fd01fa8938d01c001ccd35da12d3b8041d",
-      "dimensions": [
-        3876,
-        2905
-      ],
-      "size_bytes": 2115217,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours. 3:2 crop retaining the horizon.",
+      "id": "tour-skyline-openroad",
+      "title": "San Diego skyline seen from above",
+      "creator": "Mylo Kaye",
+      "credit_text": "Mylo Kaye",
+      "path": "issues/000/assets/tour/web/skyline-openroad.jpg",
       "used_in": [
         "openroad"
       ],
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/a-view-of-a-city-with-tall-buildings-BnJMjYFJGYo",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1706493381509-98defe90a8aa",
+      "sha256": "80724f72c265406ceb641a5f4704065c8b9f6313d27a1e593e9b3839cdb28903",
+      "dimensions": [
+        8064,
+        4536
+      ],
+      "size_bytes": 7609048,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
       "tour_offset": 0,
-      "license": "Pexels",
-      "permission": "Pexels License. Use in the story, no separate redistribution of the original."
+      "poster_crop": [
+        1714,
+        0,
+        3024,
+        4536
+      ]
     },
     {
       "id": "tour-osd-8",
@@ -9269,30 +9320,35 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-valparaiso",
-      "title": "Valparaíso from above",
-      "creator": "Carlos Teixidor Cadenas",
-      "credit_text": "Carlos Teixidor Cadenas",
-      "path": "issues/000/assets/tour/web/valparaiso.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:La_ciudad_de_Valpara%C3%ADso_desde_el_Cerro_Artiller%C3%ADa%2C_Chile_2019.jpg",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "accessed": "2026-12-28",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/La_ciudad_de_Valpara%C3%ADso_desde_el_Cerro_Artiller%C3%ADa%2C_Chile_2019.jpg",
-      "sha256": "60aeb29b6d7f20052ef7484b58aee8301ee0fadb4e60126158fd99d101bb9f61",
-      "dimensions": [
-        4896,
-        3672
-      ],
-      "size_bytes": 7008768,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "id": "tour-skyline-ac3e",
+      "title": "Valparaíso skyline seen from above",
+      "creator": "Nicolás Gutiérrez Cervetto",
+      "credit_text": "Nicolás Gutiérrez Cervetto",
+      "path": "issues/000/assets/tour/web/skyline-ac3e.jpg",
       "used_in": [
         "ac3e"
       ],
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/an-aerial-view-of-a-city-with-a-body-of-water-in-the-background-UThIGOXypwc",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1716467147949-d7c3b6aee7a3",
+      "sha256": "ca885b9d55cc5c91436c3c9b3ada6f0fa516043f61b0dc0dc7a0031459fdb24e",
+      "dimensions": [
+        3024,
+        4032
+      ],
+      "size_bytes": 2838431,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
       "tour_offset": 0,
-      "license": "CC-BY-SA-4.0",
-      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+      "poster_crop": [
+        77,
+        0,
+        2688,
+        4032
+      ]
     },
     {
       "id": "tour-ch7-1",
@@ -9503,30 +9559,35 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-sydney",
-      "title": "Sydney from above",
-      "creator": "Chris Olszewski",
-      "credit_text": "Chris Olszewski",
-      "path": "issues/000/assets/tour/web/sydney.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_views_of_Sydney_CBD%2C_2023%2C_01.jpg",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "accessed": "2026-12-28",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Aerial_views_of_Sydney_CBD%2C_2023%2C_01.jpg/3840px-Aerial_views_of_Sydney_CBD%2C_2023%2C_01.jpg",
-      "sha256": "64a75ca1ce271b5f68c40a08a1836a9ba7c294c7a11cd1bf60b3fa9a72c520cb",
-      "dimensions": [
-        3840,
-        2880
-      ],
-      "size_bytes": 2307679,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "id": "tour-skyline-fossi",
+      "title": "Sydney skyline seen from above",
+      "creator": "Nico Smit",
+      "credit_text": "Nico Smit",
+      "path": "issues/000/assets/tour/web/skyline-fossi.jpg",
       "used_in": [
         "fossi"
       ],
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/sydney-opera-house-and-city-skyline-8Rk1DqL_Lkc",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1590716209211-ea74d5f63573",
+      "sha256": "905a6188a07caf9b8dc23cd59488fa93f8c61c84869d84e671500e9fae4d4081",
+      "dimensions": [
+        3024,
+        4032
+      ],
+      "size_bytes": 1869001,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
       "tour_offset": 0,
-      "license": "CC-BY-SA-4.0",
-      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+      "poster_crop": [
+        198,
+        0,
+        2688,
+        4032
+      ]
     },
     {
       "id": "tour-fp-2",
@@ -9795,30 +9856,35 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-beijing",
-      "title": "Beijing from above",
-      "creator": "EditQ",
-      "credit_text": "EditQ",
-      "path": "issues/000/assets/tour/web/beijing.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Views_of_Beijing_from_Jingshan_Park.jpg",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "accessed": "2026-12-28",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Views_of_Beijing_from_Jingshan_Park.jpg/3840px-Views_of_Beijing_from_Jingshan_Park.jpg",
-      "sha256": "e12b5a09baf6aaf70d90caad26f3c8fce3cbcf85eed2a960b29218a263c0b41c",
-      "dimensions": [
-        3840,
-        2190
-      ],
-      "size_bytes": 1359833,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "id": "tour-skyline-xiangshan",
+      "title": "Beijing skyline seen from above",
+      "creator": "Jimmy Hu",
+      "credit_text": "Jimmy Hu",
+      "path": "issues/000/assets/tour/web/skyline-xiangshan.jpg",
       "used_in": [
         "xiangshan"
       ],
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/an-aerial-view-of-the-forbidden-city-in-china-2CC1CGMxIac",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1701668910380-b44dcc028525",
+      "sha256": "46c72a1173cd86bb89b5346f6244763d63c1d97f5a05cb43d2ffa0eec0c7ba38",
+      "dimensions": [
+        4000,
+        6000
+      ],
+      "size_bytes": 5573865,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
       "tour_offset": 0,
-      "license": "CC-BY-SA-4.0",
-      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+      "poster_crop": [
+        480,
+        1440,
+        3040,
+        4560
+      ]
     },
     {
       "id": "tour-xian-3-src",
@@ -10095,30 +10161,35 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-chennai",
-      "title": "Chennai from above",
-      "creator": "Karthikeyan321",
-      "credit_text": "Karthikeyan321",
-      "path": "issues/000/assets/tour/web/chennai.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Chennai-Skyline-from-Mount.jpg",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "accessed": "2026-12-28",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Chennai-Skyline-from-Mount.jpg/3840px-Chennai-Skyline-from-Mount.jpg",
-      "sha256": "2259169df03be969c447a878866e0d0e93754c3129d44c3b941861c4056adc26",
-      "dimensions": [
-        3840,
-        2560
-      ],
-      "size_bytes": 2360470,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "id": "tour-skyline-shakti",
+      "title": "Chennai skyline seen from above",
+      "creator": "Karthick Gislen",
+      "credit_text": "Karthick Gislen",
+      "path": "issues/000/assets/tour/web/skyline-shakti.jpg",
       "used_in": [
         "shakti"
       ],
+      "license": "Unsplash",
+      "source_url": "https://unsplash.com/photos/an-aerial-view-of-a-city-with-a-beach-in-the-background-Ylw1zy8lUVw",
+      "license_url": "https://unsplash.com/license",
+      "accessed": "2026-12-31",
+      "download_url": "https://images.unsplash.com/photo-1724992609113-bb30249a2573",
+      "sha256": "95c6d185afae1d63ce0f6365bcf5160e5a26d7a00454a4aa5c2f4e38c8f3a810",
+      "dimensions": [
+        3850,
+        5424
+      ],
+      "size_bytes": 2726796,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
       "tour_offset": 0,
-      "license": "CC-BY-4.0",
-      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+      "poster_crop": [
+        446,
+        870,
+        3036,
+        4554
+      ]
     },
     {
       "id": "tour-sg-1",
@@ -10381,30 +10452,35 @@
       "permission": "Blit editorial confirmation, 2026-12-28, fourteen-stop World Tour. The rights holder permits use in public Blit PDFs and previews. No separate image redistribution."
     },
     {
-      "id": "tour-cairo",
-      "title": "Cairo from above",
-      "creator": "Islamkamouh",
-      "credit_text": "Islamkamouh",
-      "path": "issues/000/assets/tour/web/cairo.jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Cairo_tower_view.jpg",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "accessed": "2026-12-28",
-      "download_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cairo_tower_view.jpg/3840px-Cairo_tower_view.jpg",
-      "sha256": "21b4c19df152cd01266a3ab468219e626f759e9963870516887b51de84379f08",
-      "dimensions": [
-        3840,
-        2159
-      ],
-      "size_bytes": 1112015,
-      "repository_and_pdf": true,
-      "rights_status": "cleared",
-      "modifications": "Proportional framing. Original colours. City image cropped to 3:2 where needed.",
+      "id": "tour-skyline-auc",
+      "title": "Cairo skyline seen from above",
+      "creator": "Amal Aglan",
+      "credit_text": "Amal Aglan",
+      "path": "issues/000/assets/tour/web/skyline-auc.jpg",
       "used_in": [
         "auc"
       ],
-      "tour_offset": 0,
       "license": "CC-BY-SA-4.0",
-      "permission": "City picture only. Credit and link the source, mark the crop and retain applicable ShareAlike terms."
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D9%87_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%8A.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "accessed": "2026-12-31",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D9%87_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%8A.jpg",
+      "sha256": "953d7ea35f21497feb004f2dcf7dafceb7d514b3fbda7773730446daa2d63935",
+      "dimensions": [
+        5902,
+        3944
+      ],
+      "size_bytes": 8157679,
+      "repository_and_pdf": true,
+      "rights_status": "cleared",
+      "modifications": "Original JPEG with proportional framing, a lower gradient and separate editorial typography. Cropped to the poster frame.",
+      "tour_offset": 0,
+      "poster_crop": [
+        1991,
+        1,
+        2628,
+        3942
+      ]
     },
     {
       "id": "tour-a7-5",
