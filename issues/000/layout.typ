@@ -54,6 +54,9 @@
 #let official = stories.filter(x => x.at("project_group",default:none) == "ecos")
 #let gateway = official.first()
 #let tour = stories.filter(x => x.at("project_group",default:none) == "external")
+#let itinerary = tour.first().tour_guide
+#let depart = tour.first().page - itinerary.pages
+#let world-tour(body) = link((page:depart,x:0pt,y:0pt),body)
 #let photo(key) = {
   let pic = find-art("tour-" + key)
   (width:pic.dimensions.first(), height:pic.dimensions.last(), by:pic.credit_text,

@@ -1,6 +1,6 @@
 # Blit 000 · Inside the Chip
 
-This [315-page editorial proof](../../docs/reviews/World-Tour-315.md) develops
+This [317-page editorial proof](articles/tour/frontispiece.typ) develops
 the planned inaugural special. Publication still requires verification and
 approval. The [235-page edition](../../docs/reviews/World-Tour-235.md) introduced the original four stops.
 The [203-page proof](../../docs/reviews/ECOS-Official-203.md) introduced the ECOS opening pair.
@@ -52,7 +52,7 @@ Keep a single manuscript per entry.
 | Pages | Manuscript | Editorial focus |
 | --- | --- | --- |
 | 01 | [Cover](articles/cover.typ) | Linked ECOS layout credit, Cover Story and robot entry |
-| 02–03 | [Contents](articles/contents.typ) | Fourteen groups, the R1 chapter guide and fourteen individual World Tour text links |
+| 02–03 | [Contents](articles/contents.typ) | Fourteen groups, the R1 chapter guide, the World Tour opener and fourteen city links |
 | 04–05 | [Why Blit?](articles/founding.typ) | A letter from the editors and three reading paths |
 | 06–07 | [Team & Contributors](articles/people.typ) | Editor portraits, fictional layout samples and an English submission guide |
 | 08–09 | [ECOS Team](articles/ecos-team.typ) | The founders, ECOS2507 and the community shuttle |
@@ -69,43 +69,44 @@ Keep a single manuscript per entry.
 | 72–73 | [Project Spotlight](articles/ics55.typ) | ICsprout 55nm Open Source PDK and library generations |
 | 74–109 | [Project Spotlight](articles/retrosoc/main.typ) | Six R1 designs, TINY and MINI, applications, packaging and a source guide |
 | 110–115 | [Project Spotlight](articles/osoc.typ) | One Student One Chip, the seven v26.07 stages and two student profiles |
-| 116–123 | [PULP Platform](articles/tour/pulp.json) | Zürich and Bologna, the original low-power experiment, Basilisk and Flamingo |
-| 124–131 | [IHP](articles/tour/ihp.json) | Frankfurt (Oder), A research fab, process models and chiplet assembly |
-| 132–139 | [lowRISC](articles/tour/lowrisc.json) | Cambridge, Ibex, the OpenTitan collaboration and Sonata |
-| 140–147 | [Tiny Tapeout](articles/tour/tiny-tapeout.json) | Valencia, shared chips, workshops and the first tests |
-| 148–155 | [OpenHW](articles/tour/openhw.json) | Ottawa, the CORE-V community, verification and the MCU development kit |
-| 156–163 | [Berkeley Chipyard](articles/tour/chipyard.json) | Berkeley, Configurable systems and the bring-up class |
-| 164–171 | [OpenROAD](articles/tour/openroad.json) | San Diego, A shared database and the people behind physical design |
-| 172–179 | [AC3E](articles/tour/ac3e.json) | Valparaíso, Power converters and hands-on workshops |
-| 180–187 | [FOSSi Foundation](articles/tour/fossi.json) | Sydney, Down Underflow and the open silicon community |
-| 188–195 | [ISHI-KAI](articles/tour/ishi-kai.json) | Tokyo, participatory workshops and returned silicon |
-| 196–203 | [XiangShan](articles/tour/xiangshan.json) | Beijing, From Yanqihu to Kunminghu |
-| 204–211 | [wafer.space](articles/tour/wafer-space.json) | Singapore, fabrication, die sorting, packaging and testing |
-| 212–219 | [SHAKTI](articles/tour/shakti.json) | Chennai, From RISECREEK to the IRIS controller |
-| 220–227 | [AUC Open Source Hardware Lab](articles/tour/auc.json) | Cairo, The Silicon Sprint classroom and a shared pad frame |
-| 228–229 | [Classroom opening](articles/openers/classroom.typ) | Illustrated street plan and two linked stories |
-| 230–233 | [Building a City in Miniature](articles/physical-design.typ) | Interactive series preview and five destinations |
-| 234 | [A* route map](articles/openers/astar-plate.typ) | Standalone illustration from the recorded search |
-| 235–240 | [How A* Finds a Path](articles/classroom.typ) | Path search and a weighted two-layer exercise |
-| 241–242 | [Tool Bench opening](articles/openers/tool-bench.typ) | Poster and editorial note |
-| 243–248 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
-| 249–250 | [Deep Dive opening](articles/openers/deep-dive.typ) | Poster and editorial note |
-| 251–256 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
-| 257–258 | [Workshop opening](articles/openers/workshop.typ) | Poster and editorial note |
-| 259–264 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
-| 265–266 | [Hardware Tour opening](articles/openers/hardware-tour.typ) | Poster and editorial note |
-| 267–274 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
-| 275–276 | [Community Builds opening](articles/openers/community.typ) | Poster and editorial note |
-| 277–282 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
-| 283–284 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
-| 285–288 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
-| 289–292 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
-| 293–296 | [Espressif](articles/espressif.typ) | ESP32-P4 imaging and ESP32-S31 radio and peripheral paths |
-| 297–308 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
-| 309–310 | [ESP-Mosaico](articles/esp-mosaico.typ) | Board tour and a three-gesture BMI270 project |
-| 311–312 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
-| 313–314 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
-| 315 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
+| 116–117 | [Open Silicon World Tour](articles/tour/frontispiece.typ) | Silicon globe and interactive itinerary from Zürich to Cairo |
+| 118–125 | [PULP Platform](articles/tour/pulp.json) | Zürich and Bologna, the original low-power experiment, Basilisk and Flamingo |
+| 126–133 | [IHP](articles/tour/ihp.json) | Frankfurt (Oder), A research fab, process models and chiplet assembly |
+| 134–141 | [lowRISC](articles/tour/lowrisc.json) | Cambridge, Ibex, the OpenTitan collaboration and Sonata |
+| 142–149 | [Tiny Tapeout](articles/tour/tiny-tapeout.json) | Valencia, shared chips, workshops and the first tests |
+| 150–157 | [OpenHW](articles/tour/openhw.json) | Ottawa, the CORE-V community, verification and the MCU development kit |
+| 158–165 | [Berkeley Chipyard](articles/tour/chipyard.json) | Berkeley, Configurable systems and the bring-up class |
+| 166–173 | [OpenROAD](articles/tour/openroad.json) | San Diego, A shared database and the people behind physical design |
+| 174–181 | [AC3E](articles/tour/ac3e.json) | Valparaíso, Power converters and hands-on workshops |
+| 182–189 | [FOSSi Foundation](articles/tour/fossi.json) | Sydney, Down Underflow and the open silicon community |
+| 190–197 | [ISHI-KAI](articles/tour/ishi-kai.json) | Tokyo, participatory workshops and returned silicon |
+| 198–205 | [XiangShan](articles/tour/xiangshan.json) | Beijing, From Yanqihu to Kunminghu |
+| 206–213 | [wafer.space](articles/tour/wafer-space.json) | Singapore, fabrication, die sorting, packaging and testing |
+| 214–221 | [SHAKTI](articles/tour/shakti.json) | Chennai, From RISECREEK to the IRIS controller |
+| 222–229 | [AUC Open Source Hardware Lab](articles/tour/auc.json) | Cairo, The Silicon Sprint classroom and a shared pad frame |
+| 230–231 | [Classroom opening](articles/openers/classroom.typ) | Illustrated street plan and two linked stories |
+| 232–235 | [Building a City in Miniature](articles/physical-design.typ) | Interactive series preview and five destinations |
+| 236 | [A* route map](articles/openers/astar-plate.typ) | Standalone illustration from the recorded search |
+| 237–242 | [How A* Finds a Path](articles/classroom.typ) | Path search and a weighted two-layer exercise |
+| 243–244 | [Tool Bench opening](articles/openers/tool-bench.typ) | Poster and editorial note |
+| 245–250 | [Tool Bench](articles/tools.typ) | One divider through Yosys, OpenROAD and KLayout |
+| 251–252 | [Deep Dive opening](articles/openers/deep-dive.typ) | Poster and editorial note |
+| 253–258 | [Deep Dive](articles/deep-dive.typ) | A repeatable failure and the limits of a fixed testbench |
+| 259–260 | [Workshop opening](articles/openers/workshop.typ) | Poster and editorial note |
+| 261–266 | [Workshop](articles/blink.typ) | Verilog, timing, repair exercise and hardware preparation |
+| 267–268 | [Hardware Tour opening](articles/openers/hardware-tour.typ) | Poster and editorial note |
+| 269–276 | [Hardware Tour](articles/hardware.typ) | Visible ECOS board markings and a Pico comparison |
+| 277–278 | [Community Builds opening](articles/openers/community.typ) | Poster and editorial note |
+| 279–284 | [Community Builds](articles/community.typ) | ECOS robot, three software expressions and three open projects |
+| 285–286 | [Blit Picks 2026](articles/picks-opener.typ) | Five boards at a common scale, selection criteria and guide |
+| 287–290 | [SpacemiT](articles/spacemit.typ) | K3 and V100 product spreads, carrier, core count and two system maps |
+| 291–294 | [XuanTie](articles/xuantie.typ) | C950 CPU IP, core diagram, decode exercise and C910 example |
+| 295–298 | [Espressif](articles/espressif.typ) | ESP32-P4 imaging and ESP32-S31 radio and peripheral paths |
+| 299–310 | [Board guide](articles/boards.typ) | Nine platforms, software evidence and first experiments |
+| 311–312 | [ESP-Mosaico](articles/esp-mosaico.typ) | Board tour and a three-gesture BMI270 project |
+| 313–314 | [Project selector](articles/selector.typ) | Compare the boards and choose a starting point |
+| 315–316 | [Masthead](articles/credits.typ) | Editorial responsibility, review status, provenance and reuse |
+| 317 | [Back cover](articles/back-cover.typ) | ECOS pixel work, submissions and corrections |
 
 The [physical design record](../../examples/rtl-to-gds/README.md) distinguishes
 the sky130hd run from the ECOS image. Run `python examples/face/face.py --play`
@@ -123,9 +124,9 @@ under one contents heading. The [course outline](course-outline.json) supplies
 the introduction, landmark order, destinations, questions and reading cycle.
 The selected city image and its width come from the article’s `hero_art` and
 `hero_width_mm` fields. The bakery in Yuchi Miao’s illustration introduces
-the placement question on 231. The map on 231 links to five positions on
-232–233. Each stop links back.
-The second article owns the route plate on 234. The search program, trace,
+the placement question on 233. The map on 233 links to five positions on
+234–235. Each stop links back.
+The second article owns the route plate on 236. The search program, trace,
 byline and lesson remain attached to that article.
 
 ## Section openings
@@ -201,7 +202,7 @@ maps to a `retrosoc-` asset in [credits.json](credits.json). The
 contains 38 unmodified exports by retroSoC / ECOS Team. They retain the
 upstream license, notices and applicable third-party terms. After a
 verified default build, run `python scripts/spotlight_review.py --json`
-to extract the PDK, R1 and OSOC articles, fourteen station PDFs, the 112-page World Tour, the 186-page section and the full-size R1 plates.
+to extract the PDK, R1 and OSOC articles, fourteen station PDFs, the 114-page World Tour, the 188-page section and the full-size R1 plates.
 Run the Classroom export and then `python scripts/ecc_review.py --json` for ECC.
 Use `python scripts/studio_review.py --json` for the Studio article and full-size references.
 Use `python scripts/factory_review.py --json` for the Factory article and its 23 reference plates.
@@ -225,7 +226,7 @@ the four-page handout, photo credits and working board references.
 
 The guide has one contents entry. Its [shared layouts](picks.typ) use the
 board chapter data in [issue.json](issue.json). The two SparkFun products
-on page 283 illustrate scale only. The recommendation list has ten boards, including four two-page tours.
+on page 285 illustrate scale only. The recommendation list has ten boards, including four two-page tours.
 Keep official product claims separate from dated community test results.
 See the [photo workflow](../../docs/PRODUCTION.md#annual-guide-photographs).
 

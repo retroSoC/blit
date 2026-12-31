@@ -36,6 +36,14 @@ def check_plan(issue, *, before_inserts=False, legacy_factory=False, legacy_tour
                     and guide["file"] == "articles/ecos-projects.typ" and guide["title"] and guide["map_title"]
                     and guide["art"] == ["team-mark", "factory-t1"], "Check the two ECOS guide pages")
             cursor += guide["pages"]
+        if "tour_guide" in row:
+            route = row["tour_guide"]
+            require(row["id"] == "pulp" and isinstance(route, dict) and route.get("pages") == 2
+                    and cursor % 2 == 0 and route.get("title") and route.get("map_title")
+                    and route.get("data_url", "").startswith("https://www.naturalearthdata.com/")
+                    and route["file"] == "articles/tour/frontispiece.typ"
+                    and route["art"] == ["orbit-plate", "orbit-map"], "Check the World Tour spread")
+            cursor += route["pages"]
         if "prelude" in row:
             plate = row["prelude"]
             require(not shift and row["id"] == "classroom" and row["template"] == "classroom" and
@@ -407,12 +415,20 @@ def check_editorial(issue, *, legacy_factory=False, legacy_tour=None):
     projects = [row for row in issue["articles"] if row.get("toc_group") == "projects"]
     external = [r for r in projects if r.get("project_group") == "external"]
     projects = [r for r in projects if r not in external]
+    tour_pages = external[0].get("tour_guide", {}).get("pages", 0) if external else 0
     if external:
         order = legacy_tour or tuple(TOUR)
+        if tour_pages:
+            for stop in external:
+                coords = stop.get("route_point")
+                require(isinstance(coords, list) and len(coords) == 2
+                        and all(type(v) in (int, float) for v in coords)
+                        and -180 <= coords[0] <= 180 and -90 <= coords[1] <= 90,
+                        f"Invalid World Tour coordinates for {stop['id']}")
         require("osoc" in by_id and tuple(a["id"] for a in external) == order
                 and all(a["city"] == TOUR[a["id"]] and a["template"] == "spotlight" and a["in_toc"]
                         and a["author"] == "editors" and a["section"] == "Project Spotlight"
-                        and a["pages"] == 8 and a["page"] == by_id["osoc"]["page"] + by_id["osoc"]["pages"] + 8 * i
+                        and a["pages"] == 8 and a["page"] == by_id["osoc"]["page"] + by_id["osoc"]["pages"] + tour_pages + 8 * i
                         for i, a in enumerate(external)), "Check external project order, cities and article budgets")
     following = lead["page"] + lead["pages"]
     if "ics55" in by_id:
@@ -442,7 +458,7 @@ def check_editorial(issue, *, legacy_factory=False, legacy_tour=None):
             expected.append(osoc)
             require(osoc["author"] == "editors" and osoc["pages"] == 6
                     and osoc["page"] == feature["page"] + feature["pages"]
-                    and by_id["physical-design"]["page"] == osoc["page"] + osoc["pages"] + sum(a["pages"] for a in external) + 2,
+                    and by_id["physical-design"]["page"] == osoc["page"] + osoc["pages"] + tour_pages + sum(a["pages"] for a in external) + 2,
                     "Keep the OSOC feature between R1 and the Classroom opener")
         require(projects == expected and kit["page"] == following and kit["pages"] == 2
                 and all(a["section"] == "Project Spotlight" and a["template"] == "spotlight"
@@ -595,6 +611,7 @@ def records(number, edition, *, historical=False):
         require({"studio", "factory"} <= ids, "Missing ECOS product tour in Project Spotlight")
         require("ics55" in ids, "Missing ICsprout story in Project Spotlight")
         require(set(TOUR) <= ids, "Missing World Tour stop")
+        require(any("tour_guide" in row for row in articles), "Missing World Tour opening")
         require("osoc" in ids, "Missing One Student One Chip in Project Spotlight")
         require(any("opener" in a for a in articles), "Missing section openers")
         require("layout_caption" in articles[0], "Missing cover layout caption")
@@ -747,6 +764,11 @@ def records(number, edition, *, historical=False):
                     and all(guide["id"] in credited.get(key, []) for key in guide["art"]),
                     "Check ECOS guide sources and artwork credits")
             required.add(path)
+        if "tour_guide" in entry:
+            route = entry["tour_guide"]
+            required.add(file(directory / route["file"], directory / "articles/tour"))
+            require(all(entry["id"] in credited.get(k, []) for k in ["wordmark", *route["art"]]),
+                    "Check World Tour artwork credits")
         if "prelude" in entry:
             folder = directory / "articles/openers"
             plate = file(directory / entry["prelude"]["file"], folder)

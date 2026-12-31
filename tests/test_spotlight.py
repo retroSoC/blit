@@ -39,11 +39,11 @@ class FeatureInputs(TestCase):
         projects = [a for a in rows if a.get("toc_group") == "projects"]
         self.assertEqual([(p["id"], p["page"], p["pages"]) for p in projects],
                          [("ecc", 44, 12), ("studio", 56, 6), ("factory", 62, 10), ("ics55", 72, 2), ("retrosoc", 74, 36), ("osoc", 110, 6),
-                          ("pulp", 116, 8), ("ihp", 124, 8), ("lowrisc", 132, 8),
-                          ("tiny-tapeout", 140, 8), ("openhw", 148, 8), ("chipyard", 156, 8),
-                          ("openroad", 164, 8), ("ac3e", 172, 8), ("fossi", 180, 8),
-                          ("ishi-kai", 188, 8), ("xiangshan", 196, 8), ("wafer-space", 204, 8),
-                          ("shakti", 212, 8), ("auc", 220, 8)])
+                          ("pulp", 118, 8), ("ihp", 126, 8), ("lowrisc", 134, 8),
+                          ("tiny-tapeout", 142, 8), ("openhw", 150, 8), ("chipyard", 158, 8),
+                          ("openroad", 166, 8), ("ac3e", 174, 8), ("fossi", 182, 8),
+                          ("ishi-kai", 190, 8), ("xiangshan", 198, 8), ("wafer-space", 206, 8),
+                          ("shakti", 214, 8), ("auc", 222, 8)])
         self.assertEqual(projects[3]["title"], "ICsprout 55nm Open Source PDK")
         check_plan(issue)
         for row, key, value in [(projects[0], "author", "hao-li"), (projects[0], "pages", 10),
@@ -68,7 +68,7 @@ class FeatureInputs(TestCase):
         self.assertEqual(len({a["sha256"] for a in vectors}), 38)
         self.assertTrue(all(a["path"].endswith(".svg") and "retrosoc" in a["used_in"]
                             for a in vectors))
-        self.assertEqual(planned_links(issue), [34, 4, 6, 8, 12, 28, 34, 42, 44, 56, 62, 72, 74, 110, 74, 80, 92, 98, 106, 108, 116, 124, 132, 140, 148, 156, 164, 172, 180, 188, 196, 204, 212, 220, 230, 235, 243, 251, 259, 267, 277, 283, 313])
+        self.assertEqual(planned_links(issue), [34, 4, 6, 8, 12, 28, 34, 42, 44, 56, 62, 72, 74, 110, 74, 80, 92, 98, 106, 108, 116, 118, 126, 134, 142, 150, 158, 166, 174, 182, 190, 198, 206, 214, 222, 232, 237, 245, 253, 261, 269, 279, 285, 315])
         self.assertEqual(issue["articles"][-1]["page"], issue["expected_pages"])
 
 

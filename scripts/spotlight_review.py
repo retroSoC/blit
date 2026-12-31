@@ -179,7 +179,8 @@ def make_review(args):
         external = [a for a in issue["articles"] if a.get("project_group") == "external"]
         if external:
             local = work / "open-silicon-world-tour.pdf"
-            slice_story(original, issue, external[0]["page"], project_end - 1, "Open Silicon World Tour", local)
+            tour_start = external[0]["page"] - external[0].get("tour_guide", {}).get("pages", 0)
+            slice_story(original, issue, tour_start, project_end - 1, "Open Silicon World Tour", local)
             handouts[local.name] = digest(local)
             for story in external:
                 station = work / (story["id"] + ".pdf")

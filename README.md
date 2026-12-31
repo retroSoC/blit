@@ -9,7 +9,7 @@ projects, including the algorithms and tools behind them.
 
 ## Issue 000
 
-**Inside the Chip** is the [315-page editorial proof](docs/reviews/World-Tour-315.md)
+**Inside the Chip** is the [317-page editorial proof](issues/000/README.md)
 of the inaugural special. [Meet the editors and submit a story](issues/000/articles/people.typ)
 on pages 6–7. The external contributors are fictional layout examples.
 Read about [ECOS Team](issues/000/articles/ecos-team.typ) on pages 8–9 and
@@ -30,24 +30,24 @@ on pages 62–71. Explore the IP Library on 64–67 and compare a 4 KiB SRAM wit
 [retroSoC R1 designs](issues/000/articles/retrosoc/main.typ) on pages 74–109.
 Follow a student from simulation to a shared chip in [One Student One Chip](issues/000/articles/osoc.typ)
 on pages 110–115. The [Open Silicon World Tour](issues/000/articles/tour)
-runs from 116 to 227. Follow fourteen profiles west from Zürich to Cairo.
-Use the two columns on page 3 or the city links on any profile opener.
+opens on pages 116–117. Select a city on the [route map](issues/000/articles/tour/frontispiece.typ)
+or use page 3 to jump to any of the fourteen profiles on pages 118–229.
 The [six-stop proof](docs/reviews/World-Tour-251.md) added OpenHW and lowRISC.
 
-The [Classroom city map](issues/000/articles/openers/classroom.typ) follows on pages 228–229.
+The [Classroom city map](issues/000/articles/openers/classroom.typ) follows on pages 230–231.
 [Building a City in Miniature](issues/000/articles/physical-design.typ) previews
-five physical design topics on 230–233. Tap the [route map](issues/000/articles/openers/astar-plate.typ)
-on 234 to read [How A* Finds a Path](issues/000/articles/classroom.typ) on 235–240.
-Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 243
-or [draw a face](examples/face/face.py) with 192 bytes on page 277.
+five physical design topics on 232–235. Tap the [route map](issues/000/articles/openers/astar-plate.typ)
+on 236 to read [How A* Finds a Path](issues/000/articles/classroom.typ) on 237–242.
+Follow one [divider from RTL to GDS](examples/rtl-to-gds/README.md) on page 245
+or [draw a face](examples/face/face.py) with 192 bytes on page 279.
 
-[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 283–312.
+[Blit Picks 2026](issues/000/articles/picks-opener.typ) runs from pages 285–314.
 Compare processor architectures, explore [ten boards](issues/000/articles/boards.typ)
 and [choose a first project](issues/000/articles/selector.typ).
 
 Follow [Espressif](issues/000/articles/espressif.typ) from the ESP32-P4 camera path
-to the ESP32-S31 radio on pages 293–296. Try a [motion project](issues/000/articles/esp-mosaico.typ)
-with the ESP-Mosaico kit on pages 309–310.
+to the ESP32-S31 radio on pages 295–298. Try a [motion project](issues/000/articles/esp-mosaico.typ)
+with the ESP-Mosaico kit on pages 311–312.
 
 The [235-page proof](docs/reviews/World-Tour-235.md) introduced the original four stops.
 The [201-page proof](docs/reviews/Factory-IP-201.md) added the IP Library tour.
@@ -115,20 +115,20 @@ and the bundled fonts. The build exports the following files under `build/000/`.
 
 | Output | Purpose |
 | --- | --- |
-| `blit-000.pdf` | 315-page public proof with attributed photography and original diagrams |
-| `pages/page-001.png` through `page-315.png` | Physical pages at 120 PPI |
+| `blit-000.pdf` | 317-page public proof with attributed photography and original diagrams |
+| `pages/page-001.png` through `page-317.png` | Physical pages at 120 PPI |
 | `overview.png` | Contact sheet in reading order |
-| `spreads/02-03.png` through `314-315.png` | 157 consecutive physical pairs |
+| `spreads/02-03.png` through `316-317.png` | 158 consecutive physical pairs |
 | `build-info.json` | Tools, source and font hashes, Git state, commands and warnings |
 
 Run `python -B scripts/classroom_review.py --json` to export the two Classroom articles,
 the complete department and a facing-page PDF. View that PDF one sheet at a time.
-Page 234 stands alone so the next pair opens on 235–236.
+Page 236 stands alone so the next pair opens on 237–238.
 
 Run `python -B scripts/author_review.py --json` to inspect the ten signed profiles and their 300 ppi previews.
 Run `python scripts/milestones_review.py --json` for the 14-page timeline and stories, the 18-page founders reader and seven 300 ppi spreads.
 Run `python scripts/openers_review.py --json` for the 16-page opening sample and eight 300 ppi spreads.
-Run `python scripts/spotlight_review.py --json` for ICsprout, retroSoC and OSOC, fourteen station readers, the 112-page World Tour, the 186-page collection and 38 original R1 plates.
+Run `python scripts/spotlight_review.py --json` for ICsprout, retroSoC and OSOC, fourteen station readers, the 114-page World Tour, the 188-page collection and 38 original R1 plates.
 Run `python scripts/ecc_review.py --json` after the Classroom export for the ECC reader and six 300 ppi spreads.
 Run `python scripts/studio_review.py --json` after the Classroom export for the six-page Studio reader, 12 screen plates and three 300 ppi spreads.
 Run `python scripts/factory_review.py --json` after the Classroom export for the ten-page Factory reader, 23 enlarged plates and five 300 ppi spreads.
@@ -160,9 +160,9 @@ After setup, run this exercise to see how a longer opening moves the lab.
 python scripts/layout_stress.py --rehearsal --json
 ```
 
-The report identifies a 315-page control, a 315-page replacement and a
-317-page expansion. Inspect the crossing details on page 35, the extension
-on pages 38–39 and the shifted lab on pages 261–266.
+The report identifies a 317-page control, a 317-page replacement and a
+319-page expansion. Inspect the crossing details on page 35, the extension
+on pages 38–39 and the shifted lab on pages 263–268.
 
 Keep both rehearsal PDFs local. See [the procedure](docs/PRODUCTION.md#editorial-rehearsal).
 

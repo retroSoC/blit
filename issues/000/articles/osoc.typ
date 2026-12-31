@@ -241,7 +241,7 @@
   #pos(92,140.4,44,cut("board",44,29.5,149.8,3.7,50.4))
   #pos(89.5,172,49,origin("board",note([Board © One Student One Chip])))
   #pos(0,181,136,block(fill:bright,width:136mm,inset:(x:3mm,y:2.9mm))[
-    #display(14pt,[Your first step],color:navy)#h(1fr)#jump(tour.first(),tag([WORLD TOUR / #tour.first().page →],c:navy))#h(4mm)#src("join",tag([SIGN UP  →],c:navy))#h(3mm)#src("access",tag([FAQ  →],c:navy))
+    #display(14pt,[Your first step],color:navy)#h(1fr)#world-tour(tag([WORLD TOUR / #depart →],c:navy))#h(4mm)#src("join",tag([SIGN UP  →],c:navy))#h(3mm)#src("access",tag([FAQ  →],c:navy))
     #v(2.4mm)
     #para([Registration and study are free. After the preliminary work, #wordbar("admission",[request an admission review (E9)],c:navy). Free fabrication is for enrolled students and depends on design review and available shuttle space.],sz:9.65pt,lead:4.1pt)
   ])

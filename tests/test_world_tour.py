@@ -25,13 +25,30 @@ class Tour(unittest.TestCase):
 
     def test_navigation(self):
         check_plan(self.issue)
-        starts = [116, 124, 132, 140, 148, 156, 164, 172, 180, 188, 196, 204, 212, 220]
+        starts = [118, 126, 134, 142, 150, 158, 166, 174, 182, 190, 198, 206, 214, 222]
         self.assertEqual([a["page"] for a in self.stops], starts)
-        self.assertEqual(planned_links(self.issue)[20:34], starts)
+        self.assertEqual(planned_links(self.issue)[20:35], [116, *starts])
         marks = dict(expected_marks(self.issue))
+        self.assertEqual(marks["Project Spotlight / Open Silicon World Tour"], 116)
+        self.assertEqual(marks["Project Spotlight / World Tour Route"], 117)
         self.assertEqual([marks["Project Spotlight / " + a["title"]] for a in self.stops], starts)
         self.assertEqual([self.photos["tour-" + a["photo"]]["used_in"] for a in self.stops],
                          [[a["id"]] for a in self.stops])
+
+    def test_route_coordinates_match_the_visible_svg_pins(self):
+        from xml.etree import ElementTree
+        route = self.stops[0]["tour_guide"]
+        assets = read_json(ROOT / "issues/000/credits.json")["assets"]
+        atlas = next(a for a in assets if a["id"] == route["art"][-1])
+        svg = ElementTree.parse(ROOT / atlas["path"])
+        dots = svg.findall(".//{*}circle[@fill='#ed420d']")
+        for dot, stop in zip(dots, self.stops, strict=True):
+            lon, lat = stop["route_point"]
+            self.assertAlmostEqual(float(dot.get("cx")), 78 + (lon - 23) % 360 * 1524 / 360, delta=.01)
+            self.assertAlmostEqual(float(dot.get("cy")), (97 - lat) * 5.33, delta=.01)
+        self.stops[1]["route_point"] = [0, 91]
+        with self.assertRaisesRegex(ValueError, "coordinates"):
+            check_plan(self.issue)
 
     def test_unexpected_reassignment(self):
         for change in (dict(project_group="ecos"), dict(city="Rome"), dict(author="yuchi-miao")):
