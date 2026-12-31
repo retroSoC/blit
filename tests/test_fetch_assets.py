@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import read_json, write_json
@@ -49,6 +50,34 @@ class WebInputs(unittest.TestCase):
                 fetch("000")
             self.assertEqual(self.path.read_bytes(), b"user edits")
             self.assertEqual(get.call_count, 2)
+
+    def test_throttled_download_keeps_the_pin_and_reports_http_status(self):
+        url = self.record["download_url"]
+        busy = HTTPError(url, 429, "Busy", {"Retry-After": "65"}, None)
+        with patch("fetch_assets.time.sleep") as sleep, patch(
+                "fetch_assets.download", side_effect=[busy, BytesIO(b"pinned")]):
+            fetch("000")
+            sleep.assert_called_once_with(65)
+            self.assertEqual(self.path.read_bytes(), b"pinned")
+        self.path.unlink()
+        later = HTTPError(url, 503, "Unavailable", {"Retry-After": "300"}, None)
+        with patch("fetch_assets.time.sleep") as sleep, patch("fetch_assets.download", side_effect=later):
+            with self.assertRaisesRegex(ValueError, "HTTP 503"):
+                fetch("000")
+            sleep.assert_not_called()
+            self.assertFalse(self.path.exists())
+
+    def test_space_only_uncached_historical_thumbnails(self):
+        prefix = "https://upload.wikimedia.org/wikipedia/commons/thumb/"
+        rows = [self.record | dict(id=name, download_url=prefix + name + ".jpg",
+                                  path=self.path.with_name(name + ".jpg").as_posix())
+                for name in ("one", "two")]
+        write_json(self.credits, {"assets": rows})
+        with patch("fetch_assets.time.monotonic", return_value=100), patch("fetch_assets.time.sleep") as sleep, \
+                patch("fetch_assets.download", side_effect=[BytesIO(b"pinned"), BytesIO(b"pinned")]):
+            fetch("000", historical=True)
+            fetch("000", historical=True, offline=True)
+            sleep.assert_called_once_with(22)
 
     def test_reject_unapproved_inputs_before_io(self):
         with patch("fetch_assets.download") as get:

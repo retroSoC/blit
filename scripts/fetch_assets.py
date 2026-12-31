@@ -11,6 +11,7 @@ import zlib
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 import time
+from urllib.error import HTTPError
 import urllib.request
 from urllib.parse import urlsplit
 
@@ -248,6 +249,7 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
         queue[path] = (asset, limit)
 
     slides = None
+    next_thumbnail = 0
     for path, (asset, limit) in queue.items():
         name = asset["id"]
         if path.exists():
@@ -267,6 +269,13 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
             require(not offline, f"Missing pinned cache for {name}. Run python scripts/fetch_assets.py {number}")
             path.parent.mkdir(parents=True, exist_ok=True)
             for attempt in range(3):
+                # Older tour editions can need several large Commons thumbnails
+                # in succession when the candidate replaces every city photo.
+                if historical and asset["download_url"].startswith("https://upload.wikimedia.org/wikipedia/commons/thumb/"):
+                    wait = next_thumbnail - time.monotonic()
+                    if wait > 0:
+                        time.sleep(wait)
+                    next_thumbnail = time.monotonic() + 22
                 try:
                     if asset["download_url"] == ISHI_SLIDES:
                         if slides is None:
@@ -284,10 +293,17 @@ def fetch(number, *, cache=None, offline=False, check=False, historical=False):
                 except ValueError as error:
                     raise ValueError(f"{name}: {error}") from error
                 except (OSError, HTTPException) as error:
-                    if attempt == 2:
+                    detail = type(error).__name__
+                    delay = 2 ** attempt
+                    if isinstance(error, HTTPError):
+                        detail = f"HTTP {error.code}"
+                        if error.code in (429, 503):
+                            retry = (error.headers or {}).get("Retry-After", "")
+                            delay = max(delay, int(retry) if retry.isdecimal() else 60)
+                    if attempt == 2 or delay > 120:
                         raise ValueError(f"Cannot fetch {name} from {asset['download_url']}: "
-                                         f"{type(error).__name__}") from error
-                    time.sleep(2 ** attempt)
+                                         f"{detail}") from error
+                    time.sleep(delay)
         fetched.append(name)
     prepare_windows(queue, directory, check)
     return dict(fetched=fetched, cached=reused,
