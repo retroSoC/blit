@@ -43,13 +43,22 @@ class Tour(unittest.TestCase):
                 self.stops[0].update(original)
 
     def test_wrong_city_record_or_host(self):
-        first = self.photos["tour-gf1-i"]
+        first = self.photos["tour-skyline-pulp"]
         self.assertGreater(check_download("000", first), 0)
-        for change in (dict(download_url=self.photos["tour-gf17-i"]["download_url"]),
-                       dict(download_url="https://www.goodfreephotos.com/elsewhere.jpg"),
+        for change in (dict(download_url=self.photos["tour-skyline-ihp"]["download_url"]),
+                       dict(download_url="https://images.unsplash.com/elsewhere.jpg"),
                        dict(sha256=""), dict(rights_status="pending"), dict(repository_and_pdf=False)):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 check_download("000", first | change)
+
+    def test_poster_bounds_and_resolution(self):
+        for station in self.stops:
+            asset = self.photos["tour-" + station["photo"]]
+            self.assertEqual(len(asset["poster_crop"]), 4)
+            for bad in ([0, 0, 2000, 3100], [0, 0, 1984, 2976], [9999, 0, 2000, 3000],
+                        [0, 9999, 2000, 3000], [-1, 0, 2000, 3000]):
+                with self.subTest(city=station["city"], crop=bad), self.assertRaises(ValueError):
+                    check_download("000", asset | {"poster_crop": bad})
 
     def test_slide_identity(self):
         photo = self.photos["tour-slide-16-116"]
@@ -61,9 +70,9 @@ class Tour(unittest.TestCase):
         parse.assert_not_called()
 
     def test_license_and_identity(self):
-        city = self.photos["tour-cam-07"]
-        self.assertEqual(city["license"], "CC-BY-4.0")
-        self.assertEqual(self.photos["tour-c17-07"]["license"], "CC-BY-SA-4.0")
+        city = self.photos["tour-skyline-ihp"]
+        self.assertEqual(city["license"], "CC-BY-3.0")
+        self.assertEqual(self.photos["tour-skyline-auc"]["license"], "CC-BY-SA-4.0")
         with self.assertRaises(ValueError):
             check_download("000", city | {"license_url": "https://example.org/"})
         with self.assertRaises(ValueError):
@@ -79,7 +88,7 @@ class Tour(unittest.TestCase):
         self.assertTrue(matches_pin(photo, photo["size_bytes"], photo["sha256"]))
         self.assertFalse(matches_pin(photo, alt["size_bytes"], photo["sha256"]))
         self.assertFalse(matches_pin(photo, alt["size_bytes"], "a" * 64))
-        for key in ("tour-orvo-04", "tour-ott-07"):
+        for key in ("tour-orvo-04", "tour-skyline-openhw"):
             with self.assertRaises(ValueError):
                 check_download("000", self.photos[key] | {"alternate_jpeg": alt})
 
@@ -100,4 +109,4 @@ class Tour(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     check_download('000', art | {'tour_figure': {'method': 'png'}})
         with self.assertRaises(ValueError):
-            check_download('000', self.photos['tour-san-diego-leonardi'] | {'license_url': 'https://example.org/'})
+            check_download('000', self.photos['tour-skyline-openroad'] | {'license_url': 'https://example.org/'})

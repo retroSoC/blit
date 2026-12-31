@@ -261,12 +261,11 @@ explanatory note next to it and label past student work by cohort.
 
 ### Open Silicon World Tour
 
-Give each external project an eight-page documentary profile. The opening
-page uses a 168 × 112 mm high-angle city view, an orange rule and an ivory
-title panel. Retain the skyline, sky and foreground streets. Credit the
-photographer, link the terms and mark crops under the applicable license.
-Arrange fourteen direct city links in two rows of seven in the 144 mm
-navigation strip. Reserve the widest column for Frankfurt (Oder).
+Give each external project an eight-page documentary profile. Use a real city photograph
+at full trim, 168 × 252 mm. Keep the skyline clear of the station tab and title.
+The orange tab returns to the index. Both the city and the project open the story.
+Use the original pixel crop in credits.json at a minimum of 300 ppi. Keep the
+photographer, terms and any crop notice visible. Credit the team in the colophon.
 Cairo leads to Classroom on page 228.
 
 Use two text columns of seven on page 3. Read each column from top to

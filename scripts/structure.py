@@ -727,7 +727,7 @@ def records(number, edition, *, historical=False):
             require(art["used_in"] == where and (legacy_tour == FOUR_STOPS or art["tour_offset"] == offset),
                     f"Check the tour placement of {key}")
             if offset == 0:
-                require(art["license"] in ("CC0-1.0", "Public domain", "CC-BY-4.0", "CC-BY-SA-4.0", "Pexels")
+                require(art["license"] in ("CC0-1.0", "Public domain", "CC-BY-4.0", "CC-BY-SA-4.0", "Pexels", "Unsplash", "CC-BY-3.0")
                         and art["license_url"].startswith("https://"), "Check the city terms")
     credited = {a["id"]: a["used_in"] for a in credits["assets"]}
     previous = 0

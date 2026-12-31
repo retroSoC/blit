@@ -57,7 +57,7 @@
 #let photo(key) = {
   let pic = find-art("tour-" + key)
   (width:pic.dimensions.first(), height:pic.dimensions.last(), by:pic.credit_text,
-   credit:("CC0-1.0":"CC0", "CC-BY-4.0":"CC BY 4.0", "CC-BY-SA-4.0":"CC BY-SA 4.0").at(
+   credit:("CC0-1.0":"CC0", "CC-BY-3.0":"CC BY 3.0", "CC-BY-4.0":"CC BY 4.0", "CC-BY-SA-4.0":"CC BY-SA 4.0").at(
      pic.license, default:pic.license),
    source:pic.source_url, terms_url:pic.license_url)
 }

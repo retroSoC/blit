@@ -33,6 +33,34 @@ OPENHW_FIGURE = {"page": 12, "object": "/Im66", "pages": 22,
 # Seven lowRISC JPEGs also have a losslessly optimised CDN encoding.
 DUAL_JPEGS = frozenset(('lc-m2.jpg', 'lc-m3.jpg', 'ld-m2.jpg', 'ld-m3.jpg', 'lw-57.jpg', 'lw-84.jpg', 'lw-87.jpg'))
 TOUR_FILES = {
+    "skyline-pulp.jpg":
+        "https://images.unsplash.com/photo-1617181131392-2a36034ca818",
+    "skyline-ihp.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/3/3c/Frankfurt_Oder_from_Orderturm_007.JPG",
+    "skyline-lowrisc.jpg":
+        "https://images.unsplash.com/photo-1629038767056-cbd4df86332b",
+    "skyline-tiny-tapeout.jpg":
+        "https://images.unsplash.com/photo-1649718686833-d56300951034",
+    "skyline-openhw.jpg":
+        "https://images.unsplash.com/photo-1487697858741-facd93fffd8d",
+    "skyline-chipyard.jpg":
+        "https://images.unsplash.com/photo-1720557685843-ae2831114ec7",
+    "skyline-openroad.jpg":
+        "https://images.unsplash.com/photo-1706493381509-98defe90a8aa",
+    "skyline-ac3e.jpg":
+        "https://images.unsplash.com/photo-1716467147949-d7c3b6aee7a3",
+    "skyline-fossi.jpg":
+        "https://images.unsplash.com/photo-1590716209211-ea74d5f63573",
+    "skyline-ishi-kai.jpg":
+        "https://images.unsplash.com/photo-1584660470766-20ac1a28c7fe",
+    "skyline-xiangshan.jpg":
+        "https://images.unsplash.com/photo-1701668910380-b44dcc028525",
+    "skyline-wafer-space.jpg":
+        "https://images.unsplash.com/photo-1628221680019-f28a2716e727",
+    "skyline-shakti.jpg":
+        "https://images.unsplash.com/photo-1724992609113-bb30249a2573",
+    "skyline-auc.jpg":
+        "https://upload.wikimedia.org/wikipedia/commons/6/64/%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D9%87_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%8A.jpg",
     # The four-stop edition remains reproducible in historical comparisons.
     "asiasg-00.jpg":
         "https://upload.wikimedia.org/wikipedia/commons/d/da/Aerial_view_of_the_Civic_District%2C_Singapore_River_and_Central_Business_District%2C_Singapore_-_20080518.jpg",
@@ -663,7 +691,9 @@ def matches_pin(asset, size, sha):
 def check_tour_file(number, asset, path):
     """Check the precise tour site, local cache slot and approved reuse."""
     url = asset["download_url"]
-    licenses = {"Pexels": "https://www.pexels.com/license/",
+    licenses = {"Unsplash": "https://unsplash.com/license",
+                "CC-BY-3.0": "https://creativecommons.org/licenses/by/3.0/",
+                "Pexels": "https://www.pexels.com/license/",
                 "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/",
                 "CC-BY-SA-4.0": "https://creativecommons.org/licenses/by-sa/4.0/"}
     if asset.get("license") in licenses:
@@ -677,10 +707,15 @@ def check_tour_file(number, asset, path):
             "Check the World Tour placement and permission")
     dimensions = asset.get("dimensions")
     # The historical four-stop edition used this 9280-pixel microscope photograph.
-    limit = 9280 if path.name == "idie-03.jpg" else 8192
+    limit = {"idie-03.jpg": 9280, "skyline-pulp.jpg": 8640}.get(path.name, 8192)
     require(isinstance(dimensions, list) and len(dimensions) == 2
             and all(type(i) is int and 0 < i <= limit for i in dimensions),
             "Check tour dimensions")
+    if "poster_crop" in asset:
+        x, y, w, h = asset["poster_crop"]
+        require(asset["tour_offset"] == 0 and all(type(v) is int and v >= 0 for v in (x, y, w, h))
+                and 3*w == 2*h and w >= 1985 and x+w <= dimensions[0] and y+h <= dimensions[1],
+                "Check the full-bleed crop, bounds and minimum density")
     if asset.get("tour_offset", 0) > 0:
         require(asset.get("permission", "").strip(), "Missing World Tour editorial permission")
     if "alternate_jpeg" in asset:
