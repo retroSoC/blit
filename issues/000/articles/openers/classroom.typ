@@ -21,7 +21,6 @@
 #poster(a,mint,pine)[
   #point(0,0,atlas(0))
   #rect-at(0,0,168,60,mint)
-  #on(55,12,100,align(right,tt([CITY PLAN    /    INTERACTIVE SERIES],pine,weight:700)))
   #seg(12,20,155,20,pine)
   #point(11,26,fit(145,"Kodchasan","CLASSROOM",pine,weight:700,track:-.06em))
   #rect-at(12,51,143,1.15,hot)
@@ -31,13 +30,12 @@
   #stop-sign(91,145,1,24)
   #rect-at(0,169,168,83,pine)
   #rect-at(0,169,168,2.2,hot)
-  #point(12,179,tt([TWO STOPS   /   SELECT A STORY],mint,size:9pt,weight:700,track:.09em))
   #for (j,s) in group.enumerate() {
-    let y = 199+24*j
-    seg(12,y - 11.5,155,y - 11.5,rgb("#72ad9d"),thick:.22mm)
+    let y = 186.5+31*j
+    if j>0 {seg(12,202,155,202,rgb("#72ad9d"),thick:.22mm)}
     point(12,y - 8,link((page:s.page,x:0pt,y:0pt),
       circle(radius:8mm,fill:hot,inset:0pt,align(center+horizon,display(19pt,num(s),color:pine)))))
-    point(34,y - 6.9,tt(if j==0 {"SERIES PREVIEW"} else {"GRAPH SEARCH    /    LESSON 01"},rgb("#ace3ca"),size:8.4pt,weight:700))
+    point(34,y - 6.9,tt(if j==0 {"SERIES PREVIEW"} else {"LESSON 01"},rgb("#ace3ca"),size:8.4pt,weight:700))
     point(33.5,y - 1.2,jump(s,fit(120,"Kodchasan",s.title,chalk,weight:700,limit:21pt)))
   }
   #rect-at(0,234,168,18,mint)

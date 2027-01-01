@@ -68,11 +68,7 @@
     #text(fill:zinc,size:8.6pt)[#link(shot.reference_url,strong[© ECOS Team])   /   ECOS T1, first open 55 nm shuttle.]
     #h(1fr)#tag([ECOS55-2512],c:hot,s:8.2pt)
   ])
-  #at(12,192,144,[
-    #display(20pt,[What’s inside the package?],color:milk)
-    #v(3mm)
-    #text(size:11pt,fill:zinc)[The fine lines on the left connect circuits on ECOS T1. The silver pins on the right connect that same chip to a board. Six projects offer six ways into chip design.]
-  ])
+  #at(12,198.5,144,display(16pt,[The package pins connect the ECOS T1 die to a circuit board.],color:milk,weight:700))
   #point(12,220,open-guide(map:true,block(width:144mm,height:12mm,inset:(x:3.3mm),fill:hot,align(horizon)[
     #label([EXPLORE THE ECOSYSTEM],color:night,size:12pt)
     #h(1fr)#tag([#official.len() PROJECTS   /   #guide-start–#end],s:9pt)

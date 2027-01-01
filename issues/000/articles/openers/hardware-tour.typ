@@ -19,7 +19,6 @@
 }
 #poster(a,blue,bright)[
   #indices(pale)
-  #point(105,12,tt([FIELD GUIDE  /  PCB],pale,size:10pt))
   #point(11,23,rect(width:146mm,height:202mm,stroke:pale+.38mm,fill:none))
   #for j in range(7) {
     seg(11,28+15*j,157,28+15*j,dim,thick:.18mm)
@@ -48,14 +47,11 @@
   #seg(11,131,157,131,pale)
   #point(15,138,fit(137,"Barlow Semi Condensed",[HARDWARE],bright,weight:700,track:.01em))
   #point(15,166,fit(78,"Barlow Semi Condensed",[TOUR],bright,weight:700,track:.04em))
-  #point(105,173,tt([REF. / H1],pale,size:10pt))
-  #point(105,181,tt([STUDY   01],pale,size:10pt))
   #seg(11,196,157,196,pale)
   #seg(117,196,117,225,pale)
-  #point(16,202,tt([IDENTIFICATION],pale,size:8pt,track:.12em))
-  #point(16,211,jump(a,fit(97,"Barlow Semi Condensed",a.title,white,weight:700)))
+  #point(16,206.2,jump(a,fit(97,"Barlow Semi Condensed",a.title,white,weight:700)))
   #on(119,206,36,align(center,jump(a,tt(num(a),bright,size:32pt,weight:700))))
-  #point(60,238,tt([GRAPHIC STUDY    /    NOT TO SCALE],pale,size:8pt))
+  #on(68,238,89,align(right,tt([NOT TO SCALE],pale,size:8.5pt)))
 ]
 #pagebreak(weak:true)
 #plate(a,cool,blue)[

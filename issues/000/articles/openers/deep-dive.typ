@@ -7,7 +7,7 @@
 #let lilac=rgb("#bcacff")
 #let violet=rgb("#6958e8")
 #poster(a,indigo,blue)[
-  #on(68,12,88,align(right,tt([VERIFICATION      /      RTL],lilac,size:9pt,track:.15em)))
+  #on(68,12,88,align(right,tt([FIRST MISMATCH AT EDGE 4],lilac,size:9pt,track:.15em)))
   #for i in range(43) {
     let f=i/42
     let w=227*calc.pow(.927,i)+3
@@ -19,8 +19,7 @@
   }
   #point(14,29,fit(140,"Barlow Semi Condensed",[DEEP],white,weight:900,track:.055em))
   #point(12,129,fit(144,"Barlow Semi Condensed",[DIVE],lilac,weight:900,track:.08em))
-  #point(13,184,tt([READ  /  ],blue,weight:700,size:10pt))
-  #point(29,184,jump(a,tt(num(a),blue,weight:700,size:10pt)))
+  #point(13,184,jump(a,tt(num(a),blue,weight:700,size:16pt)))
   #on(13,197,125,block[
     #set par(leading:10pt)
     #jump(a,display(26pt,a.title,color:white,weight:700))

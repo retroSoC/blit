@@ -18,7 +18,7 @@
     disc(9,y,3.6,rgb("#e2d9bb"))
     disc(9,y+.55,3.15,white)
   }
-  #point(104,10,pen([lab notes / 01],size:15pt))
+  #on(53,10,101,align(right,pen([Lab 01 / Clock divider],size:15pt)))
   #point(24,42,rotate(-7deg,fit(124,"Kalam",[Work],blue,weight:700)))
   #point(46,92,rotate(-7deg,fit(100,"Kalam",[shop],blue,weight:700)))
   #underline(42,142,106mm)
@@ -26,14 +26,12 @@
   #point(143,28,rotate(12deg,pen([+],size:33pt,c:vermilion)))
   #point(30,101,rotate(-10deg,pen([\*],size:37pt,c:vermilion)))
   #scratch(30,161,((0mm,0mm),(6mm,-.2mm),(6.6mm,-10mm),(19mm,-10mm),(19.3mm,.5mm),(32mm,0mm),(32mm,-9.6mm),(45mm,-9.9mm),(45mm,.1mm),(55mm,.5mm)))
-  #point(89,155,rotate(-5deg,pen([tick, tick…],size:15pt)))
-  #on(29,179,74,block[
+  #on(29,188,74,block[
     #set par(leading:9pt)
     #jump(a,pen(a.title,size:22pt,c:pencil))
   ])
-  #point(130,188,rotate(-8deg,jump(a,pen(num(a),size:36pt,c:vermilion))))
-  #point(120,178,rotate(-7deg,ellipse(width:35mm,height:26mm,fill:none,stroke:vermilion+.85mm)))
-  #point(28,216,pen([Verilog   /   First build],size:14pt))
+  #point(130,197,rotate(-8deg,jump(a,pen(num(a),size:36pt,c:vermilion))))
+  #point(120,187,rotate(-7deg,ellipse(width:35mm,height:26mm,fill:none,stroke:vermilion+.85mm)))
 ]
 #pagebreak(weak:true)
 #plate(a,white,blue)[
