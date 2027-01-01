@@ -4,6 +4,7 @@
 
 def before_tour(issue):
     rows = issue["articles"]
+    rows[1].pop("index_style", None)
     group = [r for r in rows if r.get("project_group") == "external"]
     count = sum(row["pages"] + row.get("tour_guide", {}).get("pages", 0) for row in group)
     end = group[-1]["page"] + group[-1]["pages"]

@@ -27,7 +27,7 @@ class Tour(unittest.TestCase):
         check_plan(self.issue)
         starts = [118, 126, 134, 142, 150, 158, 166, 174, 182, 190, 198, 206, 214, 222]
         self.assertEqual([a["page"] for a in self.stops], starts)
-        self.assertEqual(planned_links(self.issue)[20:35], [116, *starts])
+        self.assertEqual(planned_links(self.issue)[13:28], [116, *starts])
         marks = dict(expected_marks(self.issue))
         self.assertEqual(marks["Project Spotlight / Open Silicon World Tour"], 116)
         self.assertEqual(marks["Project Spotlight / World Tour Route"], 117)

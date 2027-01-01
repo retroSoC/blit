@@ -60,7 +60,7 @@ class Inaugural(TestCase):
         rows = {row["id"]: row for row in issue["articles"]}
         self.assertEqual(cover["teasers"], ["layout", "community"])
         r1 = rows["retrosoc"]["page"]
-        self.assertEqual(planned_links(issue).count(r1), 2)
+        self.assertEqual(planned_links(issue).count(r1), 1)
         self.assertEqual(dict(expected_marks(issue))[rows["retrosoc"]["title"]], r1)
         pages = str(issue["expected_pages"])
         page = dict(text="© ECOS / " + cover["layout_caption"] + "\n" + pages + " PAGES",

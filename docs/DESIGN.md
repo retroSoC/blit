@@ -245,9 +245,9 @@ and align the red heading rules. Put the linked credits and editorial notes
 below the images. Keep the author’s port separate from the upstream preview.
 Close on the two version notes. R1 begins on 74.
 
-Keep the Cover Story hero in the contents. List Project Spotlight once
-after the Cover Story. Keep the fourteen contents groups
-separate from the six R1 chapter links. Follow the first R1 spread with
+Keep the fourteen contents groups. Use the Cover Story banner as the only
+index entry for that story. Link R1 once and keep its six chapter bookmarks
+and five in-article shortcuts. Follow the first R1 spread with
 alternating architecture, application and selection spreads. On the
 four specification spreads, keep the original three-model panels at equal
 scale. Set their explanatory columns toward the gutter. Use purple for
@@ -359,8 +359,10 @@ visible in `profile-foot` on every leaf.
 ## Front and back matter
 
 Use the same black and lime on the contents opener, the founding spread,
-the masthead and the closing page. Keep a short reading path alongside the
-complete index. Link the R1 chapter names to their actual starts. The
+the masthead and the closing page. Use the 42 mm banner on page 2. Link the
+ECOS credit separately below it. Give the titles room by omitting decks,
+project hints and running subtitles. Keep the two columns of seven city
+links, the World Tour heading and the Milestones shortcut. The
 founding spread retains the collective byline. The credits distinguish
 individual authors, editorial work, pending technical review and reuse terms. Leave the final
 page for a short invitation, ECOS pixel art and contribution links.

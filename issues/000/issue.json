@@ -52,6 +52,7 @@
       "title": "Contents",
       "section": "Front Matter",
       "template": "contents",
+      "index_style": "single-entry",
       "topics": [
         "index"
       ],

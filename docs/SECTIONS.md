@@ -36,14 +36,14 @@ Maintain the original planning conditions when enlarging a detail. The
 [full plates](../issues/000/articles/retrosoc/plates.typ) follow figure order.
 
 [One Student One Chip](../issues/000/articles/osoc.typ) closes the ECOS group
-on pages 110–115. Keep the R1 chapter strip after all six project links.
+on pages 110–115. Use one directory entry per project.
 Edit the seven stages in [osoc.json](../issues/000/osoc.json).
 
 The [Open Silicon World Tour](../issues/000/articles/tour) spans 116–229.
 The poster links to the map on 117. Each marker opens its city profile.
 The fourteen profiles share a skyline opener and each tell an independent story.
 The printed page number, title and city on page 3 form one text link per
-project. Keep the six ECOS projects and the R1 section links on page 2.
+project. Keep the six ECOS projects on page 2 and the R1 chapter shortcuts on page 74.
 
 ## Working examples
 
@@ -92,7 +92,7 @@ spreads start on odd physical pages in this edition. Use the
    where a title is split. Look at both lines at final size. For the cover
    story also update the cover record and inspect its hand-fitted teasers.
    Keep all cover promises accurate. The current contents have fourteen groups including the letter, directory, founders, spotlight, annual guide and credits.
-   The R1 chapter links use offsets inside that article.
+   The R1 bookmarks and in-article links use offsets inside that article.
 4. Replace the article text and its artwork. Keep figure-specific coordinates
    in the issue. Use `page-ref` with a zero-based offset from the referenced
    article for printed cross-references. The lab declares `listing_offset`
