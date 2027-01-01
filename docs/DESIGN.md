@@ -184,8 +184,10 @@ on pages 8–9. Link the report from ECOS2507 in the text. Composite the
 mark normally over graphite to keep its orange (#FF710D) in PDF viewers.
 The original vector file stays intact.
 
-On 10–11, fit complete plates in rows with 2 mm gutters. Keep portrait and
-landscape edges visible and set cyan locators outside the artwork. The
+On 10–11, fit the layouts in rows with 2 mm gutters. Trim only the white
+export margins on S02 and S04–S08 using the Chip Wall's pixel insets.
+Keep pad rings, E08's internal grid and routing, and the uncropped page 9
+lead intact. Set cyan locators outside the artwork. The
 printed order follows the available space. Collection order determines
 the S, C and E numbers. Connect the four leads to their wall pages, and
 link E07 back to page 8. Avoid inferring process nodes from color.

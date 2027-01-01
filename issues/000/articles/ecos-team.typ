@@ -131,11 +131,37 @@
 ]
 
 
-// A figure's collection owns its locator. Each shelf fits complete pictures at their native ratio.
+// Chip Wall only. Insets in original pixels (left, top, right, bottom)
+// end at the dark surround, outside the pad ring. Keep the leads uncut.
+#let wall-trim = (
+  S02: (13, 12, 13, 14),
+  S04: (12, 18, 17, 18),
+  S05: (14, 14, 16, 15),
+  S06: (16, 14, 20, 15),
+  S07: (18, 15, 22, 18),
+  S08: (14, 12, 16, 15),
+)
 #let figure(code) = wall.find(it => it.code == code)
-#let ratio(code) = {
+#let window(code) = {
   let art = find-art(figure(code).id)
-  art.pixel_width / art.pixel_height
+  let (l,t,r,b) = wall-trim.at(code,default:(0,0,0,0))
+  (x:l, y:t, w:art.pixel_width - l - r, h:art.pixel_height - t - b)
+}
+#let ratio(code) = {
+  let view = window(code)
+  view.w / view.h
+}
+#let wall-image(code, width) = {
+  let id = figure(code).id
+  if code in wall-trim {
+    let art = find-art(id)
+    let view = window(code)
+    let scale = width / view.w
+    detail-window(id, (view.x / art.pixel_width, view.y / art.pixel_height),
+      width, scale * view.h, scale * art.pixel_width)
+  } else {
+    picture(id,width:width)
+  }
 }
 #let gap = 2
 #let band = 5.2
@@ -152,7 +178,7 @@
   let size = w/ratio(code)
   let item = find-art(f.id)
   assert(x>=0 and x+w<=136.01 and y+size+3.5<=216.1,message:"Out of measure: "+code)
-  point(x,y,link(item.source_url,picture(f.id,width:w*1mm)))
+  point(x,y,link(item.source_url,wall-image(code,w*1mm)))
   point(x,y+size+1,block(width:w*1mm)[
     #tag(code,size:8.5pt,color:if detail!=none {ember} else {ice})
     #if detail!=none {h(1fr); detail} else {
