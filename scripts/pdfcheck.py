@@ -154,15 +154,22 @@ def toc_targets(pages):
     return [link["page"] for p in pages[1:3] for link in p["links"] if "page" in link]
 
 
+def single_entry_index(issue):
+    return issue["articles"][1].get("index_style") == "single-entry"
+
+
 def planned_links(issue, actual=None):
     rows = [row for row in issue["articles"] if row["in_toc"]]
     plan = actual if actual is not None else {row["id"]: row["page"] for row in rows}
     result = [plan[issue["cover_story"]]]
-    # The R1 chapter strip follows the last ECOS project on the first contents page.
+    # Previous issues listed the cover twice and linked each R1 chapter.
+    single = single_entry_index(issue)
     feature = next((r for r in rows if r["id"] == "retrosoc"), None)
     group = [r for r in rows if r.get("toc_group") == "projects" and r.get("project_group") != "external"]
     anchor = group[-1] if group else feature
     for item in rows:
+        if single and item["id"] == issue["cover_story"]:
+            continue
         if "tour_guide" in item:
             start = plan[item["id"]]
             result.append(start - item["tour_guide"]["pages"] if start is not None else None)
@@ -170,7 +177,7 @@ def planned_links(issue, actual=None):
             start = plan[item["id"]]
             result.append(start - item["project_guide"]["pages"] if start is not None else None)
         result.append(plan[item["id"]])
-        if feature and item is anchor and plan[feature["id"]] is not None:
+        if not single and feature and item is anchor and plan[feature["id"]] is not None:
             result.extend(plan[feature["id"]] + c["offset"] for c in feature.get("chapters", []))
     return result
 
@@ -226,6 +233,11 @@ def check_navigation(issue, pages):
             continue
         number = f"{row['page']:02}"
         group = row.get("toc_group")
+        if single_entry_index(issue) and row["id"] == issue["cover_story"]:
+            banner = compact(row["section"] + number + row["title"])
+            require(banner in compact(pages[1]["text"]) and compact(index).count(compact(row["title"])) == 1,
+                    "Check the single linked cover banner")
+            continue
         if row["id"] == "ecos-milestones":
             first = next(r for r in rows if r["id"] == "ecos-team")
             span = f'{first["page"]:02}–{row["page"] + row["pages"] - 1:02}'

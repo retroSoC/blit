@@ -52,7 +52,7 @@ Keep a single manuscript per entry.
 | Pages | Manuscript | Editorial focus |
 | --- | --- | --- |
 | 01 | [Cover](articles/cover.typ) | Linked ECOS layout credit, Cover Story and robot entry |
-| 02–03 | [Contents](articles/contents.typ) | Fourteen groups, the R1 chapter guide, the World Tour opener and fourteen city links |
+| 02–03 | [Contents](articles/contents.typ) | Fourteen groups, a single Cover Story banner, the World Tour opener and fourteen city links |
 | 04–05 | [Why Blit?](articles/founding.typ) | A letter from the editors and three reading paths |
 | 06–07 | [Team & Contributors](articles/people.typ) | Editor portraits, fictional layout samples and an English submission guide |
 | 08–09 | [ECOS Team](articles/ecos-team.typ) | The founders, ECOS2507 and the community shuttle |

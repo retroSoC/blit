@@ -255,7 +255,8 @@ outside the extracted range.
 [ECOS Factory](../issues/000/articles/factory.typ) on 62–71,
 the [ICsprout article](../issues/000/articles/ics55.typ) on pages 72–73,
 R1 on pages 74–109 and [One Student One Chip](../issues/000/articles/osoc.typ) on pages 110–115 share the `projects` contents group. Keep each entry
-clickable and anchor all six chapter offsets at the start of R1.
+clickable. The single-entry index has 13 destinations on page 2 and 24 on page 3.
+Keep all six chapter bookmarks anchored to the start of R1.
 Both ICsprout JPEGs come from the [approved batch](https://github.com/retroSoC/blit-assets/releases/tag/issue-000-assets-v1.0.4).
 Keep the complete files in the first-party cache. Their visible credits
 point to the original post. Preserve the images in full, including all type.

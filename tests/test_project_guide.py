@@ -25,7 +25,7 @@ class Guide(unittest.TestCase):
         check_plan(self.issue)
         self.assertEqual([a["page"] for a in self.rows.values() if a.get("project_group") == "ecos"],
                          [44, 56, 62, 72, 74, 110])
-        self.assertEqual(planned_links(self.issue)[7:14], [42, 44, 56, 62, 72, 74, 110])
+        self.assertEqual(planned_links(self.issue)[6:13], [42, 44, 56, 62, 72, 74, 110])
         marks = dict(expected_marks(self.issue))
         self.assertEqual(marks["Project Spotlight / ECOS Official Projects"], 42)
         self.assertEqual(marks["Project Spotlight / ECOS Open Silicon Ecosystem"], 43)
