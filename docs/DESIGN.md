@@ -300,6 +300,11 @@ distinguish the conference from the workshop.
 
 ## In Brief
 
+On 26–27, use warm paper behind the black IN and red BRIEF. Arrange the
+same 135 cut-corner marks in an orbit on the left and a grid on the right.
+Keep the colour counts in sync and align the rules at 177.5 mm and 232 mm.
+Both the story title and its red page number open the roundup.
+
 Pages 28 and 30 lead with the scene and the board comparison. Keep the complete university
 photograph at 100 mm and pair it with the three-step diagram. On 30 align the
 two board details and keep the configuration line selectable with straight
